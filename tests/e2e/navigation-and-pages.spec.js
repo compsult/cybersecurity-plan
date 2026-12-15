@@ -67,6 +67,12 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(text).toContain("1Password");
     expect(text).toContain("Proton Pass");
     expect(text).toContain("KeePassXC");
+    expect(text).toContain("Brother P-Touch PTD220");
+    expect(text).toContain("Never label what it is");
+    expect(text).toContain("Leave one piece strictly in your head");
+    expect(text).toContain("redundancy");
+    expect(text).toContain("this clears the memory");
+    expect(text).toContain("destroy the ribbon cartridge");
     expect(text).not.toContain("LastPass");
 
     // Tooltip click opens Bitwarden card without toggling Step 1 checkbox
