@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Cybersecurity Plan — Overview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="overview">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Start Here &bull; Plain-English Roadmap</div>
+        <h1>Personal Cybersecurity Plan</h1>
+        <p class="subtitle">Three short, printable worksheets to protect both your <strong>home network (Internal)</strong> and your <strong>online accounts (External)</strong>.</p>
+      </div>
+    </header>
+
+    <div class="section-title">How Your Defense Works</div>
+    <section class="compare">
+      <div class="risk-card low">
+        <span class="badge">Internal Defense</span>
+        <h2>Inside Your Home Network</h2>
+        <p>Your router is the front door to every phone, computer, and TV in your house. Replacing or locking down the ISP router protects your whole family at once.</p>
+      </div>
+      <div class="risk-card low" style="background:#f5f3ff; border-color:#ddd6fe;">
+        <span class="badge" style="background:#ede9fe; color:#6d28d9;">External Defense</span>
+        <h2>Your Online Accounts</h2>
+        <p>Email, banking, and shopping accounts live outside your home. A trusted password manager, 2-step verification, and regular breach scans stop account takeovers.</p>
+      </div>
+    </section>
+
+    <div class="section-title">Your 3 Worksheets</div>
+    <div class="roadmap-grid">
+      <a class="roadmap-card" href="index.html">
+        <div>
+          <div class="roadmap-meta">
+            <span class="pillar-tag internal">Internal &bull; Home Network</span>
+          </div>
+          <h2>1. Secure Your Router</h2>
+          <p>Replace your ISP's router (eliminating their remote support backdoor) or lock it down into strict Pass-Through mode.</p>
+        </div>
+        <div class="roadmap-status" data-status-for="router">Open &rarr;</div>
+      </a>
+
+      <a class="roadmap-card" href="passwords.html">
+        <div>
+          <div class="roadmap-meta">
+            <span class="pillar-tag external">External &bull; Accounts</span>
+          </div>
+          <h2>2. Password Managers &amp; 2FA</h2>
+          <p>Stop reusing passwords across sites. Set up a trusted vault, protect your top accounts with 2-step login, and make a safe emergency backup.</p>
+        </div>
+        <div class="roadmap-status" data-status-for="passwords">Open &rarr;</div>
+      </a>
+
+      <a class="roadmap-card" href="scans.html">
+        <div>
+          <div class="roadmap-meta">
+            <span class="pillar-tag checkup">Checkup &bull; Ongoing Safety</span>
+          </div>
+          <h2>3. Security Scans &amp; Monthly Checkup</h2>
+          <p>Check if your email was leaked in past data breaches, spot unknown devices on your Wi-Fi, and run safe free malware checks.</p>
+        </div>
+        <div class="roadmap-status" data-status-for="scans">Open &rarr;</div>
+      </a>
+    </div>
+
+    <div class="future-box">
+      <strong>Coming Next &mdash; Personalized Plan Builder:</strong> Soon you'll be able to answer a few quick questions about your home setup (ISP, devices, family size) and automatically generate a custom step-by-step cybersecurity plan tailored just for you.
+    </div>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      if (!window.CyberSite) return;
+      window.CyberSite.PAGES.forEach(p => {
+        const el = document.querySelector(`[data-status-for="${p.id}"]`);
+        if (!el || !p.storageKey) return;
+        const prog = window.CyberSite.getWorksheetProgress(p);
+        if (prog.done >= prog.total && prog.total > 0) {
+          el.textContent = `Complete (${prog.done}/${prog.total}) \u2713`;
+          el.classList.add("complete");
+        } else if (prog.done > 0) {
+          el.textContent = `${prog.done} of ${prog.total} done \u2192`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

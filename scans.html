@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worksheet #3 — Security Scans &amp; Monthly Checkup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="scans">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Personal Cybersecurity Plan &bull; Health Checkup</div>
+        <h1>Worksheet 3: Security Scans &amp; Checkup</h1>
+        <p class="subtitle">Four quick, free checks to catch leaked passwords, unwanted devices on your Wi-Fi, or hidden malware.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 of 7 complete</span>
+    </div>
+
+    <div class="section-title">1. Why Run Simple Checkups?</div>
+    <section class="compare">
+      <div class="risk-card high">
+        <span class="badge">High Risk</span>
+        <h2>"Set It Once and Never Check"</h2>
+        <p>Leaked accounts, unauthorized Wi-Fi devices, and quiet browser adware often go unnoticed for months until money or personal files disappear.</p>
+      </div>
+      <div class="risk-card low">
+        <span class="badge">Very Low Risk</span>
+        <h2>10-Minute Periodic Checkup</h2>
+        <p>A handful of trusted, free tools let you verify your email, home Wi-Fi, and computer in minutes &mdash; without paying for bloated antivirus suites.</p>
+      </div>
+    </section>
+
+    <div class="section-title">2. Your 4-Step Checkup</div>
+    <ul class="steps">
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step1" />
+          <div class="step-body">
+            <div class="step-title">Step 1: Scan your email for past data breaches</div>
+            <div class="step-desc">Visit <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a> and enter your email address (and sign up for free breach alerts). If any site shows up, change that password immediately using your password manager.</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step2" />
+          <div class="step-body">
+            <div class="step-title">Step 2: Scan your home Wi-Fi &amp; router exposure</div>
+            <div class="step-desc">Open your router app (e.g., UniFi or Firewalla) &mdash; or the free <strong>Fing</strong> mobile app &mdash; to check that you recognize every connected device. Then run <a href="https://www.grc.com/shieldsup" target="_blank" rel="noopener noreferrer">GRC ShieldsUP!</a> (<em>All Service Ports</em>) to verify your router shows all green (&ldquo;Stealth&rdquo;) with zero open ports.</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step3" />
+          <div class="step-body">
+            <div class="step-title">Step 3: Run a clean malware &amp; OS update scan</div>
+            <div class="step-desc">Confirm automatic system updates are ON for your phone and computer. On Windows, keep built-in <strong>Windows Security (Defender)</strong> enabled and run an occasional free second-opinion scan with <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Malwarebytes Free<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Malwarebytes Free &mdash; Trusted On-Demand Scanner</strong><ul><li>Catches stubborn adware and browser hijackers Defender may skip</li><li>Use the free manual scan mode (no paid subscription required)</li><li>Let Windows Security handle everyday real-time protection</li></ul></span></span> (or <strong>ESET Online Scanner</strong>).</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step4" />
+          <div class="step-body">
+            <div class="step-title">Step 4: Bookmark VirusTotal for suspicious downloads &amp; links</div>
+            <div class="step-desc">Whenever you receive an unexpected PDF, attachment, or link, check it first at <a href="https://www.virustotal.com" target="_blank" rel="noopener noreferrer">virustotal.com</a> (scans files and URLs across 70+ security engines before you open them).</div>
+          </div>
+        </label>
+      </li>
+    </ul>
+
+    <div class="section-title">3. Quick Check &amp; My Notes</div>
+    <section class="bottom-grid">
+      <div class="box">
+        <h3>How You Know It Worked</h3>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check1" />
+          <span>My email is checked on Have I Been Pwned with alerts enabled.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check2" />
+          <span>I recognize every device connected to my home Wi-Fi.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check3" />
+          <span>My computer &amp; phone are up to date and scanned clean.</span>
+        </label>
+      </div>
+
+      <div class="box">
+        <h3>My Checkup Notes</h3>
+        <div class="field">
+          <label for="sc_breaches">Breaches Found / Passwords Changed</label>
+          <input id="sc_breaches" type="text" placeholder="e.g., 2 old sites updated" data-save="sc_breaches" />
+        </div>
+        <div class="field">
+          <label for="sc_devices">Known Home Wi-Fi Devices Count</label>
+          <input id="sc_devices" type="text" placeholder="e.g., 8 devices" data-save="sc_devices" />
+        </div>
+        <div class="field">
+          <label for="sc_date">Last Checkup Date</label>
+          <input id="sc_date" type="text" placeholder="MM / DD / YYYY" data-save="sc_date" />
+        </div>
+        <p class="tip">Tip: Pair this quick checkup with your 1st-of-the-month router update reminder.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    window.CyberSite.initSimpleWorksheet("cyber_worksheet_scans_v1");
+  </script>
+</body>
+</html>

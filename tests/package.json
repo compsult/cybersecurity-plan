@@ -1,0 +1,17 @@
+{
+  "name": "cybersecurity-plan-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated browser & guardrail tests for the Personal Cybersecurity Plan site",
+  "scripts": {
+    "preview": "node static-server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:live": "BASE_URL=https://cybersecurity-plan-production.up.railway.app playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  }
+}

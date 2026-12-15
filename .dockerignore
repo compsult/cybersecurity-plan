@@ -1,0 +1,13 @@
+# Exclude local dev/test files from Railway static site builds
+.git
+.gitignore
+.dockerignore
+.railwayignore
+preview.sh
+README.md
+tests
+tests/**
+node_modules
+test-results
+playwright-report
+*.log
