@@ -1174,13 +1174,74 @@ button.primary:hover,
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   background: #ffffff;
   text-decoration: none;
   color: inherit;
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.roadmap-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.roadmap-thumb {
+  width: 108px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  background: #f8fafc;
+}
+
+/* Visual Diagram & Illustration Cards */
+.diagram-card {
+  margin: 14px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.diagram-card.calm-frame {
+  border-color: #a7f3d0;
+  background: #f0fdf4;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.diagram-card img {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  background: #f8fafc;
+}
+
+.diagram-card.calm-frame img {
+  background: #f0fdf4;
+  max-height: 260px;
+}
+
+.diagram-card figcaption {
+  padding: 10px 15px;
+  font-size: 13.5px;
+  color: #334155;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  line-height: 1.45;
+}
+
+.diagram-card.calm-frame figcaption {
+  border-top-color: #a7f3d0;
+  color: #065f46;
 }
 
 .roadmap-card:hover {
@@ -1281,6 +1342,16 @@ button.primary:hover,
   .roadmap-card {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .roadmap-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .roadmap-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 150px;
   }
   .roadmap-status {
     text-align: left;
@@ -1392,8 +1463,16 @@ button.primary:hover,
   .risk-card,
   .scenario-box,
   .passthrough-card,
+  .diagram-card,
   .box {
     break-inside: avoid;
+  }
+  .diagram-card img {
+    max-height: 150px;
+  }
+  .diagram-card figcaption {
+    font-size: 11.5px;
+    padding: 6px 10px;
   }
   .field input {
     border: none;

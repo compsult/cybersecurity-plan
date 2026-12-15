@@ -62,6 +62,10 @@
     <!-- OPTION A: REPLACE ISP ROUTER -->
     <div class="path-panel" data-path-panel="replace" role="tabpanel">
       <div class="section-title">Your 4-Step Fix (Replace ISP Router)</div>
+      <figure class="diagram-card">
+        <img src="images/router-direct.jpg" alt="Diagram showing the wall Ethernet cable plugged straight into your own secure router, which sends Wi-Fi to your laptop and phone, while the old ISP router sits in a return box." width="1000" height="562" />
+        <figcaption><strong>How it connects:</strong> Wall internet cable (RJ45) &rarr; straight into <strong>your own router</strong> &rarr; Wi-Fi to your devices. The old ISP router goes back in the return box.</figcaption>
+      </figure>
       <ul class="steps">
         <li>
           <label class="step">
@@ -155,6 +159,10 @@
       <div class="passthrough-card">
         <h3>Stronger Option: Lock the ISP Box Into Strict Pass-Through (Bridge Mode)</h3>
         <p>If you must keep the ISP box but can place your own <strong>Ubiquiti UniFi</strong> or <strong>Firewalla</strong> router behind it, strip the ISP box down to the bare minimum:</p>
+        <figure class="diagram-card">
+          <img src="images/router-passthrough.jpg" alt="Diagram showing an ISP modem with Wi-Fi turned off connected by one single blue Ethernet cable to your own secure router, which broadcasts Wi-Fi to your laptop and phone." width="1000" height="562" />
+          <figcaption><strong>Pass-Through setup:</strong> ISP box (Wi-Fi OFF) &rarr; <strong>1 Ethernet cable only</strong> &rarr; your own router &rarr; Wi-Fi to your home devices.</figcaption>
+        </figure>
         <ul class="passthrough-list">
           <li><strong>Enable Bridge Mode (or IP Passthrough / Modem-Only):</strong> Switch it in the ISP menu (or ask ISP support) so the box stops routing and hands your internet connection straight to your own router.</li>
           <li><strong>Disable ALL wireless radios:</strong> Turn <strong>OFF</strong> 2.4 GHz, 5 GHz, 6 GHz, Guest Wi-Fi, and any ISP Public Hotspot so the box broadcasts zero wireless signals.</li>

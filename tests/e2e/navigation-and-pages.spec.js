@@ -157,4 +157,21 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
   });
+
+  test("all illustrations across every page load cleanly with non-zero dimensions", async ({ page }) => {
+    const urls = ["/", "/#keep-isp", "/overview.html", "/passwords.html", "/scans.html", "/you-can-do-this.html"];
+    for (const url of urls) {
+      await page.goto(url);
+      const results = await page.evaluate(() => {
+        const imgs = Array.from(document.querySelectorAll("img"));
+        return imgs
+          .filter(img => img.offsetParent !== null)
+          .map(img => ({ src: img.getAttribute("src"), complete: img.complete, width: img.naturalWidth }));
+      });
+      expect(results.length, `Expected at least one visible illustration on ${url}`).toBeGreaterThan(0);
+      for (const img of results) {
+        expect(img.complete && img.width > 0, `Image failed to load on ${url}: ${img.src}`).toBe(true);
+      }
+    }
+  });
 });
