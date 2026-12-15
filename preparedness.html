@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worksheet #4 — Cyber Outage Preparedness</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="preparedness">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Personal Cybersecurity Plan &bull; Resilience &amp; Readiness</div>
+        <h1>Worksheet 4: Cyber Outage Preparedness</h1>
+        <p class="subtitle">Simple, calm offline readiness so a multi-day bank, utility, or supply-chain cyber outage is just an inconvenience &mdash; not a crisis.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 of 7 complete</span>
+    </div>
+
+    <div class="section-title">1. Why Plan for Someone Else Getting Hacked?</div>
+    <section class="compare">
+      <div class="risk-card high">
+        <span class="badge">High Disruption</span>
+        <h2>All Eggs in One Digital Basket</h2>
+        <p>Even if your own home is locked down, a bank, retirement platform, grocery chain, or local utility can still go offline for 1&ndash;2 weeks after a cyberattack.</p>
+      </div>
+      <div class="risk-card low">
+        <span class="badge">Calm &amp; Resilient</span>
+        <h2>Simple Offline Buffer</h2>
+        <p>Just like keeping a flashlight for a thunderstorm, a backup bank, offline records, and a few days of household basics let you calmly ride out any outage.</p>
+      </div>
+    </section>
+
+    <div class="scenario-box">
+      <strong>Real-world examples:</strong> Major retirement administrators (like Principal Financial in late 2026) have had to take websites, mobile apps, and call centers offline for nearly two weeks after security incidents, while supermarket chains and regional water/power systems face growing AI-accelerated cyber risks. Planning ahead keeps your daily life running smoothly.
+    </div>
+
+    <figure class="diagram-card">
+      <img src="images/outage-preparedness.jpg" alt="Calm illustration of four everyday readiness items around a green security shield: backup bank cards and cash, locked offline folder of records, water and power bank household buffer, and a phone blocking a scam phishing message." width="1000" height="562" />
+      <figcaption><strong>Calm 4-part readiness:</strong> Backup banking + cash, offline records, a simple 3&ndash;7 day home buffer, and ignoring fake &ldquo;account restored&rdquo; scam links.</figcaption>
+    </figure>
+
+    <div class="section-title">2. Your 4-Step Preparedness Plan</div>
+    <ul class="steps">
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step1" />
+          <div class="step-body">
+            <div class="step-title">Step 1: Keep financial redundancy (2 banks + modest cash)</div>
+            <div class="step-desc">Avoid relying on a single financial institution for all daily spending. Keep a backup checking account or credit card at a <strong>completely separate bank</strong>, plus a modest <strong>cash buffer in small bills</strong> locked safely at home so you can still buy groceries and fuel if one bank or payment network goes down. <strong>Keep this strictly private:</strong> don't tell others you keep cash at home (need-to-know only for household partners).</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step2" />
+          <div class="step-body">
+            <div class="step-title">Step 2: Save quarterly offline copies of key records &amp; contacts</div>
+            <div class="step-desc">Every few months, save PDF copies of your recent bank/retirement statements, insurance policies, and critical support phone numbers offline (printed in a home safe or saved on an encrypted backup drive). If a portal goes dark for two weeks, you still have proof of balances and direct phone numbers.</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step3" />
+          <div class="step-body">
+            <div class="step-title">Step 3: Keep a calm 3-to-7-day household buffer</div>
+            <div class="step-desc">Keep a sensible supply of <strong>drinking water</strong>, <strong>non-perishable groceries</strong>, a small extra supply of <strong>essential prescriptions</strong>, and a <strong>charged phone power bank</strong>. This single habit protects your household equally during storms, power hiccups, or utility/supply-chain cyber disruptions.</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step4" />
+          <div class="step-body">
+            <div class="step-title">Step 4: Ignore &ldquo;Account Restored&rdquo; outage phishing scams</div>
+            <div class="step-desc">Whenever a major bank, insurer, or utility suffers an outage, scammers immediately blast fake <em>&ldquo;Your account is back &mdash; click here to verify!&rdquo;</em> texts and emails. <strong>Simple rule:</strong> Never click links in outage messages &mdash; always type the official web address yourself or call the number printed on the back of your physical card.</div>
+          </div>
+        </label>
+      </li>
+    </ul>
+
+    <div class="section-title">3. Quick Check &amp; My Notes</div>
+    <section class="bottom-grid">
+      <div class="box">
+        <h3>How You Know You're Ready</h3>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check1" />
+          <span>I have access to a backup bank/card plus a modest home cash buffer.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check2" />
+          <span>Recent key statements and real contact numbers are saved offline.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check3" />
+          <span>My home has a 3&ndash;7 day water/food/power-bank buffer and my family knows not to click outage links.</span>
+        </label>
+      </div>
+
+      <div class="box">
+        <h3>My Preparedness Notes</h3>
+        <div class="field">
+          <label for="pr_bank">Backup Bank / Card</label>
+          <input id="pr_bank" type="text" placeholder="e.g., Local credit union checking + backup card" data-save="pr_bank" />
+        </div>
+        <div class="field">
+          <label for="pr_records">Offline Statements Stored</label>
+          <input id="pr_records" type="text" placeholder="e.g., Home safe + encrypted restic backup" data-save="pr_records" />
+        </div>
+        <div class="field">
+          <label for="pr_date">Last Reviewed Date</label>
+          <input id="pr_date" type="text" placeholder="MM / DD / YYYY" data-save="pr_date" />
+        </div>
+        <p class="tip">Tip: Review your offline statements and water/battery buffer twice a year when you check smoke-detector batteries.</p>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="Plan navigation">
+      <a class="btn-link" href="scans.html">&larr; Back: Security Scans</a>
+      <a class="btn-link primary" href="overview.html">Back to Plan Overview &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    window.CyberSite.initSimpleWorksheet("cyber_worksheet_preparedness_v1");
+  </script>
+</body>
+</html>

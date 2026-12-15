@@ -45,8 +45,14 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.getByRole("heading", { name: /Worksheet 3: Security Scans/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="scans"]')).toHaveClass(/\bactive\b/);
 
+    // Navigate -> Outage Preparedness
+    await clickNav(page, "preparedness");
+    await expect(page).toHaveURL(/preparedness\.html$/);
+    await expect(page.getByRole("heading", { name: /Worksheet 4: Cyber Outage Preparedness/i })).toBeVisible();
+    await expect(page.locator('.nav-link[data-nav="preparedness"]')).toHaveClass(/\bactive\b/);
+
     // Verify no horizontal overflow on all pages
-    for (const url of ["/", "/overview.html", "/passwords.html", "/scans.html"]) {
+    for (const url of ["/", "/overview.html", "/passwords.html", "/scans.html", "/preparedness.html"]) {
       await page.goto(url);
       const overflow = await page.evaluate(() =>
         document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -186,6 +192,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       "/overview.html",
       "/passwords.html",
       "/scans.html",
+      "/preparedness.html",
       "/you-can-do-this.html"
     ];
     for (const url of urls) {
@@ -253,5 +260,30 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       );
       expect(overflow, `${url} should not scroll horizontally`).toBeLessThanOrEqual(1);
     }
+  });
+
+  test("Cyber Outage Preparedness covers financial redundancy, offline records, home buffer, phishing defense, and persists", async ({ page }) => {
+    await page.goto("/preparedness.html");
+
+    const text = await page.locator("main.sheet").innerText();
+    expect(text).toContain("Principal Financial");
+    expect(text).toContain("completely separate bank");
+    expect(text).toContain("don't tell others you keep cash at home");
+    expect(text).toContain("drinking water");
+    expect(text).toContain("Never click links in outage messages");
+
+    // Check progress, notes, and completion sync
+    for (const key of ["step1", "step2", "step3", "step4", "check1", "check2", "check3"]) {
+      await page.locator(`input[data-save="${key}"]`).check();
+    }
+    await page.locator("#pr_bank").fill("Local Credit Union");
+    await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+
+    await page.reload();
+    await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+    await expect(page.locator("#pr_bank")).toHaveValue("Local Credit Union");
+
+    await clickNav(page, "overview");
+    await expect(page.locator('[data-status-for="preparedness"]')).toContainText("Complete (7/7)");
   });
 });

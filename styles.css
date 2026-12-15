@@ -1344,6 +1344,11 @@ button.primary:hover,
   color: #15803d;
 }
 
+.pillar-tag.resilience {
+  background: #fef3c7;
+  color: #b45309;
+}
+
 .roadmap-card h2 {
   margin: 0 0 4px;
   font-size: 18px;

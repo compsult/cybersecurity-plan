@@ -20,14 +20,15 @@
       ]
     },
     { id: "passwords", label: "Password Managers", href: "passwords.html", storageKey: "cyber_worksheet_passwords_v1", total: 7, group: "external" },
-    { id: "scans", label: "Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7, group: "checkup" }
+    { id: "scans", label: "Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7, group: "checkup" },
+    { id: "preparedness", label: "Outage Preparedness", href: "preparedness.html", storageKey: "cyber_worksheet_preparedness_v1", total: 7, group: "checkup" }
   ];
 
   const GROUPS = [
     { id: "start", title: "Getting Started" },
     { id: "internal", title: "Internal (Home Network)" },
     { id: "external", title: "External (Accounts)" },
-    { id: "checkup", title: "Ongoing Checkup" }
+    { id: "checkup", title: "Checkup & Resilience" }
   ];
 
   function getWorksheetProgress(page) {
