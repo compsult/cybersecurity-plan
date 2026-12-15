@@ -1,10 +1,18 @@
-// Shared navigation, progress badges, and accessible tooltips for Personal Cybersecurity Plan
+// Shared left-sidebar navigation, mobile drawer, progress badges, and accessible tooltips
 (function () {
   const PAGES = [
     { id: "overview", label: "Plan Overview", href: "overview.html", storageKey: null, total: 0 },
-    { id: "router", label: "1. Router", href: "index.html", storageKey: "cyber_worksheet_router_v1", total: 7 },
-    { id: "passwords", label: "2. Password Managers", href: "passwords.html", storageKey: "cyber_worksheet_passwords_v1", total: 7 },
-    { id: "scans", label: "3. Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7 }
+    { id: "calm", label: "You Can Do This!", href: "you-can-do-this.html", storageKey: null, total: 0, group: "start" },
+    { id: "router", label: "1. Secure Your Router", href: "index.html", storageKey: "cyber_worksheet_router_v1", total: 7, group: "internal" },
+    { id: "passwords", label: "2. Password Managers", href: "passwords.html", storageKey: "cyber_worksheet_passwords_v1", total: 7, group: "external" },
+    { id: "scans", label: "3. Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7, group: "checkup" }
+  ];
+
+  const GROUPS = [
+    { id: "start", title: "Getting Started" },
+    { id: "internal", title: "Internal (Home Network)" },
+    { id: "external", title: "External (Accounts)" },
+    { id: "checkup", title: "Ongoing Checkup" }
   ];
 
   function getWorksheetProgress(page) {
@@ -27,35 +35,140 @@
     }
   }
 
+  function ensureMobileChrome() {
+    if (document.getElementById("mobileHeader")) return;
+
+    const header = document.createElement("div");
+    header.id = "mobileHeader";
+    header.className = "mobile-header";
+    header.innerHTML = `
+      <a class="mobile-brand" href="overview.html">
+        <span aria-hidden="true">&#128737;</span>
+        <span>Personal Cyber Plan</span>
+      </a>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="siteNav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+    `;
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "navBackdrop";
+    backdrop.className = "nav-backdrop";
+
+    document.body.insertBefore(header, document.body.firstChild);
+    document.body.appendChild(backdrop);
+
+    function toggleDrawer(open) {
+      const navWrap = document.getElementById("siteNav");
+      const btn = document.getElementById("mobileMenuBtn");
+      if (!navWrap) return;
+      const shouldOpen = typeof open === "boolean" ? open : !navWrap.classList.contains("open");
+      navWrap.classList.toggle("open", shouldOpen);
+      backdrop.classList.toggle("open", shouldOpen);
+      if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    header.querySelector("#mobileMenuBtn").addEventListener("click", () => toggleDrawer());
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") toggleDrawer(false);
+    });
+
+    window._toggleMobileDrawer = toggleDrawer;
+  }
+
+  function ensureCalmRibbon(activePage) {
+    const main = document.querySelector("main.sheet");
+    if (!main) return;
+    const existing = main.querySelector(".calm-ribbon");
+    if (activePage === "calm") {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) return;
+
+    const ribbon = document.createElement("div");
+    ribbon.className = "calm-ribbon";
+    ribbon.setAttribute("role", "region");
+    ribbon.setAttribute("aria-label", "Encouragement and calming techniques");
+    ribbon.innerHTML = `
+      <span><strong>You can do this!</strong> Feeling a little nervous or overwhelmed by tech steps?</span>
+      <a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Try quick calming techniques &rarr;</a>
+    `;
+    main.insertBefore(ribbon, main.firstChild);
+  }
+
   function renderNav() {
     const mount = document.getElementById("siteNav");
     if (!mount) return;
     const activePage = document.body.dataset.page || "router";
 
-    const linksHtml = PAGES.map(p => {
-      const isCurrent = p.id === activePage;
-      const prog = getWorksheetProgress(p);
-      const badge = prog.total > 0 && prog.done >= prog.total
-        ? `<span class="nav-done-badge" title="Completed" aria-label="Completed">&#10003;</span>`
-        : "";
-      return `<a class="nav-link${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}">${p.label}${badge}</a>`;
-    }).join("");
+    ensureMobileChrome();
+    ensureCalmRibbon(activePage);
 
-    const showCalmRibbon = activePage !== "calm";
-    const ribbonHtml = showCalmRibbon
-      ? `
-      <div class="calm-ribbon" role="region" aria-label="Encouragement and calming techniques">
-        <span><strong>You can do this!</strong> Feeling a little nervous or overwhelmed by tech steps?</span>
-        <a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Try quick calming techniques &rarr;</a>
-      </div>`
-      : "";
+    const overviewIsCurrent = activePage === "overview";
+
+    const groupsHtml = GROUPS.map(group => {
+      const items = PAGES.filter(p => p.group === group.id);
+      const linksHtml = items.map(p => {
+        const isCurrent = p.id === activePage;
+        const prog = getWorksheetProgress(p);
+        const badge = prog.total > 0 && prog.done >= prog.total
+          ? `<span class="nav-done-badge" title="Completed" aria-label="Completed">&#10003;</span>`
+          : "";
+        const extraCls = p.id === "calm" ? " calm-nav" : "";
+        return `<a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${p.label}</span>${badge}</a>`;
+      }).join("");
+
+      return `
+        <div class="nav-group" data-group-id="${group.id}">
+          <button type="button" class="nav-group-toggle" aria-expanded="true">
+            <span>${group.title}</span>
+            <span class="nav-group-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-group-items">${linksHtml}</div>
+        </div>
+      `;
+    }).join("");
 
     mount.innerHTML = `
       <nav class="site-nav" aria-label="Cybersecurity Plan Sections">
-        <a class="nav-brand" href="overview.html"><span class="nav-brand-dot" aria-hidden="true"></span>Personal Cybersecurity Plan</a>
-        <div class="nav-links">${linksHtml}</div>
-      </nav>${ribbonHtml}
+        <div class="sidebar-close-row">
+          <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times; Close</button>
+        </div>
+
+        <a class="sidebar-banner" href="overview.html">
+          <div class="sidebar-banner-icon" aria-hidden="true">&#128737;</div>
+          <div class="sidebar-banner-title">Personal Cyber Plan</div>
+          <div class="sidebar-banner-sub">Calm, plain-English steps for home &amp; accounts</div>
+        </a>
+
+        <a class="sidebar-overview-link nav-link${overviewIsCurrent ? " active" : ""}" href="overview.html"${overviewIsCurrent ? ' aria-current="page"' : ""} data-nav="overview">
+          <span>&#129517; Plan Overview</span>
+        </a>
+
+        ${groupsHtml}
+
+        <div class="sidebar-footer">
+          Progress saves privately in your browser &mdash; nothing is sent to a server.
+        </div>
+      </nav>
     `;
+
+    // Wire collapsible sidebar sections
+    mount.querySelectorAll(".nav-group-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const groupEl = btn.closest(".nav-group");
+        if (!groupEl) return;
+        const collapsed = groupEl.classList.toggle("collapsed");
+        btn.setAttribute("aria-expanded", String(!collapsed));
+      });
+    });
+
+    const closeBtn = mount.querySelector("#sidebarCloseBtn");
+    if (closeBtn && window._toggleMobileDrawer) {
+      closeBtn.addEventListener("click", () => window._toggleMobileDrawer(false));
+    }
   }
 
   function initTooltips() {
@@ -71,13 +184,32 @@
       });
     }
 
+    function clampTooltip(tip) {
+      const card = tip.querySelector(".tooltip-card");
+      if (!card || window.innerWidth <= 640) return;
+      card.style.left = "50%";
+      card.style.transform = "translateX(-50%)";
+      const rect = card.getBoundingClientRect();
+      const pad = 12;
+      if (rect.right > window.innerWidth - pad) {
+        const shift = rect.right - (window.innerWidth - pad);
+        card.style.transform = `translateX(calc(-50% - ${Math.ceil(shift)}px))`;
+      } else if (rect.left < pad) {
+        const shift = pad - rect.left;
+        card.style.transform = `translateX(calc(-50% + ${Math.ceil(shift)}px))`;
+      }
+    }
+
     tips.forEach(tip => {
+      tip.addEventListener("mouseenter", () => clampTooltip(tip));
+      tip.addEventListener("focus", () => clampTooltip(tip));
       tip.addEventListener("click", e => {
         e.preventDefault();
         e.stopPropagation();
         const isOpen = tip.classList.toggle("open");
         tip.setAttribute("aria-expanded", String(isOpen));
         closeAllTips(tip);
+        if (isOpen) clampTooltip(tip);
       });
       tip.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
@@ -86,6 +218,7 @@
           const isOpen = tip.classList.toggle("open");
           tip.setAttribute("aria-expanded", String(isOpen));
           closeAllTips(tip);
+          if (isOpen) clampTooltip(tip);
         } else if (e.key === "Escape") {
           closeAllTips();
           tip.blur();

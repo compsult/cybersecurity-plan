@@ -1,8 +1,19 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
+async function clickNav(page, navId) {
+  const mobileBtn = page.locator("#mobileMenuBtn");
+  if (await mobileBtn.isVisible()) {
+    const navWrap = page.locator("#siteNav");
+    if (!(await navWrap.evaluate(el => el.classList.contains("open")))) {
+      await mobileBtn.click();
+    }
+  }
+  await page.locator(`.nav-link[data-nav="${navId}"]`).click();
+}
+
 test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
-  test("navigates smoothly across all 4 navbar pages with zero errors or horizontal overflow", async ({ page }) => {
+  test("navigates smoothly across all left-sidebar pages with zero errors or horizontal overflow", async ({ page }) => {
     const consoleErrors = [];
     const pageErrors = [];
     const failedRequests = [];
@@ -17,25 +28,25 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('.nav-link[data-nav="router"]')).toHaveClass(/\bactive\b/);
 
     // Navigate -> Plan Overview
-    await page.locator('.nav-link[data-nav="overview"]').click();
+    await clickNav(page, "overview");
     await expect(page).toHaveURL(/overview\.html$/);
     await expect(page.getByRole("heading", { name: /Personal Cybersecurity Plan/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="overview"]')).toHaveClass(/\bactive\b/);
 
     // Navigate -> Password Managers
-    await page.locator('.nav-link[data-nav="passwords"]').click();
+    await clickNav(page, "passwords");
     await expect(page).toHaveURL(/passwords\.html$/);
     await expect(page.getByRole("heading", { name: /Worksheet 2: Password Managers/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="passwords"]')).toHaveClass(/\bactive\b/);
 
     // Navigate -> Security Scans
-    await page.locator('.nav-link[data-nav="scans"]').click();
+    await clickNav(page, "scans");
     await expect(page).toHaveURL(/scans\.html$/);
     await expect(page.getByRole("heading", { name: /Worksheet 3: Security Scans/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="scans"]')).toHaveClass(/\bactive\b/);
 
-    // Verify no horizontal overflow on Security Scans & Overview
-    for (const url of ["/overview.html", "/passwords.html", "/scans.html"]) {
+    // Verify no horizontal overflow on all pages
+    for (const url of ["/", "/overview.html", "/passwords.html", "/scans.html"]) {
       await page.goto(url);
       const overflow = await page.evaluate(() =>
         document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -82,11 +93,15 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(step1).not.toBeChecked();
     await page.keyboard.press("Escape");
 
-    // Complete all 7 items -> navbar shows green completion badge and overview reflects completion
+    // Complete all 7 items -> sidebar shows green completion badge and overview reflects completion
     for (const key of ["step1", "step2", "step3", "step4", "check1", "check2", "check3"]) {
       await page.locator(`input[data-save="${key}"]`).check();
     }
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+    const mobileBtn = page.locator("#mobileMenuBtn");
+    if (await mobileBtn.isVisible()) {
+      await mobileBtn.click();
+    }
     await expect(page.locator('.nav-link[data-nav="passwords"] .nav-done-badge')).toBeVisible();
 
     await page.locator('.nav-link[data-nav="overview"]').click();
