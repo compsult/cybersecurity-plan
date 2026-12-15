@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Can Do This! — Calm Start &amp; Encouragement</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="calm">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <section class="calm-hero">
+      <div class="eyebrow">Take a Breath &bull; No Tech Background Needed</div>
+      <h1>You Can Do This!</h1>
+      <p class="subtitle">Cybersecurity sounds intimidating mostly because tech people use big words for simple habits. You don't have to understand everything or finish today &mdash; even <strong>one small step</strong> makes you safer than yesterday.</p>
+    </section>
+
+    <div class="section-title">3 Gentle Truths Before You Start</div>
+    <section class="truths-grid">
+      <div class="truth-card">
+        <h3>You won't "break" anything</h3>
+        <p>If a menu looks confusing, you can close the tab, take a break, or restart your router. Nothing here is irreversible.</p>
+      </div>
+      <div class="truth-card">
+        <h3>One step today is a win</h3>
+        <p>Your progress saves automatically in this browser. Check off just one item today and come back whenever you're ready.</p>
+      </div>
+      <div class="truth-card">
+        <h3>No jargon tests here</h3>
+        <p>Every unfamiliar name has a plain-English hint you can tap or hover over &mdash; and asking a friend for help is always smart.</p>
+      </div>
+    </section>
+
+    <div class="section-title">Does this make you feel a bit nervous? Try these techniques</div>
+
+    <section class="breathe-widget" aria-label="Interactive 1-minute box breathing guide">
+      <div class="breathe-visual">
+        <div class="breathe-ring" id="breatheRing" aria-hidden="true">4s</div>
+      </div>
+      <div class="breathe-info">
+        <div class="breathe-phase" id="breathePhase">1-Minute Calm Breath (Box Breathing)</div>
+        <p class="breathe-sub" id="breatheSub">Slowly breathe in for 4 seconds, hold for 4, breathe out for 4, and rest for 4. Just 3&ndash;4 rounds quiet a racing mind.</p>
+        <div class="breathe-controls">
+          <button type="button" class="breathe-btn" id="breatheToggle">Start 1-Minute Breath</button>
+          <span class="breathe-cycle" id="breatheCycle">Ready when you are</span>
+        </div>
+      </div>
+    </section>
+
+    <ul class="technique-list">
+      <li class="technique-card">
+        <span class="technique-num">1</span>
+        <div>
+          <h3>Box Breathing (4 &ndash; 4 &ndash; 4 &ndash; 4)</h3>
+          <p>Use the guided circle above &mdash; or simply count silently: inhale slowly for 4 seconds, pause gently for 4, exhale for 4, rest for 4. Slow exhales signal your nervous system that you are safe and in control.</p>
+        </div>
+      </li>
+
+      <li class="technique-card">
+        <span class="technique-num">2</span>
+        <div>
+          <h3>The 5-4-3-2-1 Grounding Reset</h3>
+          <p>Look away from the screen and name <strong>5</strong> things you can see, <strong>4</strong> you can feel (feet on the floor, your chair), <strong>3</strong> sounds you hear, <strong>2</strong> things you can smell, and <strong>1</strong> thing you're glad to have today.</p>
+        </div>
+      </li>
+
+      <li class="technique-card">
+        <span class="technique-num">3</span>
+        <div>
+          <h3>Set a "10-Minute Only" Timer</h3>
+          <p>Tell yourself: <em>&ldquo;I'm only spending 10 minutes on this, then I'm done for today.&rdquo;</em> Having a clear stop time removes overwhelm &mdash; and 10 minutes is plenty to finish Step 1 of any worksheet.</p>
+        </div>
+      </li>
+
+      <li class="technique-card">
+        <span class="technique-num">4</span>
+        <div>
+          <h3>Drop Your Shoulders &amp; Unclench Your Jaw</h3>
+          <p>Tech stress quietly sneaks into our posture. Take one slow breath out, let your shoulders drop an inch, relax your jaw, and grab a glass of water before clicking anything.</p>
+        </div>
+      </li>
+
+      <li class="technique-card">
+        <span class="technique-num">5</span>
+        <div>
+          <h3>Make It a Coffee Date (Phone a Friend)</h3>
+          <p>Hit <strong>Print / Save PDF</strong> on any worksheet and walk through it with a trusted friend or family member. Tech tasks feel 10&times; lighter when you don't do them alone.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="section-title">Ready for One Small Step? Pick Whichever Feels Easiest</div>
+    <div class="next-wins">
+      <a class="btn-link primary" href="index.html">1. Secure Your Router &rarr;</a>
+      <a class="btn-link" href="passwords.html">2. Password Managers &rarr;</a>
+      <a class="btn-link" href="scans.html">3. Quick Breach Scan &rarr;</a>
+      <a class="btn-link" href="overview.html">Back to Plan Overview</a>
+    </div>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      const ring = document.getElementById("breatheRing");
+      const phaseEl = document.getElementById("breathePhase");
+      const subEl = document.getElementById("breatheSub");
+      const toggleBtn = document.getElementById("breatheToggle");
+      const cycleEl = document.getElementById("breatheCycle");
+
+      const PHASES = [
+        { name: "Breathe in slowly...", tip: "Fill your lungs gently through your nose.", cls: "phase-inhale" },
+        { name: "Hold gently...", tip: "Keep your shoulders soft and relaxed.", cls: "phase-hold" },
+        { name: "Breathe out slowly...", tip: "Let any tension drop out of your shoulders.", cls: "phase-exhale" },
+        { name: "Rest...", tip: "Pause calmly before the next breath.", cls: "phase-rest" }
+      ];
+
+      const TOTAL_CYCLES = 4;
+      let timer = null;
+      let running = false;
+      let phaseIdx = 0;
+      let secLeft = 4;
+      let cycle = 1;
+
+      function clearPhaseClasses() {
+        ring.classList.remove("phase-inhale", "phase-hold", "phase-exhale", "phase-rest");
+      }
+
+      function renderStep() {
+        const p = PHASES[phaseIdx];
+        clearPhaseClasses();
+        ring.classList.add(p.cls);
+        ring.textContent = secLeft + "s";
+        phaseEl.textContent = p.name;
+        subEl.textContent = p.tip;
+        cycleEl.textContent = `Round ${cycle} of ${TOTAL_CYCLES}`;
+      }
+
+      function stopBreathing(completed) {
+        running = false;
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        clearPhaseClasses();
+        ring.textContent = completed ? "\u2713" : "4s";
+        toggleBtn.textContent = completed ? "Do Another Minute" : "Start 1-Minute Breath";
+        if (completed) {
+          phaseEl.textContent = "Nice work — take a moment!";
+          subEl.textContent = "Notice how your shoulders and mind feel. Whenever you're ready, pick just one small step below.";
+          cycleEl.textContent = "1-minute reset complete";
+        } else {
+          phaseEl.textContent = "1-Minute Calm Breath (Box Breathing)";
+          subEl.textContent = "Slowly breathe in for 4 seconds, hold for 4, breathe out for 4, and rest for 4. Just 3–4 rounds quiet a racing mind.";
+          cycleEl.textContent = "Ready when you are";
+        }
+      }
+
+      function startBreathing() {
+        running = true;
+        phaseIdx = 0;
+        secLeft = 4;
+        cycle = 1;
+        toggleBtn.textContent = "Pause";
+        renderStep();
+
+        timer = setInterval(() => {
+          secLeft--;
+          if (secLeft <= 0) {
+            phaseIdx++;
+            if (phaseIdx >= PHASES.length) {
+              phaseIdx = 0;
+              cycle++;
+              if (cycle > TOTAL_CYCLES) {
+                stopBreathing(true);
+                return;
+              }
+            }
+            secLeft = 4;
+          }
+          renderStep();
+        }, 1000);
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        if (running) stopBreathing(false);
+        else startBreathing();
+      });
+    })();
+  </script>
+</body>
+</html>

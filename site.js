@@ -41,11 +41,20 @@
       return `<a class="nav-link${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}">${p.label}${badge}</a>`;
     }).join("");
 
+    const showCalmRibbon = activePage !== "calm";
+    const ribbonHtml = showCalmRibbon
+      ? `
+      <div class="calm-ribbon" role="region" aria-label="Encouragement and calming techniques">
+        <span><strong>You can do this!</strong> Feeling a little nervous or overwhelmed by tech steps?</span>
+        <a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Try quick calming techniques &rarr;</a>
+      </div>`
+      : "";
+
     mount.innerHTML = `
       <nav class="site-nav" aria-label="Cybersecurity Plan Sections">
         <a class="nav-brand" href="overview.html"><span class="nav-brand-dot" aria-hidden="true"></span>Personal Cybersecurity Plan</a>
         <div class="nav-links">${linksHtml}</div>
-      </nav>
+      </nav>${ribbonHtml}
     `;
   }
 

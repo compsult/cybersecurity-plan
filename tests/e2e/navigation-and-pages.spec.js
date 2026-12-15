@@ -123,4 +123,38 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(".site-nav-wrap")).toBeHidden();
   });
+
+  test("encouragement ribbon opens You Can Do This page with calming techniques and breathing timer", async ({ page }) => {
+    await page.goto("/");
+
+    // Warm encouragement ribbon is visible on worksheets
+    const calmLink = page.locator('[data-calm-link="true"]');
+    await expect(calmLink).toBeVisible();
+    await calmLink.click();
+
+    await expect(page).toHaveURL(/you-can-do-this\.html$/);
+    await expect(page.getByRole("heading", { name: /You Can Do This!/i })).toBeVisible();
+    await expect(page.getByText(/Does this make you feel a bit nervous\? Try these techniques/i)).toBeVisible();
+    await expect(page.locator(".technique-card")).toHaveCount(5);
+
+    // Ribbon does not double-render on the calming page itself
+    await expect(page.locator(".calm-ribbon")).toHaveCount(0);
+
+    // Interactive 1-minute breathing widget starts and pauses cleanly
+    const toggleBtn = page.locator("#breatheToggle");
+    await expect(toggleBtn).toHaveText("Start 1-Minute Breath");
+    await toggleBtn.click();
+    await expect(toggleBtn).toHaveText("Pause");
+    await expect(page.locator("#breathePhase")).toContainText("Breathe in slowly");
+    await expect(page.locator("#breatheCycle")).toContainText("Round 1 of 4");
+
+    await toggleBtn.click();
+    await expect(toggleBtn).toHaveText("Start 1-Minute Breath");
+
+    // Zero horizontal overflow on desktop & mobile
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
 });

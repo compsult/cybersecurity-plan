@@ -112,6 +112,253 @@ body {
   font-weight: 800;
 }
 
+/* Gentle Encouragement Ribbon (shown below navbar on worksheets) */
+.calm-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ecfdf5 0%, #f0f9ff 100%);
+  border: 1px solid #a7f3d0;
+  font-size: 14px;
+  color: #065f46;
+}
+
+.calm-ribbon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #6ee7b7;
+  color: #047857;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.calm-ribbon-link:hover {
+  background: #d1fae5;
+  border-color: #10b981;
+  transform: translateY(-1px);
+}
+
+/* You Can Do This / Calming Page */
+.calm-hero {
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.calm-hero .eyebrow {
+  color: #047857;
+}
+
+.calm-hero h1 {
+  color: #064e3b;
+}
+
+.calm-hero .subtitle {
+  color: #1e3a8a;
+  max-width: 62ch;
+}
+
+.truths-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.truth-card {
+  padding: 15px 16px;
+  border-radius: var(--radius);
+  background: #fafcff;
+  border: 1px solid var(--border);
+}
+
+.truth-card h3 {
+  margin: 0 0 5px;
+  font-size: 15.5px;
+  color: #0f172a;
+}
+
+.truth-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* Interactive Breathing Widget */
+.breathe-widget {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+  border: 1.5px solid #99f6e4;
+  margin-bottom: 18px;
+}
+
+.breathe-visual {
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.breathe-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5eead4, #0d9488);
+  box-shadow: 0 0 0 10px rgba(20, 184, 166, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 20px;
+  transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out, background 0.6s ease;
+}
+
+.breathe-ring.phase-inhale {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 18px rgba(20, 184, 166, 0.22);
+}
+
+.breathe-ring.phase-hold {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 18px rgba(37, 99, 235, 0.18);
+}
+
+.breathe-ring.phase-exhale {
+  transform: scale(1);
+  box-shadow: 0 0 0 10px rgba(20, 184, 166, 0.14);
+}
+
+.breathe-ring.phase-rest {
+  transform: scale(1);
+  box-shadow: 0 0 0 8px rgba(148, 163, 184, 0.14);
+}
+
+.breathe-info {
+  flex: 1;
+}
+
+.breathe-phase {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f766e;
+  margin-bottom: 4px;
+}
+
+.breathe-sub {
+  font-size: 14.5px;
+  color: #334155;
+  margin: 0 0 12px;
+}
+
+.breathe-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.breathe-btn {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.breathe-btn:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.breathe-cycle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.technique-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.technique-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.technique-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.technique-card h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.technique-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.next-wins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathe-ring {
+    transition: none;
+  }
+}
+
 /* Main Worksheet Sheet */
 .sheet {
   max-width: 780px;
@@ -1019,8 +1266,17 @@ button.primary:hover,
   }
   .compare,
   .bottom-grid,
-  .path-switcher {
+  .path-switcher,
+  .truths-grid {
     grid-template-columns: 1fr;
+  }
+  .breathe-widget {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 16px;
+  }
+  .breathe-controls {
+    justify-content: center;
   }
   .roadmap-card {
     flex-direction: column;
