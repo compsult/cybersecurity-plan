@@ -1,11 +1,26 @@
-// Shared left-sidebar navigation, mobile drawer, progress badges, and accessible tooltips
+// Shared left-sidebar navigation, mobile drawer, merge-safe storage, progress badges, and tooltips
 (function () {
+  const ROUTER_SUB_IDS = ["isp-risks", "buying-router", "configure-router", "configure-isp"];
+
   const PAGES = [
     { id: "overview", label: "Plan Overview", href: "overview.html", storageKey: null, total: 0 },
     { id: "calm", label: "You Can Do This!", href: "you-can-do-this.html", storageKey: null, total: 0, group: "start" },
-    { id: "router", label: "1. Secure Your Router", href: "index.html", storageKey: "cyber_worksheet_router_v1", total: 7, group: "internal" },
-    { id: "passwords", label: "2. Password Managers", href: "passwords.html", storageKey: "cyber_worksheet_passwords_v1", total: 7, group: "external" },
-    { id: "scans", label: "3. Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7, group: "checkup" }
+    {
+      id: "router",
+      label: "Secure Your Router",
+      href: "index.html",
+      storageKey: "cyber_worksheet_router_v1",
+      total: 7,
+      group: "internal",
+      children: [
+        { id: "isp-risks", label: "ISP Router Risks", href: "index.html" },
+        { id: "buying-router", label: "Buying Your Own Router", href: "buying-router.html" },
+        { id: "configure-router", label: "Configuring Your Router", href: "configure-router.html" },
+        { id: "configure-isp", label: "Configuring ISP Router", href: "configure-isp.html" }
+      ]
+    },
+    { id: "passwords", label: "Password Managers", href: "passwords.html", storageKey: "cyber_worksheet_passwords_v1", total: 7, group: "external" },
+    { id: "scans", label: "Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7, group: "checkup" }
   ];
 
   const GROUPS = [
@@ -20,12 +35,11 @@
     try {
       const data = JSON.parse(localStorage.getItem(page.storageKey) || "{}");
       if (page.id === "router") {
-        const active = data._activePath === "keep-isp" ? "keep-isp" : "replace";
-        const keys = active === "keep-isp"
-          ? ["b_step1", "b_step2", "b_step3", "b_step4", "b_check1", "b_check2", "b_check3"]
-          : ["step1", "step2", "step3", "step4", "check1", "check2", "check3"];
-        const done = keys.filter(k => Boolean(data[k])).length;
-        return { done, total: keys.length };
+        const ownKeys = ["step1", "step2", "step3", "step4", "check1", "check2", "check3"];
+        const ispKeys = ["b_step1", "b_step2", "b_step3", "b_step4", "b_check1", "b_check2", "b_check3"];
+        const ownDone = ownKeys.filter(k => Boolean(data[k])).length;
+        const ispDone = ispKeys.filter(k => Boolean(data[k])).length;
+        return { done: Math.max(ownDone, ispDone), total: 7 };
       }
       const keys = ["step1", "step2", "step3", "step4", "check1", "check2", "check3"];
       const done = keys.filter(k => Boolean(data[k])).length;
@@ -101,22 +115,40 @@
   function renderNav() {
     const mount = document.getElementById("siteNav");
     if (!mount) return;
-    const activePage = document.body.dataset.page || "router";
+    const activePage = document.body.dataset.page || "isp-risks";
+    const isRouterSection = activePage === "router" || ROUTER_SUB_IDS.includes(activePage);
+    const overviewIsCurrent = activePage === "overview";
 
     ensureMobileChrome();
     ensureCalmRibbon(activePage);
 
-    const overviewIsCurrent = activePage === "overview";
-
     const groupsHtml = GROUPS.map(group => {
       const items = PAGES.filter(p => p.group === group.id);
       const linksHtml = items.map(p => {
-        const isCurrent = p.id === activePage;
+        const isCurrent = p.id === activePage || (p.id === "router" && isRouterSection);
         const prog = getWorksheetProgress(p);
         const badge = prog.total > 0 && prog.done >= prog.total
           ? `<span class="nav-done-badge" title="Completed" aria-label="Completed">&#10003;</span>`
           : "";
         const extraCls = p.id === "calm" ? " calm-nav" : "";
+
+        if (p.children && p.children.length) {
+          const subLinksHtml = p.children.map(c => {
+            const subActive = activePage === c.id;
+            return `<a class="nav-sublink${subActive ? " active" : ""}" href="${c.href}"${subActive ? ' aria-current="page"' : ""} data-subnav="${c.id}">${c.label}</a>`;
+          }).join("");
+
+          return `
+            <div class="nav-sub-wrap" data-sub-parent="${p.id}">
+              <div class="nav-parent-row">
+                <a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}" data-nav="${p.id}"><span>${p.label}</span>${badge}</a>
+                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${p.label} submenu">&#9662;</button>
+              </div>
+              <div class="nav-sublist">${subLinksHtml}</div>
+            </div>
+          `;
+        }
+
         return `<a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${p.label}</span>${badge}</a>`;
       }).join("");
 
@@ -155,12 +187,20 @@
       </nav>
     `;
 
-    // Wire collapsible sidebar sections
     mount.querySelectorAll(".nav-group-toggle").forEach(btn => {
       btn.addEventListener("click", () => {
         const groupEl = btn.closest(".nav-group");
         if (!groupEl) return;
         const collapsed = groupEl.classList.toggle("collapsed");
+        btn.setAttribute("aria-expanded", String(!collapsed));
+      });
+    });
+
+    mount.querySelectorAll(".nav-sub-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const wrap = btn.closest(".nav-sub-wrap");
+        if (!wrap) return;
+        const collapsed = wrap.classList.toggle("collapsed");
         btn.setAttribute("aria-expanded", String(!collapsed));
       });
     });
@@ -232,7 +272,6 @@
     });
   }
 
-  // Prevent clicking external links inside <label class="step"> from toggling the checkbox
   function initStepLinks() {
     document.querySelectorAll(".step a").forEach(link => {
       link.addEventListener("click", e => {
@@ -241,53 +280,91 @@
     });
   }
 
-  // Standard worksheet controller for single-path worksheets (Passwords, Security Scans)
-  function initSimpleWorksheet(storageKey) {
+  // Merge-safe worksheet state controller (works for both standalone and multi-page shared keys)
+  function initSimpleWorksheet(storageKey, options) {
+    const opts = options || {};
     const inputs = document.querySelectorAll("[data-save]");
     const checkboxes = document.querySelectorAll('input[type="checkbox"][data-save]');
     const progressFill = document.getElementById("progressFill");
     const progressText = document.getElementById("progressText");
+    const bonusCount = document.getElementById("bonusCount");
+    const lockdownDrawer = document.getElementById("lockdownDrawer");
     const resetBtn = document.getElementById("resetBtn");
 
-    function updateUI() {
-      let done = 0;
-      let total = 0;
-      checkboxes.forEach(cb => {
-        const parent = cb.closest(".step, .mini-check");
-        if (cb.checked) {
-          parent && parent.classList.add("done");
-        } else {
-          parent && parent.classList.remove("done");
-        }
-        total++;
-        if (cb.checked) done++;
-      });
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      if (progressFill) progressFill.style.width = pct + "%";
-      if (progressText) progressText.textContent = `${done} of ${total} complete`;
-      renderNav();
+    function readStore() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || "{}");
+      } catch (e) {
+        return {};
+      }
     }
 
-    function saveState() {
-      const data = {};
-      inputs.forEach(el => {
-        data[el.dataset.save] = el.type === "checkbox" ? el.checked : el.value;
-      });
+    function writeStore(data) {
       try {
         localStorage.setItem(storageKey, JSON.stringify(data));
       } catch (e) {}
     }
 
+    function updateUI() {
+      let done = 0;
+      let total = 0;
+      let bonusDone = 0;
+      let bonusTotal = 0;
+
+      checkboxes.forEach(cb => {
+        const parent = cb.closest(".step, .mini-check, .lockdown-item");
+        if (cb.checked) {
+          parent && parent.classList.add("done");
+        } else {
+          parent && parent.classList.remove("done");
+        }
+        if (cb.dataset.group === "bonus") {
+          bonusTotal++;
+          if (cb.checked) bonusDone++;
+        } else {
+          total++;
+          if (cb.checked) done++;
+        }
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      if (progressFill) progressFill.style.width = pct + "%";
+      if (progressText) progressText.textContent = `${done} of ${total} complete`;
+
+      if (bonusCount) {
+        bonusCount.textContent = `${bonusDone} of ${bonusTotal} bonus`;
+        bonusCount.classList.toggle("has-progress", bonusDone > 0);
+      }
+
+      renderNav();
+    }
+
+    function saveState() {
+      const data = opts.merge ? readStore() : {};
+      if (lockdownDrawer) {
+        data._lockdownOpen = lockdownDrawer.open;
+      }
+      inputs.forEach(el => {
+        data[el.dataset.save] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      writeStore(data);
+    }
+
     function loadState() {
-      try {
-        const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
-        inputs.forEach(el => {
-          if (!(el.dataset.save in data)) return;
-          if (el.type === "checkbox") el.checked = Boolean(data[el.dataset.save]);
-          else el.value = data[el.dataset.save];
-        });
-      } catch (e) {}
+      const data = readStore();
+      if (lockdownDrawer && typeof data._lockdownOpen === "boolean") {
+        lockdownDrawer.open = data._lockdownOpen;
+      }
+      inputs.forEach(el => {
+        if (!(el.dataset.save in data)) return;
+        if (el.type === "checkbox") el.checked = Boolean(data[el.dataset.save]);
+        else el.value = data[el.dataset.save];
+      });
       updateUI();
+    }
+
+    if (lockdownDrawer) {
+      lockdownDrawer.addEventListener("toggle", () => saveState());
     }
 
     inputs.forEach(el => {
@@ -297,11 +374,19 @@
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
+        const data = opts.merge ? readStore() : {};
         inputs.forEach(el => {
           if (el.type === "checkbox") el.checked = false;
           else el.value = "";
+          delete data[el.dataset.save];
         });
-        try { localStorage.removeItem(storageKey); } catch (e) {}
+        if (lockdownDrawer) {
+          delete data._lockdownOpen;
+        }
+        if (opts.merge) writeStore(data);
+        else {
+          try { localStorage.removeItem(storageKey); } catch (e) {}
+        }
         updateUI();
       });
     }

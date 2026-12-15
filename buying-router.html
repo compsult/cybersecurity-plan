@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buying Your Own Router — Secure Your Router</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="buying-router">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Secure Your Router &bull; Step 2 of 3</div>
+        <h1>Buying Your Own Router</h1>
+        <p class="subtitle">Pick a reliable, actively updated router with strong local control and zero mandatory monthly fees.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="section-title">Top 2 Security-Validated Brands</div>
+    <section class="pick-grid">
+      <div class="pick-card featured">
+        <span class="path-pill best">Best Overall Balance</span>
+        <h2><span class="router-tip" tabindex="0" role="button" aria-expanded="false">Ubiquiti UniFi<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Ubiquiti UniFi &mdash; Best Overall Balance</strong><ul><li>Rock-solid reliability and fast security updates</li><li>Local control &mdash; no mandatory cloud backdoor or monthly fees</li><li>Easy single-box picks: <em>Express 7</em> (smaller homes) or <em>Dream Router 7</em> (larger homes)</li></ul></span></span></h2>
+        <p>Top choice for most homes &mdash; enterprise-grade reliability in a clean, easy-to-use app.</p>
+        <ul class="pick-list">
+          <li>Fast, automatic security updates with strong long-term support</li>
+          <li>Local control &mdash; no ISP backdoor and <strong>no monthly subscriptions</strong></li>
+          <li>Built-in Guest &amp; Smart-Home (IoT) Wi-Fi separation</li>
+        </ul>
+        <div class="pick-models">
+          <strong>Simple single-box picks:</strong> <em>UniFi Express 7</em> (apartments / smaller homes) or <em>UniFi Dream Router 7</em> (larger homes / extra Ethernet ports).
+        </div>
+      </div>
+
+      <div class="pick-card">
+        <span class="path-pill backup" style="background:#dbeafe; color:#1d4ed8;">Best Pure Security</span>
+        <h2><span class="router-tip" tabindex="0" role="button" aria-expanded="false">Firewalla<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Firewalla &mdash; Best Pure Security</strong><ul><li>Hardened, security-first home firewall with a tiny attack surface</li><li>Automatically blocks threats and quarantines unknown devices</li><li>No subscription fees; pairs with a Wi-Fi access point (like Firewalla AP7)</li></ul></span></span></h2>
+        <p>Purpose-built home security firewall for anyone who wants maximum visibility and defense.</p>
+        <ul class="pick-list">
+          <li>Tiny attack surface designed strictly for security</li>
+          <li>Automatically blocks threats and quarantines unknown devices</li>
+          <li>Simple mobile app with <strong>zero monthly fees</strong></li>
+        </ul>
+        <div class="pick-models">
+          <strong>Typical setup:</strong> <em>Firewalla Purple</em> or <em>Gold</em> paired with a Wi-Fi access point (like <em>Firewalla AP7</em>).
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">Your Action Step</div>
+    <ul class="steps">
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step1" />
+          <div class="step-body">
+            <div class="step-title">Step 1: Choose and order your own router</div>
+            <div class="step-desc">Buy a new, actively supported <strong>Ubiquiti UniFi</strong> or <strong>Firewalla</strong> router (avoid old used models that no longer receive security updates).</div>
+          </div>
+        </label>
+      </li>
+    </ul>
+
+    <div class="box" style="margin-top:16px;">
+      <h3>Jot Down Your Pick (Saves Automatically)</h3>
+      <div class="field" style="max-width:420px;">
+        <label for="router">Router Brand / Model</label>
+        <input id="router" type="text" placeholder="e.g., UniFi Express 7, Dream Router 7, Firewalla" data-save="router" />
+      </div>
+    </div>
+
+    <nav class="page-pager" aria-label="Router section navigation">
+      <a class="btn-link" href="index.html">&larr; Back: ISP Router Risks</a>
+      <a class="btn-link primary" href="configure-router.html">Next: Configuring Your Router &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    window.CyberSite.initSimpleWorksheet("cyber_worksheet_router_v1", { merge: true });
+  </script>
+</body>
+</html>

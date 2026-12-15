@@ -174,7 +174,14 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
   });
 
   test("all illustrations across every page load cleanly with non-zero dimensions", async ({ page }) => {
-    const urls = ["/", "/#keep-isp", "/overview.html", "/passwords.html", "/scans.html", "/you-can-do-this.html"];
+    const urls = [
+      "/configure-router.html",
+      "/configure-isp.html",
+      "/overview.html",
+      "/passwords.html",
+      "/scans.html",
+      "/you-can-do-this.html"
+    ];
     for (const url of urls) {
       await page.goto(url);
       const results = await page.evaluate(() => {
@@ -187,6 +194,58 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       for (const img of results) {
         expect(img.complete && img.width > 0, `Image failed to load on ${url}: ${img.src}`).toBe(true);
       }
+    }
+  });
+
+  test("Secure Your Router sub-menus have clean unnumbered labels and open each dedicated page", async ({ page }) => {
+    await page.goto("/");
+
+    const mobileBtn = page.locator("#mobileMenuBtn");
+    const openMenuIfMobile = async () => {
+      if (await mobileBtn.isVisible()) {
+        const navWrap = page.locator("#siteNav");
+        if (!(await navWrap.evaluate(el => el.classList.contains("open")))) {
+          await mobileBtn.click();
+        }
+      }
+    };
+
+    await openMenuIfMobile();
+    const subLabels = await page.locator(".nav-sublink").allInnerTexts();
+    expect(subLabels).toEqual([
+      "ISP Router Risks",
+      "Buying Your Own Router",
+      "Configuring Your Router",
+      "Configuring ISP Router"
+    ]);
+
+    // Navigate to each of the 4 dedicated router sub-pages via the sidebar
+    await page.locator('.nav-sublink[data-subnav="buying-router"]').click();
+    await expect(page).toHaveURL(/buying-router\.html$/);
+    await expect(page.getByRole("heading", { name: /Buying Your Own Router/i })).toBeVisible();
+
+    await openMenuIfMobile();
+    await page.locator('.nav-sublink[data-subnav="configure-router"]').click();
+    await expect(page).toHaveURL(/configure-router\.html$/);
+    await expect(page.getByRole("heading", { name: /Configuring Your Router/i })).toBeVisible();
+
+    await openMenuIfMobile();
+    await page.locator('.nav-sublink[data-subnav="configure-isp"]').click();
+    await expect(page).toHaveURL(/configure-isp\.html$/);
+    await expect(page.getByRole("heading", { name: /Configuring ISP Router/i })).toBeVisible();
+
+    await openMenuIfMobile();
+    await page.locator('.nav-sublink[data-subnav="isp-risks"]').click();
+    await expect(page).toHaveURL(/index\.html$/);
+    await expect(page.getByRole("heading", { name: /ISP Router Risks/i })).toBeVisible();
+
+    // Check zero horizontal overflow across all 4 router pages
+    for (const url of ["/", "/buying-router.html", "/configure-router.html", "/configure-isp.html"]) {
+      await page.goto(url);
+      const overflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `${url} should not scroll horizontally`).toBeLessThanOrEqual(1);
     }
   });
 });

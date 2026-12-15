@@ -283,6 +283,81 @@ body {
   color: #065f46;
 }
 
+/* Nested Sub-Menu under Secure Your Router */
+.nav-parent-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-parent-row .nav-link {
+  flex: 1;
+}
+
+.nav-sub-toggle {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-sub-toggle:hover {
+  background: #f1f5f9;
+  color: var(--text);
+}
+
+.nav-sub-wrap.collapsed .nav-sub-toggle {
+  transform: rotate(-90deg);
+}
+
+.nav-sub-wrap.collapsed .nav-sublist {
+  display: none;
+}
+
+.nav-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 4px 14px;
+  padding-left: 10px;
+  border-left: 2px solid #e2e8f0;
+}
+
+.nav-sublink {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  transition: background 0.14s, color 0.14s;
+}
+
+.nav-sublink:hover {
+  background: #f1f5f9;
+  color: var(--text);
+}
+
+.nav-sublink.active {
+  background: var(--accent-soft);
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.anchor-section {
+  scroll-margin-top: 76px;
+}
+
 .nav-done-badge {
   display: inline-flex;
   align-items: center;
@@ -1512,6 +1587,141 @@ button.primary:hover,
   margin-top: 10px;
 }
 
+/* Router Pick Cards (Buying Your Own Router page) */
+.pick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pick-card {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pick-card.featured {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 35%);
+}
+
+.pick-card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.pick-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #475569;
+}
+
+.pick-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pick-models {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 13.5px;
+  color: #1e3a8a;
+}
+
+/* Page Footer Pager (Back / Next Step) */
+.page-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Path Choice Link Cards (on ISP Router Risks page) */
+.path-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.path-choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.path-choice-card.best {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.path-choice-card.best:hover {
+  border-color: var(--safe-text);
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.12);
+  transform: translateY(-1px);
+}
+
+.path-choice-card.backup {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.path-choice-card.backup:hover {
+  border-color: #d97706;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+  transform: translateY(-1px);
+}
+
+.path-choice-card h3 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.path-choice-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #475569;
+}
+
+.path-choice-cta {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.path-choice-card.best .path-choice-cta {
+  color: var(--safe-text);
+}
+
+.path-choice-card.backup .path-choice-cta {
+  color: #b45309;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .breathe-ring {
     transition: none;
@@ -1556,6 +1766,8 @@ button.primary:hover,
   .compare,
   .bottom-grid,
   .path-switcher,
+  .pick-grid,
+  .path-choice-grid,
   .truths-grid {
     grid-template-columns: 1fr;
   }
@@ -1657,6 +1869,7 @@ button.primary:hover,
   .tooltip-card,
   .info-dot,
   .path-switcher,
+  .page-pager,
   .chevron {
     display: none;
   }

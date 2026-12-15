@@ -3,31 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home Network Worksheet #1 — Secure Your Router</title>
+  <title>ISP Router Risks — Secure Your Router</title>
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Keep previously shared hash links working seamlessly (on load or hashchange)
+    (function () {
+      function redirectLegacyHash() {
+        const h = window.location.hash;
+        if (h === "#keep-isp" || h === "#configure-isp") window.location.replace("configure-isp.html");
+        else if (h === "#buying-router") window.location.replace("buying-router.html");
+        else if (h === "#configure-router") window.location.replace("configure-router.html");
+      }
+      redirectLegacyHash();
+      window.addEventListener("hashchange", redirectLegacyHash);
+    })();
+  </script>
 </head>
-<body data-page="router">
+<body data-page="isp-risks">
   <div class="site-nav-wrap" id="siteNav"></div>
 
   <main class="sheet">
     <header class="top-bar">
       <div>
-        <div class="eyebrow">Personal Cybersecurity Plan &bull; Internal (Home Network)</div>
-        <h1>Worksheet 1: Secure Your Router</h1>
-        <p class="subtitle">Take back control of your home Wi-Fi &mdash; replace your ISP router if you can, or lock it down if you must keep it.</p>
+        <div class="eyebrow">Secure Your Router &bull; Step 1 of 3</div>
+        <h1>ISP Router Risks</h1>
+        <p class="subtitle">Why your internet company's router is the weakest link in your home network &mdash; and how to choose your next step.</p>
       </div>
       <div class="actions">
-        <button type="button" id="resetBtn">Reset</button>
         <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
       </div>
     </header>
 
-    <div class="progress-wrap">
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <span id="progressText">0 of 7 complete</span>
-    </div>
-
-    <div class="section-title">1. The Threat (Why This Matters)</div>
+    <div class="section-title">Why This Matters</div>
     <section class="compare">
       <div class="risk-card high">
         <span class="badge">High Risk</span>
@@ -45,419 +52,24 @@
       <strong>What if Tigo or Movil gets hacked?</strong> Because their support systems keep remote access to every rented router, hackers who break into Tigo or Movil could silently take over your home router too. From there, they could redirect you to fake banking or email login pages, watch what sites your family visits, or try to break into phones and computers on your Wi-Fi.
     </div>
 
-    <div class="section-title">2. Choose Your Path</div>
-    <div class="path-switcher" role="tablist" aria-label="Choose your router setup path">
-      <button type="button" class="path-btn active" role="tab" aria-selected="true" data-path="replace">
+    <div class="section-title">Choose Your Path</div>
+    <section class="path-choice-grid">
+      <a class="path-choice-card best" href="buying-router.html" data-choice="replace">
         <span class="path-pill best">Best &bull; Very Low Risk</span>
-        <span class="path-btn-title">Option A: Replace My ISP Router</span>
-        <span class="path-btn-sub">Remove the ISP box and use your own router.</span>
-      </button>
-      <button type="button" class="path-btn" role="tab" aria-selected="false" data-path="keep-isp">
+        <h3>I Can Replace My ISP Router</h3>
+        <p>Unplug and return the ISP box, buy your own secure router, and plug your home internet cable (RJ45) straight into it.</p>
+        <span class="path-choice-cta">Next: Buying Your Own Router &rarr;</span>
+      </a>
+
+      <a class="path-choice-card backup" href="configure-isp.html" data-choice="keep-isp">
         <span class="path-pill backup">Backup &bull; Moderate Risk</span>
-        <span class="path-btn-title">Option B: I Must Keep My ISP Router</span>
-        <span class="path-btn-sub">Lock down the ISP box &mdash; or set strict Pass-Through (Bridge Mode).</span>
-      </button>
-    </div>
-
-    <!-- OPTION A: REPLACE ISP ROUTER -->
-    <div class="path-panel" data-path-panel="replace" role="tabpanel">
-      <div class="section-title">Your 4-Step Fix (Replace ISP Router)</div>
-      <figure class="diagram-card">
-        <img src="images/router-direct.jpg" alt="Diagram showing the wall Ethernet cable plugged straight into your own secure router, which sends Wi-Fi to your laptop and phone, while the old ISP router sits in a return box." width="1000" height="562" />
-        <figcaption><strong>How it connects:</strong> Wall internet cable (RJ45) &rarr; straight into <strong>your own router</strong> &rarr; Wi-Fi to your devices. The old ISP router goes back in the return box.</figcaption>
-      </figure>
-      <ul class="steps">
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="step1" data-group="replace" />
-            <div class="step-body">
-              <div class="step-title">Step 1: Get your own router</div>
-              <div class="step-desc">Buy a secure, actively updated router such as <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Ubiquiti UniFi<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Ubiquiti UniFi &mdash; Best Overall Balance</strong><ul><li>Rock-solid reliability and fast security updates</li><li>Local control &mdash; no mandatory cloud backdoor or monthly fees</li><li>Easy single-box picks: <em>Express 7</em> (smaller homes) or <em>Dream Router 7</em> (larger homes)</li></ul></span></span> (e.g., <em>UniFi Express 7</em> or <em>Dream Router 7</em>) or <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Firewalla<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Firewalla &mdash; Best Pure Security</strong><ul><li>Hardened, security-first home firewall with a tiny attack surface</li><li>Automatically blocks threats and quarantines unknown devices</li><li>No subscription fees; pairs with a Wi-Fi access point (like Firewalla AP7)</li></ul></span></span> (maximum firewall security).</div>
-            </div>
-          </label>
-        </li>
-
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="step2" data-group="replace" />
-            <div class="step-body">
-              <div class="step-title">Step 2: Remove the ISP router completely</div>
-              <div class="step-desc">Unplug the ISP's router and return it to your provider. Plug the incoming internet cable (RJ45 network cable) straight into your new router &mdash; eliminating the ISP backdoor completely.</div>
-            </div>
-          </label>
-        </li>
-
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="step3" data-group="replace" />
-            <div class="step-body">
-              <div class="step-title">Step 3: Set up your new router</div>
-              <div class="step-desc">Power on your new router and follow its app to create a <strong>new Wi-Fi name</strong> and a <strong>strong password</strong>.</div>
-            </div>
-          </label>
-        </li>
-
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="step4" data-group="replace" />
-            <div class="step-body">
-              <div class="step-title">Step 4: Turn on Automatic Updates &amp; lock out remote access</div>
-              <div class="step-desc">In your new router's app or settings, make sure <strong>Automatic Updates</strong> are turned ON and <strong>Remote Management</strong> is turned OFF. If you buy or own a different router and automatic updates are not available, add a reminder for the first of every month to download the latest updates.</div>
-            </div>
-          </label>
-        </li>
-      </ul>
-    </div>
-
-    <!-- OPTION B: MUST KEEP ISP ROUTER -->
-    <div class="path-panel" data-path-panel="keep-isp" role="tabpanel" hidden>
-      <div class="section-title">Your 4-Step Backup Plan (Keeping the ISP Router)</div>
-      <div class="backup-note">
-        <strong>Honest note:</strong> Locking down your ISP router lowers your risk, but <strong>does not remove your ISP's remote support backdoor</strong>. Whenever you're able to switch to your own router, come back to Option A.
-      </div>
-      <ul class="steps">
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="b_step1" data-group="keep-isp" />
-            <div class="step-body">
-              <div class="step-title">Step 1: Replace the default Admin Password</div>
-              <div class="step-desc">Open your ISP router's app or admin page (check the sticker on the router for the address and login). Change the default <strong>Admin Password</strong> to a strong, unique password &mdash; never reuse your Wi-Fi password here.</div>
-            </div>
-          </label>
-        </li>
-
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="b_step2" data-group="keep-isp" />
-            <div class="step-body">
-              <div class="step-title">Step 2: Set a new Wi-Fi name &amp; strong password</div>
-              <div class="step-desc">Replace the default Wi-Fi name and password from the sticker. Choose <strong>WPA3</strong> (or <strong>WPA2/WPA3</strong>) security if asked, and turn <strong>OFF</strong> any public ISP hotspot feature if you see one.</div>
-            </div>
-          </label>
-        </li>
-
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="b_step3" data-group="keep-isp" />
-            <div class="step-body">
-              <div class="step-title">Step 3: Turn OFF risky remote &amp; sharing features</div>
-              <div class="step-desc">In the router's settings, turn <strong>OFF</strong> any switches for <strong>Remote Management</strong> (admin login from outside your home), <strong>WPS</strong> (push-button Wi-Fi connect), and <strong>UPnP</strong> (automatic port opening).</div>
-            </div>
-          </label>
-        </li>
-
-        <li>
-          <label class="step">
-            <input type="checkbox" data-save="b_step4" data-group="keep-isp" />
-            <div class="step-body">
-              <div class="step-title">Step 4: Set a 1st-of-the-month update &amp; reboot reminder</div>
-              <div class="step-desc">Add a recurring reminder for the <strong>1st of every month</strong> to check for firmware updates and unplug the router for 30 seconds to reboot it (which helps pull pending ISP updates and clears temporary threats).</div>
-            </div>
-          </label>
-        </li>
-      </ul>
-      <div class="passthrough-card">
-        <h3>Stronger Option: Lock the ISP Box Into Strict Pass-Through (Bridge Mode)</h3>
-        <p>If you must keep the ISP box but can place your own <strong>Ubiquiti UniFi</strong> or <strong>Firewalla</strong> router behind it, strip the ISP box down to the bare minimum:</p>
-        <figure class="diagram-card">
-          <img src="images/router-passthrough.jpg" alt="Diagram showing an ISP modem with Wi-Fi turned off connected by one single blue Ethernet cable to your own secure router, which broadcasts Wi-Fi to your laptop and phone." width="1000" height="562" />
-          <figcaption><strong>Pass-Through setup:</strong> ISP box (Wi-Fi OFF) &rarr; <strong>1 Ethernet cable only</strong> &rarr; your own router &rarr; Wi-Fi to your home devices.</figcaption>
-        </figure>
-        <ul class="passthrough-list">
-          <li><strong>Enable Bridge Mode (or IP Passthrough / Modem-Only):</strong> Switch it in the ISP menu (or ask ISP support) so the box stops routing and hands your internet connection straight to your own router.</li>
-          <li><strong>Disable ALL wireless radios:</strong> Turn <strong>OFF</strong> 2.4 GHz, 5 GHz, 6 GHz, Guest Wi-Fi, and any ISP Public Hotspot so the box broadcasts zero wireless signals.</li>
-          <li><strong>Turn OFF leftover routing &amp; sharing services:</strong> Disable <strong>DHCP Server</strong>, <strong>UPnP</strong>, <strong>WPS</strong>, <strong>DNS proxy</strong>, and <strong>USB/file/media sharing</strong> (if still active after Bridge Mode).</li>
-          <li><strong>Strip admin &amp; remote protocols:</strong> Set a strong unique <strong>Admin Password</strong>, and turn <strong>OFF</strong> <strong>Remote Management / WAN Admin</strong>, <strong>Telnet / SSH</strong>, <strong>SNMP</strong>, and WAN ping responses wherever available.</li>
-          <li><strong>Limit to 1 physical cable:</strong> Unplug everything from the ISP box except <strong>one Ethernet cable</strong> going from <strong>LAN Port 1</strong> into the <strong>WAN / Internet</strong> port of your own router.</li>
-          <li><strong>Reboot in order &amp; verify:</strong> Reboot the ISP box first, wait 2 minutes, then power on your own router. Confirm the old ISP Wi-Fi is gone and all home devices connect only to your router.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- BONUS: EXTRA ROUTER LOCKDOWN (LEVEL 2, COLLAPSIBLE) -->
-    <details class="lockdown-drawer" id="lockdownDrawer">
-      <summary class="lockdown-summary">
-        <div class="lockdown-summary-left">
-          <span class="lockdown-eyebrow">Optional &bull; Level 2 Hardening</span>
-          <span class="lockdown-heading">Extra Router Lockdown Settings</span>
-          <span class="lockdown-sub">5 extra ways to harden your Wi-Fi (Guest/IoT separation, safer DNS, MAC allow-listing &amp; more)</span>
-        </div>
-        <div class="lockdown-summary-right">
-          <span class="bonus-count" id="bonusCount">0 of 5 bonus</span>
-          <span class="chevron" aria-hidden="true">&#9656;</span>
-        </div>
-      </summary>
-      <div class="lockdown-body">
-        <ul class="lockdown-list">
-          <li>
-            <label class="lockdown-item">
-              <input type="checkbox" data-save="l2_guest" data-group="bonus" />
-              <div>
-                <div class="lockdown-item-title">Separate Guest &amp; Smart-Home (IoT) Wi-Fi <span class="lvl-tag rec">Recommended</span></div>
-                <div class="lockdown-item-desc">Put visitors, smart TVs, cameras, and smart plugs on a separate <strong>Guest / IoT</strong> network with <em>Client Isolation</em> enabled so they can never reach your personal phones or laptops.</div>
-              </div>
-            </label>
-          </li>
-
-          <li>
-            <label class="lockdown-item">
-              <input type="checkbox" data-save="l2_dns" data-group="bonus" />
-              <div>
-                <div class="lockdown-item-title">Use Malware-Blocking DNS <span class="lvl-tag rec">Recommended</span></div>
-                <div class="lockdown-item-desc">In your router's internet/DNS settings, switch from ISP DNS to <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> to automatically block known phishing and malware websites for every device at home.</div>
-              </div>
-            </label>
-          </li>
-
-          <li>
-            <label class="lockdown-item">
-              <input type="checkbox" data-save="l2_upnp" data-group="bonus" />
-              <div>
-                <div class="lockdown-item-title">Turn OFF UPnP, WPS &amp; USB File Sharing <span class="lvl-tag rec">Recommended</span></div>
-                <div class="lockdown-item-desc">Disable <strong>UPnP</strong> (stops apps from quietly opening firewall ports), <strong>WPS</strong> (weak push-button Wi-Fi pairing), and any unused router <strong>USB/media sharing</strong>.</div>
-              </div>
-            </label>
-          </li>
-
-          <li>
-            <label class="lockdown-item">
-              <input type="checkbox" data-save="l2_alerts" data-group="bonus" />
-              <div>
-                <div class="lockdown-item-title">Turn ON New-Device Alerts (or Auto-Quarantine) <span class="lvl-tag rec">Recommended</span></div>
-                <div class="lockdown-item-desc">Enable phone notifications whenever an unknown device connects to your Wi-Fi. On <strong>Firewalla</strong>, turn on <em>New Device Quarantine</em> so strangers are blocked until you approve them.</div>
-              </div>
-            </label>
-          </li>
-
-          <li>
-            <label class="lockdown-item">
-              <input type="checkbox" data-save="l2_mac" data-group="bonus" />
-              <div>
-                <div class="lockdown-item-title">MAC Address Whitelisting (Device Allow-List) <span class="lvl-tag adv">Advanced</span></div>
-                <div class="lockdown-item-desc">
-                  Restrict your Wi-Fi so only pre-approved hardware IDs (MAC addresses) can connect.
-                  <span class="mac-note"><strong>Heads-up before turning this on:</strong> Modern iPhones &amp; Androids randomize their MAC address by default (&ldquo;Private Wi-Fi Address&rdquo;). Turn that setting <strong>OFF for your home Wi-Fi only</strong> on each family device first so nobody gets locked out &mdash; and remember this is an extra speed bump, not a substitute for a strong WPA3 password.</span>
-                </div>
-              </div>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </details>
-
-    <div class="section-title">3. Quick Check &amp; My Notes</div>
-    <section class="bottom-grid">
-      <div class="box">
-        <h3>How You Know It Worked</h3>
-        <div class="path-checks" data-path-checks="replace">
-          <label class="mini-check">
-            <input type="checkbox" data-save="check1" data-group="replace" />
-            <span>My phone and computer work on my <strong>new</strong> Wi-Fi.</span>
-          </label>
-          <label class="mini-check">
-            <input type="checkbox" data-save="check2" data-group="replace" />
-            <span>The old ISP Wi-Fi name no longer shows up.</span>
-          </label>
-          <label class="mini-check">
-            <input type="checkbox" data-save="check3" data-group="replace" />
-            <span>The ISP router is completely unplugged and ready to return.</span>
-          </label>
-        </div>
-
-        <div class="path-checks" data-path-checks="keep-isp" hidden>
-          <label class="mini-check">
-            <input type="checkbox" data-save="b_check1" data-group="keep-isp" />
-            <span>I replaced the default Admin Password from the router sticker.</span>
-          </label>
-          <label class="mini-check">
-            <input type="checkbox" data-save="b_check2" data-group="keep-isp" />
-            <span>My devices connect to my new Wi-Fi name and strong password.</span>
-          </label>
-          <label class="mini-check">
-            <input type="checkbox" data-save="b_check3" data-group="keep-isp" />
-            <span>Risky remote settings are OFF and my monthly reboot reminder is set.</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="box">
-        <h3>My Setup Notes</h3>
-        <div class="field">
-          <label for="isp">Internet Provider</label>
-          <input id="isp" type="text" placeholder="e.g., Tigo, Movil, or your ISP" data-save="isp" />
-        </div>
-        <div class="field">
-          <label for="router">Router Brand / Model</label>
-          <input id="router" type="text" placeholder="e.g., UniFi Express 7, Dream Router 7" data-save="router" />
-        </div>
-        <div class="field">
-          <label for="date">Date Completed</label>
-          <input id="date" type="text" placeholder="MM / DD / YYYY" data-save="date" />
-        </div>
-        <p class="tip">Tip: Save your router &amp; Wi-Fi passwords in a password manager, not on a sticky note.</p>
-      </div>
+        <h3>I Must Keep My ISP Router</h3>
+        <p>Lock down your ISP router's settings &mdash; or turn it into a strict Pass-Through (Bridge Mode) box behind your own router.</p>
+        <span class="path-choice-cta">Go to: Configuring ISP Router &rarr;</span>
+      </a>
     </section>
   </main>
 
   <script src="site.js"></script>
-  <script>
-    const KEY = "cyber_worksheet_router_v1";
-    const inputs = document.querySelectorAll("[data-save]");
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-save]');
-    const pathButtons = document.querySelectorAll(".path-btn");
-    const pathPanels = document.querySelectorAll("[data-path-panel]");
-    const pathChecks = document.querySelectorAll("[data-path-checks]");
-    const progressFill = document.getElementById("progressFill");
-    const progressText = document.getElementById("progressText");
-    const bonusCount = document.getElementById("bonusCount");
-    const lockdownDrawer = document.getElementById("lockdownDrawer");
-    const resetBtn = document.getElementById("resetBtn");
-
-    let activePath = "replace";
-
-    function setActivePath(path, updateHash) {
-      if (path !== "replace" && path !== "keep-isp") path = "replace";
-      activePath = path;
-
-      pathButtons.forEach(btn => {
-        const isActive = btn.dataset.path === activePath;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-selected", String(isActive));
-      });
-
-      pathPanels.forEach(panel => {
-        panel.hidden = panel.dataset.pathPanel !== activePath;
-      });
-
-      pathChecks.forEach(group => {
-        group.hidden = group.dataset.pathChecks !== activePath;
-      });
-
-      if (updateHash) {
-        const targetHash = "#" + activePath;
-        if (window.location.hash !== targetHash) {
-          history.replaceState(null, "", targetHash);
-        }
-      }
-
-      updateUI();
-    }
-
-    function updateUI() {
-      let done = 0;
-      let total = 0;
-      let bonusDone = 0;
-      let bonusTotal = 0;
-      checkboxes.forEach(cb => {
-        const parent = cb.closest(".step, .mini-check, .lockdown-item");
-        if (cb.checked) {
-          parent && parent.classList.add("done");
-        } else {
-          parent && parent.classList.remove("done");
-        }
-        if (cb.dataset.group === activePath) {
-          total++;
-          if (cb.checked) done++;
-        } else if (cb.dataset.group === "bonus") {
-          bonusTotal++;
-          if (cb.checked) bonusDone++;
-        }
-      });
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      progressFill.style.width = pct + "%";
-      progressText.textContent = `${done} of ${total} complete`;
-
-      if (bonusCount) {
-        bonusCount.textContent = `${bonusDone} of ${bonusTotal} bonus`;
-        bonusCount.classList.toggle("has-progress", bonusDone > 0);
-      }
-
-      if (window.CyberSite) window.CyberSite.renderNav();
-    }
-
-    function saveState() {
-      const data = {
-        _activePath: activePath,
-        _lockdownOpen: lockdownDrawer ? lockdownDrawer.open : false
-      };
-      inputs.forEach(el => {
-        data[el.dataset.save] = el.type === "checkbox" ? el.checked : el.value;
-      });
-      try {
-        localStorage.setItem(KEY, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    function loadState() {
-      let savedPath = "replace";
-      try {
-        const data = JSON.parse(localStorage.getItem(KEY) || "{}");
-        if (data._activePath === "keep-isp" || data._activePath === "replace") {
-          savedPath = data._activePath;
-        }
-        if (lockdownDrawer && typeof data._lockdownOpen === "boolean") {
-          lockdownDrawer.open = data._lockdownOpen;
-        }
-        inputs.forEach(el => {
-          if (!(el.dataset.save in data)) return;
-          if (el.type === "checkbox") {
-            el.checked = Boolean(data[el.dataset.save]);
-          } else {
-            el.value = data[el.dataset.save];
-          }
-        });
-      } catch (e) {}
-
-      const hashPath = window.location.hash.replace("#", "");
-      if (hashPath === "keep-isp" || hashPath === "replace") {
-        setActivePath(hashPath, false);
-      } else {
-        setActivePath(savedPath, false);
-      }
-    }
-
-    if (lockdownDrawer) {
-      lockdownDrawer.addEventListener("toggle", () => saveState());
-    }
-
-    pathButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        setActivePath(btn.dataset.path, true);
-        saveState();
-      });
-    });
-
-    window.addEventListener("hashchange", () => {
-      const hashPath = window.location.hash.replace("#", "");
-      if (hashPath === "keep-isp" || hashPath === "replace") {
-        setActivePath(hashPath, false);
-        saveState();
-      }
-    });
-
-    inputs.forEach(el => {
-      el.addEventListener("input", () => {
-        saveState();
-        updateUI();
-      });
-      el.addEventListener("change", () => {
-        saveState();
-        updateUI();
-      });
-    });
-
-    resetBtn.addEventListener("click", () => {
-      inputs.forEach(el => {
-        if (el.type === "checkbox") el.checked = false;
-        else el.value = "";
-      });
-      try {
-        localStorage.removeItem(KEY);
-      } catch (e) {}
-      updateUI();
-    });
-
-    loadState();
-  </script>
 </body>
 </html>

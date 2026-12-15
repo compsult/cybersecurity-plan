@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuring ISP Router — Secure Your Router</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="configure-isp">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Secure Your Router &bull; Backup Plan</div>
+        <h1>Configuring ISP Router</h1>
+        <p class="subtitle">How to lock down your ISP-supplied box &mdash; or turn it into a strict Pass-Through (Bridge Mode) device.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 of 7 complete</span>
+    </div>
+
+    <div class="backup-note">
+      <strong>Honest note:</strong> Locking down your ISP router lowers your risk, but <strong>does not remove your ISP's remote support backdoor</strong>. Whenever you're able to switch to your own router, visit <a href="buying-router.html" style="color:#92400e; font-weight:700;">Buying Your Own Router</a>.
+    </div>
+
+    <div class="section-title">4-Step Lockdown (If Using the ISP Router Directly)</div>
+    <ul class="steps">
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="b_step1" />
+          <div class="step-body">
+            <div class="step-title">Step 1: Replace the default Admin Password</div>
+            <div class="step-desc">Open your ISP router's app or admin page (check the sticker on the router for the address and login). Change the default <strong>Admin Password</strong> to a strong, unique password &mdash; never reuse your Wi-Fi password here.</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="b_step2" />
+          <div class="step-body">
+            <div class="step-title">Step 2: Set a new Wi-Fi name &amp; strong password</div>
+            <div class="step-desc">Replace the default Wi-Fi name and password from the sticker. Choose <strong>WPA3</strong> (or <strong>WPA2/WPA3</strong>) security if asked, and turn <strong>OFF</strong> any public ISP hotspot feature if you see one.</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="b_step3" />
+          <div class="step-body">
+            <div class="step-title">Step 3: Turn OFF risky remote &amp; sharing features</div>
+            <div class="step-desc">In the router's settings, turn <strong>OFF</strong> any switches for <strong>Remote Management</strong> (admin login from outside your home), <strong>WPS</strong> (push-button Wi-Fi connect), and <strong>UPnP</strong> (automatic port opening).</div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="b_step4" />
+          <div class="step-body">
+            <div class="step-title">Step 4: Set a 1st-of-the-month update &amp; reboot reminder</div>
+            <div class="step-desc">Add a recurring reminder for the <strong>1st of every month</strong> to check for firmware updates and unplug the router for 30 seconds to reboot it (which helps pull pending ISP updates and clears temporary threats).</div>
+          </div>
+        </label>
+      </li>
+    </ul>
+
+    <div class="passthrough-card">
+      <h3>Stronger Option: Lock the ISP Box Into Strict Pass-Through (Bridge Mode)</h3>
+      <p>If you must keep the ISP box but can place your own <strong>Ubiquiti UniFi</strong> or <strong>Firewalla</strong> router behind it, strip the ISP box down to the bare minimum:</p>
+      <figure class="diagram-card">
+        <img src="images/router-passthrough.jpg" alt="Diagram showing an ISP modem with Wi-Fi turned off connected by one single blue Ethernet cable to your own secure router, which broadcasts Wi-Fi to your laptop and phone." width="1000" height="562" />
+        <figcaption><strong>Pass-Through setup:</strong> ISP box (Wi-Fi OFF) &rarr; <strong>1 Ethernet cable only</strong> &rarr; your own router &rarr; Wi-Fi to your home devices.</figcaption>
+      </figure>
+      <ul class="passthrough-list">
+        <li><strong>Enable Bridge Mode (or IP Passthrough / Modem-Only):</strong> Switch it in the ISP menu (or ask ISP support) so the box stops routing and hands your internet connection straight to your own router.</li>
+        <li><strong>Disable ALL wireless radios:</strong> Turn <strong>OFF</strong> 2.4 GHz, 5 GHz, 6 GHz, Guest Wi-Fi, and any ISP Public Hotspot so the box broadcasts zero wireless signals.</li>
+        <li><strong>Turn OFF leftover routing &amp; sharing services:</strong> Disable <strong>DHCP Server</strong>, <strong>UPnP</strong>, <strong>WPS</strong>, <strong>DNS proxy</strong>, and <strong>USB/file/media sharing</strong> (if still active after Bridge Mode).</li>
+        <li><strong>Strip admin &amp; remote protocols:</strong> Set a strong unique <strong>Admin Password</strong>, and turn <strong>OFF</strong> <strong>Remote Management / WAN Admin</strong>, <strong>Telnet / SSH</strong>, <strong>SNMP</strong>, and WAN ping responses wherever available.</li>
+        <li><strong>Limit to 1 physical cable:</strong> Unplug everything from the ISP box except <strong>one Ethernet cable</strong> going from <strong>LAN Port 1</strong> into the <strong>WAN / Internet</strong> port of your own router.</li>
+        <li><strong>Reboot in order &amp; verify:</strong> Reboot the ISP box first, wait 2 minutes, then power on your own router. Confirm the old ISP Wi-Fi is gone and all home devices connect only to your router.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Quick Check &amp; My Notes</div>
+    <section class="bottom-grid">
+      <div class="box">
+        <h3>How You Know It Worked</h3>
+        <label class="mini-check">
+          <input type="checkbox" data-save="b_check1" />
+          <span>I replaced the default Admin Password from the router sticker.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="b_check2" />
+          <span>My devices connect to my new Wi-Fi name and strong password.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="b_check3" />
+          <span>Risky remote settings are OFF and my monthly reboot reminder is set.</span>
+        </label>
+      </div>
+
+      <div class="box">
+        <h3>My Setup Notes</h3>
+        <div class="field">
+          <label for="isp">Internet Provider</label>
+          <input id="isp" type="text" placeholder="e.g., Tigo, Movil, or your ISP" data-save="isp" />
+        </div>
+        <div class="field">
+          <label for="router">ISP Router Model</label>
+          <input id="router" type="text" placeholder="e.g., Tigo / Movil gateway model" data-save="router" />
+        </div>
+        <div class="field">
+          <label for="date">Date Completed</label>
+          <input id="date" type="text" placeholder="MM / DD / YYYY" data-save="date" />
+        </div>
+        <p class="tip">Tip: Save your router &amp; Wi-Fi passwords in a password manager, not on a sticky note.</p>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="Router section navigation">
+      <a class="btn-link" href="index.html">&larr; Back: ISP Router Risks</a>
+      <a class="btn-link primary" href="passwords.html">Next: Password Managers &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    window.CyberSite.initSimpleWorksheet("cyber_worksheet_router_v1", { merge: true });
+  </script>
+</body>
+</html>
