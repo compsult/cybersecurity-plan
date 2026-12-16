@@ -118,6 +118,56 @@
     resetBtn: "Reiniciar",
     printBtn: "Imprimir / Guardar PDF",
     helpBtn: "¿Cómo me ayuda esto?",
+    glossary: {
+      ip: {
+        title: "Dirección IP del Router (ej., 192.168.0.1)",
+        body: "Piensa en esto como la extensión telefónica interna de tu router. Escribir esos números en Chrome o Safari abre la pantalla de ajustes de tu router dentro de tu casa (nunca sale a internet)."
+      },
+      rj45: {
+        title: "Cable RJ45 (Cable de Red Ethernet)",
+        body: "Es el cable de internet estándar con conector cuadrado que hace clic — se parece a un enchufe viejo de teléfono fijo, solo un poquito más ancho."
+      },
+      ssid: {
+        title: "SSID (Nombre de tu Wi-Fi)",
+        body: "Es simplemente la palabra técnica para el nombre de tu red Wi-Fi — el que ves cuando conectas tu celular."
+      },
+      wpa3: {
+        title: "WPA3 / WPA2 (Cerradura de tu Wi-Fi)",
+        body: "Es la cerradura moderna que cifra tu Wi-Fi para que nadie afuera pueda leer lo que haces. Elige siempre WPA3 o WPA2/WPA3 cuando aparezca."
+      },
+      wps: {
+        title: "WPS (Botón Rápido de Wi-Fi)",
+        body: "Un atajo viejo con botón para conectar equipos sin escribir clave. Los atacantes pueden adivinar su código rápido — apagarlo mantiene fuera a extraños."
+      },
+      upnp: {
+        title: "UPnP (Apertura Automática de Puertos)",
+        body: "Una función que deja que apps abran puertas en tu firewall sin preguntarte. Apagarlo impide que un virus abra puertas ocultas en tu red."
+      },
+      bridge: {
+        title: "Modo Puente (Bridge Mode)",
+        body: "Apaga el cerebro y el Wi-Fi de la caja del proveedor para que actúe solo como un tubo directo hacia tu propio router seguro."
+      },
+      dns: {
+        title: "DNS (La Guía Telefónica de Internet)",
+        body: "Traduce nombres de sitios a direcciones de red. Cambiarlo a Quad9 o Cloudflare bloquea páginas conocidas de estafas y virus automáticamente."
+      },
+      mac: {
+        title: "Dirección MAC",
+        body: "Es un número de serie único grabado en cada celular, laptop o televisor — como la placa única de cada dispositivo en tu Wi-Fi."
+      },
+      "2fa": {
+        title: "Verificación en 2 Pasos (2FA)",
+        body: "Un segundo candado en tu cuenta: aunque alguien robe tu contraseña, igual necesitaría un código temporal de 6 dígitos en tu celular para entrar."
+      },
+      cgnat: {
+        title: "CGNAT (IP Residencial Compartida)",
+        body: "Cuando tu compañía de internet comparte una sola dirección pública entre varias casas a la vez — muy común en planes residenciales de Tigo y +Móvil."
+      },
+      tr069: {
+        title: "TR-069 (Control Remoto del Proveedor)",
+        body: "El canal técnico que usan las compañías de internet para entrar a distancia a los módems alquilados, enviar cambios o reiniciarlos desde su oficina."
+      }
+    },
     helpModal: {
       eyebrow: "Beneficios Reales &bull; Sin Tecnicismos",
       title: "¿Cómo Me Ayuda Esto?",
@@ -175,11 +225,11 @@
         [".section-title", 1, "Elige tu Camino"],
         ['[data-choice="replace"] .path-pill', "Mejor Opción &bull; Riesgo Muy Bajo"],
         ['[data-choice="replace"] h3', "Puedo Reemplazar el Router del Proveedor"],
-        ['[data-choice="replace"] p', "Desconecta y devuelve la caja del proveedor, compra tu propio router seguro y conecta tu cable de internet (RJ45) directamente en él."],
+        ['[data-choice="replace"] p', `Desconecta y devuelve la caja del proveedor, compra tu propio router seguro y conecta tu cable de internet (<span class="jargon-tip" data-term="rj45">RJ45</span>) directamente en él.`],
         ['[data-choice="replace"] .path-choice-cta', "Siguiente: Comprar tu Propio Router &rarr;"],
         ['[data-choice="keep-isp"] .path-pill', "Plan Alterno &bull; Riesgo Moderado"],
         ['[data-choice="keep-isp"] h3', "Tengo que Quedarme con el Router del Proveedor"],
-        ['[data-choice="keep-isp"] p', "Refuerza la configuración del router del proveedor — o ponlo en Modo Puente estricto (Bridge Mode) detrás de tu propio router."],
+        ['[data-choice="keep-isp"] p', `Refuerza la configuración del router del proveedor — o ponlo en <span class="jargon-tip" data-term="bridge">Modo Puente</span> estricto (Bridge Mode) detrás de tu propio router.`],
         ['[data-choice="keep-isp"] .path-choice-cta', "Ir a: Configurar Router del Proveedor &rarr;"]
       ]
     },
@@ -228,9 +278,9 @@
         [".diagram-card figcaption", "<strong>Cómo se conecta:</strong> Cable de internet de la pared (RJ45) &rarr; directo a <strong>tu propio router</strong> &rarr; Wi-Fi para tus dispositivos. El router viejo del proveedor va de vuelta en su caja."],
         [".section-title", 0, "Pasos de Configuración"],
         [".steps > li:nth-child(1) .step-title", "Paso 2: Retira por completo el router del proveedor"],
-        [".steps > li:nth-child(1) .step-desc", `Si a tu casa entra un cable de red Ethernet (RJ45), desconecta el router del proveedor, devuélvelo y conecta ese cable RJ45 directo al puerto WAN de tu router nuevo &mdash; eliminando por completo la puerta trasera del proveedor. <em>(Si tu conexión es cable coaxial de rosca o fibra directa en vez de RJ45, necesitarás dejar un módem/ONT sencillo en Modo Puente &mdash; ver <a href="configure-isp.html">Configurar Router del Proveedor</a>.)</em>`],
+        [".steps > li:nth-child(1) .step-desc", `Si a tu casa entra un cable de red Ethernet (<span class="jargon-tip" data-term="rj45">RJ45</span>), desconecta el router del proveedor, devuélvelo y conecta ese cable RJ45 directo al puerto WAN de tu router nuevo &mdash; eliminando por completo la puerta trasera del proveedor. <em>(Si tu conexión es cable coaxial de rosca o fibra directa en vez de RJ45, necesitarás dejar un módem/ONT sencillo en <span class="jargon-tip" data-term="bridge">Modo Puente</span> &mdash; ver <a href="configure-isp.html">Configurar Router del Proveedor</a>.)</em>`],
         [".steps > li:nth-child(2) .step-title", "Paso 3: Configura tu router nuevo"],
-        [".steps > li:nth-child(2) .step-desc", "Enciende tu router nuevo y sigue su app para crear un <strong>nombre nuevo de Wi-Fi</strong> y una <strong>contraseña fuerte</strong> (usando WPA3 o WPA2/WPA3)."],
+        [".steps > li:nth-child(2) .step-desc", `Enciende tu router nuevo y sigue su app para crear un <strong>nombre nuevo de Wi-Fi</strong> y una <strong>contraseña fuerte</strong> (usando <span class="jargon-tip" data-term="wpa3">WPA3</span> o WPA2/WPA3).`],
         [".steps > li:nth-child(3) .step-title", "Paso 4: Activa Actualizaciones Automáticas y bloquea el acceso remoto"],
         [".steps > li:nth-child(3) .step-desc", "En la app o configuración de tu router nuevo, asegúrate de que las <strong>Actualizaciones Automáticas</strong> estén ENCENDIDAS y la <strong>Administración Remota</strong> esté APAGADA. Si compras o tienes otro router que no ofrece actualizaciones automáticas, pon un recordatorio el primero de cada mes para descargar las actualizaciones más recientes."],
         ["#lockdownUpgradePrompt", `<span><strong>¿Quieres ajustes extra para blindar tu Wi-Fi?</strong> Red de Invitados/IoT, DNS seguro y alertas.</span><button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-open-drawer="#lockdownDrawer" data-scroll-to="#lockdownDrawer">Activar Blindaje Extra (Intermedio) &rarr;</button>`],
@@ -241,13 +291,13 @@
         [".lockdown-list > li:nth-child(1) .lockdown-item-title", `Separa el Wi-Fi de Invitados y Smart-Home (IoT) <span class="lvl-tag rec">Recomendado</span>`],
         [".lockdown-list > li:nth-child(1) .lockdown-item-desc", "Coloca visitas, televisores inteligentes, cámaras y enchufes Wi-Fi en una red separada de <strong>Invitados / IoT</strong> con <em>Aislamiento de Clientes</em> activado para que nunca puedan llegar a tus celulares ni computadoras personales."],
         [".lockdown-list > li:nth-child(2) .lockdown-item-title", `Usa DNS que Bloquea Malware <span class="lvl-tag rec">Recomendado</span>`],
-        [".lockdown-list > li:nth-child(2) .lockdown-item-desc", "En los ajustes de internet/DNS de tu router, cambia el DNS del proveedor por <strong>Quad9 (<code>9.9.9.9</code>)</strong> o <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> para bloquear automáticamente sitios conocidos de estafas (phishing) y virus en toda la casa."],
+        [".lockdown-list > li:nth-child(2) .lockdown-item-desc", `En los ajustes de internet/<span class="jargon-tip" data-term="dns">DNS</span> de tu router, cambia el DNS del proveedor por <strong>Quad9 (<code>9.9.9.9</code>)</strong> o <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> para bloquear automáticamente sitios conocidos de estafas (phishing) y virus en toda la casa.`],
         [".lockdown-list > li:nth-child(3) .lockdown-item-title", `Apaga UPnP, WPS y Archivos por USB <span class="lvl-tag rec">Recomendado</span>`],
-        [".lockdown-list > li:nth-child(3) .lockdown-item-desc", "Desactiva <strong>UPnP</strong> (impide que apps abran puertos del firewall en silencio), <strong>WPS</strong> (botón vulnerable de conexión rápida) y cualquier opción de compartir archivos por <strong>USB</strong> que no uses."],
+        [".lockdown-list > li:nth-child(3) .lockdown-item-desc", `Desactiva <span class="jargon-tip" data-term="upnp">UPnP</span> (impide que apps abran puertos del firewall en silencio), <span class="jargon-tip" data-term="wps">WPS</span> (botón vulnerable de conexión rápida) y cualquier opción de compartir archivos por <strong>USB</strong> que no uses.`],
         [".lockdown-list > li:nth-child(4) .lockdown-item-title", `Activa Alertas de Dispositivos Nuevos (o Cuarentena) <span class="lvl-tag rec">Recomendado</span>`],
         [".lockdown-list > li:nth-child(4) .lockdown-item-desc", "Activa avisos en tu celular cada vez que un equipo desconocido se conecte a tu Wi-Fi. En <strong>Firewalla</strong>, enciende <em>New Device Quarantine</em> para bloquear desconocidos hasta que tú los apruebes."],
         [".lockdown-list > li:nth-child(5) .lockdown-item-title", `Lista Blanca de Direcciones MAC <span class="lvl-tag adv">Avanzado</span>`],
-        [".lockdown-list > li:nth-child(5) .lockdown-item-desc", `Restringe tu Wi-Fi para que solo puedan conectarse equipos con su identificador físico (MAC) aprobado previamente.<span class="mac-note"><strong>Ojo antes de activarlo:</strong> Los iPhones y Androids modernos cambian su dirección MAC al azar (&ldquo;Dirección Wi-Fi privada&rdquo;). Apaga esa opción <strong>solo para el Wi-Fi de tu casa</strong> en cada celular de la familia primero para que nadie quede afuera &mdash; y recuerda que esto es una capa extra, nunca reemplaza una contraseña WPA3 fuerte.</span>`],
+        [".lockdown-list > li:nth-child(5) .lockdown-item-desc", `Restringe tu Wi-Fi para que solo puedan conectarse equipos con su identificador físico (<span class="jargon-tip" data-term="mac">MAC</span>) aprobado previamente.<span class="mac-note"><strong>Ojo antes de activarlo:</strong> Los iPhones y Androids modernos cambian su dirección MAC al azar (&ldquo;Dirección Wi-Fi privada&rdquo;). Apaga esa opción <strong>solo para el Wi-Fi de tu casa</strong> en cada celular de la familia primero para que nadie quede afuera &mdash; y recuerda que esto es una capa extra, nunca reemplaza una contraseña WPA3 fuerte.</span>`],
         [".section-title", 1, "Verificación Rápida y Mis Notas"],
         [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mi celular y mi computadora funcionan en mi <strong>nuevo</strong> Wi-Fi."],
@@ -279,9 +329,9 @@
         [".steps > li:nth-child(1) .step-title", "Paso 1: Cambia la Contraseña de Administrador de fábrica"],
         [".steps > li:nth-child(1) .step-desc", "Abre la app o página de administración de tu router (mira la calcomanía debajo o detrás del equipo para ver la dirección y el usuario). Cambia la <strong>Contraseña de Administrador</strong> de fábrica por una clave fuerte y única — nunca repitas aquí la contraseña de tu Wi-Fi."],
         [".steps > li:nth-child(2) .step-title", "Paso 2: Pon un nombre nuevo de Wi-Fi y contraseña fuerte"],
-        [".steps > li:nth-child(2) .step-desc", "Cambia el nombre y la contraseña de Wi-Fi que venían en la etiqueta. Escoge seguridad <strong>WPA3</strong> (o <strong>WPA2/WPA3</strong>) si aparece, y apaga cualquier red pública de hotspot del proveedor si la ves."],
+        [".steps > li:nth-child(2) .step-desc", `Cambia el nombre y la contraseña de Wi-Fi que venían en la etiqueta. Escoge seguridad <span class="jargon-tip" data-term="wpa3">WPA3</span> (o <strong>WPA2/WPA3</strong>) si aparece, y apaga cualquier red pública de hotspot del proveedor si la ves.`],
         [".steps > li:nth-child(3) .step-title", "Paso 3: Apaga funciones riesgosas de acceso remoto y compartir"],
-        [".steps > li:nth-child(3) .step-desc", "En el menú del router, <strong>APAGA</strong> las opciones de <strong>Administración Remota</strong> (entrar desde fuera de casa), <strong>WPS</strong> (conexión rápida con botón) y <strong>UPnP</strong> (apertura automática de puertos)."],
+        [".steps > li:nth-child(3) .step-desc", `En el menú del router, <strong>APAGA</strong> las opciones de <strong>Administración Remota</strong> (entrar desde fuera de casa), <span class="jargon-tip" data-term="wps">WPS</span> (conexión rápida con botón) y <span class="jargon-tip" data-term="upnp">UPnP</span> (apertura automática de puertos).`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Pon un recordatorio el 1.º de cada mes para reiniciar y actualizar"],
         [".steps > li:nth-child(4) .step-desc", "Crea un recordatorio mensual para el <strong>1.º de cada mes</strong> para revisar actualizaciones y desconectar el router de la corriente por 30 segundos (esto ayuda a recibir parches del proveedor y limpia amenazas temporales)."],
         [".section-title", 1, "Guías Visuales: Routers de Tigo y +Móvil"],
@@ -335,7 +385,7 @@
         [".steps > li:nth-child(2) .step-title", "Paso 2: Crea una Frase Maestra fuerte e imprime Etiquetas de Emergencia redundantes"],
         [".steps > li:nth-child(2) .step-desc", `Crea tu Contraseña Maestra con 4 a 5 palabras al azar fáciles de recordar (ej., <em>mango-rio-farol-74-nube</em>). <span data-max-level="basic">Guarda una <strong>copia de respaldo sin etiqueta</strong> fuera de internet en 2 o más lugares seguros (como una caja fuerte en casa más la casa de un familiar de confianza), dejando una parte solo en tu memoria. <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Consejos con etiquetadora Brother (Intermedio)</button> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">OPSEC de cinta (Avanzado)</button></span><span data-min-level="intermediate">Usa una <strong>etiquetadora sin internet</strong> (ej., <em>Brother P-Touch PTD220</em> &mdash; sin Wi-Fi ni conexión a computadora) para imprimirla nítida (junto con tu Secret Key de 1Password, si la usas), evitando confusiones a mano como <code>0</code>/<code>O</code> o <code>1</code>/<code>l</code>.</span><span class="mac-note" data-min-level="intermediate"><strong>Reglas seguras de respaldo e impresora:</strong><ul style="margin:5px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:4px;"><li><strong>Nunca pongas qué es:</strong> No imprimas tu correo, el nombre de la bóveda ni &ldquo;Contraseña Maestra&rdquo; en la etiqueta.</li><li><strong>Deja una pieza solo en tu cabeza:</strong> Omite a propósito una parte de tu frase (en el lugar que tú elijas) para que la etiqueta sola no pueda abrir tu bóveda si alguien la encuentra.</li><li><strong>Guárdala en 2+ lugares seguros (redundancia):</strong> Mantén copias en sitios separados (ej., caja fuerte a prueba de fuego en casa más un familiar de confianza, o una copia <strong>sin rotular e incompleta</strong> que lleves contigo para emergencias &mdash; nunca cargues la clave completa y rotulada en tu cartera).</li><li data-min-level="advanced"><strong>Limpia la memoria y destruye la cinta (OPSEC Avanzado):</strong> Nunca guardes la clave en la memoria de Archivos (File) de la impresora &mdash; borra el texto en pantalla y <strong>apaga y vuelve a encender</strong> la etiquetadora (esto borra la memoria temporal). Como la cinta térmica conserva el negativo legible de lo impreso, <strong>destruye el cartucho de cinta antes de botarlo</strong>.</li></ul></span>`],
         [".steps > li:nth-child(3) .step-title", 'Paso 3: Asegura primero tus "3 Grandes" cuentas'],
-        [".steps > li:nth-child(3) .step-desc", "No intentes cambiar 100 contraseñas en un solo día. Empieza por las 3 cuentas que controlan todo lo demás: tu <strong>Correo Principal</strong>, tus <strong>Cuentas Bancarias / Financieras</strong> y tu cuenta de <strong>Apple / Google</strong>. Dale a cada una una contraseña nueva generada y enciende la <strong>Verificación en 2 Pasos (2FA)</strong> (prefiere una app autenticadora o passkey en vez de mensajes SMS cuando esté disponible)."],
+        [".steps > li:nth-child(3) .step-desc", `No intentes cambiar 100 contraseñas en un solo día. Empieza por las 3 cuentas que controlan todo lo demás: tu <strong>Correo Principal</strong>, tus <strong>Cuentas Bancarias / Financieras</strong> y tu cuenta de <strong>Apple / Google</strong>. Dale a cada una una contraseña nueva generada y enciende la <span class="jargon-tip" data-term="2fa">Verificación en 2 Pasos (2FA)</span> (prefiere una app autenticadora o passkey en vez de mensajes SMS cuando esté disponible).`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Apaga el guardado de contraseñas de Chrome/Safari/Edge"],
         [".steps > li:nth-child(4) .step-desc", "Cuando tu nueva bóveda ya funcione bien, apaga la opción de &ldquo;Ofrecer guardar contraseñas&rdquo; en tu navegador para que cada clave nueva entre directo a tu bóveda cifrada."],
         [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
@@ -374,7 +424,7 @@
         [".steps > li:nth-child(1) .step-title", "Paso 1: Revisa si tu correo apareció en filtraciones de datos"],
         [".steps > li:nth-child(1) .step-desc", `Visita <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a> e ingresa tu correo electrónico (y activa las alertas gratuitas). Si aparece algún sitio, cambia esa contraseña de inmediato usando tu gestor de contraseñas.`],
         [".steps > li:nth-child(2) .step-title", "Paso 2: Revisa tu Wi-Fi de casa y exposición del router"],
-        [".steps > li:nth-child(2) .step-desc", `Abre la app de tu router (ej., UniFi o Firewalla) &mdash; o la app gratuita <strong>Fing</strong> en tu celular &mdash; para confirmar que reconoces cada equipo conectado.<span data-max-level="basic"> <button type="button" class="level-upgrade-inline" data-select-level="intermediate">¿Probar puertos abiertos del router? Ver GRC ShieldsUP! (Intermedio)</button></span><span data-min-level="intermediate"> Luego ejecuta <a href="https://www.grc.com/shieldsup" target="_blank" rel="noopener noreferrer">GRC ShieldsUP!</a> (<em>All Service Ports</em>) para verificar que todo salga verde (&ldquo;Stealth&rdquo;) sin puertos abiertos. <em>(Nota: Si tu proveedor usa IP residencial compartida / CGNAT, ShieldsUP! evalúa el equipo del proveedor y no tu router directamente.)</em></span>`],
+        [".steps > li:nth-child(2) .step-desc", `Abre la app de tu router (ej., UniFi o Firewalla) &mdash; o la app gratuita <strong>Fing</strong> en tu celular &mdash; para confirmar que reconoces cada equipo conectado.<span data-max-level="basic"> <button type="button" class="level-upgrade-inline" data-select-level="intermediate">¿Probar puertos abiertos del router? Ver GRC ShieldsUP! (Intermedio)</button></span><span data-min-level="intermediate"> Luego ejecuta <a href="https://www.grc.com/shieldsup" target="_blank" rel="noopener noreferrer">GRC ShieldsUP!</a> (<em>All Service Ports</em>) para verificar que todo salga verde (&ldquo;Stealth&rdquo;) sin puertos abiertos. <em>(Nota: Si tu proveedor usa IP residencial compartida / <span class="jargon-tip" data-term="cgnat">CGNAT</span>, ShieldsUP! evalúa el equipo del proveedor y no tu router directamente.)</em></span>`],
         [".steps > li:nth-child(3) .step-title", "Paso 3: Haz un escaneo limpio de malware y revisa actualizaciones"],
         [".steps > li:nth-child(3) .step-desc", `Confirma que las actualizaciones automáticas estén ENCENDIDAS en tu celular y computadora. En Windows, mantén activo <strong>Seguridad de Windows (Defender)</strong> y corre de vez en cuando un escaneo gratis de segunda opinión con <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Malwarebytes Free<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Malwarebytes Free &mdash; Escáner Confiable a Demanda</strong><ul><li>Detecta adware molesto y secuestradores de navegador que Defender puede pasar por alto</li><li>Usa el modo manual gratuito (no hace falta suscripción paga)</li><li>Deja que Seguridad de Windows maneje la protección diaria en tiempo real</li></ul></span></span> (o <strong>ESET Online Scanner</strong>). En Mac, mantén activas las actualizaciones de seguridad de Apple (Malwarebytes Free también funciona en Mac).`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Guarda VirusTotal para enlaces y descargas sospechosas"],
@@ -611,7 +661,8 @@
       if (typeof window.CyberSite.applySecurityLevel === "function") {
         window.CyberSite.applySecurityLevel(window.CyberSite.getSecurityLevel());
       }
-      if (typeof window.CyberSite.initTooltips === "function") window.CyberSite.initTooltips();
+      if (typeof window.CyberSite.initGlossaryTips === "function") window.CyberSite.initGlossaryTips();
+      else if (typeof window.CyberSite.initTooltips === "function") window.CyberSite.initTooltips();
       if (typeof window.CyberSite.initStepLinks === "function") window.CyberSite.initStepLinks();
     }
 

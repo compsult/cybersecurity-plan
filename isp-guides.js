@@ -978,6 +978,7 @@
     let activeModelId = PROVIDERS.tigo.models[0].id;
     let activeScreen = "login";
     let scriptLang = "es";
+    let showIpHelp = false;
 
     function currentModel() {
       const prov = PROVIDERS[activeProvider];
@@ -1048,6 +1049,14 @@
       `).join("");
 
       const realityNote = es ? (ES_REALITY_NOTES[prov.id] || model.ispNote) : model.ispNote;
+      const realityHtml = escapeHtml(realityNote).replace(
+        /TR-069/g,
+        '<span class="jargon-tip" data-term="tr069">TR-069</span>'
+      );
+      const ipHelpBtnLabel = es ? "¿Qué es este número?" : "What is this number?";
+      const ipExplainerHtml = es
+        ? `<strong>Cómo abrir <code>http://${escapeHtml(model.ip)}</code>:</strong> Piensa en este número como la extensión interna de tu router en casa &mdash; solo funciona dentro de tu hogar y nunca sale a internet. Estando conectado a tu Wi-Fi, abre <strong>Chrome, Safari o Edge</strong>, toca la barra web de arriba, escribe <code>${escapeHtml(model.ip)}</code> y presiona Enter.`
+        : `<strong>How to open <code>http://${escapeHtml(model.ip)}</code>:</strong> Think of this number like your router's private house extension &mdash; it only works inside your own home and never goes out to the internet. While connected to your home Wi-Fi, open <strong>Chrome, Safari, or Edge</strong>, tap the top web address bar, type <code>${escapeHtml(model.ip)}</code>, and press Enter.`;
 
       root.innerHTML = `
         <div class="isp-guide-header">
@@ -1056,7 +1065,7 @@
             <p class="isp-guide-sub">${es ? "Mira la calcomanía debajo o detrás de tu caja del proveedor, elige tu compañía y modelo abajo, y sigue los círculos numerados en cada pantalla." : "Check the sticker on the bottom or back of your ISP box, pick your provider and model below, and follow the numbered callouts on each screen."}</p>
           </div>
           <div class="isp-quick-facts" aria-label="${es ? "Datos rápidos del router seleccionado" : "Selected router quick facts"}">
-            <div><span>${es ? "IP de Acceso" : "Admin IP"}</span><strong>http://${escapeHtml(model.ip)}</strong></div>
+            <div><span><span class="jargon-tip" data-term="ip">${es ? "IP de Acceso" : "Admin IP"}</span></span><strong>http://${escapeHtml(model.ip)}</strong></div>
             <div><span>${es ? "Usuario Inicial" : "Default User"}</span><strong>${escapeHtml(model.loginUser)}</strong></div>
           </div>
         </div>
@@ -1083,7 +1092,14 @@
               <span class="mock-lock" aria-hidden="true">&#127760;</span>
               <span>http://${escapeHtml(model.ip)}</span>
             </div>
+            <button type="button" class="mock-ip-help-btn" id="mockIpHelpBtn" aria-expanded="${showIpHelp}" aria-controls="mockIpExplainer">
+              <span aria-hidden="true">?</span> ${ipHelpBtnLabel}
+            </button>
             <div class="mock-model-tag">${escapeHtml(model.name)}</div>
+          </div>
+
+          <div class="mock-ip-explainer" id="mockIpExplainer"${showIpHelp ? "" : " hidden"}>
+            ${ipExplainerHtml}
           </div>
 
           <div class="mock-router-header">
@@ -1104,7 +1120,7 @@
 
         <div class="isp-reality-box">
           <div class="isp-reality-note">
-            <strong>${escapeHtml(prov.name)} ${es ? "Nota Real:" : "Reality Check:"}</strong> ${escapeHtml(realityNote)}
+            <strong>${escapeHtml(prov.name)} ${es ? "Nota Real:" : "Reality Check:"}</strong> ${realityHtml}
           </div>
           <div class="isp-script-card">
             <div class="isp-script-top">
@@ -1164,6 +1180,18 @@
           render();
         });
       });
+
+      const ipHelpBtn = root.querySelector("#mockIpHelpBtn");
+      if (ipHelpBtn) {
+        ipHelpBtn.addEventListener("click", () => {
+          showIpHelp = !showIpHelp;
+          render();
+        });
+      }
+
+      if (window.CyberSite && typeof window.CyberSite.initGlossaryTips === "function") {
+        window.CyberSite.initGlossaryTips();
+      }
 
       const copyBtn = root.querySelector("#ispCopyScriptBtn");
       if (copyBtn) {

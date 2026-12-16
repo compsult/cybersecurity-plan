@@ -693,4 +693,95 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator(".router-tip:not(.adv-tip)", { hasText: "KeePassXC" })).toBeVisible();
     await expect(step1).not.toBeChecked();
   });
+
+  test("plain-English jargon tooltips and ISP 'What is this number?' helper work in English and Spanish without toggling checkboxes", async ({ page }) => {
+    await page.goto("/configure-router.html");
+
+    // Step 2 has RJ45 jargon tooltip -> opens plain-English analogy without checking Step 2
+    const step2 = page.locator('input[data-save="step2"]');
+    const rj45Tip = page.locator('.jargon-tip[data-term="rj45"]').first();
+    await expect(rj45Tip).toBeVisible();
+    await rj45Tip.click();
+    await expect(rj45Tip).toHaveClass(/\bopen\b/);
+    await expect(rj45Tip.locator(".tooltip-card")).toContainText("landline phone plug");
+    await expect(step2).not.toBeChecked();
+
+    // Configuring ISP Router -> Admin IP tooltip must start hidden, open on click, and close cleanly
+    await page.goto("/configure-isp.html");
+    const adminIpTip = page.locator('.isp-quick-facts .jargon-tip[data-term="ip"]');
+    await expect(adminIpTip.locator(".tooltip-card")).toBeHidden();
+    await adminIpTip.click();
+    await expect(adminIpTip.locator(".tooltip-card")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(adminIpTip.locator(".tooltip-card")).toBeHidden();
+
+    // "? What is this number?" opens plain-English IP explainer
+    const ipHelpBtn = page.locator("#mockIpHelpBtn");
+    const ipExplainer = page.locator("#mockIpExplainer");
+    await expect(ipHelpBtn).toBeVisible();
+    await expect(ipHelpBtn).toContainText("What is this number?");
+    await expect(ipExplainer).toBeHidden();
+
+    await ipHelpBtn.click();
+    await expect(ipExplainer).toBeVisible();
+    await expect(ipExplainer).toContainText("192.168.0.1");
+    await expect(ipExplainer).toContainText("private house extension");
+
+    // Switch to Panamanian Spanish -> both IP helper and glossary tooltips translate cleanly
+    await page.locator("#langToggleBtn").click();
+    await expect(page.locator("#mockIpHelpBtn")).toContainText("¿Qué es este número?");
+    await expect(page.locator("#mockIpExplainer")).toContainText("extensión interna de tu router");
+
+    const trTip = page.locator('.jargon-tip[data-term="tr069"]');
+    await trTip.click();
+    await expect(trTip).toHaveClass(/\bopen\b/);
+    await expect(trTip.locator(".tooltip-card")).toContainText("Control Remoto del Proveedor");
+
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test("site-wide tooltip sweep: zero tooltips stuck open on load across every page, and every tooltip dismisses cleanly", async ({ page }) => {
+    const pagesWithTips = [
+      "/",
+      "/buying-router.html",
+      "/configure-router.html",
+      "/configure-isp.html",
+      "/passwords.html",
+      "/scans.html"
+    ];
+
+    for (const url of pagesWithTips) {
+      await page.goto(url);
+      await page.locator('.level-btn[data-level="advanced"]').click();
+
+      const showAllBtn = page.locator("#stepperModeBtn");
+      if (await showAllBtn.isVisible()) await showAllBtn.click();
+
+      const drawer = page.locator("#lockdownDrawer");
+      if (await drawer.count() && !(await drawer.getAttribute("open") !== null)) {
+        await drawer.locator("summary").click();
+      }
+
+      // Move cursor to neutral top-left corner so accidental hover doesn't trigger a tooltip
+      await page.mouse.move(0, 0);
+
+      const cards = page.locator(".tooltip-card");
+      const total = await cards.count();
+      expect(total, `Expected at least one tooltip on ${url}`).toBeGreaterThan(0);
+
+      for (let i = 0; i < total; i++) {
+        await expect(cards.nth(i), `Tooltip #${i} on ${url} should be hidden on load`).toBeHidden();
+      }
+
+      // Open the first visible tooltip trigger, then click neutral heading -> must dismiss cleanly
+      const visibleTip = page.locator(".router-tip").filter({ has: page.locator(".info-dot") }).first();
+      await visibleTip.click();
+      await expect(visibleTip.locator(".tooltip-card")).toBeVisible();
+      await page.locator("h1").click();
+      await expect(visibleTip.locator(".tooltip-card")).toBeHidden();
+    }
+  });
 });

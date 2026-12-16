@@ -84,6 +84,86 @@
     }
   }
 
+  const GLOSSARY_EN = {
+    ip: {
+      title: "Router IP Address (e.g., 192.168.0.1)",
+      body: "Think of this like your router's private house extension. Typing these numbers into Chrome, Safari, or Edge opens your router's settings right inside your home (it never goes out to the internet)."
+    },
+    rj45: {
+      title: "RJ45 (Standard Ethernet Cable)",
+      body: "The snap-in internet wall cable — it looks like a slightly wider old landline phone plug that clicks cleanly into your router."
+    },
+    ssid: {
+      title: "SSID (Your Wi-Fi Name)",
+      body: "Simply the technical word for your Wi-Fi network name — the name you tap when connecting your phone or tablet."
+    },
+    wpa3: {
+      title: "WPA3 / WPA2 (Your Wi-Fi Front-Door Lock)",
+      body: "The modern security lock that scrambles your Wi-Fi traffic so neighbors cannot read it. Always pick WPA3 or WPA2/WPA3 when offered."
+    },
+    wps: {
+      title: "WPS (Push-Button Wi-Fi Shortcut)",
+      body: "An older convenience shortcut for connecting devices without typing a password. Hackers can guess its PIN quickly — turning it OFF keeps strangers out."
+    },
+    upnp: {
+      title: "UPnP (Automatic Port Opening)",
+      body: "A convenience feature that lets apps open doors in your home firewall automatically. Turning it OFF stops malware from quietly opening hidden doors."
+    },
+    bridge: {
+      title: "Bridge Mode (Strict Pass-Through)",
+      body: "Turns off your ISP box's brains and Wi-Fi so it acts like a plain wall pipe feeding your own secure router."
+    },
+    dns: {
+      title: "DNS (The Internet's Phonebook)",
+      body: "Turns website names into network addresses. Switching to Quad9 or Cloudflare automatically blocks known phishing and malware sites before they load."
+    },
+    mac: {
+      title: "MAC Address",
+      body: "A built-in hardware ID inside every phone, computer, or TV's Wi-Fi chip — like a digital license plate for each device."
+    },
+    "2fa": {
+      title: "2-Step Verification (2FA)",
+      body: "A second lock on your account: even if someone steals your password, they still need a temporary 6-digit code from your phone to get in."
+    },
+    cgnat: {
+      title: "CGNAT (Shared Residential IP)",
+      body: "When an internet company shares one public street address among many homes at once — very common on residential Tigo and +Móvil lines."
+    },
+    tr069: {
+      title: "TR-069 (ISP Remote Control Channel)",
+      body: "The remote-management channel internet providers use to log into rented routers, push updates, or reset settings from their office."
+    }
+  };
+
+  function getGlossaryEntry(termKey) {
+    if (isEs() && ui() && ui().glossary && ui().glossary[termKey]) {
+      return ui().glossary[termKey];
+    }
+    return GLOSSARY_EN[termKey] || null;
+  }
+
+  function initGlossaryTips() {
+    document.querySelectorAll(".jargon-tip[data-term]").forEach(el => {
+      const key = el.dataset.term;
+      const entry = getGlossaryEntry(key);
+      if (!entry) return;
+
+      el.classList.add("router-tip", "glossary-tip");
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+      if (!el.hasAttribute("aria-expanded")) el.setAttribute("aria-expanded", "false");
+
+      // Preserve the visible label text on first enhancement
+      if (!el.dataset.termLabel) {
+        el.dataset.termLabel = el.textContent.trim();
+      }
+      const label = el.dataset.termLabel;
+
+      el.innerHTML = `${label}<span class="info-dot glossary-dot" aria-hidden="true">?</span><span class="tooltip-card glossary-card" role="tooltip"><strong>${entry.title}</strong><span class="glossary-body">${entry.body}</span></span>`;
+    });
+    initTooltips();
+  }
+
   const HELP_MODAL_EN = {
     eyebrow: "Real-World Benefits &bull; Zero Tech Jargon",
     title: "How Can This Help Me?",
@@ -718,11 +798,12 @@
     const tips = document.querySelectorAll(".router-tip");
     if (!tips.length) return;
 
-    function closeAllTips(except) {
+    function closeAllTips(except, dismiss) {
       document.querySelectorAll(".router-tip").forEach(t => {
         if (t !== except) {
           t.classList.remove("open");
           t.setAttribute("aria-expanded", "false");
+          if (dismiss) t.classList.add("dismissed");
         }
       });
     }
@@ -746,14 +827,21 @@
     tips.forEach(tip => {
       if (tip.dataset.tipBound === "true") return;
       tip.dataset.tipBound = "true";
-      tip.addEventListener("mouseenter", () => clampTooltip(tip));
+      tip.addEventListener("mouseenter", () => {
+        tip.classList.remove("dismissed");
+        clampTooltip(tip);
+      });
+      tip.addEventListener("mouseleave", () => {
+        tip.classList.remove("dismissed");
+      });
       tip.addEventListener("focus", () => clampTooltip(tip));
       tip.addEventListener("click", e => {
         e.preventDefault();
         e.stopPropagation();
         const isOpen = tip.classList.toggle("open");
         tip.setAttribute("aria-expanded", String(isOpen));
-        closeAllTips(tip);
+        tip.classList.toggle("dismissed", !isOpen);
+        closeAllTips(tip, false);
         if (isOpen) clampTooltip(tip);
       });
       tip.addEventListener("keydown", e => {
@@ -762,10 +850,11 @@
           e.stopPropagation();
           const isOpen = tip.classList.toggle("open");
           tip.setAttribute("aria-expanded", String(isOpen));
-          closeAllTips(tip);
+          tip.classList.toggle("dismissed", !isOpen);
+          closeAllTips(tip, false);
           if (isOpen) clampTooltip(tip);
         } else if (e.key === "Escape") {
-          closeAllTips();
+          closeAllTips(null, true);
           tip.blur();
         }
       });
@@ -773,9 +862,9 @@
 
     if (!tooltipsGlobalBound) {
       tooltipsGlobalBound = true;
-      document.addEventListener("click", () => closeAllTips());
+      document.addEventListener("click", () => closeAllTips(null, true));
       document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeAllTips();
+        if (e.key === "Escape") closeAllTips(null, true);
       });
     }
   }
@@ -1214,13 +1303,14 @@
     applySecurityLevel,
     renderNav,
     initTooltips,
+    initGlossaryTips,
     initStepLinks,
     initSimpleWorksheet
   };
 
   renderNav();
   applySecurityLevel(getSecurityLevel());
-  initTooltips();
+  initGlossaryTips();
   initStepLinks();
   initLevelUpgradeTriggers();
 

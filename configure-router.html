@@ -39,7 +39,7 @@
           <input type="checkbox" data-save="step2" />
           <div class="step-body">
             <div class="step-title">Step 2: Remove the ISP router completely</div>
-            <div class="step-desc">If an incoming Ethernet (RJ45) cable connects directly to your home, unplug the ISP's router, return it to your provider, and plug that RJ45 cable straight into your new router's WAN port &mdash; eliminating the ISP backdoor completely. <em>(If your wall line is a screw-on coaxial TV cable or bare fiber strand instead of RJ45, you'll need a plain modem/ONT in Bridge Mode &mdash; see <a href="configure-isp.html">Configuring ISP Router</a>.)</em></div>
+            <div class="step-desc">If an incoming Ethernet (<span class="jargon-tip" data-term="rj45">RJ45</span>) cable connects directly to your home, unplug the ISP's router, return it to your provider, and plug that RJ45 cable straight into your new router's WAN port &mdash; eliminating the ISP backdoor completely. <em>(If your wall line is a screw-on coaxial TV cable or bare fiber strand instead of RJ45, you'll need a plain modem/ONT in <span class="jargon-tip" data-term="bridge">Bridge Mode</span> &mdash; see <a href="configure-isp.html">Configuring ISP Router</a>.)</em></div>
           </div>
         </label>
       </li>
@@ -49,7 +49,7 @@
           <input type="checkbox" data-save="step3" />
           <div class="step-body">
             <div class="step-title">Step 3: Set up your new router</div>
-            <div class="step-desc">Power on your new router and follow its app to create a <strong>new Wi-Fi name</strong> and a <strong>strong password</strong> (using WPA3 or WPA2/WPA3).</div>
+            <div class="step-desc">Power on your new router and follow its app to create a <strong>new Wi-Fi name</strong> and a <strong>strong password</strong> (using <span class="jargon-tip" data-term="wpa3">WPA3</span> or WPA2/WPA3).</div>
           </div>
         </label>
       </li>
@@ -100,7 +100,7 @@
               <input type="checkbox" data-save="l2_dns" data-group="bonus" />
               <div>
                 <div class="lockdown-item-title">Use Malware-Blocking DNS <span class="lvl-tag rec">Recommended</span></div>
-                <div class="lockdown-item-desc">In your router's internet/DNS settings, switch from ISP DNS to <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> to automatically block known phishing and malware websites for every device at home.</div>
+                <div class="lockdown-item-desc">In your router's internet/<span class="jargon-tip" data-term="dns">DNS</span> settings, switch from ISP DNS to <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> to automatically block known phishing and malware websites for every device at home.</div>
               </div>
             </label>
           </li>
@@ -110,7 +110,7 @@
               <input type="checkbox" data-save="l2_upnp" data-group="bonus" />
               <div>
                 <div class="lockdown-item-title">Turn OFF UPnP, WPS &amp; USB File Sharing <span class="lvl-tag rec">Recommended</span></div>
-                <div class="lockdown-item-desc">Disable <strong>UPnP</strong> (stops apps from quietly opening firewall ports), <strong>WPS</strong> (weak push-button Wi-Fi pairing), and any unused router <strong>USB/media sharing</strong>.</div>
+                <div class="lockdown-item-desc">Disable <span class="jargon-tip" data-term="upnp">UPnP</span> (stops apps from quietly opening firewall ports), <span class="jargon-tip" data-term="wps">WPS</span> (weak push-button Wi-Fi pairing), and any unused router <strong>USB/media sharing</strong>.</div>
               </div>
             </label>
           </li>
@@ -131,7 +131,7 @@
               <div>
                 <div class="lockdown-item-title">MAC Address Whitelisting (Device Allow-List) <span class="lvl-tag adv">Advanced</span></div>
                 <div class="lockdown-item-desc">
-                  Restrict your Wi-Fi so only pre-approved hardware IDs (MAC addresses) can connect.
+                  Restrict your Wi-Fi so only pre-approved hardware IDs (<span class="jargon-tip" data-term="mac">MAC addresses</span>) can connect.
                   <span class="mac-note"><strong>Heads-up before turning this on:</strong> Modern iPhones &amp; Androids randomize their MAC address by default (&ldquo;Private Wi-Fi Address&rdquo;). Turn that setting <strong>OFF for your home Wi-Fi only</strong> on each family device first so nobody gets locked out &mdash; and remember this is an extra speed bump, not a substitute for a strong WPA3 password.</span>
                 </div>
               </div>
