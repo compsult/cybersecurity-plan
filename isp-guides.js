@@ -1114,6 +1114,8 @@
           </div>
         </div>
 
+        <p class="mock-variation-note">${es ? "<strong>Tranquilo si se ve un poco distinto:</strong> Los colores o nombres exactos pueden variar según la versión de software de tu proveedor &mdash; solo busca las mismas palabras clave (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Administración Remota</strong>)." : "<strong>Heads-up:</strong> Exact colors or wording on your router may look slightly different depending on your ISP's software version &mdash; just look for the same key words (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Remote Management</strong>)."}</p>
+
         <ol class="mock-legend">
           ${legendItems}
         </ol>

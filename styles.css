@@ -3352,6 +3352,13 @@ button.primary:hover,
 }
 
 /* Numbered Plain-English Legend */
+.mock-variation-note {
+  margin: 10px 2px 0;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
 .mock-legend {
   list-style: none;
   margin: 14px 0 0;
