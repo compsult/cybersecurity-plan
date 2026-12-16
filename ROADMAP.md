@@ -36,6 +36,7 @@ Audited 5 leading personal cybersecurity sites: **Consumer Reports Security Plan
 - **Advanced:** Unlocks Firewalla, MAC Address Whitelisting, KeePassXC offline vault + `Advanced` caveat tooltip, and ribbon-cartridge destruction OPSEC.
 - The 15-Second Personal Plan Builder on `overview.html` also auto-selects the matching level based on the user's answers.
 
-## Goal 4: Tigo & Movil Router Models + Visual Walkthroughs
-- Research and list the specific router/gateway models supplied by **Tigo** and **Movil** (+Móvil).
-- Provide visual step-by-step screenshots/diagrams illustrating exactly what users need to click and change to secure (or bridge/pass-through) those specific routers.
+## Goal 4: Tigo & Movil Router Models + Visual Walkthroughs — DONE
+- Researched and mapped the primary gateways supplied by **Tigo** (Arris TG2482A/TG3442, Technicolor CGA4233, Sagemcom F@st 3896, Hitron CGNV/CODA, Huawei HG8245W5/EG8145V5) and **+Móvil / Cable & Wireless** (Huawei HG8245W5/EG8145V5, ZTE ZXHN F670L/F680, Sercomm Fiber Gateway, Arris TG2482A, Hitron/Sagemcom Cable Gateway).
+- Built an interactive visual router walkthrough component (`isp-guides.js` inside `configure-isp.html`) displaying crisp annotated browser/admin-screen mockups (`192.168.0.1` / `192.168.1.1` / `192.168.100.1`) with numbered callouts (`1–4`) for Login & Password, Wi-Fi & WPS Off, UPnP & Remote Off, and Bridge Mode (unlocked on `Intermediate` / `Advanced`), plus copyable **Español / English** support scripts for Mi Tigo and +Móvil WhatsApp.
+- Verified with Playwright E2E tests (34/34 passing across desktop and mobile).

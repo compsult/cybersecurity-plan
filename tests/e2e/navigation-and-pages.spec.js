@@ -115,8 +115,9 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(text).toContain("Never label what it is");
     expect(text).toContain("Leave one piece strictly in your head");
     expect(text).toContain("redundancy");
-    expect(text).toContain("this clears the memory");
+    expect(text).toContain("this clears temporary memory");
     expect(text).toContain("destroy the ribbon cartridge");
+    expect(text).toContain("authenticator app or passkey");
     expect(text).not.toContain("LastPass");
 
     // Complete all 7 items -> all 4 stepper circles shade green, sidebar shows green badge, overview syncs
@@ -156,6 +157,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(text).toContain("GRC ShieldsUP!");
     expect(text).toContain("Malwarebytes Free");
     expect(text).toContain("virustotal.com");
+    expect(text).toContain("Never upload private or personal files");
     expect(text).not.toContain("Kaspersky");
 
     // Check progress & reload persistence
@@ -481,5 +483,29 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await page.locator("#sidebarCloseBtn").click();
       await expect(navWrap).not.toHaveClass(/\bopen\b/);
     }
+  });
+
+  test("Terms of Service & Disclaimer page loads from footer link with all legal sections and zero overflow", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    const footerLink = page.locator('.site-footer a[data-legal-link="true"]');
+    await expect(footerLink).toBeVisible();
+    await footerLink.click();
+
+    await expect(page).toHaveURL(/disclaimer\.html$/);
+    await expect(page.getByRole("heading", { name: /Terms of Service & Disclaimer/i })).toBeVisible();
+    await expect(page.locator(".legal-card")).toHaveCount(7);
+    await expect(page.locator("#levelBar")).toHaveCount(0);
+
+    const text = await page.locator("main.sheet").innerText();
+    expect(text).toContain("Educational & Informational Purpose Only");
+    expect(text).toContain("No Warranty");
+    expect(text).toContain("Limitation of Liability");
+    expect(text).toContain("localStorage");
+
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow, "disclaimer.html should not overflow horizontally").toBeLessThanOrEqual(1);
   });
 });

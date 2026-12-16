@@ -64,7 +64,7 @@
   }
 
   function ensureLevelBar(activePage) {
-    if (activePage === "calm") return;
+    if (activePage === "calm" || activePage === "disclaimer") return;
     const main = document.querySelector("main.sheet");
     if (!main || document.getElementById("levelBar")) return;
 
@@ -229,6 +229,23 @@
     main.insertBefore(ribbon, main.firstChild);
   }
 
+  function ensureLegalFooter(activePage) {
+    const main = document.querySelector("main.sheet");
+    if (!main || main.querySelector(".site-footer")) return;
+    const footer = document.createElement("footer");
+    footer.className = "site-footer";
+    footer.setAttribute("aria-label", "Site disclaimer and legal links");
+    const linkHtml = activePage === "disclaimer"
+      ? `<span>Terms of Service &amp; Disclaimer</span>`
+      : `<a href="disclaimer.html" data-legal-link="true">Terms of Service &amp; Disclaimer</a>`;
+    footer.innerHTML = `
+      <span>Educational guide only &mdash; provided &ldquo;as is&rdquo; with no warranty. Progress saves privately in your browser.</span>
+      <span class="site-footer-sep" aria-hidden="true">&bull;</span>
+      ${linkHtml}
+    `;
+    main.appendChild(footer);
+  }
+
   function renderNav() {
     const mount = document.getElementById("siteNav");
     if (!mount) return;
@@ -239,6 +256,7 @@
     ensureMobileChrome();
     ensureLevelBar(activePage);
     ensureCalmEntry(activePage);
+    ensureLegalFooter(activePage);
     const overall = getOverallProgress();
 
     const groupsHtml = GROUPS.map(group => {
@@ -312,6 +330,7 @@
 
         <div class="sidebar-footer">
           Progress saves privately in your browser &mdash; nothing is sent to a server.
+          <a class="sidebar-legal-link${activePage === "disclaimer" ? " active" : ""}" href="disclaimer.html" data-nav="disclaimer"${activePage === "disclaimer" ? ' aria-current="page"' : ""}>Terms of Service &amp; Disclaimer</a>
         </div>
       </nav>
     `;

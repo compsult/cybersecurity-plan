@@ -1,0 +1,1081 @@
+// Interactive visual router admin walkthroughs for Tigo and +Movil gateways
+(function () {
+  const PROVIDERS = {
+    tigo: {
+      id: "tigo",
+      name: "Tigo",
+      subtitle: "HFC Cable & FTTH Fiber gateways",
+      supportChannel: "Mi Tigo app chat or Tigo support",
+      supportScriptEn:
+        "Hello, I bought my own router for better home security. Please place my Tigo modem into Bridge Mode (Modo Puente) and turn off Tigo Wi-Fi on your modem.",
+      supportScriptEs:
+        "Hola, compré mi propio router para mayor seguridad en casa. Por favor, coloquen mi módem de Tigo en Modo Puente (Bridge Mode) y desactiven el Wi-Fi del equipo de Tigo.",
+      models: [
+        {
+          id: "tigo-arris",
+          name: "Arris TG2482A / TG3442",
+          badge: "Most common • Cable",
+          theme: "arris",
+          brandLabel: "ARRIS Touchstone",
+          ip: "192.168.0.1",
+          loginUser: "admin",
+          loginPass: "password (or sticker Pre-Shared Key)",
+          ispNote:
+            "Tigo pushes updates remotely (TR-069). If Tigo locks Bridge Mode or reverts your settings, message Mi Tigo support using the script below.",
+          tabs: ["Status", "Basic", "Wireless", "Firewall", "Utilities", "LAN Setup"],
+          screens: {
+            login: {
+              activeTab: "Utilities",
+              breadcrumb: "Browser → http://192.168.0.1 → Utilities → Password",
+              rows: [
+                { pin: 1, label: "Gateway Address", type: "url", value: "http://192.168.0.1", tone: "info" },
+                { pin: 2, label: "Default Login", type: "input", value: "User: admin  •  Pass: sticker key", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Apply Changes", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Type 192.168.0.1 into Chrome, Safari, or Edge while connected to your home network.",
+                "Sign in using admin and the password or Pre-Shared Key on the bottom sticker.",
+                "Open Utilities → Password and replace the default password (never reuse your Wi-Fi password).",
+                "Click Apply and save the new Admin Password in your password manager."
+              ]
+            },
+            wifi: {
+              activeTab: "Wireless",
+              breadcrumb: "Wireless → Basic Setup (2.4 GHz & 5 GHz) & WPS",
+              rows: [
+                { pin: 1, label: "Network Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Mode", type: "select", value: "WPA2-PSK (AES) / WPA3", tone: "safe" },
+                { pin: 3, label: "Pre-Shared Key (Wi-Fi Password)", type: "input", value: "correct-horse-92-cedar", tone: "safe" },
+                { pin: 4, label: "WPS (Wi-Fi Protected Setup)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Rename both 2.4 GHz and 5 GHz networks so they don't reveal your router model or family name.",
+                "Choose WPA2-PSK (AES) or WPA2/WPA3 — avoid WEP or TKIP.",
+                "Set a strong 14+ character Wi-Fi password and click Apply.",
+                "Open Wireless → WPS and turn WPS OFF to block PIN brute-force attacks."
+              ]
+            },
+            security: {
+              activeTab: "Firewall",
+              breadcrumb: "Firewall → Firewall Settings  &  LAN Setup → UPnP",
+              rows: [
+                { pin: 1, label: "Firewall Protection", type: "select", value: "Medium / High (Enabled)", tone: "safe" },
+                { pin: 2, label: "Remote Management (WAN Access)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "UPnP (LAN Setup → UPnP)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Save Security Settings", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Keep the built-in SPI Firewall enabled (Medium or High).",
+                "Under Utilities / Security, turn OFF Remote Management so no one outside can reach your login page.",
+                "Under LAN Setup (or Advanced), turn OFF UPnP so infected devices cannot open firewall ports automatically.",
+                "Click Apply, then unplug power for 30 seconds once a month to pull security patches."
+              ]
+            },
+            bridge: {
+              activeTab: "LAN Setup",
+              breadcrumb: "LAN Setup → NAT Mode  &  Wireless → Radio OFF",
+              rows: [
+                { pin: 1, label: "NAT Mode", type: "select", value: "Bridged (Strict Pass-Through)", tone: "safe" },
+                { pin: 2, label: "2.4 GHz & 5 GHz Wireless Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Physical Cable Rule", type: "badge", value: "1 Ethernet cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Save & Reboot", type: "button", value: "Apply & Reboot", tone: "safe" }
+              ],
+              legend: [
+                "In LAN Setup, switch NAT Mode from RoutedWithNAT to Bridged. (If locked by Tigo, ask Mi Tigo support below.)",
+                "Turn OFF both 2.4 GHz and 5 GHz Wi-Fi radios so only your own router broadcasts Wi-Fi.",
+                "Unplug every other cable so ONLY one Ethernet cable runs from LAN Port 1 to your router's WAN port.",
+                "Click Apply, wait 2 minutes for the Arris to reboot, then power on your own router."
+              ]
+            }
+          }
+        },
+        {
+          id: "tigo-technicolor",
+          name: "Technicolor CGA4233",
+          badge: "DOCSIS 3.1 • Cable",
+          theme: "technicolor",
+          brandLabel: "Technicolor Gateway",
+          ip: "192.168.0.1",
+          loginUser: "admin (or user)",
+          loginPass: "Unique password on bottom sticker",
+          ispNote:
+            "Technicolor models on Tigo often restrict regular logins to Basic Access. If Bridge Mode is missing under System / Connection, contact Mi Tigo support.",
+          tabs: ["Home", "Connection", "Wireless", "Advanced", "System"],
+          screens: {
+            login: {
+              activeTab: "System",
+              breadcrumb: "Browser → http://192.168.0.1 → System → User Password",
+              rows: [
+                { pin: 1, label: "Gateway Address", type: "url", value: "http://192.168.0.1 (or 192.168.1.1)", tone: "info" },
+                { pin: 2, label: "Sticker Credentials", type: "input", value: "User: admin/user  •  Pass: bottom label", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Password", type: "button", value: "Save", tone: "safe" }
+              ],
+              legend: [
+                "Open 192.168.0.1 (or 192.168.1.1) in your browser.",
+                "Enter the username and unique Access Key / Password printed on the sticker underneath.",
+                "Go to System → Password and change it to a strong, unique password.",
+                "Click Save and store it in your password manager."
+              ]
+            },
+            wifi: {
+              activeTab: "Wireless",
+              breadcrumb: "Wireless → 2.4 GHz / 5 GHz  &  WPS",
+              rows: [
+                { pin: 1, label: "Wi-Fi Network Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Encryption", type: "select", value: "WPA2-PSK (AES) / WPA3", tone: "safe" },
+                { pin: 3, label: "Wi-Fi Password", type: "input", value: "bright-river-48-pine", tone: "safe" },
+                { pin: 4, label: "WPS (Push-Button / PIN)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Change the default Tigo Wi-Fi name (SSID) on both 2.4 GHz and 5 GHz bands.",
+                "Select WPA2-PSK (AES) or WPA2/WPA3 encryption.",
+                "Enter a fresh, strong Wi-Fi password and save.",
+                "Open Wireless → WPS and switch WPS OFF."
+              ]
+            },
+            security: {
+              activeTab: "Advanced",
+              breadcrumb: "Advanced → UPnP  &  System → Remote Management",
+              rows: [
+                { pin: 1, label: "Firewall", type: "select", value: "Enabled (Standard / High)", tone: "safe" },
+                { pin: 2, label: "UPnP", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Remote Management / WAN HTTP", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Save Changes", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Confirm the gateway Firewall is enabled.",
+                "Under Advanced → UPnP, switch UPnP OFF.",
+                "Under System or Security, disable Remote Management from the WAN (internet) side.",
+                "Click Apply so changes take effect immediately."
+              ]
+            },
+            bridge: {
+              activeTab: "System",
+              breadcrumb: "System (or Connection) → Switch Mode → Bridge Mode",
+              rows: [
+                { pin: 1, label: "Switch Mode / Working Mode", type: "select", value: "Bridge Mode", tone: "safe" },
+                { pin: 2, label: "2.4 GHz & 5 GHz Wi-Fi Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Ethernet Connection", type: "badge", value: "1 cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Confirm & Reboot", type: "button", value: "Save & Reboot", tone: "safe" }
+              ],
+              legend: [
+                "Go to System (or Connection → WAN) and switch from Router Mode to Bridge Mode.",
+                "Verify all built-in Wi-Fi radios and guest hotspots are turned OFF.",
+                "Connect only ONE Ethernet cable from LAN Port 1 into your own router's WAN port.",
+                "Save and wait for reboot. If Switch Mode is hidden, use the Mi Tigo support script below."
+              ]
+            }
+          }
+        },
+        {
+          id: "tigo-sagemcom",
+          name: "Sagemcom F@st 3896",
+          badge: "Wi-Fi 6 • Cable / Fiber",
+          theme: "sagemcom",
+          brandLabel: "Sagemcom F@st",
+          ip: "192.168.0.1",
+          loginUser: "admin",
+          loginPass: "Sticker Access Key (or Mi Tigo app)",
+          ispNote:
+            "Newer Sagemcom F@st 3896 units often block local web changes and push settings via the Mi Tigo app. True Bridge Mode almost always requires Tigo support.",
+          tabs: ["Dashboard", "Wi-Fi", "Access Control", "Advanced", "System"],
+          screens: {
+            login: {
+              activeTab: "System",
+              breadcrumb: "Browser → http://192.168.0.1 (or Mi Tigo App) → System → Password",
+              rows: [
+                { pin: 1, label: "Local Address (or Mi Tigo App)", type: "url", value: "http://192.168.0.1", tone: "info" },
+                { pin: 2, label: "Device Access Key", type: "input", value: "Printed on bottom sticker", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Admin Login", type: "button", value: "Save", tone: "safe" }
+              ],
+              legend: [
+                "Try 192.168.0.1 in a browser first. If local login is disabled by Tigo, open the Mi Tigo app.",
+                "Sign in with admin and the unique Access Key printed on the bottom label.",
+                "Under System → Password, replace the default router login password.",
+                "Save the change and secure your Mi Tigo account with a strong password + 2FA too."
+              ]
+            },
+            wifi: {
+              activeTab: "Wi-Fi",
+              breadcrumb: "Wi-Fi → General Settings & WPS",
+              rows: [
+                { pin: 1, label: "Wi-Fi Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Mode", type: "select", value: "WPA2/WPA3-Personal", tone: "safe" },
+                { pin: 3, label: "Wi-Fi Password", type: "input", value: "quiet-harbor-71-oak", tone: "safe" },
+                { pin: 4, label: "WPS & Guest Hotspot", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Rename the Wi-Fi network away from the default Tigo name.",
+                "Select WPA2/WPA3-Personal encryption.",
+                "Set a strong passphrase and apply changes.",
+                "Turn OFF WPS and any Guest / Public Wi-Fi toggle."
+              ]
+            },
+            security: {
+              activeTab: "Advanced",
+              breadcrumb: "Advanced → UPnP  &  Access Control → Remote Access",
+              rows: [
+                { pin: 1, label: "Firewall Level", type: "select", value: "Standard / High", tone: "safe" },
+                { pin: 2, label: "UPnP IGD", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Remote Web Access (WAN)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Apply Settings", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Keep Firewall set to Standard or High.",
+                "In Advanced → UPnP, switch UPnP OFF.",
+                "In Access Control / System, confirm Remote Web Access from the internet is OFF.",
+                "Click Apply."
+              ]
+            },
+            bridge: {
+              activeTab: "Advanced",
+              breadcrumb: "ISP-Managed Bridge Request  +  Disable Sagemcom Wi-Fi",
+              rows: [
+                { pin: 1, label: "Bridge Mode (ISP Provisioned)", type: "badge", value: "Request via Mi Tigo chat (usually locked locally)", tone: "warn" },
+                { pin: 2, label: "Sagemcom Wi-Fi Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Single Cable to Your Router", type: "badge", value: "1 cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Power Cycle Sequence", type: "button", value: "Reboot Sagemcom → Wait 2 min → Boot Your Router", tone: "safe" }
+              ],
+              legend: [
+                "Sagemcom F@st 3896 firmware hides Bridge Mode from users — copy the Mi Tigo support script below to have Tigo switch it remotely.",
+                "Once bridged (or while waiting), ensure Sagemcom Wi-Fi radios are OFF.",
+                "Run only ONE Ethernet cable from LAN Port 1 into your own Ubiquiti/Firewalla router's WAN port.",
+                "Restart the Sagemcom first, wait 2 minutes, then power on your own router."
+              ]
+            }
+          }
+        },
+        {
+          id: "tigo-hitron",
+          name: "Hitron CGNV / CODA",
+          badge: "HFC Cable",
+          theme: "hitron",
+          brandLabel: "Hitron Gateway",
+          ip: "192.168.0.1",
+          loginUser: "cusadmin / admin",
+          loginPass: "password or bottom sticker",
+          ispNote:
+            "Hitron gateways are among the easiest cable boxes to switch into Bridge Mode when the Residential Gateway Function toggle is unlocked.",
+          tabs: ["Status", "Basic", "Wireless", "Security", "Admin"],
+          screens: {
+            login: {
+              activeTab: "Admin",
+              breadcrumb: "Browser → http://192.168.0.1 → Admin → Password",
+              rows: [
+                { pin: 1, label: "Gateway Address", type: "url", value: "http://192.168.0.1", tone: "info" },
+                { pin: 2, label: "Default Login", type: "input", value: "User: cusadmin / admin  •  Pass: sticker", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Changes", type: "button", value: "Save Changes", tone: "safe" }
+              ],
+              legend: [
+                "Visit 192.168.0.1 in your browser.",
+                "Log in with cusadmin (or admin) and the sticker password.",
+                "Open Admin → Password and set a strong, unique password.",
+                "Click Save Changes."
+              ]
+            },
+            wifi: {
+              activeTab: "Wireless",
+              breadcrumb: "Wireless → Basic Settings (2.4G / 5G) & WPS",
+              rows: [
+                { pin: 1, label: "SSID Name (2.4G & 5G)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Mode", type: "select", value: "WPA2-PSK AES / WPA3", tone: "safe" },
+                { pin: 3, label: "Passphrase", type: "input", value: "meadow-cloud-63-fern", tone: "safe" },
+                { pin: 4, label: "Wireless → WPS", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Update the SSID name on both the 2.4G and 5G tabs.",
+                "Choose WPA2-PSK AES (or WPA3 if offered).",
+                "Enter a strong Wi-Fi passphrase and save.",
+                "Click the Wireless → WPS tab and turn WPS OFF."
+              ]
+            },
+            security: {
+              activeTab: "Basic",
+              breadcrumb: "Basic → Gateway Function (UPnP)  &  Admin → Remote Access",
+              rows: [
+                { pin: 1, label: "Firewall", type: "select", value: "Enabled", tone: "safe" },
+                { pin: 2, label: "UPnP (Basic → Gateway Function)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Remote Management / WAN Access", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Save Changes", type: "button", value: "Save Changes", tone: "safe" }
+              ],
+              legend: [
+                "Keep Firewall enabled under Security.",
+                "In Basic → Gateway Function, turn UPnP OFF.",
+                "In Admin (or Advanced → Remote Access), turn Remote Management OFF.",
+                "Click Save Changes."
+              ]
+            },
+            bridge: {
+              activeTab: "Basic",
+              breadcrumb: "Basic → Gateway Function → Residential Gateway Function: OFF",
+              rows: [
+                { pin: 1, label: "Residential Gateway Function", type: "toggle-off", value: "OFF (Enables Bridge Mode)", tone: "safe" },
+                { pin: 2, label: "2.4G & 5G Wireless Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Single Cable Rule", type: "badge", value: "1 cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Save & Reboot", type: "button", value: "Save Changes", tone: "safe" }
+              ],
+              legend: [
+                "In Basic → Gateway Function, switch Residential Gateway Function to OFF — this puts the Hitron into pure Bridge Mode.",
+                "Confirm Wi-Fi radios are OFF (bridging normally disables them automatically).",
+                "Plug only ONE Ethernet cable from LAN Port 1 into your own router's WAN port.",
+                "Save Changes and wait 2 minutes for reboot."
+              ]
+            }
+          }
+        },
+        {
+          id: "tigo-huawei",
+          name: "Huawei HG8245W5 / EG8145V5",
+          badge: "FTTH Fiber",
+          theme: "huawei",
+          brandLabel: "HUAWEI EchoLife ONT",
+          ip: "192.168.100.1",
+          loginUser: "root / sticker",
+          loginPass: "Unique password on bottom sticker",
+          ispNote:
+            "On Huawei fiber ONTs, regular sticker logins allow Wi-Fi/password changes, while WAN Bridge Mode is often reserved for ISP support.",
+          tabs: ["Status", "WAN", "LAN", "WLAN", "Security", "System Tools"],
+          screens: {
+            login: {
+              activeTab: "System Tools",
+              breadcrumb: "Browser → http://192.168.100.1 → System Tools → Modify Login Password",
+              rows: [
+                { pin: 1, label: "ONT Gateway Address", type: "url", value: "http://192.168.100.1 (or 192.168.1.1)", tone: "info" },
+                { pin: 2, label: "Sticker Credentials", type: "input", value: "Account & Password on bottom label", tone: "info" },
+                { pin: 3, label: "Modify Login Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Password", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Open 192.168.100.1 (or 192.168.1.1) in your browser.",
+                "Sign in using the Account and Password printed on the sticker underneath the white Huawei box.",
+                "Open System Tools → Modify Login Password and replace the default password.",
+                "Click Apply."
+              ]
+            },
+            wifi: {
+              activeTab: "WLAN",
+              breadcrumb: "WLAN → 2.4G / 5G Basic Network Settings & WPS",
+              rows: [
+                { pin: 1, label: "SSID Name (2.4G & 5G)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Authentication Mode", type: "select", value: "WPA2 PreSharedKey (AES)", tone: "safe" },
+                { pin: 3, label: "WPA PreSharedKey", type: "input", value: "silver-compass-39-bay", tone: "safe" },
+                { pin: 4, label: "Enable WPS", type: "toggle-off", value: "Unchecked / OFF", tone: "danger" }
+              ],
+              legend: [
+                "Under WLAN → 2.4G Basic and 5G Basic, set your new Wi-Fi name.",
+                "Select WPA2 PreSharedKey with AES encryption (never WEP/TKIP).",
+                "Enter a strong Wi-Fi password in WPA PreSharedKey.",
+                "Uncheck Enable WPS (or turn OFF in WLAN → WPS Configuration) and click Apply."
+              ]
+            },
+            security: {
+              activeTab: "Security",
+              breadcrumb: "Security → WAN Access Control  &  Network Applications → UPnP",
+              rows: [
+                { pin: 1, label: "Firewall Level (Security → Firewall)", type: "select", value: "High / Standard", tone: "safe" },
+                { pin: 2, label: "WAN Access Control (HTTP / Telnet / SSH)", type: "toggle-off", value: "OFF (All WAN checkboxes unchecked)", tone: "danger" },
+                { pin: 3, label: "UPnP (Advanced → Network Applications)", type: "toggle-off", value: "OFF (Unchecked)", tone: "danger" },
+                { pin: 4, label: "Save Settings", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Under Security → Firewall, keep SPI Firewall protection ON.",
+                "Under Security → WAN Access Control, uncheck HTTP, HTTPS, Telnet, and SSH from the WAN side.",
+                "Under Network Applications → UPnP Configuration, uncheck Enable UPnP.",
+                "Click Apply."
+              ]
+            },
+            bridge: {
+              activeTab: "WAN",
+              breadcrumb: "WAN → WAN Configuration (Bridge)  &  WLAN → Disable Radios",
+              rows: [
+                { pin: 1, label: "WAN Mode (Keep existing VLAN ID)", type: "select", value: "Bridge WAN  (Port Binding: LAN1)", tone: "safe" },
+                { pin: 2, label: "WLAN 2.4G & 5G Enable", type: "toggle-off", value: "OFF (Unchecked)", tone: "danger" },
+                { pin: 3, label: "Physical Cable Rule", type: "badge", value: "1 cable: LAN1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Apply (or Ask ISP Support)", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "If WAN Mode is visible, switch Internet WAN to Bridge and bind LAN1 (do NOT erase the VLAN ID). If hidden, ask Tigo support below.",
+                "Under WLAN, uncheck Enable WLAN for both 2.4G and 5G.",
+                "Connect one Ethernet cable from LAN1 to your own router's WAN port.",
+                "Click Apply and reboot both devices in order."
+              ]
+            }
+          }
+        }
+      ]
+    },
+
+    movil: {
+      id: "movil",
+      name: "+Móvil (C&W)",
+      subtitle: "FTTH Fiber ONTs & HFC Cable gateways",
+      supportChannel: "+Móvil WhatsApp or Cable & Wireless support",
+      supportScriptEn:
+        "Hello, I use my own personal router for home network security. Please put my +Móvil modem/ONT into Bridge Mode (Modo Puente) on LAN Port 1 and turn off the +Móvil Wi-Fi.",
+      supportScriptEs:
+        "Hola, uso mi propio router personal por seguridad en casa. Por favor, coloquen mi módem/ONT de +Móvil en Modo Puente (Bridge Mode) en el puerto LAN 1 y desactiven el Wi-Fi del equipo de +Móvil.",
+      models: [
+        {
+          id: "movil-huawei",
+          name: "Huawei HG8245W5 / EG8145V5",
+          badge: "Most common • Fiber",
+          theme: "huawei",
+          brandLabel: "HUAWEI EchoLife ONT",
+          ip: "192.168.100.1",
+          loginUser: "root / sticker",
+          loginPass: "Unique password on bottom sticker",
+          ispNote:
+            "+Móvil locks advanced WAN Bridge menus on residential Huawei fiber units behind an operator account. You can still lock down Wi-Fi/WPS locally, and ask +Móvil support to enable Bridge Mode on LAN1.",
+          tabs: ["Status", "WAN", "LAN", "WLAN", "Security", "System Tools"],
+          screens: {
+            login: {
+              activeTab: "System Tools",
+              breadcrumb: "Browser → http://192.168.100.1 → System Tools → Modify Login Password",
+              rows: [
+                { pin: 1, label: "ONT Gateway Address", type: "url", value: "http://192.168.100.1 (or 192.168.1.1)", tone: "info" },
+                { pin: 2, label: "Sticker Credentials", type: "input", value: "User & Password printed under the unit", tone: "info" },
+                { pin: 3, label: "Modify Login Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Login Password", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Open 192.168.100.1 (try 192.168.1.1 if it doesn't load) in your browser.",
+                "Sign in with the user account and unique password printed on the sticker underneath.",
+                "Go to System Tools → Modify Login Password and replace the default password.",
+                "Click Apply and store your new password in your password manager."
+              ]
+            },
+            wifi: {
+              activeTab: "WLAN",
+              breadcrumb: "WLAN → 2.4G / 5G Basic Network Settings & WPS",
+              rows: [
+                { pin: 1, label: "SSID Name (2.4G & 5G)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Authentication Mode", type: "select", value: "WPA2 PreSharedKey (AES)", tone: "safe" },
+                { pin: 3, label: "WPA PreSharedKey", type: "input", value: "coral-lantern-84-palm", tone: "safe" },
+                { pin: 4, label: "Enable WPS", type: "toggle-off", value: "OFF (Unchecked)", tone: "danger" }
+              ],
+              legend: [
+                "Change the default +Móvil SSID on both 2.4G Basic and 5G Basic tabs.",
+                "Choose WPA2 PreSharedKey with AES encryption.",
+                "Set a strong 14+ character Wi-Fi password.",
+                "Uncheck Enable WPS (or turn OFF under WPS Configuration) and click Apply."
+              ]
+            },
+            security: {
+              activeTab: "Security",
+              breadcrumb: "Security → WAN Access Control  &  Network Applications → UPnP",
+              rows: [
+                { pin: 1, label: "Firewall Protection", type: "select", value: "Enabled (Standard / High)", tone: "safe" },
+                { pin: 2, label: "WAN Access Control (HTTP / SSH / Telnet)", type: "toggle-off", value: "OFF (Unchecked)", tone: "danger" },
+                { pin: 3, label: "UPnP Configuration", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Apply Security Rules", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Verify Security → Firewall is enabled.",
+                "Under Security → WAN Access Control, uncheck remote HTTP/SSH/Telnet from the internet.",
+                "Under Advanced → Network Applications → UPnP, uncheck Enable UPnP.",
+                "Click Apply."
+              ]
+            },
+            bridge: {
+              activeTab: "WAN",
+              breadcrumb: "WAN → WAN Configuration (Bridge LAN1)  &  WLAN → OFF",
+              rows: [
+                { pin: 1, label: "WAN Mode (Keep +Móvil VLAN ID)", type: "select", value: "Bridge WAN → Bind LAN1", tone: "safe" },
+                { pin: 2, label: "WLAN 2.4G & 5G Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Single Cable Rule", type: "badge", value: "1 cable: LAN1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "If Locked by +Móvil", type: "badge", value: "Use +Móvil WhatsApp script below (or disable Wi-Fi)", tone: "warn" }
+              ],
+              legend: [
+                "If WAN settings are editable, change Mode to Bridge and bind LAN1 (never delete the VLAN ID).",
+                "Turn OFF both 2.4G and 5G Wi-Fi radios under WLAN so only your router broadcasts Wi-Fi.",
+                "Plug only ONE Ethernet cable from LAN1 to your personal router's WAN port.",
+                "If +Móvil hides the WAN tab, message +Móvil support using the script below to enable Bridge Mode remotely."
+              ]
+            }
+          }
+        },
+        {
+          id: "movil-zte",
+          name: "ZTE ZXHN F670L / F680",
+          badge: "FTTH Fiber",
+          theme: "zte",
+          brandLabel: "ZTE ZXHN Optical Terminal",
+          ip: "192.168.1.1",
+          loginUser: "user / admin",
+          loginPass: "Unique password on bottom sticker",
+          ispNote:
+            "ZTE fiber units often separate a basic user login from the ISP operator login. Lock down Wi-Fi/WPS/UPnP first, and request Bridge Mode via +Móvil support if the WAN tab is read-only.",
+          tabs: ["Home", "Internet", "Local Network", "Application", "Management"],
+          screens: {
+            login: {
+              activeTab: "Management",
+              breadcrumb: "Browser → http://192.168.1.1 → Management → Account Management",
+              rows: [
+                { pin: 1, label: "Gateway Address", type: "url", value: "http://192.168.1.1", tone: "info" },
+                { pin: 2, label: "Sticker Credentials", type: "input", value: "Username & Password on bottom sticker", tone: "info" },
+                { pin: 3, label: "New Login Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Confirm Change", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Type 192.168.1.1 into your browser.",
+                "Sign in using the credentials printed on the bottom label of the ZTE box.",
+                "Open Management & Diagnosis → Account Management to change the default password.",
+                "Click Apply."
+              ]
+            },
+            wifi: {
+              activeTab: "Local Network",
+              breadcrumb: "Local Network → WLAN → WLAN SSID Configuration & WPS",
+              rows: [
+                { pin: 1, label: "SSID Name (2.4G & 5G)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Encryption Type", type: "select", value: "WPA2-PSK (AES)", tone: "safe" },
+                { pin: 3, label: "WPA Passphrase", type: "input", value: "sunset-ridge-52-mango", tone: "safe" },
+                { pin: 4, label: "WLAN → WPS Settings", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Open Local Network → WLAN → WLAN SSID Configuration and rename both bands.",
+                "Set Encryption Type to WPA2-PSK (AES).",
+                "Enter a strong Wi-Fi passphrase and apply.",
+                "Open WLAN → WPS Settings and switch WPS OFF."
+              ]
+            },
+            security: {
+              activeTab: "Application",
+              breadcrumb: "Application → UPnP  &  Internet → Security → Service Control",
+              rows: [
+                { pin: 1, label: "Firewall (Internet → Security)", type: "select", value: "Medium / High", tone: "safe" },
+                { pin: 2, label: "UPnP (Application → UPnP IGD)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "WAN HTTP / SSH / Telnet", type: "toggle-off", value: "OFF (Blocked)", tone: "danger" },
+                { pin: 4, label: "Save Configuration", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Under Internet → Security → Firewall, keep protection set to Medium or High.",
+                "Under Application → UPnP (or UPnP Port Mapping), switch UPnP OFF.",
+                "Under Management / Security → Service Control, block WAN HTTP, Telnet, and SSH.",
+                "Click Apply."
+              ]
+            },
+            bridge: {
+              activeTab: "Internet",
+              breadcrumb: "Internet → WAN → WAN Connection (Bridge)  &  WLAN → OFF",
+              rows: [
+                { pin: 1, label: "Connection Type", type: "select", value: "Bridge Connection (Bind LAN1 / LAN4)", tone: "safe" },
+                { pin: 2, label: "WLAN Basic (2.4G & 5G)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Physical Cable Rule", type: "badge", value: "1 cable: Bound LAN port → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Save & Reboot", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Under Internet → WAN → WAN Connection, switch Route to Bridge and bind your chosen LAN port. (Ask +Móvil support if hidden.)",
+                "Under Local Network → WLAN, switch both wireless bands OFF.",
+                "Connect only ONE Ethernet cable from the bound LAN port to your own router's WAN port.",
+                "Apply and reboot the ZTE box first, then your router."
+              ]
+            }
+          }
+        },
+        {
+          id: "movil-sercomm",
+          name: "Sercomm Fiber Gateway",
+          badge: "FTTH Fiber",
+          theme: "sercomm",
+          brandLabel: "Sercomm Fiber Router",
+          ip: "192.168.1.1",
+          loginUser: "admin (or user)",
+          loginPass: "Unique password on bottom sticker",
+          ispNote:
+            "On +Móvil fiber setups where a separate small ONT feeds a Sercomm router via an RJ45 Ethernet cable, you may be able to replace the Sercomm box completely (check if PPPoE / VLAN 20 credentials are needed).",
+          tabs: ["Overview", "Wi-Fi", "Internet", "Security", "Maintenance"],
+          screens: {
+            login: {
+              activeTab: "Maintenance",
+              breadcrumb: "Browser → http://192.168.1.1 → Maintenance → Password",
+              rows: [
+                { pin: 1, label: "Router Address", type: "url", value: "http://192.168.1.1 (or 192.168.0.1)", tone: "info" },
+                { pin: 2, label: "Sticker Credentials", type: "input", value: "User & Password on back/bottom label", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Changes", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Open 192.168.1.1 in your browser.",
+                "Log in with the credentials on the sticker on the back or bottom of the Sercomm unit.",
+                "Navigate to Maintenance → Password (or Settings → Device Admin) and set a strong password.",
+                "Click Apply."
+              ]
+            },
+            wifi: {
+              activeTab: "Wi-Fi",
+              breadcrumb: "Wi-Fi → General Settings & WPS",
+              rows: [
+                { pin: 1, label: "Wi-Fi Network Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Mode", type: "select", value: "WPA2-PSK (AES) / WPA3", tone: "safe" },
+                { pin: 3, label: "Wi-Fi Password", type: "input", value: "breeze-canyon-27-lime", tone: "safe" },
+                { pin: 4, label: "WPS", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Change the Wi-Fi network name away from the factory +Móvil name.",
+                "Choose WPA2-PSK (AES) or WPA3 security.",
+                "Set a strong passphrase.",
+                "Turn WPS OFF under Wi-Fi → WPS and save."
+              ]
+            },
+            security: {
+              activeTab: "Security",
+              breadcrumb: "Internet → UPnP  &  Maintenance → Remote Management",
+              rows: [
+                { pin: 1, label: "Firewall", type: "select", value: "Enabled", tone: "safe" },
+                { pin: 2, label: "UPnP (Internet → UPnP)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Remote Management", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Save Security Rules", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Confirm the built-in Firewall is turned ON.",
+                "Under Internet → UPnP (or Advanced Settings), switch UPnP OFF.",
+                "Under Maintenance → Remote Management, turn remote WAN access OFF.",
+                "Click Apply."
+              ]
+            },
+            bridge: {
+              activeTab: "Internet",
+              breadcrumb: "Internet → WAN Setup (Bridge)  OR  Swap Behind Separate ONT",
+              rows: [
+                { pin: 1, label: "WAN Mode (or Replace Router)", type: "select", value: "Bridge Mode (or direct router behind ONT)", tone: "safe" },
+                { pin: 2, label: "Sercomm Wi-Fi Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Single Cable Rule", type: "badge", value: "1 cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Save & Reboot", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "If Sercomm is a combo box, set WAN Setup to Bridge (or ask +Móvil support below). If a separate small ONT feeds it via RJ45, ask +Móvil if you can connect your own router directly.",
+                "Disable Sercomm 2.4 GHz & 5 GHz Wi-Fi radios.",
+                "Run only ONE Ethernet cable into your own router's WAN port.",
+                "Apply and reboot in order."
+              ]
+            }
+          }
+        },
+        {
+          id: "movil-arris",
+          name: "Arris TG2482A",
+          badge: "HFC Cable",
+          theme: "arris",
+          brandLabel: "ARRIS Touchstone",
+          ip: "192.168.0.1",
+          loginUser: "admin",
+          loginPass: "password or bottom sticker key",
+          ispNote:
+            "On +Móvil coaxial cable lines, Arris gateways often require +Móvil support to activate true Bridge Mode from their central provisioning server.",
+          tabs: ["Status", "Basic", "Wireless", "Firewall", "Utilities", "LAN Setup"],
+          screens: {
+            login: {
+              activeTab: "Utilities",
+              breadcrumb: "Browser → http://192.168.0.1 → Utilities → Password",
+              rows: [
+                { pin: 1, label: "Gateway Address", type: "url", value: "http://192.168.0.1", tone: "info" },
+                { pin: 2, label: "Default Login", type: "input", value: "User: admin  •  Pass: sticker key", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Password", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Open 192.168.0.1 in your web browser.",
+                "Log in using admin and the password on the bottom sticker.",
+                "Open Utilities → Password and replace the default password.",
+                "Click Apply."
+              ]
+            },
+            wifi: {
+              activeTab: "Wireless",
+              breadcrumb: "Wireless → Basic Setup & WPS",
+              rows: [
+                { pin: 1, label: "Network Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Mode", type: "select", value: "WPA2-PSK (AES)", tone: "safe" },
+                { pin: 3, label: "Pre-Shared Key", type: "input", value: "harbor-pebble-19-star", tone: "safe" },
+                { pin: 4, label: "Wireless → WPS", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Set a private Wi-Fi name for both 2.4 GHz and 5 GHz.",
+                "Select WPA2-PSK (AES).",
+                "Enter a strong Wi-Fi password and save.",
+                "Turn WPS OFF under Wireless → WPS."
+              ]
+            },
+            security: {
+              activeTab: "Firewall",
+              breadcrumb: "Firewall → Firewall Settings  &  LAN Setup → UPnP",
+              rows: [
+                { pin: 1, label: "Firewall Protection", type: "select", value: "Medium / High", tone: "safe" },
+                { pin: 2, label: "Remote Management", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "UPnP (LAN Setup)", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Apply Settings", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Keep Firewall set to Medium or High.",
+                "Disable Remote Management so external logins are blocked.",
+                "Turn OFF UPnP under LAN Setup.",
+                "Click Apply."
+              ]
+            },
+            bridge: {
+              activeTab: "LAN Setup",
+              breadcrumb: "LAN Setup → NAT Mode → Bridged  &  Wireless → OFF",
+              rows: [
+                { pin: 1, label: "NAT Mode", type: "select", value: "Bridged", tone: "safe" },
+                { pin: 2, label: "2.4 GHz & 5 GHz Wi-Fi Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Single Cable Rule", type: "badge", value: "1 cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Apply & Reboot", type: "button", value: "Apply", tone: "safe" }
+              ],
+              legend: [
+                "Set NAT Mode to Bridged (if locked on +Móvil cable, copy the +Móvil WhatsApp script below).",
+                "Turn OFF both built-in Wi-Fi radios.",
+                "Connect only ONE Ethernet cable from LAN Port 1 to your own router's WAN port.",
+                "Apply and reboot in order."
+              ]
+            }
+          }
+        },
+        {
+          id: "movil-hitron-sagemcom",
+          name: "Hitron / Sagemcom Cable Gateway",
+          badge: "HFC Cable",
+          theme: "hitron",
+          brandLabel: "Cable Gateway Admin",
+          ip: "192.168.0.1",
+          loginUser: "cusadmin or admin",
+          loginPass: "Unique Access Key on bottom sticker",
+          ispNote:
+            "On Hitron units, look for Basic → Gateway Function → Residential Gateway Function (OFF). On Sagemcom units, ask +Móvil support to activate Bridge Mode remotely.",
+          tabs: ["Status", "Basic", "Wireless", "Security", "Admin"],
+          screens: {
+            login: {
+              activeTab: "Admin",
+              breadcrumb: "Browser → http://192.168.0.1 → Admin → Password",
+              rows: [
+                { pin: 1, label: "Gateway Address", type: "url", value: "http://192.168.0.1", tone: "info" },
+                { pin: 2, label: "Sticker Credentials", type: "input", value: "cusadmin / admin + sticker key", tone: "info" },
+                { pin: 3, label: "New Admin Password", type: "input", value: "••••••••••••••••  (Unique & Strong)", tone: "safe" },
+                { pin: 4, label: "Save Password", type: "button", value: "Save Changes", tone: "safe" }
+              ],
+              legend: [
+                "Open 192.168.0.1 in your browser.",
+                "Sign in with cusadmin or admin and the sticker password.",
+                "Change the Admin Password under Admin → Password.",
+                "Click Save Changes."
+              ]
+            },
+            wifi: {
+              activeTab: "Wireless",
+              breadcrumb: "Wireless → Basic Settings & WPS",
+              rows: [
+                { pin: 1, label: "Wi-Fi Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Encryption", type: "select", value: "WPA2-PSK AES / WPA3", tone: "safe" },
+                { pin: 3, label: "Wi-Fi Passphrase", type: "input", value: "cobalt-breeze-64-wave", tone: "safe" },
+                { pin: 4, label: "WPS", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" }
+              ],
+              legend: [
+                "Rename both 2.4 GHz and 5 GHz Wi-Fi networks.",
+                "Choose WPA2-PSK AES or WPA3.",
+                "Set a strong Wi-Fi passphrase.",
+                "Disable WPS under Wireless → WPS and save."
+              ]
+            },
+            security: {
+              activeTab: "Security",
+              breadcrumb: "Basic → UPnP  &  Admin → Remote Access",
+              rows: [
+                { pin: 1, label: "Firewall", type: "select", value: "Enabled", tone: "safe" },
+                { pin: 2, label: "UPnP", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Remote Management / WAN Admin", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 4, label: "Save Changes", type: "button", value: "Save Changes", tone: "safe" }
+              ],
+              legend: [
+                "Verify Firewall is enabled.",
+                "Disable UPnP under Basic → Gateway Function (or Advanced).",
+                "Turn OFF Remote Management under Admin / Security.",
+                "Click Save Changes."
+              ]
+            },
+            bridge: {
+              activeTab: "Basic",
+              breadcrumb: "Basic → Gateway Function → Bridge Mode  &  Wi-Fi OFF",
+              rows: [
+                { pin: 1, label: "Residential Gateway Function", type: "toggle-off", value: "OFF (Pure Bridge Mode)", tone: "safe" },
+                { pin: 2, label: "Built-in Wi-Fi Radios", type: "toggle-off", value: "OFF (Disabled)", tone: "danger" },
+                { pin: 3, label: "Single Cable Rule", type: "badge", value: "1 cable: LAN Port 1 → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Save & Reboot", type: "button", value: "Save Changes", tone: "safe" }
+              ],
+              legend: [
+                "Switch Residential Gateway Function to OFF (Hitron), or ask +Móvil support to bridge your Sagemcom box.",
+                "Confirm all built-in Wi-Fi signals are OFF.",
+                "Plug only ONE Ethernet cable from LAN Port 1 into your own router's WAN port.",
+                "Reboot the ISP box, wait 2 minutes, then power on your router."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  };
+
+  const SCREEN_TABS = [
+    { id: "login", label: "1. Login & Password", minLevel: "basic" },
+    { id: "wifi", label: "2. Wi-Fi & WPS Off", minLevel: "basic" },
+    { id: "security", label: "3. UPnP & Remote Off", minLevel: "basic" },
+    { id: "bridge", label: "4. Bridge Mode", minLevel: "intermediate" }
+  ];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderControl(row) {
+    const val = escapeHtml(row.value);
+    if (row.type === "toggle-off") {
+      return `<span class="mock-toggle mock-toggle-off" aria-label="${val}"><span class="mock-toggle-knob"></span><span class="mock-toggle-text">${val}</span></span>`;
+    }
+    if (row.type === "select") {
+      return `<span class="mock-select tone-${row.tone}">${val} <span aria-hidden="true">&#9662;</span></span>`;
+    }
+    if (row.type === "button") {
+      return `<span class="mock-btn tone-${row.tone}">${val}</span>`;
+    }
+    if (row.type === "url") {
+      return `<span class="mock-code">${val}</span>`;
+    }
+    if (row.type === "badge") {
+      return `<span class="mock-badge tone-${row.tone}">${val}</span>`;
+    }
+    return `<span class="mock-input tone-${row.tone}">${val}</span>`;
+  }
+
+  function initIspGuides() {
+    const root = document.getElementById("ispVisualGuide");
+    if (!root) return;
+
+    let activeProvider = "tigo";
+    let activeModelId = PROVIDERS.tigo.models[0].id;
+    let activeScreen = "login";
+    let scriptLang = "es";
+
+    function currentModel() {
+      const prov = PROVIDERS[activeProvider];
+      return prov.models.find(m => m.id === activeModelId) || prov.models[0];
+    }
+
+    function render() {
+      const prov = PROVIDERS[activeProvider];
+      const model = currentModel();
+      const level = (window.CyberSite && window.CyberSite.getSecurityLevel)
+        ? window.CyberSite.getSecurityLevel()
+        : (document.documentElement.dataset.securityLevel || "basic");
+
+      if (activeScreen === "bridge" && level === "basic") {
+        activeScreen = "login";
+      }
+
+      const screen = model.screens[activeScreen] || model.screens.login;
+      const supportScript = scriptLang === "es" ? prov.supportScriptEs : prov.supportScriptEn;
+
+      const providerBtns = Object.values(PROVIDERS).map(p => {
+        const isAct = p.id === activeProvider;
+        return `<button type="button" class="isp-provider-btn${isAct ? " active" : ""}" data-provider="${p.id}" aria-pressed="${isAct}">
+          <strong>${escapeHtml(p.name)}</strong>
+          <span>${escapeHtml(p.subtitle)}</span>
+        </button>`;
+      }).join("");
+
+      const modelPills = prov.models.map(m => {
+        const isAct = m.id === model.id;
+        return `<button type="button" class="isp-model-pill${isAct ? " active" : ""}" data-model="${m.id}" aria-pressed="${isAct}">
+          <span class="isp-model-name">${escapeHtml(m.name)}</span>
+          <span class="isp-model-badge">${escapeHtml(m.badge)}</span>
+        </button>`;
+      }).join("");
+
+      const screenTabs = SCREEN_TABS.map(t => {
+        const isAct = t.id === activeScreen;
+        const levelAttr = t.minLevel !== "basic" ? ` data-min-level="${t.minLevel}"` : "";
+        return `<button type="button" class="isp-screen-tab${isAct ? " active" : ""}" data-screen="${t.id}" aria-pressed="${isAct}"${levelAttr}>${escapeHtml(t.label)}</button>`;
+      }).join("");
+
+      const mockTabs = model.tabs.map(tab => {
+        const isAct = tab === screen.activeTab;
+        return `<span class="mock-tab${isAct ? " active" : ""}">${escapeHtml(tab)}</span>`;
+      }).join("");
+
+      const mockRows = screen.rows.map(row => `
+        <div class="mock-row tone-${row.tone}">
+          <div class="mock-row-left">
+            <span class="mock-pin" aria-hidden="true">${row.pin}</span>
+            <span class="mock-label">${escapeHtml(row.label)}</span>
+          </div>
+          <div class="mock-row-right">
+            ${renderControl(row)}
+          </div>
+        </div>
+      `).join("");
+
+      const legendItems = screen.legend.map((txt, idx) => `
+        <li><span class="legend-num">${idx + 1}</span><span>${escapeHtml(txt)}</span></li>
+      `).join("");
+
+      root.innerHTML = `
+        <div class="isp-guide-header">
+          <div>
+            <h3>Visual Router Walkthroughs: Tigo &amp; +M&oacute;vil</h3>
+            <p class="isp-guide-sub">Check the sticker on the bottom or back of your ISP box, pick your provider and model below, and follow the numbered callouts on each screen.</p>
+          </div>
+          <div class="isp-quick-facts" aria-label="Selected router quick facts">
+            <div><span>Admin IP</span><strong>http://${escapeHtml(model.ip)}</strong></div>
+            <div><span>Default User</span><strong>${escapeHtml(model.loginUser)}</strong></div>
+          </div>
+        </div>
+
+        <div class="isp-picker-label">1. Choose your Internet Provider</div>
+        <div class="isp-provider-row" role="group" aria-label="Choose ISP provider">
+          ${providerBtns}
+        </div>
+
+        <div class="isp-picker-label">2. Pick the model printed on your router's sticker</div>
+        <div class="isp-model-grid" role="group" aria-label="Choose router model">
+          ${modelPills}
+        </div>
+
+        <div class="isp-picker-label">3. Click a screen to see exactly what to change</div>
+        <div class="isp-screen-tabs" role="group" aria-label="Choose walkthrough screen">
+          ${screenTabs}
+        </div>
+
+        <div class="mock-browser theme-${escapeHtml(model.theme)}" role="region" aria-label="Illustrated admin screen for ${escapeHtml(model.name)}">
+          <div class="mock-chrome">
+            <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="mock-url-bar">
+              <span class="mock-lock" aria-hidden="true">&#127760;</span>
+              <span>http://${escapeHtml(model.ip)}</span>
+            </div>
+            <div class="mock-model-tag">${escapeHtml(model.name)}</div>
+          </div>
+
+          <div class="mock-router-header">
+            <div class="mock-brand">${escapeHtml(model.brandLabel)}</div>
+            <div class="mock-nav-tabs" aria-hidden="true">${mockTabs}</div>
+          </div>
+
+          <div class="mock-breadcrumb">${escapeHtml(screen.breadcrumb)}</div>
+
+          <div class="mock-body">
+            ${mockRows}
+          </div>
+        </div>
+
+        <ol class="mock-legend">
+          ${legendItems}
+        </ol>
+
+        <div class="isp-reality-box">
+          <div class="isp-reality-note">
+            <strong>${escapeHtml(prov.name)} Reality Check:</strong> ${escapeHtml(model.ispNote)}
+          </div>
+          <div class="isp-script-card">
+            <div class="isp-script-top">
+              <span class="isp-script-label">Copyable message for ${escapeHtml(prov.supportChannel)}</span>
+              <div class="isp-script-actions">
+                <button type="button" class="isp-lang-btn${scriptLang === "es" ? " active" : ""}" data-lang="es">Espa&ntilde;ol</button>
+                <button type="button" class="isp-lang-btn${scriptLang === "en" ? " active" : ""}" data-lang="en">English</button>
+                <button type="button" class="isp-copy-btn" id="ispCopyScriptBtn">Copy message</button>
+              </div>
+            </div>
+            <p class="isp-script-text" id="ispScriptText">&ldquo;${escapeHtml(supportScript)}&rdquo;</p>
+          </div>
+        </div>
+      `;
+
+      // Apply global level visibility to newly rendered controls inside the widget
+      const levelRank = { basic: 1, intermediate: 2, advanced: 3 };
+      const curRank = levelRank[level] || 1;
+      root.querySelectorAll("[data-min-level]").forEach(el => {
+        const req = levelRank[el.dataset.minLevel] || 1;
+        if (curRank >= req) {
+          el.removeAttribute("data-level-hidden");
+        } else {
+          el.setAttribute("data-level-hidden", "true");
+        }
+      });
+
+      root.querySelectorAll(".isp-provider-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeProvider = btn.dataset.provider;
+          activeModelId = PROVIDERS[activeProvider].models[0].id;
+          render();
+        });
+      });
+
+      root.querySelectorAll(".isp-model-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeModelId = btn.dataset.model;
+          render();
+        });
+      });
+
+      root.querySelectorAll(".isp-screen-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeScreen = btn.dataset.screen;
+          render();
+        });
+      });
+
+      root.querySelectorAll(".isp-lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          scriptLang = btn.dataset.lang;
+          render();
+        });
+      });
+
+      const copyBtn = root.querySelector("#ispCopyScriptBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const text = supportScript;
+          const finish = () => {
+            copyBtn.textContent = "Copied!";
+            copyBtn.classList.add("copied");
+            setTimeout(() => {
+              copyBtn.textContent = "Copy message";
+              copyBtn.classList.remove("copied");
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(finish).catch(finish);
+          } else {
+            finish();
+          }
+        });
+      }
+    }
+
+    // Re-sync when user toggles global Basic / Intermediate / Advanced buttons
+    const prevRefresh = window._refreshWorksheetUI;
+    window._refreshWorksheetUI = function () {
+      if (typeof prevRefresh === "function") prevRefresh();
+      const level = (window.CyberSite && window.CyberSite.getSecurityLevel)
+        ? window.CyberSite.getSecurityLevel()
+        : "basic";
+      if (activeScreen === "bridge" && level === "basic") {
+        activeScreen = "login";
+        render();
+      }
+    };
+
+    render();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initIspGuides);
+  } else {
+    initIspGuides();
+  }
+})();
