@@ -25,12 +25,22 @@
     return "basic";
   }
 
-  function setSecurityLevel(level) {
+  function setSecurityLevel(level, options) {
     if (!LEVEL_RANK[level]) level = "basic";
+    const prev = getSecurityLevel();
     try {
       localStorage.setItem(LEVEL_KEY, level);
     } catch (e) {}
     applySecurityLevel(level);
+
+    if (options && options.pulse && prev !== level) {
+      const btn = document.querySelector(`#levelBar .level-btn[data-level="${level}"]`);
+      if (btn) {
+        btn.classList.remove("level-pulse");
+        void btn.offsetWidth;
+        btn.classList.add("level-pulse");
+      }
+    }
   }
 
   function applySecurityLevel(level) {
@@ -770,6 +780,40 @@
     }
   }
 
+  let levelTriggersBound = false;
+
+  function initLevelUpgradeTriggers() {
+    if (levelTriggersBound) return;
+    levelTriggersBound = true;
+    document.addEventListener("click", e => {
+      const trigger = e.target.closest("[data-select-level]");
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const targetLevel = trigger.dataset.selectLevel;
+      const drawerSel = trigger.dataset.openDrawer;
+      const scrollSel = trigger.dataset.scrollTo;
+
+      setSecurityLevel(targetLevel, { pulse: true });
+
+      if (drawerSel) {
+        const drawer = document.querySelector(drawerSel);
+        if (drawer && drawer.tagName === "DETAILS") {
+          drawer.open = true;
+          drawer.dispatchEvent(new Event("toggle"));
+        }
+      }
+
+      if (scrollSel) {
+        const target = document.querySelector(scrollSel);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
+
   function initStepLinks() {
     document.querySelectorAll(".step a").forEach(link => {
       if (link.dataset.linkBound === "true") return;
@@ -1178,6 +1222,7 @@
   applySecurityLevel(getSecurityLevel());
   initTooltips();
   initStepLinks();
+  initLevelUpgradeTriggers();
 
   if (window.CyberI18n && window.CyberI18n.isEs()) {
     window.CyberI18n.applyLanguage("es");

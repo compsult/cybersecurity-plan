@@ -655,4 +655,42 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
   });
+
+  test("selecting an Intermediate or Advanced topic auto-updates the sticky top bar without toggling step checkboxes", async ({ page }) => {
+    await page.goto("/buying-router.html");
+
+    // Top bar is sticky on desktop (>860px) and static on mobile (<=860px)
+    const barPos = await page.locator("#levelBar").evaluate(el => window.getComputedStyle(el).position);
+    const viewportWidth = page.viewportSize()?.width || 1280;
+    if (viewportWidth > 860) {
+      expect(barPos).toBe("sticky");
+    } else {
+      expect(barPos).toBe("static");
+    }
+
+    // Clicking "Show Firewalla (Advanced)" upgrades top bar to Advanced and reveals Firewalla
+    await expect(page.locator('.level-btn[data-level="basic"]')).toHaveClass(/\bactive\b/);
+    await page.locator('button[data-select-level="advanced"]').click();
+    await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator(".pick-card", { hasText: "Firewalla" })).toBeVisible();
+
+    // Reset to Basic on Configuring Your Router -> clicking Extra Lockdown upgrades to Intermediate & opens drawer
+    await page.goto("/configure-router.html");
+    await page.locator('.level-btn[data-level="basic"]').click();
+    await expect(page.locator("#lockdownDrawer")).toBeHidden();
+    await page.locator('#lockdownUpgradePrompt button[data-select-level="intermediate"]').click();
+    await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator("#lockdownDrawer")).toBeVisible();
+    await expect(page.locator("#lockdownDrawer")).toHaveAttribute("open", "");
+
+    // On Password Managers (Basic) -> inline KeePassXC button upgrades to Advanced WITHOUT checking Step 1
+    await page.goto("/passwords.html");
+    await page.locator('.level-btn[data-level="basic"]').click();
+    const step1 = page.locator('input[data-save="step1"]');
+    await expect(step1).not.toBeChecked();
+    await page.locator('.step button[data-select-level="advanced"]').first().click();
+    await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator(".router-tip:not(.adv-tip)", { hasText: "KeePassXC" })).toBeVisible();
+    await expect(step1).not.toBeChecked();
+  });
 });

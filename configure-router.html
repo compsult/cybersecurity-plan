@@ -65,6 +65,11 @@
       </li>
     </ul>
 
+    <div class="upgrade-prompt-card" data-max-level="basic" id="lockdownUpgradePrompt">
+      <span><strong>Want extra Wi-Fi lockdown settings?</strong> Separate Guest/IoT Wi-Fi, malware-blocking DNS, and alerts.</span>
+      <button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-open-drawer="#lockdownDrawer" data-scroll-to="#lockdownDrawer">Unlock Extra Lockdown (Intermediate) &rarr;</button>
+    </div>
+
     <!-- BONUS: EXTRA ROUTER LOCKDOWN (INTERMEDIATE & ADVANCED, COLLAPSIBLE) -->
     <details class="lockdown-drawer" id="lockdownDrawer" data-min-level="intermediate">
       <summary class="lockdown-summary">
@@ -133,6 +138,10 @@
             </label>
           </li>
         </ul>
+        <div class="upgrade-prompt-card" data-max-level="intermediate" style="margin:12px 0 0;" id="macUpgradePrompt">
+          <span><strong>Looking for MAC Address Whitelisting?</strong> Restrict Wi-Fi to pre-approved hardware IDs.</span>
+          <button type="button" class="level-upgrade-btn adv" data-select-level="advanced">Show Advanced Setting &rarr;</button>
+        </div>
       </div>
     </details>
 

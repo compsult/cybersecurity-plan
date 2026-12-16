@@ -1017,8 +1017,12 @@
 
       const screenTabs = SCREEN_TABS.map(t => {
         const isAct = t.id === activeScreen;
-        const levelAttr = t.minLevel !== "basic" ? ` data-min-level="${t.minLevel}"` : "";
-        return `<button type="button" class="isp-screen-tab${isAct ? " active" : ""}" data-screen="${t.id}" aria-pressed="${isAct}"${levelAttr}>${escapeHtml(es ? t.labelEs : t.label)}</button>`;
+        const needsUpgrade = t.id === "bridge" && level === "basic";
+        const baseLbl = es ? t.labelEs : t.label;
+        const displayLbl = needsUpgrade
+          ? `${baseLbl} (${es ? "Intermedio" : "Intermediate"})`
+          : baseLbl;
+        return `<button type="button" class="isp-screen-tab${isAct ? " active" : ""}${needsUpgrade ? " is-upgrade-tab" : ""}" data-screen="${t.id}" aria-pressed="${isAct}">${escapeHtml(displayLbl)}</button>`;
       }).join("");
 
       const mockTabs = model.tabs.map(tab => {
@@ -1132,32 +1136,32 @@
         btn.addEventListener("click", () => {
           activeProvider = btn.dataset.provider;
           activeModelId = PROVIDERS[activeProvider].models[0].id;
-          window.addEventListener("cyber:langchange", render);
-    render();
+          render();
         });
       });
 
       root.querySelectorAll(".isp-model-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           activeModelId = btn.dataset.model;
-          window.addEventListener("cyber:langchange", render);
-    render();
+          render();
         });
       });
 
       root.querySelectorAll(".isp-screen-tab").forEach(btn => {
         btn.addEventListener("click", () => {
           activeScreen = btn.dataset.screen;
-          window.addEventListener("cyber:langchange", render);
-    render();
+          if (activeScreen === "bridge" && window.CyberSite && window.CyberSite.getSecurityLevel() === "basic") {
+            window.CyberSite.setSecurityLevel("intermediate", { pulse: true });
+          } else {
+            render();
+          }
         });
       });
 
       root.querySelectorAll(".isp-lang-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           scriptLang = btn.dataset.lang;
-          window.addEventListener("cyber:langchange", render);
-    render();
+          render();
         });
       });
 
@@ -1191,9 +1195,8 @@
         : "basic";
       if (activeScreen === "bridge" && level === "basic") {
         activeScreen = "login";
-        window.addEventListener("cyber:langchange", render);
-    render();
       }
+      render();
     };
 
     window.addEventListener("cyber:langchange", render);

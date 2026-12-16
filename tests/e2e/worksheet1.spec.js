@@ -207,8 +207,10 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await expect(guide.locator(".mock-url-bar")).toContainText("http://192.168.0.1");
     await expect(guide.locator(".mock-model-tag")).toContainText("Arris TG2482A / TG3442");
 
-    // On Basic, Bridge Mode screen tab is hidden
-    await expect(guide.locator('.isp-screen-tab[data-screen="bridge"]')).toBeHidden();
+    // On Basic, Bridge Mode tab is shown as an Intermediate auto-upgrade cue
+    const bridgeTab = guide.locator('.isp-screen-tab[data-screen="bridge"]');
+    await expect(bridgeTab).toBeVisible();
+    await expect(bridgeTab).toContainText("Intermediate");
 
     // Screen 2 (Wi-Fi & WPS Off) and Screen 3 (UPnP & Remote Off) render annotated controls & legend
     await guide.locator('.isp-screen-tab[data-screen="wifi"]').click();
@@ -229,11 +231,10 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await guide.locator('.isp-model-pill[data-model="movil-zte"]').click();
     await expect(guide.locator(".mock-url-bar")).toContainText("http://192.168.1.1");
 
-    // Switch global level to Intermediate -> Bridge Mode screen unlocks and shows Bridge controls
-    await page.locator('.level-btn[data-level="intermediate"]').click();
-    const bridgeTab = guide.locator('.isp-screen-tab[data-screen="bridge"]');
-    await expect(bridgeTab).toBeVisible();
+    // Clicking Bridge Mode directly while on Basic auto-upgrades top bar to Intermediate!
+    await expect(page.locator('.level-btn[data-level="basic"]')).toHaveClass(/\bactive\b/);
     await bridgeTab.click();
+    await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveClass(/\bactive\b/);
     await expect(guide.locator(".mock-body")).toContainText("Bridge");
 
     // Support script toggles cleanly between Espanol and English
@@ -241,9 +242,9 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await guide.locator('.isp-lang-btn[data-lang="en"]').click();
     await expect(guide.locator("#ispScriptText")).toContainText("Bridge Mode");
 
-    // Switching back to Basic hides Bridge tab and falls back gracefully to Login screen
+    // Switching back to Basic falls back gracefully to Login screen and shows Intermediate cue again
     await page.locator('.level-btn[data-level="basic"]').click();
-    await expect(bridgeTab).toBeHidden();
+    await expect(bridgeTab).toContainText("Intermediate");
     await expect(guide.locator('.isp-screen-tab[data-screen="login"]')).toHaveClass(/\bactive\b/);
 
     // Verify no horizontal overflow on desktop or mobile
