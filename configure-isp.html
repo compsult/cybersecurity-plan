@@ -3,7 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Configuring ISP Router — Secure Your Router</title>
+  <title>Configuring ISP Router (Tigo &amp; +Móvil Visual Guides) — Personal Cybersecurity Plan</title>
+  <meta name="description" content="Lock down your Tigo or +Móvil ISP router or enable strict Bridge Mode (Modo Puente). Includes visual walkthroughs for Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, and Sercomm." />
+  <meta name="robots" content="index, follow" />
+  <meta name="geo.region" content="PA" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/configure-isp.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content="Configuring ISP Router — Tigo &amp; +Móvil Visual Walkthroughs" />
+  <meta property="og:description" content="Interactive visual guides for locking down or bridging Tigo and +Móvil routers (Arris TG2482A, Huawei HG8245W5, ZTE F670L, Technicolor CGA4233, Sagemcom, Hitron, Sercomm)." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/configure-isp.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Configuring ISP Router — Tigo &amp; +Móvil Visual Guides" />
+  <meta name="twitter:description" content="Step-by-step visual walkthroughs and Spanish/English support scripts for securing or bridging Tigo and +Móvil routers in Panama." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "ISP Router Risks", "item": "https://cybersecurity-plan-production.up.railway.app/" },
+          { "@type": "ListItem", "position": 3, "name": "Configuring ISP Router", "item": "https://cybersecurity-plan-production.up.railway.app/configure-isp.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Lock Down or Bridge a Tigo or +Móvil ISP Router",
+        "description": "4-step lockdown and strict Pass-Through (Bridge Mode) guide for Tigo and +Móvil residential gateways (Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm).",
+        "image": "https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Replace the default Admin Password", "text": "Open your ISP gateway address (typically 192.168.0.1, 192.168.1.1, or 192.168.100.1), sign in using the sticker credentials, and set a strong unique Admin Password." },
+          { "@type": "HowToStep", "position": 2, "name": "Set a new Wi-Fi name and strong WPA2/WPA3 password", "text": "Change the factory SSID and Wi-Fi password, choose WPA3 or WPA2/WPA3 security, and disable any public ISP hotspot." },
+          { "@type": "HowToStep", "position": 3, "name": "Turn OFF Remote Management, WPS, and UPnP", "text": "Disable Remote Management (WAN access), WPS push-button pairing, and UPnP automatic port opening." },
+          { "@type": "HowToStep", "position": 4, "name": "Set a monthly update and reboot reminder (or enable Bridge Mode)", "text": "Reboot on the 1st of every month to pull security patches, or switch to Bridge Mode (Modo Puente) with built-in Wi-Fi turned OFF behind your own router." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "dateModified": "2026-12-16",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which routers do Tigo and +Móvil supply in Panama, and what are their admin IP addresses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tigo commonly deploys Arris TG2482A/TG3442, Technicolor CGA4233, Sagemcom F@st 3896, Hitron CGNV/CODA (typically 192.168.0.1), and Huawei HG8245W5/EG8145V5 (192.168.100.1). +Móvil (Cable & Wireless Panama) commonly deploys Huawei HG8245W5/EG8145V5 (192.168.100.1), ZTE ZXHN F670L/F680 (192.168.1.1), Sercomm Fiber Gateways (192.168.1.1), Arris TG2482A, and Hitron/Sagemcom cable gateways (192.168.0.1)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I put a Tigo or +Móvil router into Bridge Mode (Modo Puente)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many Tigo and +Móvil gateways lock Bridge Mode behind operator accounts. Contact Mi Tigo chat or +Móvil WhatsApp support and request Bridge Mode (Modo Puente) on LAN Port 1 with the ISP Wi-Fi turned off, then connect a single Ethernet cable from LAN Port 1 to your own router's WAN port."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="configure-isp">

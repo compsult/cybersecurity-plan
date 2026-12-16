@@ -861,4 +861,90 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await page.goto("/overview.html");
     await expect(page.locator("#videosHeading")).toContainText("¿Prefieres Ver Videos?");
   });
+
+  test("SEO & GEO assets (robots.txt, sitemap.xml, llms.txt, favicon) and per-page metadata + JSON-LD are valid across all 10 pages", async ({ page, request }) => {
+    // 1. Verify crawl & AI discovery files return 200 with expected content
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain("Sitemap: https://cybersecurity-plan-production.up.railway.app/sitemap.xml");
+    expect(robotsTxt).toContain("GPTBot");
+    expect(robotsTxt).toContain("PerplexityBot");
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain("<urlset");
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    const llmsTxt = await llmsRes.text();
+    expect(llmsTxt).toContain("# Personal Cybersecurity Plan");
+    expect(llmsTxt).toContain("Ubiquiti UniFi");
+    expect(llmsTxt).toContain("Tigo");
+
+    const favRes = await request.get("/favicon.svg");
+    expect(favRes.status()).toBe(200);
+
+    // 2. Verify every page has unique title, description, canonical, OG/Twitter tags, favicon, and valid JSON-LD
+    const allPages = [
+      "/",
+      "/overview.html",
+      "/buying-router.html",
+      "/configure-router.html",
+      "/configure-isp.html",
+      "/passwords.html",
+      "/scans.html",
+      "/preparedness.html",
+      "/you-can-do-this.html",
+      "/disclaimer.html"
+    ];
+
+    const seenTitles = new Set();
+    for (const url of allPages) {
+      await page.goto(url);
+      const seo = await page.evaluate(() => {
+        const meta = name => document.querySelector(`meta[name="${name}"]`)?.getAttribute("content") || "";
+        const prop = p => document.querySelector(`meta[property="${p}"]`)?.getAttribute("content") || "";
+        const ldScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => s.textContent || "");
+        return {
+          title: document.title,
+          description: meta("description"),
+          robots: meta("robots"),
+          twitterCard: meta("twitter:card"),
+          canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") || "",
+          favicon: document.querySelector('link[rel="icon"]')?.getAttribute("href") || "",
+          ogTitle: prop("og:title"),
+          ogDesc: prop("og:description"),
+          ogImage: prop("og:image"),
+          ogUrl: prop("og:url"),
+          ldScripts
+        };
+      });
+
+      expect(seo.title.length, `${url} needs a title`).toBeGreaterThan(10);
+      expect(seenTitles.has(seo.title), `Duplicate title on ${url}: ${seo.title}`).toBe(false);
+      seenTitles.add(seo.title);
+
+      expect(seo.description.length, `${url} meta description length`).toBeGreaterThanOrEqual(60);
+      expect(seo.description.length, `${url} meta description length`).toBeLessThanOrEqual(210);
+      expect(seo.robots).toContain("index");
+      expect(seo.canonical).toMatch(/^https:\/\/cybersecurity-plan-production\.up\.railway\.app\//);
+      expect(seo.favicon).toBe("favicon.svg");
+      expect(seo.ogTitle.length).toBeGreaterThan(5);
+      expect(seo.ogDesc.length).toBeGreaterThan(20);
+      expect(seo.ogImage).toMatch(/^https:\/\/cybersecurity-plan-production\.up\.railway\.app\/images\/.+\.jpg$/);
+      expect(seo.ogUrl).toBe(seo.canonical);
+      expect(seo.twitterCard).toBe("summary_large_image");
+
+      expect(seo.ldScripts.length, `${url} should include JSON-LD`).toBeGreaterThan(0);
+      for (const raw of seo.ldScripts) {
+        const parsed = JSON.parse(raw);
+        expect(parsed["@context"]).toBe("https://schema.org");
+      }
+
+      // Every page's canonical URL appears in sitemap.xml
+      expect(sitemapXml, `sitemap.xml should include ${seo.canonical}`).toContain(seo.canonical);
+    }
+  });
 });

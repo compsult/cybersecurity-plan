@@ -1,0 +1,31 @@
+# Personal Cybersecurity Plan
+
+> Free, plain-English, senior-friendly personal cybersecurity guides protecting your home network (Internal), online accounts (External), ongoing security checkups, and offline cyber-outage resilience. Available in English and Panamanian Spanish (es-PA). 100% static, privacy-first, zero tracking cookies, zero affiliate commissions.
+
+Last Updated: 2026-12-16
+Base URL: https://cybersecurity-plan-production.up.railway.app
+
+## Audience & Philosophy
+- Designed specifically for non-technical everyday people, seniors, and families (including residential internet users in Panama using Tigo and +Móvil / Cable & Wireless).
+- Organized into 3 adjustable depth levels (**Basic**, **Intermediate**, **Advanced**) so beginners can start with high-impact essentials without overwhelm.
+- Progress saves exclusively inside the visitor's browser (`localStorage`); no accounts, no server-side tracking, no embedded YouTube iframes.
+
+## Security-Validated Recommendations (2026)
+- **Home Routers:** Only **Ubiquiti UniFi** (*UniFi Express 7* for smaller homes, *UniFi Dream Router 7* for larger homes) and **Firewalla** (*Firewalla Purple/Gold* + *Firewalla AP7*, Advanced). Zero mandatory monthly fees, strong local control, active security updates. Excludes TP-Link, ASUS, GL.iNet, Eero, Netgear, and Linksys due to 2025–2026 security, privacy, or regulatory concerns.
+- **Password Managers:** **Bitwarden** (open-source, generous free tier), **1Password** (Secret Key + easiest family UX), **Proton Pass** (Swiss privacy + email aliases), and **KeePassXC** (100% local offline `.kdbx` vault, Advanced). Excludes LastPass.
+- **Malware-Blocking DNS:** **Quad9** (`9.9.9.9`) or **Cloudflare Security** (`1.1.1.2`).
+- **Free Security Checkup Tools:** **Have I Been Pwned** (`haveibeenpwned.com`), **Fing**, **GRC ShieldsUP!** (Intermediate, with CGNAT note), built-in **Windows Security (Defender)** / Apple security updates, **Malwarebytes Free** / **ESET Online Scanner**, and **VirusTotal** (with strict privacy warning never to upload personal/sensitive files). Excludes Kaspersky.
+- **Offline Password Backups (Intermediate / Advanced):** Air-gapped thermal-transfer label printer (e.g., *Brother P-Touch PT-D220*), unlabeled copies with one piece kept strictly in memory, stored in 2+ redundant offline locations, clearing temporary memory (never saving to File slots) and destroying used ribbon cartridges before disposal.
+
+## Guides & Pages
+
+- [Plan Overview & 15-Second Personal Plan Builder](https://cybersecurity-plan-production.up.railway.app/overview.html): Interactive 3-question client-side roadmap builder, overview of all 4 quick guides, and trusted external YouTube help channels (CISA Secure Our World, Cyber-Seniors, All Things Secured).
+- [You Can Do This! — Calm Start & Calming Techniques](https://cybersecurity-plan-production.up.railway.app/you-can-do-this.html): Empathy-first encouragement for anxious non-techies, interactive 1-minute Box Breathing guide (4-4-4-4), and 5 grounding techniques.
+- [Guide 1A: ISP Router Risks](https://cybersecurity-plan-production.up.railway.app/): Explains why ISP-supplied routers (e.g., Tigo and +Móvil) carry remote-management backdoor risks (TR-069) and helps readers choose between replacing the router or locking it down.
+- [Guide 1B: Buying Your Own Router](https://cybersecurity-plan-production.up.railway.app/buying-router.html): Security-validated home router picks (Ubiquiti UniFi Express 7 / Dream Router 7 and Firewalla) with zero monthly fees.
+- [Guide 1C: Configuring Your Router](https://cybersecurity-plan-production.up.railway.app/configure-router.html): Step-by-step setup for swapping in your own router (with RJ45 vs. coax/fiber Bridge Mode clarity), enabling automatic updates, and optional Level 2 lockdown (Guest/IoT separation, Quad9/Cloudflare DNS, UPnP/WPS off, new-device alerts, and Advanced MAC address whitelisting).
+- [Guide 1D: Configuring ISP Router (Tigo & +Móvil Visual Walkthroughs)](https://cybersecurity-plan-production.up.railway.app/configure-isp.html): 4-step ISP router lockdown, strict Pass-Through (Bridge Mode) checklist, and interactive visual admin-screen walkthroughs for specific **Tigo** (Arris TG2482A/TG3442, Technicolor CGA4233, Sagemcom F@st 3896, Hitron CGNV/CODA, Huawei HG8245W5/EG8145V5) and **+Móvil / Cable & Wireless** (Huawei HG8245W5/EG8145V5, ZTE ZXHN F670L/F680, Sercomm Fiber Gateway, Arris TG2482A, Hitron/Sagemcom) models — plus copyable Spanish & English support scripts.
+- [Guide 2: Password Managers & 2FA](https://cybersecurity-plan-production.up.railway.app/passwords.html): Choosing an audited vault (Bitwarden, 1Password, Proton Pass, KeePassXC), creating a memorable Master Passphrase with safe offline backups, protecting your "Big 3" accounts with authenticator-app/passkey 2FA, and turning off browser password saving.
+- [Guide 3: Security Scans & Monthly Checkup](https://cybersecurity-plan-production.up.railway.app/scans.html): 10-minute free checkup covering Have I Been Pwned, Wi-Fi device audit + GRC ShieldsUP!, OS updates + Defender/Malwarebytes Free/ESET, VirusTotal privacy rules, and avoiding fake "Virus Alert!" tech-support pop-ups.
+- [Guide 4: Cyber Outage Preparedness](https://cybersecurity-plan-production.up.railway.app/preparedness.html): Calm offline resilience for multi-day bank, retirement-platform (such as the December 2026 Principal Financial outage), or utility disruptions: 2 separate banks + private cash buffer, quarterly offline records, 3–7 day water/food/power-bank supply, and spotting "Urgency Trap" text/QR/outage scams.
+- [Terms of Service & Disclaimer](https://cybersecurity-plan-production.up.railway.app/disclaimer.html): Plain-English educational disclaimer, assumption of risk, third-party trademark neutrality, and zero-tracking local-storage privacy details.

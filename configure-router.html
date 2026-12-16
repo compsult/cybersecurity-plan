@@ -3,7 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Configuring Your Router — Secure Your Router</title>
+  <title>Configuring Your Own Router Step by Step — Personal Cybersecurity Plan</title>
+  <meta name="description" content="Plain-English step-by-step guide to replacing your ISP router, setting WPA3 Wi-Fi, enabling automatic updates, and hardening DNS (Quad9/Cloudflare) and Guest/IoT Wi-Fi." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/configure-router.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content="Configuring Your Own Router Step by Step" />
+  <meta property="og:description" content="Swap out your ISP box safely, enable WPA3 and automatic updates, and lock down Guest Wi-Fi, Quad9/Cloudflare DNS, UPnP, and WPS." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/configure-router.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-direct.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Configuring Your Own Router Step by Step" />
+  <meta name="twitter:description" content="Swap out your ISP router, set WPA3, turn on automatic updates, and add optional Level 2 Wi-Fi lockdown." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-direct.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "Buying Your Own Router", "item": "https://cybersecurity-plan-production.up.railway.app/buying-router.html" },
+          { "@type": "ListItem", "position": 3, "name": "Configuring Your Router", "item": "https://cybersecurity-plan-production.up.railway.app/configure-router.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Set Up and Lock Down Your Own Home Router",
+        "description": "Replace your ISP box cleanly, configure WPA3 Wi-Fi, turn on automatic updates, and apply optional Level 2 Wi-Fi hardening.",
+        "image": "https://cybersecurity-plan-production.up.railway.app/images/router-direct.jpg",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Remove the ISP router completely", "text": "If an incoming Ethernet (RJ45) cable connects to your home, unplug and return the ISP box and plug the RJ45 cable directly into your new router's WAN port. For coax or bare fiber, keep a plain modem/ONT in Bridge Mode." },
+          { "@type": "HowToStep", "position": 2, "name": "Set up a new Wi-Fi name and strong WPA3 password", "text": "Power on your new router and use its app to set a private Wi-Fi name (SSID) and strong WPA3 or WPA2/WPA3 password." },
+          { "@type": "HowToStep", "position": 3, "name": "Enable Automatic Updates and disable Remote Management", "text": "Turn ON Automatic Updates and turn OFF Remote Management. If a router lacks auto-updates, set a 1st-of-the-month manual update reminder." },
+          { "@type": "HowToStep", "position": 4, "name": "Optional Level 2 Hardening", "text": "Separate Guest and Smart-Home (IoT) Wi-Fi, switch DNS to Quad9 (9.9.9.9) or Cloudflare Security (1.1.1.2), turn OFF UPnP and WPS, and enable new-device alerts." }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="configure-router">

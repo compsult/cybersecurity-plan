@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# AI search & citation crawlers welcome (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://cybersecurity-plan-production.up.railway.app/sitemap.xml
+# AI-readable site summary: https://cybersecurity-plan-production.up.railway.app/llms.txt
