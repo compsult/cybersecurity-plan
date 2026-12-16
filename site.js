@@ -132,6 +132,14 @@
     tr069: {
       title: "TR-069 (ISP Remote Control Channel)",
       body: "The remote-management channel internet providers use to log into rented routers, push updates, or reset settings from their office."
+    },
+    simswap: {
+      title: "SIM-Swapping (Phone Number Hijack)",
+      body: "When a scammer tricks your cell phone company into transferring your phone number onto their SIM card so your bank text codes go to them instead of you."
+    },
+    creditfreeze: {
+      title: "Credit Freeze (Security Freeze)",
+      body: "A free lock on your credit report that stops lenders from opening new credit cards or loans in your name — without affecting your existing cards or credit score."
     }
   };
 
@@ -292,7 +300,7 @@
 
     const es = isEs();
     const u = ui();
-    const langOnly = activePage === "calm" || activePage === "disclaimer";
+    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked";
 
     let bar = document.getElementById("levelBar");
     if (!bar) {
@@ -355,6 +363,21 @@
     { id: "overview", label: "Plan Overview", href: "overview.html", storageKey: null, total: 0 },
     { id: "calm", label: "You Can Do This!", href: "you-can-do-this.html", storageKey: null, total: 0, group: "start" },
     {
+      id: "hacked",
+      label: "I Think I Was Hacked!",
+      href: "hacked.html",
+      storageKey: "cyber_emergency_hacked_v1",
+      total: 0,
+      group: "start",
+      steps: [
+        { hash: "step-1", saveKey: "e_step1", label: "Disconnect & Switch Device" },
+        { hash: "step-2", saveKey: "e_step2", label: "Call Back of Bank Card" },
+        { hash: "step-3", saveKey: "e_step3", label: "Change Email & Passwords" },
+        { hash: "step-4", saveKey: "e_step4", label: "Check Hidden Backdoors" },
+        { hash: "step-5", saveKey: "e_step5", label: "Scan, Freeze & Warn Family" }
+      ]
+    },
+    {
       id: "router",
       label: "Secure Your Router",
       href: "index.html",
@@ -399,6 +422,20 @@
         { hash: "step-2", saveKey: "step2", label: "Master Passphrase & Backups" },
         { hash: "step-3", saveKey: "step3", label: 'Upgrade "Big 3" Accounts' },
         { hash: "step-4", saveKey: "step4", label: "Turn Off Browser Saving" }
+      ]
+    },
+    {
+      id: "identity-defense",
+      label: "Credit Freeze & SIM Defense",
+      href: "identity-defense.html",
+      storageKey: "cyber_worksheet_identity_v1",
+      total: 7,
+      group: "external",
+      steps: [
+        { hash: "step-1", saveKey: "step1", label: "Freeze Credit / APC Alerts" },
+        { hash: "step-2", saveKey: "step2", label: "Set Carrier Port-Out / SIM PIN" },
+        { hash: "step-3", saveKey: "step3", label: "Move Off SMS Text Codes" },
+        { hash: "step-4", saveKey: "step4", label: "Audit Email Forwarding" }
       ]
     },
     {
@@ -551,7 +588,7 @@
   }
 
   function getOverallProgress() {
-    const tracked = PAGES.filter(p => p.storageKey);
+    const tracked = PAGES.filter(p => p.storageKey && p.total > 0);
     let areasDone = 0;
     let totalChecks = 0;
     let totalDone = 0;
@@ -675,7 +712,7 @@
         const badge = prog.total > 0 && prog.done >= prog.total
           ? `<span class="nav-done-badge" title="${es ? "Completado" : "Completed"}" aria-label="${es ? "Completado" : "Completed"}">&#10003;</span>`
           : "";
-        const extraCls = p.id === "calm" ? " calm-nav" : "";
+        const extraCls = p.id === "calm" ? " calm-nav" : p.id === "hacked" ? " emergency-nav" : "";
         const lbl = pageLabel(p.id, p.label);
 
         function buildStepLinksHtml(targetPageId, hrefBase, storageKey, steps, isNested) {
@@ -1193,9 +1230,11 @@
     const NEXT_BY_PAGE = {
       "configure-router": { label: "Next: Password Managers \u2192", href: "passwords.html" },
       "configure-isp": { label: "Next: Password Managers \u2192", href: "passwords.html" },
-      "passwords": { label: "Next: Security Scans \u2192", href: "scans.html" },
+      "passwords": { label: "Next: Credit Freeze & SIM Defense \u2192", href: "identity-defense.html" },
+      "identity-defense": { label: "Next: Security Scans \u2192", href: "scans.html" },
       "scans": { label: "Next: Outage Preparedness \u2192", href: "preparedness.html" },
-      "preparedness": { label: "View Plan Overview \u2192", href: "overview.html" }
+      "preparedness": { label: "View Plan Overview \u2192", href: "overview.html" },
+      "hacked": { label: "Go to Credit Freeze & SIM Defense \u2192", href: "identity-defense.html" }
     };
     const activePage = document.body.dataset.page || "";
     const nextTarget = NEXT_BY_PAGE[activePage];

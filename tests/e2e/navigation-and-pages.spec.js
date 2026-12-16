@@ -336,7 +336,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
     await clickNav(page, "overview");
     await expect(page.locator('[data-status-for="preparedness"]')).toContainText("Complete (7/7)");
-    await expect(page.locator(".sidebar-progress")).toContainText("1 of 4 areas done");
+    await expect(page.locator(".sidebar-progress")).toContainText("1 of 5 areas done");
   });
 
   test("3-Question Personal Plan Builder generates tailored recommendations, reorders worksheets, and persists", async ({ page }) => {
@@ -487,14 +487,15 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     // Expand & re-collapse a sidebar section group
     const externalGroup = page.locator('.nav-group[data-group-id="external"]');
     const externalToggle = externalGroup.locator(".nav-group-toggle");
-    await expect(externalGroup.locator(".nav-link")).toBeHidden();
+    const externalFirstLink = externalGroup.locator('.nav-link[data-nav="passwords"]');
+    await expect(externalFirstLink).toBeHidden();
     await externalToggle.click();
     await expect(externalGroup).not.toHaveClass(/\bcollapsed\b/);
     await expect(externalToggle).toHaveAttribute("aria-expanded", "true");
-    await expect(externalGroup.locator(".nav-link")).toBeVisible();
+    await expect(externalFirstLink).toBeVisible();
     await externalToggle.click();
     await expect(externalGroup).toHaveClass(/\bcollapsed\b/);
-    await expect(externalGroup.locator(".nav-link")).toBeHidden();
+    await expect(externalFirstLink).toBeHidden();
 
     // Expand Internal group, then collapse & re-expand Secure Your Router submenu
     await openNavGroup(page, "internal");
@@ -781,12 +782,15 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       "/configure-router.html",
       "/configure-isp.html",
       "/passwords.html",
+      "/identity-defense.html",
+      "/hacked.html",
       "/scans.html"
     ];
 
     for (const url of pagesWithTips) {
       await page.goto(url);
-      await page.locator('.level-btn[data-level="advanced"]').click();
+      const advBtn = page.locator('.level-btn[data-level="advanced"]');
+      if (await advBtn.isVisible()) await advBtn.click();
 
       const showAllBtn = page.locator("#stepperModeBtn");
       if (await showAllBtn.isVisible()) await showAllBtn.click();
@@ -894,8 +898,10 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       "/configure-router.html",
       "/configure-isp.html",
       "/passwords.html",
+      "/identity-defense.html",
       "/scans.html",
       "/preparedness.html",
+      "/hacked.html",
       "/you-can-do-this.html",
       "/disclaimer.html"
     ];
@@ -945,6 +951,71 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
       // Every page's canonical URL appears in sitemap.xml
       expect(sitemapXml, `sitemap.xml should include ${seo.canonical}`).toContain(seo.canonical);
+    }
+  });
+
+  test("Credit Freeze & SIM-Swap Defense and Emergency 'I Think I Was Hacked!' guides work in EN & ES with persistence and zero overflow", async ({ page }) => {
+    // Open Emergency guide straight from Overview's emergency strip
+    await page.goto("/overview.html");
+    await page.locator("#emergencyStrip a").click();
+    await expect(page).toHaveURL(/hacked\.html$/);
+    await expect(page.getByRole("heading", { name: /I Think I Was Hacked!/i })).toBeVisible();
+    await expect(page.locator("#levelBar .level-btn")).toHaveCount(0);
+    await expect(page.locator(".stepper-circle")).toHaveCount(5);
+
+    await page.locator('input[data-save="e_step1"]').check();
+    await page.locator("#hk_case").fill("Case #98421");
+    await expect(page.locator("#progressText")).toHaveText("1 of 5 complete");
+
+    await page.reload();
+    await expect(page.locator("#progressText")).toHaveText("1 of 5 complete");
+    await expect(page.locator("#hk_case")).toHaveValue("Case #98421");
+
+    // Switch to Spanish on Emergency guide
+    await page.locator("#langToggleBtn").click();
+    await expect(page.getByRole("heading", { name: /¡Creo que Me Hackearon!/i })).toBeVisible();
+
+    // Navigate to Guide 5: Credit Freeze & SIM-Swap Defense (persists Spanish -> toggle back to English)
+    await page.goto("/identity-defense.html");
+    await expect(page.getByRole("heading", { name: /Bloqueo de Crédito y Defensa SIM-Swap/i })).toBeVisible();
+    await page.locator("#langToggleBtn").click();
+    await expect(page.getByRole("heading", { name: /Guide 5: Credit Freeze & SIM-Swap Defense/i })).toBeVisible();
+
+    // Expand all steps -> verify official U.S. bureau links & Panama APC Experian
+    await page.locator("#stepperModeBtn").click();
+    const text = await page.locator("main.sheet").innerText();
+    expect(text).toContain("Equifax");
+    expect(text).toContain("Experian");
+    expect(text).toContain("TransUnion");
+    expect(text).toContain("apcexperian.com");
+    expect(text).toContain("Tigo / +Móvil");
+
+    // Inline Advanced YubiKey button upgrades level without checking Step 3
+    const step3 = page.locator('input[data-save="step3"]');
+    await page.locator('.step button[data-select-level="advanced"]').click();
+    await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator("main.sheet")).toContainText("YubiKey");
+    await expect(step3).not.toBeChecked();
+
+    // Email auto-forwarding drawer opens cleanly for Gmail, Outlook, Yahoo, and iCloud without checking Step 4
+    const step4 = page.locator('input[data-save="step4"]');
+    const fwdDrawer = page.locator("#emailForwardingGuide");
+    await fwdDrawer.locator("summary").click();
+    await expect(fwdDrawer).toHaveAttribute("open", "");
+    await expect(fwdDrawer.locator(".provider-card")).toHaveCount(4);
+    await expect(fwdDrawer).toContainText("Gmail");
+    await expect(fwdDrawer).toContainText("Outlook / Hotmail");
+    await expect(fwdDrawer).toContainText("Yahoo Mail");
+    await expect(fwdDrawer).toContainText("Apple iCloud Mail");
+    await expect(step4).not.toBeChecked();
+
+    // Zero horizontal overflow on both new pages
+    for (const url of ["/identity-defense.html", "/hacked.html"]) {
+      await page.goto(url);
+      const overflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `${url} should not overflow horizontally`).toBeLessThanOrEqual(1);
     }
   });
 });

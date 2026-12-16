@@ -70,9 +70,24 @@
       passwords: "Gestores de Contraseñas",
       scans: "Escaneos de Seguridad",
       preparedness: "Preparación ante Apagones",
+      "identity-defense": "Bloqueo de Crédito y SIM",
+      hacked: "¡Creo que Me Hackearon!",
       "video-help": "Ayuda en YouTube"
     },
     steps: {
+      hacked: [
+        "Desconectar y cambiar de equipo",
+        "Llamar detrás de tu tarjeta",
+        "Cambiar correo y contraseñas",
+        "Revisar puertas traseras ocultas",
+        "Escanear, congelar y avisar"
+      ],
+      "identity-defense": [
+        "Congelar crédito / Alertas APC",
+        "PIN de portabilidad y SIM",
+        "Dejar atrás códigos SMS",
+        "Revisar reenvíos de correo"
+      ],
       "configure-router": [
         "Retirar router del proveedor",
         "Configurar tu router nuevo",
@@ -168,6 +183,14 @@
       tr069: {
         title: "TR-069 (Control Remoto del Proveedor)",
         body: "El canal técnico que usan las compañías de internet para entrar a distancia a los módems alquilados, enviar cambios o reiniciarlos desde su oficina."
+      },
+      simswap: {
+        title: "SIM-Swapping (Robo de tu Número Celular)",
+        body: "Cuando un estafador engaña a tu operadora celular para pasar tu número a su propio chip SIM y así recibir los códigos SMS de tu banco en vez de ti."
+      },
+      creditfreeze: {
+        title: "Congelación de Crédito (Credit Freeze)",
+        body: "Un candado gratuito en tu buró de crédito que impide abrir tarjetas o préstamos nuevos a tu nombre — sin afectar tus tarjetas actuales ni tu puntaje."
       }
     },
     helpModal: {
@@ -202,9 +225,11 @@
     nextByPage: {
       "configure-router": "Siguiente: Gestores de Contraseñas \u2192",
       "configure-isp": "Siguiente: Gestores de Contraseñas \u2192",
-      passwords: "Siguiente: Escaneos de Seguridad \u2192",
+      passwords: "Siguiente: Bloqueo de Crédito y SIM \u2192",
+      "identity-defense": "Siguiente: Escaneos de Seguridad \u2192",
       scans: "Siguiente: Preparación ante Apagones \u2192",
-      preparedness: "Ver Resumen del Plan \u2192"
+      preparedness: "Ver Resumen del Plan \u2192",
+      hacked: "Ir a Bloqueo de Crédito y SIM \u2192"
     }
   };
 
@@ -501,7 +526,8 @@
       html: [
         [".top-bar .eyebrow", "Empieza Aquí &bull; Ruta Personalizada"],
         [".top-bar h1", "Plan Personal de Ciberseguridad"],
-        [".top-bar .subtitle", "Cuatro guías rápidas, tranquilas e imprimibles para proteger la <strong>red de tu casa (Interno)</strong>, tus <strong>cuentas en línea (Externo)</strong> y tu <strong>resiliencia fuera de línea</strong>."],
+        [".top-bar .subtitle", "Cinco guías rápidas, tranquilas e imprimibles para proteger la <strong>red de tu casa (Interno)</strong>, tus <strong>cuentas e identidad (Externo)</strong> y tu <strong>resiliencia fuera de línea</strong>."],
+        ["#emergencyStrip", `<span><strong>¿Crees que ya pasó algo?</strong> ¿Tocaste un enlace sospechoso, diste una clave o viste un cargo extraño?</span><a href="hacked.html">Abrir &ldquo;¡Creo que Me Hackearon!&rdquo; &rarr;</a>`],
         ["#quizFlow .eyebrow", "Crea tu Plan Personal en 15 Segundos"],
         [".quiz-footer span", "100% privado — tus respuestas se quedan en tu navegador y nunca salen de tu equipo."],
         ["#quizBackBtn", "&larr; Atrás"],
@@ -530,6 +556,9 @@
         ['[data-card-id="preparedness"] .pillar-tag', "Resiliencia &bull; Preparación Offline"],
         ['[data-card-id="preparedness"] h2', "4. Preparación ante Apagones Cibernéticos"],
         ['[data-card-id="preparedness"] p', "Mantén la calma si un banco, plataforma o servicio público se cae por días — segundo banco, copias offline, básicos en casa y defensa contra estafas."],
+        ['[data-card-id="identity-defense"] .pillar-tag', "Externo &bull; Identidad y Celular"],
+        ['[data-card-id="identity-defense"] h2', "5. Bloqueo de Crédito y Defensa SIM-Swap"],
+        ['[data-card-id="identity-defense"] p', "Congela tu crédito gratis (EE.UU.), activa alertas en APC Experian (Panamá), protege tu número celular contra robo de SIM y revisa reenvíos de correo."],
         ["#videosHeading", "¿Prefieres Ver Videos? Canales Confiables y Sencillos"],
         [".video-card:nth-child(1) .video-badge", "Oficial &bull; Animados 1&ndash;2 Min"],
         [".video-card:nth-child(1) h3", "CISA &mdash; Secure Our World"],
@@ -606,6 +635,88 @@
         [".legal-card:nth-child(7) p", "Al utilizar este sitio web, confirmas que leíste y aceptas estos Términos de Servicio y Aviso Legal. Podemos actualizar esta guía y estos términos a medida que evolucionen las mejores prácticas; la fecha en la parte superior muestra la última revisión."],
         [".page-pager a:nth-child(1)", "&larr; Volver al Resumen del Plan"],
         [".page-pager a:nth-child(2)", "Ir a Protege tu Router &rarr;"]
+      ]
+    },
+
+    "identity-defense": {
+      docTitle: "Guía #5 — Bloqueo de Crédito y Defensa SIM-Swap",
+      html: [
+        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Externo (Identidad y Celular)"],
+        [".top-bar h1", "Guía 5: Bloqueo de Crédito y Defensa SIM-Swap"],
+        [".top-bar .subtitle", "Impide que estafadores abran préstamos a tu nombre o secuestren tu número celular para robar códigos del banco."],
+        [".section-title", 0, "1. La Amenaza (Por Qué Esto Importa)"],
+        [".risk-card.high .badge", "Riesgo Alto"],
+        [".risk-card.high h2", "Crédito Abierto y Número Celular sin Candado"],
+        [".risk-card.high p", `Con datos personales filtrados, delincuentes pueden sacar tarjetas a tu nombre &mdash; o engañar a tu operadora celular para pasar tu número a su chip (<span class="jargon-tip" data-term="simswap">SIM-swapping</span>) y recibir los códigos SMS de tu banco.`],
+        [".risk-card.low .badge", "Riesgo Muy Bajo"],
+        [".risk-card.low h2", "Crédito Protegido + Número Bloqueado"],
+        [".risk-card.low p", `Una <span class="jargon-tip" data-term="creditfreeze">congelación de crédito</span> gratuita frena préstamos fraudulentos en seco (sin tocar tus tarjetas actuales ni tu puntaje), mientras un PIN con tu operadora y 2FA en app inutilizan el robo de SIM.`],
+        [".scenario-box", "<strong>Dato tranquilizador:</strong> Congelar tu crédito <strong>no</strong> bloquea tus tarjetas actuales, <strong>no</strong> baja tu puntaje y toma apenas 2 minutos descongelarlo temporalmente si vas a pedir un préstamo real."],
+        [".section-title", 1, "2. Tu Defensa en 4 Pasos"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Congela tu crédito (EE.UU.) y activa alertas APC (Panamá)"],
+        [".steps > li:nth-child(1) .step-desc", `<strong>Si tienes historial en EE.UU.:</strong> Coloca una congelación <strong>100% gratuita</strong> en los 3 burós (ignora botones de planes pagos): <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax</a> (1-888-298-0045), <a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian</a> (1-888-397-3742) y <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion</a> (1-800-916-8800).<br /><strong>En Panamá:</strong> Entra a <a href="https://apcexperian.com" target="_blank" rel="noopener noreferrer">apcexperian.com</a> (o la app oficial <strong>APC Experian</strong>, tel. +507 261-8161) para revisar tu historial y encender <strong>APC Alertas</strong> para recibir correos inmediatos si alguien consulta tu historial o abre una referencia nueva.`],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Protege tu número celular con PIN de Portabilidad / SIM"],
+        [".steps > li:nth-child(2) .step-desc", `Evita que transfieran tu número a otro teléfono: <strong>En Panamá (Tigo / +Móvil):</strong> Contacta a soporte o ve a una sucursal para agregar un PIN de seguridad / restricción de cambio de SIM en tu cuenta, y activa un <strong>PIN de SIM</strong> en los ajustes de tu celular para que nadie pueda usar tu chip físico si te roban el teléfono. <strong>Operadoras de EE.UU.:</strong> Activa <em>Number Lock</em> (Verizon), <em>Transfer Passcode</em> (AT&amp;T) o <em>Block SIM Changes</em> (T-Mobile).`],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Saca tus 3 cuentas principales de los códigos SMS"],
+        [".steps > li:nth-child(3) .step-desc", `Como un número celular todavía puede ser blanco de engaños, cambia tu <strong>Correo Principal</strong>, <strong>Banco</strong> y cuenta <strong>Apple / Google</strong> de mensajes SMS a una <strong>app autenticadora</strong> (como Apple Passwords, Google Authenticator, Ente Auth o Aegis) o <strong>passkey</strong> cuando esté disponible.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">¿Quieres llaves físicas? (Avanzado)</button></span><span data-min-level="advanced"> <strong>Opción avanzada:</strong> Usa dos llaves físicas de seguridad (como <em>YubiKey</em> &mdash; una diaria y otra de respaldo en caja fuerte) para inicios de sesión a prueba de estafas.</span>`],
+        [".steps > li:nth-child(4) .step-title", "Paso 4: Revisa reenvíos y recuperación de tu correo principal"],
+        [".steps > li:nth-child(4) .step-desc", `Abre los ajustes de seguridad de tu correo principal una vez al año y verifica 3 cosas: (1) que no haya <strong>reglas de reenvío automático</strong> desconocidas copiando tus mensajes, (2) que tu <strong>correo y teléfono de recuperación</strong> sigan siendo tuyos, y (3) cierra sesiones en <strong>equipos viejos o desconocidos</strong>.<span data-max-level="basic"> <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Revisar apps conectadas también (Intermedio)</button></span><span data-min-level="intermediate"> También revoca permisos viejos de apps con &ldquo;Iniciar sesión con Google / Apple&rdquo; que ya no reconozcas.</span>`],
+        ["#emailForwardingGuide summary", `Cómo revisar reenvíos automáticos y reglas ocultas (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span>`],
+        ["#emailForwardingGuide .provider-grid", `<div class="provider-card"><h4>Gmail (Navegador Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> &rarr; <strong>Ver todos los ajustes</strong>.</li><li>Abre <strong>Reenvío y correo POP/IMAP</strong> &rarr; elige <strong>Inhabilitar el reenvío</strong> (borra cualquier correo desconocido) &rarr; <strong>Guardar cambios</strong>.</li><li>Revisa también <strong>Filtros y direcciones bloqueadas</strong> y borra cualquier filtro que diga <em>&ldquo;Reenviar a...&rdquo;</em></li></ol></div><div class="provider-card"><h4>Outlook / Hotmail (Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> arriba a la derecha.</li><li>Ve a <strong>Correo</strong> &rarr; <strong>Reenvío</strong> &rarr; apaga el reenvío, borra direcciones desconocidas y toca <strong>Guardar</strong>.</li><li>Ve a <strong>Correo</strong> &rarr; <strong>Reglas</strong> y borra cualquier regla que reenvíe u oculte tus correos.</li></ol></div><div class="provider-card"><h4>Yahoo Mail (Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> &rarr; <strong>Más opciones</strong>.</li><li>Entra a <strong>Buzones de correo</strong> &rarr; elige tu cuenta &rarr; borra y apaga <strong>Reenvío</strong>.</li><li>Entra a <strong>Filtros</strong> y borra cualquier regla sospechosa de reenvío o movimiento.</li></ol></div><div class="provider-card"><h4>Apple iCloud Mail (icloud.com/mail)</h4><ol><li>Inicia sesión en <strong>icloud.com/mail</strong> y toca el <strong>ícono de engranaje</strong> &rarr; <strong>Configuración</strong>.</li><li>Elige <strong>Reenvío de correo</strong> &rarr; desmarca <strong>&ldquo;Reenviar mi correo a&rdquo;</strong> &rarr; toca <strong>Listo</strong>.</li><li>Elige <strong>Reglas</strong> y borra cualquier regla que no reconozcas.</li></ol></div>`],
+        [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
+        [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-child(1) span", "Mis reportes en EE.UU. están congelados (y/o mis alertas de APC Experian en Panamá están activas)."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-child(2) span", "Mi operadora celular tiene PIN de seguridad / bloqueo de SIM activado."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-child(3) span", "Mi correo principal no tiene reenvíos raros y usa 2FA por aplicación."],
+        [".bottom-grid .box:nth-child(2) h3", "Notas de mi Protección de Identidad"],
+        ['label[for="id_credit"]', "Burós Congelados / Alertas Activadas"],
+        ['label[for="id_carrier"]', "Bloqueo Confirmado con mi Operadora"],
+        ['label[for="id_date"]', "Fecha Completada"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Guarda los accesos de tus burós y tu PIN en tu gestor de contraseñas — nunca escribas PINs reales aquí."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Gestores de Contraseñas"],
+        [".page-pager a:nth-child(2)", "Siguiente: Escaneos de Seguridad &rarr;"]
+      ],
+      placeholders: [
+        ["#id_credit", "ej., APC Experian + Equifax, Experian, TransUnion"],
+        ["#id_carrier", "ej., Tigo / +Móvil PIN de seguridad"],
+        ["#id_date", "DD / MM / AAAA"]
+      ]
+    },
+
+    hacked: {
+      docTitle: "Emergencia: ¡Creo que Me Hackearon! — Plan Personal de Ciberseguridad",
+      html: [
+        [".top-bar .eyebrow", "Emergencia &bull; Respira Hondo Una Vez"],
+        [".top-bar h1", "¡Creo que Me Hackearon!"],
+        [".top-bar .subtitle", "No entres en pánico — actuar con calma y en el orden correcto frena casi todo el daño. Sigue estos <strong>5 pasos en orden exacto</strong>."],
+        [".emergency-banner", "<strong>Primeros 10 segundos:</strong> Si una ventana escandalosa en tu pantalla dice <em>&ldquo;¡Virus Detectado — Llama a Microsoft / Apple!&rdquo;</em>, <strong>NO llames a ese número</strong> ni dejes que nadie entre remotamente a tu computadora. Solo cierra el navegador o reinicia tu equipo — no fuiste hackeado, es un anuncio falso."],
+        [".section-title", 0, "Tu Lista de Emergencia en 5 Pasos (En Orden)"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Desconecta el equipo sospechoso y usa un equipo limpio"],
+        [".steps > li:nth-child(1) .step-desc", "Si bajaste un archivo raro, dejaste a un extraño ver tu pantalla o tu computadora actúa extraño, <strong>apaga su Wi-Fi</strong> (o desconecta el cable de red) de inmediato. Haz los Pasos 2 al 4 desde un <strong>equipo distinto y limpio</strong> (como tu celular o la tableta de un familiar) para que nadie vea tus claves nuevas."],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Protege tu dinero primero (llama detrás de tu tarjeta)"],
+        [".steps > li:nth-child(2) .step-desc", "Si puede estar involucrado tu banco, tarjeta de crédito/débito, Yappy o Zelle, <strong>llama de inmediato al teléfono oficial impreso detrás de tu tarjeta física</strong>. Pide congelar tarjetas afectadas, revisar transferencias pendientes y cerrar todas las sesiones activas de banca en línea. <em>(Nunca confíes en un teléfono enviado por mensaje o correo.)</em>"],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Cambia primero tu Correo Principal y las claves comprometidas"],
+        [".steps > li:nth-child(3) .step-desc", `Desde tu equipo limpio, cambia primero la clave de tu <strong>Correo Principal</strong> (porque el correo controla los restablecimientos de casi todo), luego cambia la cuenta afectada Y <strong>cualquier otro sitio donde repetiste esa misma clave</strong>. Enciende la <span class="jargon-tip" data-term="2fa">Verificación en 2 Pasos (2FA)</span> y toca <strong>&ldquo;Cerrar sesión en todos los demás dispositivos&rdquo;</strong>.`],
+        [".steps > li:nth-child(4) .step-title", "Paso 4: Elimina puertas traseras ocultas en tu correo y celular"],
+        [".steps > li:nth-child(4) .step-desc", `Los atacantes suelen dejar puertas traseras silenciosas. Revisa los ajustes de tu correo y borra cualquier <strong>regla de reenvío automático</strong> rara, filtros extraños o <strong>correos/teléfonos de recuperación</strong> desconocidos. Si tu celular muestra de repente <em>&ldquo;Sin Servicio / Solo SOS&rdquo;</em>, llama a tu operadora enseguida para verificar si hubo un <span class="jargon-tip" data-term="simswap">SIM-swap</span>.`],
+        ["#emailForwardingGuide summary", `Dónde encontrar reenvíos automáticos y reglas ocultas (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span>`],
+        ["#emailForwardingGuide .provider-grid", `<div class="provider-card"><h4>Gmail (Navegador Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> &rarr; <strong>Ver todos los ajustes</strong>.</li><li>Abre <strong>Reenvío y correo POP/IMAP</strong> &rarr; elige <strong>Inhabilitar el reenvío</strong> (borra cualquier correo desconocido) &rarr; <strong>Guardar cambios</strong>.</li><li>Revisa también <strong>Filtros y direcciones bloqueadas</strong> y borra cualquier filtro que diga <em>&ldquo;Reenviar a...&rdquo;</em></li></ol></div><div class="provider-card"><h4>Outlook / Hotmail (Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> arriba a la derecha.</li><li>Ve a <strong>Correo</strong> &rarr; <strong>Reenvío</strong> &rarr; apaga el reenvío, borra direcciones desconocidas y toca <strong>Guardar</strong>.</li><li>Ve a <strong>Correo</strong> &rarr; <strong>Reglas</strong> y borra cualquier regla que reenvíe u oculte tus correos.</li></ol></div><div class="provider-card"><h4>Yahoo Mail (Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> &rarr; <strong>Más opciones</strong>.</li><li>Entra a <strong>Buzones de correo</strong> &rarr; elige tu cuenta &rarr; borra y apaga <strong>Reenvío</strong>.</li><li>Entra a <strong>Filtros</strong> y borra cualquier regla sospechosa de reenvío o movimiento.</li></ol></div><div class="provider-card"><h4>Apple iCloud Mail (icloud.com/mail)</h4><ol><li>Inicia sesión en <strong>icloud.com/mail</strong> y toca el <strong>ícono de engranaje</strong> &rarr; <strong>Configuración</strong>.</li><li>Elige <strong>Reenvío de correo</strong> &rarr; desmarca <strong>&ldquo;Reenviar mi correo a&rdquo;</strong> &rarr; toca <strong>Listo</strong>.</li><li>Elige <strong>Reglas</strong> y borra cualquier regla que no reconozcas.</li></ol></div>`],
+        [".steps > li:nth-child(5) .step-title", "Paso 5: Escanea tu equipo, protege tu crédito y avisa a tu familia"],
+        [".steps > li:nth-child(5) .step-desc", `Antes de reconectar una computadora sospechosa, corre un escaneo completo con <strong>Seguridad de Windows (Defender)</strong> más <strong>Malwarebytes Free</strong> (o pide a un técnico de confianza reinstalarla si alguien tuvo control remoto). Congela tu crédito / revisa <strong>APC Experian</strong> (<a href="identity-defense.html">Guía 5</a>), y avisa rápido a tu familia cercana si entraron a tu correo, Facebook o WhatsApp para que ignoren pedidos falsos de dinero haciéndose pasar por ti.`],
+        [".section-title", 1, "Registro del Incidente (Útil Si Llamas al Banco)"],
+        [".bottom-grid .box:nth-child(1) h3", "Qué Pasó y Cuándo"],
+        ['label[for="hk_what"]', "Cuenta / Tarjeta / Equipo Afectado"],
+        ['label[for="hk_when"]', "Fecha y Hora Aproximada"],
+        [".bottom-grid .box:nth-child(2) h3", "Números de Caso del Banco / Soporte"],
+        ['label[for="hk_case"]', "Número de Caso o Referencia"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Toma capturas de pantalla de mensajes sospechosos, correos o cargos no autorizados antes de borrarlos, por si tu banco o las autoridades piden pruebas."],
+        [".page-pager a:nth-child(1)", "&larr; ¿Necesitas 1 Minuto de Respiración Tranquila?"],
+        [".page-pager a:nth-child(2)", "Ir a Bloqueo de Crédito y Defensa SIM &rarr;"]
+      ],
+      placeholders: [
+        ["#hk_what", "ej., Gmail, tarjeta terminada en 1234, laptop"],
+        ["#hk_when", "ej., 16 de dic alrededor de las 2:30 PM"],
+        ["#hk_case", "ej., Caso #98421 (hablé con María)"]
       ]
     }
   };

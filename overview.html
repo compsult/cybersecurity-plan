@@ -65,9 +65,14 @@
       <div>
         <div class="eyebrow">Start Here &bull; Personalized Roadmap</div>
         <h1>Personal Cybersecurity Plan</h1>
-        <p class="subtitle">Four calm, printable quick guides protecting your <strong>home network (Internal)</strong>, your <strong>online accounts (External)</strong>, and your <strong>offline resilience</strong>.</p>
+        <p class="subtitle">Five calm, printable quick guides protecting your <strong>home network (Internal)</strong>, your <strong>online accounts &amp; identity (External)</strong>, and your <strong>offline resilience</strong>.</p>
       </div>
     </header>
+
+    <div class="emergency-strip" id="emergencyStrip">
+      <span><strong>Think something already happened?</strong> Clicked a scam link, gave away a password, or saw a strange charge?</span>
+      <a href="hacked.html">Open &ldquo;I Think I Was Hacked!&rdquo; &rarr;</a>
+    </div>
 
     <!-- 15-SECOND APPLE-STYLE PERSONAL PLAN BUILDER -->
     <section class="quiz-card" id="personalQuiz" aria-label="Build Your Personal Cybersecurity Plan">
@@ -139,7 +144,7 @@
       </div>
     </section>
 
-    <div class="section-title" id="worksheetsHeading">Your 4 Quick Guides</div>
+    <div class="section-title" id="worksheetsHeading">Your 5 Quick Guides</div>
     <div class="roadmap-grid" id="roadmapGrid">
       <a class="roadmap-card" href="index.html" data-card-id="router">
         <div class="roadmap-left">
@@ -195,6 +200,20 @@
           </div>
         </div>
         <div class="roadmap-status" data-status-for="preparedness">Open &rarr;</div>
+      </a>
+
+      <a class="roadmap-card" href="identity-defense.html" data-card-id="identity-defense">
+        <div class="roadmap-left">
+          <img class="roadmap-thumb" src="images/password-vault.jpg" alt="" aria-hidden="true" width="116" height="66" />
+          <div>
+            <div class="roadmap-meta">
+              <span class="pillar-tag external">External &bull; Identity &amp; Phone</span>
+            </div>
+            <h2>5. Credit Freeze &amp; SIM-Swap Defense</h2>
+            <p>Freeze credit reports for free (U.S.), turn on Panama APC Experian alerts, lock your mobile number against SIM-swapping, and audit email forwarding.</p>
+          </div>
+        </div>
+        <div class="roadmap-status" data-status-for="identity-defense">Open &rarr;</div>
       </a>
     </div>
 
@@ -363,7 +382,7 @@
         qTitle.textContent = q.title;
         qSub.textContent = q.sub;
         backBtn.hidden = stepIdx === 0;
-        worksheetsHeading.textContent = es ? "Tus 4 Guías Rápidas" : "Your 4 Quick Guides";
+        worksheetsHeading.textContent = es ? "Tus 5 Guías Rápidas" : "Your 5 Quick Guides";
 
         dotsWrap.innerHTML = QUESTIONS.map((_, i) => {
           const cls = i < stepIdx ? "done" : i === stepIdx ? "active" : "";
@@ -444,28 +463,28 @@
             desc: "Proteger tu router cuida a la vez cada celular, computadora y televisor en tu casa.",
             href: routerHref,
             cta: "Empezar Paso del Router \u2192",
-            order: ["router", "passwords", "scans", "preparedness"]
+            order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
           },
           passwords: {
             title: "Configura tu Bóveda de Contraseñas y 2FA",
             desc: "Protege primero tu Correo, Banco y cuenta Apple/Google para que una filtración nunca se propague.",
             href: "passwords.html",
             cta: "Abrir Gestores de Contraseñas \u2192",
-            order: ["passwords", "router", "scans", "preparedness"]
+            order: ["passwords", "identity-defense", "router", "scans", "preparedness"]
           },
           preparedness: {
             title: "Arma tu Respaldo ante Apagones",
             desc: "Prepara un segundo banco, copias offline y una reserva tranquila de 3–7 días en casa.",
             href: "preparedness.html",
             cta: "Abrir Preparación ante Apagones \u2192",
-            order: ["preparedness", "passwords", "router", "scans"]
+            order: ["preparedness", "passwords", "identity-defense", "router", "scans"]
           },
           calm: {
             title: "Tómate un Respiro de 1 Minuto Primero",
             desc: "No tienes que terminar todo hoy. Haz una respiración guiada y luego elige solo una casilla.",
             href: "you-can-do-this.html",
             cta: "Abrir ¡Tú Puedes Hacerlo! \u2192",
-            order: ["router", "passwords", "scans", "preparedness"]
+            order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
           }
         } : {
           router: {
@@ -473,28 +492,28 @@
             desc: "Securing your router protects every phone, laptop, and smart TV in your home at once.",
             href: routerHref,
             cta: "Start Router Step \u2192",
-            order: ["router", "passwords", "scans", "preparedness"]
+            order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
           },
           passwords: {
             title: "Set Up Your Password Vault & 2FA",
             desc: "Protect your Email, Bank, and Apple/Google accounts first so a breach on one site can never spread.",
             href: "passwords.html",
             cta: "Open Password Managers \u2192",
-            order: ["passwords", "router", "scans", "preparedness"]
+            order: ["passwords", "identity-defense", "router", "scans", "preparedness"]
           },
           preparedness: {
             title: "Build Your Offline Outage Buffer",
             desc: "Set up backup banking, offline records, and a calm 3–7 day home buffer so multi-day outages never catch you off guard.",
             href: "preparedness.html",
             cta: "Open Outage Preparedness \u2192",
-            order: ["preparedness", "passwords", "router", "scans"]
+            order: ["preparedness", "passwords", "identity-defense", "router", "scans"]
           },
           calm: {
             title: "Take a 1-Minute Calm Reset First",
             desc: "You don't need to finish everything today. Try a quick guided breath, then pick just one single checkbox.",
             href: "you-can-do-this.html",
             cta: "Open You Can Do This! \u2192",
-            order: ["router", "passwords", "scans", "preparedness"]
+            order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
           }
         };
 
@@ -515,8 +534,8 @@
           if (card) roadmapGrid.appendChild(card);
         });
         worksheetsHeading.textContent = es
-          ? "Tus 4 Guías Rápidas (Ordenadas por tu Prioridad)"
-          : "Your 4 Quick Guides (Ordered by Your Priority)";
+          ? "Tus 5 Guías Rápidas (Ordenadas por tu Prioridad)"
+          : "Your 5 Quick Guides (Ordered by Your Priority)";
       }
 
       backBtn.addEventListener("click", () => {

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide #5: Credit Freeze &amp; SIM-Swap Defense — Personal Cybersecurity Plan</title>
+  <meta name="description" content="Plain-English guide to freezing your U.S. credit reports for free (Equifax, Experian, TransUnion), monitoring Panama APC Experian alerts, and locking your mobile SIM against SIM-swap attacks." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/identity-defense.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content="Guide #5: Credit Freeze &amp; SIM-Swap Defense" />
+  <meta property="og:description" content="Block identity thieves from opening loans in your name or hijacking your cell phone number — covers U.S. free credit freezes, Panama APC Experian, and carrier SIM locks." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/identity-defense.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/password-vault.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guide #5: Credit Freeze &amp; SIM-Swap Defense" />
+  <meta name="twitter:description" content="Freeze credit reports for free, enable Panama APC Experian alerts, and set a carrier Port-Out PIN to stop SIM-swap hijackers." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/password-vault.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "Credit Freeze & SIM-Swap Defense", "item": "https://cybersecurity-plan-production.up.railway.app/identity-defense.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Freeze Your Credit and Block SIM-Swap Attacks",
+        "description": "4 calm steps to stop identity thieves from opening fraudulent loans or stealing your mobile phone number.",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Freeze your credit reports (U.S.) or enable APC Experian alerts (Panama)", "text": "Place free security freezes at Equifax, Experian, and TransUnion if you have U.S. credit. In Panama, activate APC Experian (apcexperian.com) alerts to catch any unauthorized credit inquiry immediately." },
+          { "@type": "HowToStep", "position": 2, "name": "Set a mobile carrier Port-Out PIN and SIM lock", "text": "Enable Number Lock / Transfer PIN with your carrier (Verizon, AT&T, T-Mobile, or request a security PIN / SIM change lock with Tigo or +Móvil)." },
+          { "@type": "HowToStep", "position": 3, "name": "Move important accounts off SMS text codes", "text": "Switch your primary email, bank, and Apple/Google logins from SMS texts to an authenticator app or passkey so a stolen phone number cannot unlock your accounts." },
+          { "@type": "HowToStep", "position": 4, "name": "Audit your primary email recovery settings and active sessions", "text": "Check your main email account for unknown forwarding rules, unfamiliar recovery phone/emails, and sign out old unrecognized devices." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "dateModified": "2026-12-16",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does freezing my credit hurt my credit score or cost money?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. In the United States, placing, temporarily lifting, or removing a credit freeze at Equifax, Experian, and TransUnion is 100% free by federal law and has zero impact on your credit score or existing credit cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I protect my credit history in Panama?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the official APC Experian website (apcexperian.com) or mobile app to review your credit history regularly and enable APC Alertas so you receive an email the moment any lender checks your file or opens a new reference."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="identity-defense">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Personal Cybersecurity Plan &bull; External (Identity &amp; Phone)</div>
+        <h1>Guide 5: Credit Freeze &amp; SIM-Swap Defense</h1>
+        <p class="subtitle">Stop scammers from opening loans in your name or hijacking your cell phone number to steal bank verification codes.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 of 7 complete</span>
+    </div>
+
+    <div class="section-title">1. The Threat (Why This Matters)</div>
+    <section class="compare">
+      <div class="risk-card high">
+        <span class="badge">High Risk</span>
+        <h2>Unfrozen Credit &amp; Unlocked Phone Number</h2>
+        <p>Using leaked personal info, criminals can open credit cards in your name &mdash; or trick your cell carrier into moving your phone number to their SIM card (<span class="jargon-tip" data-term="simswap">SIM-swapping</span>) to intercept bank text codes.</p>
+      </div>
+      <div class="risk-card low">
+        <span class="badge">Very Low Risk</span>
+        <h2>Frozen Credit + Locked Carrier Number</h2>
+        <p>A free <span class="jargon-tip" data-term="creditfreeze">credit freeze</span> blocks new loans cold (without affecting existing cards or your score), while a carrier PIN and app-based 2FA make phone-number theft useless.</p>
+      </div>
+    </section>
+
+    <div class="scenario-box">
+      <strong>Reassuring truth:</strong> Freezing your credit does <strong>not</strong> lock your current credit cards, does <strong>not</strong> hurt your credit score, and takes about 2 minutes to temporarily thaw whenever you legitimately apply for a new loan or card.
+    </div>
+
+    <div class="section-title">2. Your 4-Step Defense</div>
+    <ul class="steps">
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step1" />
+          <div class="step-body">
+            <div class="step-title">Step 1: Freeze your credit (U.S.) &amp; turn on APC alerts (Panama)</div>
+            <div class="step-desc">
+              <strong>If you have U.S. credit:</strong> Place a <strong>100% free</strong> security freeze at all 3 bureaus (ignore paid upsell buttons):
+              <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax</a> (1-888-298-0045),
+              <a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian</a> (1-888-397-3742), and
+              <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion</a> (1-800-916-8800).
+              <br /><strong>In Panama:</strong> Visit <a href="https://apcexperian.com" target="_blank" rel="noopener noreferrer">apcexperian.com</a> (or the <strong>APC Experian</strong> app, tel. +507 261-8161) to check your credit history and turn ON <strong>APC Alertas</strong> so you get instant emails if anyone checks your credit or opens a new reference.
+            </div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step2" />
+          <div class="step-body">
+            <div class="step-title">Step 2: Lock your mobile number with a carrier Port-Out / SIM PIN</div>
+            <div class="step-desc">
+              Stop scammers from transferring your cell phone number to their own phone:
+              <strong>U.S. carriers:</strong> Turn on <em>Number Lock</em> (Verizon), <em>Transfer Passcode</em> (AT&amp;T), or <em>Block SIM Changes</em> (T-Mobile) in your carrier app.
+              <strong>Panama (Tigo / +M&oacute;vil):</strong> Contact support or visit a branch to add an account security PIN / SIM-change restriction, and turn on a <strong>SIM PIN</strong> in your phone's cellular settings so a stolen physical SIM card cannot be moved to another phone.
+            </div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step3" />
+          <div class="step-body">
+            <div class="step-title">Step 3: Move your Big 3 accounts off SMS text codes</div>
+            <div class="step-desc">Because phone numbers can still be socially engineered, switch your <strong>Primary Email</strong>, <strong>Bank</strong>, and <strong>Apple / Google</strong> logins from SMS texts to an <strong>authenticator app</strong> (like Apple Passwords, Google Authenticator, Ente Auth, or Aegis) or a <strong>passkey</strong> wherever your bank offers it.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">Want physical hardware keys? (Advanced)</button></span><span data-min-level="advanced"> <strong>Advanced option:</strong> Pair two physical hardware security keys (like <em>YubiKey</em> &mdash; one daily, one backup in your safe) for phishing-proof logins on Google, Apple, and Bitwarden.</span></div>
+          </div>
+        </label>
+      </li>
+
+      <li>
+        <label class="step">
+          <input type="checkbox" data-save="step4" />
+          <div class="step-body">
+            <div class="step-title">Step 4: Audit your primary email's recovery &amp; forwarding settings</div>
+            <div class="step-desc">Open your main email's security settings once a year and check 3 things: (1) no unfamiliar <strong>auto-forwarding rules</strong> are silently copying your mail, (2) your <strong>recovery email &amp; phone number</strong> are still yours, and (3) sign out any old or unrecognized <strong>active devices/sessions</strong>.<span data-max-level="basic"> <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Check third-party app access too (Intermediate)</button></span><span data-min-level="intermediate"> Also revoke old &ldquo;Sign in with Google / Apple&rdquo; third-party app permissions you no longer recognize.</span></div>
+          </div>
+        </label>
+        <details class="provider-drawer" id="emailForwardingGuide">
+          <summary>How to check auto-forwarding &amp; hidden rules (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span></summary>
+          <div class="provider-grid">
+            <div class="provider-card">
+              <h4>Gmail (Web Browser)</h4>
+              <ol>
+                <li>Click the <strong>Gear icon (Settings)</strong> &rarr; <strong>See all settings</strong>.</li>
+                <li>Open <strong>Forwarding and POP/IMAP</strong> &rarr; choose <strong>Disable forwarding</strong> (delete any unknown address) &rarr; <strong>Save Changes</strong>.</li>
+                <li>Also check <strong>Filters and Blocked Addresses</strong> and delete any filter saying <em>&ldquo;Forward it to...&rdquo;</em></li>
+              </ol>
+            </div>
+            <div class="provider-card">
+              <h4>Outlook / Hotmail (Web)</h4>
+              <ol>
+                <li>Click the <strong>Gear icon (Settings)</strong> in the top right.</li>
+                <li>Go to <strong>Mail</strong> &rarr; <strong>Forwarding</strong> &rarr; turn forwarding <strong>OFF</strong>, clear any unknown address, and <strong>Save</strong>.</li>
+                <li>Go to <strong>Mail</strong> &rarr; <strong>Rules</strong> and delete any rule forwarding or hiding your emails.</li>
+              </ol>
+            </div>
+            <div class="provider-card">
+              <h4>Yahoo Mail (Web)</h4>
+              <ol>
+                <li>Click the <strong>Gear icon (Settings)</strong> &rarr; <strong>More Settings</strong>.</li>
+                <li>Click <strong>Mailboxes</strong> &rarr; select your email address &rarr; clear and turn off <strong>Forwarding</strong>.</li>
+                <li>Click <strong>Filters</strong> and delete any suspicious forwarding or sorting rules.</li>
+              </ol>
+            </div>
+            <div class="provider-card">
+              <h4>Apple iCloud Mail (icloud.com/mail)</h4>
+              <ol>
+                <li>Sign in at <strong>icloud.com/mail</strong> and click the <strong>Gear icon (Settings)</strong> &rarr; <strong>Settings</strong>.</li>
+                <li>Select <strong>Mail Forwarding</strong> &rarr; uncheck <strong>&ldquo;Forward my email to&rdquo;</strong> &rarr; click <strong>Done</strong>.</li>
+                <li>Select <strong>Rules</strong> and remove any unfamiliar rules redirecting messages.</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </li>
+    </ul>
+
+    <div class="section-title">3. Quick Check &amp; My Notes</div>
+    <section class="bottom-grid">
+      <div class="box">
+        <h3>How You Know It Worked</h3>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check1" />
+          <span>My U.S. credit reports are frozen (and/or Panama APC Experian alerts are ON).</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check2" />
+          <span>My mobile carrier has a Port-Out / SIM security PIN enabled.</span>
+        </label>
+        <label class="mini-check">
+          <input type="checkbox" data-save="check3" />
+          <span>My main email has no unknown forwarding rules and uses app-based 2FA.</span>
+        </label>
+      </div>
+
+      <div class="box">
+        <h3>My Identity Defense Notes</h3>
+        <div class="field">
+          <label for="id_credit">Credit Bureaus Frozen / Alerts Set</label>
+          <input id="id_credit" type="text" placeholder="e.g., Equifax, Experian, TransUnion + APC" data-save="id_credit" />
+        </div>
+        <div class="field">
+          <label for="id_carrier">Mobile Carrier Lock Confirmed</label>
+          <input id="id_carrier" type="text" placeholder="e.g., Tigo / +Móvil / Verizon Number Lock" data-save="id_carrier" />
+        </div>
+        <div class="field">
+          <label for="id_date">Date Completed</label>
+          <input id="id_date" type="text" placeholder="MM / DD / YYYY" data-save="id_date" />
+        </div>
+        <p class="tip">Tip: Save your credit-bureau logins and carrier PIN inside your password manager &mdash; never type actual PINs here.</p>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="Plan navigation">
+      <a class="btn-link" href="passwords.html">&larr; Back: Password Managers</a>
+      <a class="btn-link primary" href="scans.html">Next: Security Scans &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="i18n-es.js"></script>
+  <script src="site.js"></script>
+  <script>
+    window.CyberSite.initSimpleWorksheet("cyber_worksheet_identity_v1");
+  </script>
+</body>
+</html>

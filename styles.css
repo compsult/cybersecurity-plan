@@ -328,6 +328,64 @@ body {
   color: #065f46;
 }
 
+.nav-link.emergency-nav {
+  color: #b45309;
+}
+
+.nav-link.emergency-nav:hover {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.nav-link.emergency-nav.active {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.emergency-banner {
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  font-size: 16px;
+  color: #7c2d12;
+  line-height: 1.58;
+}
+
+.emergency-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  margin: 0 0 18px;
+  border-radius: 14px;
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+  color: #7c2d12;
+  font-size: 15.5px;
+}
+
+.emergency-strip a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: #c2410c;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.emergency-strip a:hover {
+  background: #9a3412;
+}
+
 /* Nested Sub-Menu under Secure Your Router */
 .nav-parent-row {
   display: flex;
@@ -3992,6 +4050,72 @@ h1 {
   color: var(--muted);
 }
 
+/* Collapsible Email Provider Auto-Forwarding Instructions Drawer */
+.provider-drawer {
+  margin-top: 10px;
+  border-radius: 13px;
+  border: 1.5px solid #bfdbfe;
+  background: #f8fbff;
+  overflow: hidden;
+}
+
+.provider-drawer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1e40af;
+  cursor: pointer;
+}
+
+.provider-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.provider-drawer[open] summary {
+  border-bottom: 1px solid #dbeafe;
+  background: #eff6ff;
+}
+
+.provider-drawer[open] summary .chevron {
+  transform: rotate(90deg);
+}
+
+.provider-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.provider-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 15px;
+}
+
+.provider-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.provider-card ol {
+  margin: 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  color: #334155;
+  line-height: 1.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .breathe-ring,
   .level-btn.level-pulse,
@@ -4110,6 +4234,7 @@ h1 {
   .isp-provider-row,
   .mock-legend,
   .video-card-grid,
+  .provider-grid,
   .truths-grid {
     grid-template-columns: 1fr;
   }
