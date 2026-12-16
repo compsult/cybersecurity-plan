@@ -5,6 +5,7 @@
 .railwayignore
 preview.sh
 README.md
+ROADMAP.md
 tests
 tests/**
 node_modules

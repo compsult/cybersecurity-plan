@@ -65,8 +65,8 @@
       </li>
     </ul>
 
-    <!-- BONUS: EXTRA ROUTER LOCKDOWN (LEVEL 2, COLLAPSIBLE) -->
-    <details class="lockdown-drawer" id="lockdownDrawer">
+    <!-- BONUS: EXTRA ROUTER LOCKDOWN (INTERMEDIATE & ADVANCED, COLLAPSIBLE) -->
+    <details class="lockdown-drawer" id="lockdownDrawer" data-min-level="intermediate">
       <summary class="lockdown-summary">
         <div class="lockdown-summary-left">
           <span class="lockdown-eyebrow">Optional &bull; Level 2 Hardening</span>
@@ -120,7 +120,7 @@
             </label>
           </li>
 
-          <li>
+          <li data-min-level="advanced">
             <label class="lockdown-item">
               <input type="checkbox" data-save="l2_mac" data-group="bonus" />
               <div>

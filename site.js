@@ -1,6 +1,96 @@
 // Shared left-sidebar navigation, mobile drawer, merge-safe storage, progress badges, and tooltips
 (function () {
   const ROUTER_SUB_IDS = ["isp-risks", "buying-router", "configure-router", "configure-isp"];
+  const LEVEL_KEY = "cyber_security_level_v1";
+  const LEVEL_RANK = { basic: 1, intermediate: 2, advanced: 3 };
+  const LEVEL_META = {
+    basic: "Essential, beginner-friendly steps only",
+    intermediate: "Adds stronger home network & privacy controls",
+    advanced: "Full hardening: Firewalla, KeePassXC, MAC allow-list & label OPSEC"
+  };
+
+  function getSecurityLevel() {
+    try {
+      const saved = localStorage.getItem(LEVEL_KEY);
+      if (saved && LEVEL_RANK[saved]) return saved;
+    } catch (e) {}
+    return "basic";
+  }
+
+  function setSecurityLevel(level) {
+    if (!LEVEL_RANK[level]) level = "basic";
+    try {
+      localStorage.setItem(LEVEL_KEY, level);
+    } catch (e) {}
+    applySecurityLevel(level);
+  }
+
+  function applySecurityLevel(level) {
+    const rank = LEVEL_RANK[level] || 1;
+    document.documentElement.dataset.securityLevel = level;
+
+    document.querySelectorAll("[data-min-level]").forEach(el => {
+      const req = LEVEL_RANK[el.dataset.minLevel] || 1;
+      if (rank >= req) {
+        el.removeAttribute("data-level-hidden");
+      } else {
+        el.setAttribute("data-level-hidden", "true");
+      }
+    });
+
+    document.querySelectorAll("[data-max-level]").forEach(el => {
+      const max = LEVEL_RANK[el.dataset.maxLevel] || 3;
+      if (rank <= max) {
+        el.removeAttribute("data-level-hidden");
+      } else {
+        el.setAttribute("data-level-hidden", "true");
+      }
+    });
+
+    const bar = document.getElementById("levelBar");
+    if (bar) {
+      bar.querySelectorAll(".level-btn").forEach(btn => {
+        const isActive = btn.dataset.level === level;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      const hint = bar.querySelector("#levelHint");
+      if (hint) hint.textContent = LEVEL_META[level] || "";
+    }
+
+    if (typeof window._refreshWorksheetUI === "function") {
+      window._refreshWorksheetUI();
+    }
+  }
+
+  function ensureLevelBar(activePage) {
+    if (activePage === "calm") return;
+    const main = document.querySelector("main.sheet");
+    if (!main || document.getElementById("levelBar")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "levelBar";
+    bar.className = "level-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Choose cybersecurity level");
+    bar.innerHTML = `
+      <div class="level-bar-left">
+        <span class="level-bar-label">Level</span>
+        <div class="level-segmented" role="group" aria-label="Cybersecurity measure level">
+          <button type="button" class="level-btn" data-level="basic" aria-pressed="false">Basic</button>
+          <button type="button" class="level-btn" data-level="intermediate" aria-pressed="false">Intermediate</button>
+          <button type="button" class="level-btn" data-level="advanced" aria-pressed="false">Advanced</button>
+        </div>
+      </div>
+      <span class="level-hint" id="levelHint"></span>
+    `;
+
+    main.insertBefore(bar, main.firstChild);
+
+    bar.querySelectorAll(".level-btn").forEach(btn => {
+      btn.addEventListener("click", () => setSecurityLevel(btn.dataset.level));
+    });
+  }
 
   const PAGES = [
     { id: "overview", label: "Plan Overview", href: "overview.html", storageKey: null, total: 0 },
@@ -147,6 +237,7 @@
     const overviewIsCurrent = activePage === "overview";
 
     ensureMobileChrome();
+    ensureLevelBar(activePage);
     ensureCalmEntry(activePage);
     const overall = getOverallProgress();
 
@@ -550,6 +641,8 @@
           parent && parent.classList.remove("done");
         }
         if (cb.dataset.group === "bonus") {
+          const itemLi = cb.closest("li");
+          if (itemLi && itemLi.getAttribute("data-level-hidden") === "true") return;
           bonusTotal++;
           if (cb.checked) bonusDone++;
         } else {
@@ -600,6 +693,7 @@
     }
 
     wizard = initStepWizard();
+    window._refreshWorksheetUI = updateUI;
 
     if (lockdownDrawer) {
       lockdownDrawer.addEventListener("toggle", () => saveState());
@@ -635,12 +729,15 @@
   window.CyberSite = {
     PAGES,
     getWorksheetProgress,
+    getSecurityLevel,
+    setSecurityLevel,
     renderNav,
     initTooltips,
     initSimpleWorksheet
   };
 
   renderNav();
+  applySecurityLevel(getSecurityLevel());
   initTooltips();
   initStepLinks();
 })();

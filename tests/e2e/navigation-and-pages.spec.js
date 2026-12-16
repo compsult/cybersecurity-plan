@@ -83,9 +83,13 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(bitwardenTip.locator(".tooltip-card")).toContainText("Best Value");
     await expect(step1).not.toBeChecked();
 
-    // KeePassXC + "Advanced" caveat tooltips open cleanly without toggling Step 1
+    // KeePassXC is hidden on Basic, revealed on Advanced
     const keepassTip = page.locator(".router-tip:not(.adv-tip)", { hasText: "KeePassXC" });
     const advTip = page.locator(".router-tip.adv-tip", { hasText: "Advanced" });
+    await expect(keepassTip).toBeHidden();
+
+    await page.locator('.level-btn[data-level="advanced"]').click();
+    await expect(keepassTip).toBeVisible();
     await keepassTip.click();
     await expect(keepassTip).toHaveClass(/\bopen\b/);
     await expect(keepassTip.locator(".tooltip-card")).toContainText("100% Local / Offline Vault");
@@ -144,7 +148,8 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(mbTip).toHaveClass(/\bopen\b/);
     await expect(step3).not.toBeChecked();
 
-    // Expand all steps to verify full content guardrails
+    // Expand all steps & switch to Intermediate to verify full content guardrails including GRC ShieldsUP!
+    await page.locator('.level-btn[data-level="intermediate"]').click();
     await page.locator("#stepperModeBtn").click();
     const text = await page.locator("main.sheet").innerText();
     expect(text).toContain("haveibeenpwned.com");
@@ -215,6 +220,8 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     ];
     for (const url of urls) {
       await page.goto(url);
+      const advBtn = page.locator('.level-btn[data-level="advanced"]');
+      if (await advBtn.isVisible()) await advBtn.click();
       const results = await page.evaluate(() => {
         const imgs = Array.from(document.querySelectorAll("img"));
         return imgs
@@ -324,8 +331,9 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator("#quizStepLabel")).toHaveText("Question 3 of 3");
     await page.locator('.quiz-opt[data-opt="preparedness"]').click();
 
-    // Tailored plan renders immediately
+    // Tailored plan renders immediately and auto-selects Advanced level for offline KeePassXC user
     await expect(page.locator("#planResult")).toBeVisible();
+    await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveClass(/\bactive\b/);
     await expect(page.locator("#planFirstCta")).toHaveAttribute("href", "preparedness.html");
     await expect(page.locator("#planRouterPick")).toContainText("Configuring ISP Router");
     await expect(page.locator("#planVaultPick")).toContainText("KeePassXC");
@@ -402,6 +410,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
   test("external links inside Security Scans steps open safely without toggling step checkboxes", async ({ page, context }) => {
     await page.goto("/scans.html");
+    await page.locator('.level-btn[data-level="intermediate"]').click();
     await page.locator("#stepperModeBtn").click();
 
     const links = page.locator(".step a[href^='https://']");

@@ -433,8 +433,89 @@ body {
   min-width: 0;
   max-width: 1060px;
   margin: 0;
-  padding: 28px 44px 60px;
+  padding: 24px 44px 60px;
   background: transparent;
+}
+
+/* Global Security Level Bar (Basic | Intermediate | Advanced) */
+.level-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.level-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.level-bar-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.level-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eceef2;
+  gap: 3px;
+}
+
+.level-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.level-btn:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text);
+}
+
+.level-btn.active {
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.level-btn.active[data-level="basic"] {
+  color: var(--safe-text);
+}
+
+.level-btn.active[data-level="intermediate"] {
+  color: var(--accent);
+}
+
+.level-btn.active[data-level="advanced"] {
+  color: #b45309;
+}
+
+.level-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+[data-level-hidden="true"] {
+  display: none !important;
 }
 
 /* Subtle Top Calm Pill (replaces repetitive full-width banner) */
@@ -2379,6 +2460,7 @@ button.primary:hover,
   .site-nav-wrap,
   .mobile-header,
   .nav-backdrop,
+  .level-bar,
   .calm-ribbon {
     display: none !important;
   }

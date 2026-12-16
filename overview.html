@@ -259,6 +259,14 @@
               renderQuestion();
             } else {
               saveProfile(answers);
+              if (window.CyberSite && window.CyberSite.setSecurityLevel) {
+                const suggestedLevel = answers.vault === "offline"
+                  ? "advanced"
+                  : (answers.router === "keep-isp" || answers.vault === "privacy")
+                    ? "intermediate"
+                    : "basic";
+                window.CyberSite.setSecurityLevel(suggestedLevel);
+              }
               renderPlan(answers);
             }
           });

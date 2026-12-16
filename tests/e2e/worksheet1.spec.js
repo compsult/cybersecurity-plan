@@ -33,8 +33,17 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     expect(failedRequests, "Unexpected failed network requests").toEqual([]);
   });
 
-  test("Buying Your Own Router enforces security guardrails, tooltips, and saves pick across pages", async ({ page }) => {
+  test("Buying Your Own Router enforces security guardrails, level filtering, tooltips, and saves pick across pages", async ({ page }) => {
     await page.goto("/buying-router.html");
+
+    // On Basic (default), Ubiquiti UniFi is shown and Firewalla (Advanced) is hidden
+    await expect(page.locator('.level-btn[data-level="basic"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator(".pick-card", { hasText: "Ubiquiti UniFi" })).toBeVisible();
+    await expect(page.locator(".pick-card", { hasText: "Firewalla" })).toBeHidden();
+
+    // Switch to Advanced -> Firewalla appears
+    await page.locator('.level-btn[data-level="advanced"]').click();
+    await expect(page.locator(".pick-card", { hasText: "Firewalla" })).toBeVisible();
 
     const bodyText = await page.locator("main.sheet").innerText();
     expect(bodyText).toContain("Ubiquiti UniFi");
@@ -88,15 +97,25 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await circles.nth(2).click();
     await expect(page.locator("main.sheet")).toContainText("first of every month");
 
-    // Level 2 Extra Router Lockdown drawer starts collapsed and tracks bonus count independently
+    // Level 2 Extra Router Lockdown drawer is hidden on Basic, shows 4 items on Intermediate, 5 on Advanced
     const drawer = page.locator("#lockdownDrawer");
     const bonusCount = page.locator("#bonusCount");
+    await expect(drawer).toBeHidden();
+
+    await page.locator('.level-btn[data-level="intermediate"]').click();
+    await expect(drawer).toBeVisible();
     await expect(drawer).not.toHaveAttribute("open", "");
-    await expect(bonusCount).toHaveText("0 of 5 bonus");
+    await expect(bonusCount).toHaveText("0 of 4 bonus");
 
     await drawer.locator("summary").click();
     await expect(drawer).toHaveAttribute("open", "");
-    await expect(drawer.locator(".lockdown-item")).toHaveCount(5);
+    await expect(page.locator('input[data-save="l2_mac"]')).toBeHidden();
+
+    // Switch to Advanced -> MAC Address Whitelisting unlocks (5 total bonus items)
+    await page.locator('.level-btn[data-level="advanced"]').click();
+    await expect(bonusCount).toHaveText("0 of 5 bonus");
+    await expect(page.locator('input[data-save="l2_mac"]')).toBeVisible();
+
     const drawerText = await drawer.innerText();
     expect(drawerText).toContain("Separate Guest & Smart-Home (IoT) Wi-Fi");
     expect(drawerText).toContain("Quad9");
@@ -150,6 +169,10 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await page.goto("/configure-isp.html");
 
     await expect(page.locator(".backup-note")).toContainText("does not remove your ISP's remote support backdoor");
+    // Pass-Through Bridge Mode is hidden on Basic, unlocked on Intermediate+
+    await expect(page.locator(".passthrough-card")).toBeHidden();
+    await page.locator('.level-btn[data-level="intermediate"]').click();
+    await expect(page.locator(".passthrough-card")).toBeVisible();
     await expect(page.locator(".passthrough-card")).toContainText("Strict Pass-Through (Bridge Mode)");
     await expect(page.locator(".passthrough-list li")).toHaveCount(6);
     await expect(page.locator("#progressText")).toHaveText("0 of 7 complete");
