@@ -74,6 +74,118 @@
     }
   }
 
+  const HELP_MODAL_EN = {
+    eyebrow: "Real-World Benefits &bull; Zero Tech Jargon",
+    title: "How Can This Help Me?",
+    intro: "You don't have to do everything to get real protection. Even completing <strong>just 1 or 2 quick steps</strong> blocks the vast majority of everyday attacks.",
+    partialHeading: "Even if you only try a few tips",
+    partialItems: [
+      ["Protect your whole home at once", "Replacing or locking down your ISP router shields every phone, laptop, and smart TV on your Wi-Fi in one move."],
+      ["Stop domino-effect account takeovers", "Unique passwords + 2-step login on your email and bank mean a breach at a small store can never unlock your money."],
+      ["Catch leaks and fake links early", "Free 2-minute checkups spot leaked emails, unknown Wi-Fi devices, and suspicious links before damage happens."]
+    ],
+    allHeading: "If you complete all 4 quick guides",
+    allItems: [
+      ["Stay calm during bank or utility outages", "A backup bank, offline records, and a 3–7 day home buffer turn a multi-day cyber outage into a minor inconvenience."],
+      ["Less tech stress, zero bloated subscriptions", "Go at your own pace (Basic, Intermediate, or Advanced) using security-validated tools with no mandatory monthly fees."],
+      ["100% private and easy to share with family", "Nothing you check or type leaves your browser, and you can print any guide to walk through calmly with loved ones."]
+    ],
+    closeBtn: "Got it — let's go!",
+    overviewBtn: "Go to Plan Overview &rarr;"
+  };
+
+  function buildHelpButtonHtml() {
+    const es = isEs();
+    const u = ui();
+    const label = es && u && u.helpBtn ? u.helpBtn : "How can this help me?";
+    return `<button type="button" class="help-trigger-btn" id="helpModalBtn" aria-haspopup="dialog" aria-controls="helpModal"><span class="help-trigger-icon" aria-hidden="true">?</span><span>${label}</span></button>`;
+  }
+
+  function ensureHelpModal() {
+    let backdrop = document.getElementById("helpModalBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "helpModalBackdrop";
+      backdrop.className = "help-modal-backdrop";
+      backdrop.hidden = true;
+      backdrop.innerHTML = `<div class="help-modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" tabindex="-1"></div>`;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeHelpModal();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !backdrop.hidden) {
+          closeHelpModal();
+        }
+      });
+    }
+
+    const modal = backdrop.querySelector("#helpModal");
+    const es = isEs();
+    const u = ui();
+    const copy = (es && u && u.helpModal) ? u.helpModal : HELP_MODAL_EN;
+    const renderItems = list => list.map(([title, desc]) => `
+      <li>
+        <span class="help-check" aria-hidden="true">&#10003;</span>
+        <div><strong>${title}:</strong> ${desc}</div>
+      </li>
+    `).join("");
+
+    const activePage = document.body.dataset.page || "";
+    const overviewLinkHtml = activePage === "overview"
+      ? ""
+      : `<a class="btn-link" href="overview.html">${copy.overviewBtn}</a>`;
+
+    modal.innerHTML = `
+      <div class="help-modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:3px;">${copy.eyebrow}</div>
+          <h2 id="helpModalTitle">${copy.title}</h2>
+        </div>
+        <button type="button" class="help-modal-close" id="helpModalCloseX" aria-label="${es ? "Cerrar" : "Close"}">&times;</button>
+      </div>
+      <p class="help-modal-intro">${copy.intro}</p>
+      <div class="help-modal-grid">
+        <div class="help-modal-col partial">
+          <h3>${copy.partialHeading}</h3>
+          <ul>${renderItems(copy.partialItems)}</ul>
+        </div>
+        <div class="help-modal-col full">
+          <h3>${copy.allHeading}</h3>
+          <ul>${renderItems(copy.allItems)}</ul>
+        </div>
+      </div>
+      <div class="help-modal-foot">
+        ${overviewLinkHtml}
+        <button type="button" class="primary" id="helpModalDoneBtn">${copy.closeBtn}</button>
+      </div>
+    `;
+
+    modal.querySelector("#helpModalCloseX").addEventListener("click", closeHelpModal);
+    modal.querySelector("#helpModalDoneBtn").addEventListener("click", closeHelpModal);
+  }
+
+  function openHelpModal() {
+    ensureHelpModal();
+    const backdrop = document.getElementById("helpModalBackdrop");
+    if (!backdrop) return;
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    const modal = backdrop.querySelector("#helpModal");
+    if (modal) modal.focus();
+  }
+
+  function closeHelpModal() {
+    const backdrop = document.getElementById("helpModalBackdrop");
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    const trigger = document.getElementById("helpModalBtn");
+    if (trigger) trigger.focus();
+  }
+
   function buildLangButtonHtml() {
     const es = isEs();
     const flag = es
@@ -104,7 +216,7 @@
     bar.setAttribute("aria-label", es ? "Nivel de seguridad e idioma" : "Choose cybersecurity level and language");
 
     if (langOnly) {
-      bar.innerHTML = buildLangButtonHtml();
+      bar.innerHTML = `<div class="top-utility-btns">${buildHelpButtonHtml()}${buildLangButtonHtml()}</div>`;
     } else {
       const lbl = es && u ? u.levelLabel : "Security Level";
       const lBasic = es && u ? u.levels.basic : "Basic";
@@ -125,12 +237,22 @@
             <button type="button" class="level-btn${curLevel === "advanced" ? " active" : ""}" data-level="advanced" aria-pressed="${curLevel === "advanced"}">${lAdv}</button>
           </div>
         </div>
-        ${buildLangButtonHtml()}
+        <div class="top-utility-btns">
+          ${buildHelpButtonHtml()}
+          ${buildLangButtonHtml()}
+        </div>
       `;
 
       bar.querySelectorAll(".level-btn").forEach(btn => {
         btn.addEventListener("click", () => setSecurityLevel(btn.dataset.level));
       });
+    }
+
+    ensureHelpModal();
+
+    const helpBtn = bar.querySelector("#helpModalBtn");
+    if (helpBtn) {
+      helpBtn.addEventListener("click", openHelpModal);
     }
 
     const langBtn = bar.querySelector("#langToggleBtn");

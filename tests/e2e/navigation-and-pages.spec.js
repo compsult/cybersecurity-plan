@@ -612,4 +612,47 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await openDrawerIfMobile();
     await expect(page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="0"]')).toContainText("Elegir gestor de contraseñas");
   });
+
+  test("How can this help me? modal opens, lists partial and full benefits, translates to Spanish, and closes cleanly", async ({ page }) => {
+    await page.goto("/index.html");
+
+    const helpBtn = page.locator("#helpModalBtn");
+    const backdrop = page.locator("#helpModalBackdrop");
+    const modal = page.locator("#helpModal");
+
+    await expect(helpBtn).toBeVisible();
+    await expect(helpBtn).toContainText("How can this help me?");
+    await expect(backdrop).toBeHidden();
+
+    // Open modal -> displays both "some tips" and "all 4 guides" benefit lists
+    await helpBtn.click();
+    await expect(backdrop).toBeVisible();
+    await expect(modal).toHaveAttribute("role", "dialog");
+    await expect(modal.locator("#helpModalTitle")).toHaveText("How Can This Help Me?");
+    await expect(modal.locator(".help-modal-col li")).toHaveCount(6);
+    await expect(modal).toContainText("Even if you only try a few tips");
+    await expect(modal).toContainText("If you complete all 4 quick guides");
+
+    // Escape key closes modal cleanly
+    await page.keyboard.press("Escape");
+    await expect(backdrop).toBeHidden();
+
+    // Switch to Panamanian Spanish -> button and modal translate cleanly
+    await page.locator("#langToggleBtn").click();
+    await expect(helpBtn).toContainText("¿Cómo me ayuda esto?");
+    await helpBtn.click();
+    await expect(modal.locator("#helpModalTitle")).toHaveText("¿Cómo Me Ayuda Esto?");
+    await expect(modal).toContainText("Incluso si solo haces algunos consejos");
+    await expect(modal).toContainText("Si completas las 4 guías rápidas");
+
+    // Primary button closes modal cleanly
+    await modal.locator("#helpModalDoneBtn").click();
+    await expect(backdrop).toBeHidden();
+
+    // Zero horizontal overflow
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
 });

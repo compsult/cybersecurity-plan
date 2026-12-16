@@ -117,6 +117,26 @@
     calmRibbonHtml: `<span><strong>¡Tú puedes hacerlo!</strong> ¿Te sientes un poco nervioso o abrumado con temas de tecnología?</span><a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Prueba técnicas rápidas de calma &rarr;</a>`,
     resetBtn: "Reiniciar",
     printBtn: "Imprimir / Guardar PDF",
+    helpBtn: "¿Cómo me ayuda esto?",
+    helpModal: {
+      eyebrow: "Beneficios Reales &bull; Sin Tecnicismos",
+      title: "¿Cómo Me Ayuda Esto?",
+      intro: "No tienes que hacerlo todo para estar mucho más protegido. Incluso completar <strong>solo 1 o 2 pasos rápidos</strong> bloquea la gran mayoría de los ataques del día a día.",
+      partialHeading: "Incluso si solo haces algunos consejos",
+      partialItems: [
+        ["Protege toda tu casa de una sola vez", "Asegurar o cambiar el router del proveedor cuida a la vez cada celular, computadora y televisor en tu Wi-Fi."],
+        ["Frena el efecto dominó en tus cuentas", "Claves únicas + verificación en 2 pasos en tu correo y banco evitan que una filtración pequeña abra acceso a tu dinero."],
+        ["Detecta fugas y enlaces falsos a tiempo", "Chequeos gratuitos de 2 minutos te avisan si tu correo se filtró o si un archivo sospechoso trae virus."]
+      ],
+      allHeading: "Si completas las 4 guías rápidas",
+      allItems: [
+        ["Tranquilidad ante apagones bancarios o de servicios", "Un segundo banco, documentos guardados fuera de línea y una reserva de 3–7 días convierten una caída de días en una molestia menor."],
+        ["Cero estrés técnico ni programas pesados", "Avanzas a tu ritmo (Básico, Intermedio o Avanzado) usando herramientas confiables, en su mayoría gratuitas y sin cuotas ocultas."],
+        ["100% privado y listo para compartir en familia", "Nada de lo que marcas sale de tu navegador, y puedes imprimir cualquier guía para hacerla con calma junto a tu familia."]
+      ],
+      closeBtn: "¡Entendido — vamos allá!",
+      overviewBtn: "Ir al Resumen del Plan &rarr;"
+    },
     progressComplete: (done, total) => `${done} de ${total} completados`,
     bonusCount: (done, total) => `${done} de ${total} opcionales`,
     stepperShowAll: "Mostrar todos los pasos",
