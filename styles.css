@@ -1862,12 +1862,11 @@ button.primary:hover,
 }
 
 .tooltip-card {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 12px);
-  transform: translateX(-50%);
+  position: fixed;
+  left: 0;
+  top: 0;
   width: 345px;
-  max-width: min(345px, 88vw);
+  max-width: calc(100vw - 24px);
   padding: 15px 18px;
   border-radius: 12px;
   background: #f0f7ff;
@@ -1879,17 +1878,17 @@ button.primary:hover,
   letter-spacing: normal;
   line-height: 1.5;
   text-align: left;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
   display: none;
   pointer-events: none;
-  z-index: 50;
+  z-index: 250;
 }
 
 .tooltip-card::before {
   content: "";
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: var(--arrow-left, 50%);
   transform: translateX(-50%);
   border: 8px solid transparent;
   border-top-color: #2563eb;
@@ -1899,11 +1898,27 @@ button.primary:hover,
   content: "";
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: var(--arrow-left, 50%);
   transform: translateX(-50%);
   margin-top: -2px;
   border: 7px solid transparent;
   border-top-color: #f0f7ff;
+}
+
+.tooltip-card.flip-below::before {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #2563eb;
+}
+
+.tooltip-card.flip-below::after {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: -2px;
+  border-top-color: transparent;
+  border-bottom-color: #f0f7ff;
 }
 
 .tooltip-card strong {
@@ -1972,6 +1987,16 @@ button.primary:hover,
   border-top-color: #fffbeb;
 }
 
+.router-tip.adv-tip .tooltip-card.flip-below::before {
+  border-top-color: transparent;
+  border-bottom-color: #d97706;
+}
+
+.router-tip.adv-tip .tooltip-card.flip-below::after {
+  border-top-color: transparent;
+  border-bottom-color: #fffbeb;
+}
+
 .router-tip.adv-tip .tooltip-card strong {
   color: #92400e;
 }
@@ -2023,6 +2048,11 @@ button.primary:hover,
 
 .lockdown-drawer[open] {
   border-color: #93c5fd;
+  overflow: visible;
+}
+
+.lockdown-drawer[open] .lockdown-summary {
+  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
 }
 
 .lockdown-summary {
@@ -2751,7 +2781,6 @@ button.primary:hover,
 .path-choice-card.best:hover {
   border-color: var(--safe-text);
   box-shadow: 0 6px 18px rgba(21, 128, 61, 0.12);
-  transform: translateY(-1px);
 }
 
 .path-choice-card.backup {
@@ -2762,7 +2791,6 @@ button.primary:hover,
 .path-choice-card.backup:hover {
   border-color: #d97706;
   box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
-  transform: translateY(-1px);
 }
 
 .path-choice-card h3 {
@@ -4116,6 +4144,100 @@ h1 {
   line-height: 1.5;
 }
 
+/* Step-matched vetted YouTube walkthrough pills (external links only, zero embeds) */
+.video-walkthrough {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.video-walkthrough-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+.video-walkthrough-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14.5px;
+  line-height: 1.3;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.video-pill:hover,
+.video-pill:focus-visible {
+  border-color: #60a5fa;
+  background: #eff6ff;
+  color: #0f2f6b;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  outline: none;
+}
+
+.video-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.video-pill-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 7px;
+}
+
+.video-pill-title {
+  font-weight: 700;
+}
+
+.video-pill-meta {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.emergency-banner .video-walkthrough,
+.scenario-box .video-walkthrough {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(180, 83, 9, 0.22);
+}
+
+.scenario-box .video-walkthrough {
+  border-color: rgba(15, 47, 107, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .breathe-ring,
   .level-btn.level-pulse,
@@ -4272,27 +4394,6 @@ h1 {
   .roadmap-status {
     text-align: left;
   }
-  .step-desc {
-    position: relative;
-  }
-  .router-tip {
-    position: static;
-  }
-  .tooltip-card {
-    left: 0;
-    right: 0;
-    width: auto;
-    transform: translateY(4px);
-  }
-  .tooltip-card::before,
-  .tooltip-card::after {
-    display: none;
-  }
-  .router-tip:hover .tooltip-card,
-  .router-tip:focus-visible .tooltip-card,
-  .router-tip.open .tooltip-card {
-    transform: translateY(0);
-  }
 }
 
 @media print {
@@ -4354,6 +4455,7 @@ h1 {
   .isp-script-actions,
   .stepper-bar,
   .stepper-nav,
+  .video-walkthrough,
   .chevron {
     display: none !important;
   }

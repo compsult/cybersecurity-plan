@@ -811,12 +811,65 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
         await expect(cards.nth(i), `Tooltip #${i} on ${url} should be hidden on load`).toBeHidden();
       }
 
-      // Open the first visible tooltip trigger, then click neutral heading -> must dismiss cleanly
-      const visibleTip = page.locator(".router-tip").filter({ has: page.locator(".info-dot") }).first();
-      await visibleTip.click();
-      await expect(visibleTip.locator(".tooltip-card")).toBeVisible();
-      await page.locator("h1").click();
-      await expect(visibleTip.locator(".tooltip-card")).toBeHidden();
+      // Open EVERY visible tooltip trigger on the page and verify:
+      // 1) fully inside the viewport, 2) never overlaps the desktop left sidebar or sticky top bar,
+      // 3) higher z-index than sidebar & top bar, and 4) dismisses cleanly.
+      const triggers = page.locator(".router-tip").filter({ has: page.locator(".info-dot") });
+      const triggerCount = await triggers.count();
+      for (let i = 0; i < triggerCount; i++) {
+        const tip = triggers.nth(i);
+        if (!(await tip.isVisible())) continue;
+        await tip.scrollIntoViewIfNeeded();
+        await tip.click();
+        const card = tip.locator(".tooltip-card");
+        await expect(card, `Tooltip #${i} on ${url} should open`).toBeVisible();
+
+        const geom = await card.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const sb = document.getElementById("siteNav");
+          const sbRect = sb ? sb.getBoundingClientRect() : null;
+          const sbZ = sb ? parseInt(getComputedStyle(sb).zIndex || "0", 10) : 0;
+          const lb = document.getElementById("levelBar");
+          const lbSticky = lb && getComputedStyle(lb).position === "sticky";
+          const lbRect = lbSticky ? lb.getBoundingClientRect() : null;
+          const lbZ = lb ? parseInt(getComputedStyle(lb).zIndex || "0", 10) : 0;
+          const cardZ = parseInt(getComputedStyle(el).zIndex || "0", 10);
+          return {
+            left: r.left,
+            right: r.right,
+            top: r.top,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+            vw,
+            vh,
+            sidebarRight: sbRect && vw > 860 ? sbRect.right : 0,
+            levelBarBottom: lbRect ? lbRect.bottom : 0,
+            cardZ,
+            sbZ,
+            lbZ
+          };
+        });
+
+        expect(geom.width, `Tooltip #${i} on ${url} should have non-zero width`).toBeGreaterThan(100);
+        expect(geom.left, `Tooltip #${i} on ${url} clipped on left`).toBeGreaterThanOrEqual(0);
+        expect(geom.right, `Tooltip #${i} on ${url} clipped on right`).toBeLessThanOrEqual(geom.vw + 1);
+        expect(geom.top, `Tooltip #${i} on ${url} clipped on top`).toBeGreaterThanOrEqual(0);
+        expect(geom.bottom, `Tooltip #${i} on ${url} clipped on bottom`).toBeLessThanOrEqual(geom.vh + 1);
+        if (geom.sidebarRight > 0) {
+          expect(geom.left, `Tooltip #${i} on ${url} overlapped left menu column`).toBeGreaterThanOrEqual(geom.sidebarRight);
+        }
+        if (geom.levelBarBottom > 0) {
+          expect(geom.top, `Tooltip #${i} on ${url} overlapped sticky top bar`).toBeGreaterThanOrEqual(geom.levelBarBottom - 1);
+        }
+        expect(geom.cardZ, `Tooltip #${i} z-index should beat sidebar`).toBeGreaterThan(geom.sbZ);
+        expect(geom.cardZ, `Tooltip #${i} z-index should beat level bar`).toBeGreaterThan(geom.lbZ);
+
+        await page.keyboard.press("Escape");
+        await expect(card, `Tooltip #${i} on ${url} should dismiss cleanly`).toBeHidden();
+      }
     }
   });
 
@@ -1016,6 +1069,50 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
         document.documentElement.scrollWidth - document.documentElement.clientWidth
       );
       expect(overflow, `${url} should not overflow horizontally`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("vetted step-matched YouTube walkthrough pills render cleanly in EN & ES with zero iframes and zero overflow", async ({ page }) => {
+    const pagesWithVideos = [
+      { url: "/configure-router.html#step-3", expectedIds: ["TiW2EPzWEm8", "nU9KgZn3YPY", "lBZ0PoHWHzs"], esSnippet: "Configuración Inicial de UniFi" },
+      { url: "/passwords.html#step-1", expectedIds: ["OkYKb0Sx-XA", "seMl5imFNCQ"], esSnippet: "Configurar Bitwarden Desde Cero" },
+      { url: "/passwords.html#step-3", expectedIds: ["_ArHUwI9uC4"], esSnippet: "Cómo Configurar Google Authenticator" },
+      { url: "/identity-defense.html#step-1", expectedIds: ["FA6pXv_fgEU"], esSnippet: "Congela tu Crédito Gratis" },
+      { url: "/identity-defense.html#step-2", expectedIds: ["3YEvMPe-h98"], esSnippet: "SIM Swapping" },
+      { url: "/hacked.html", expectedIds: ["wuj5tvnbJwg", "NeHl-A2SPUU"], esSnippet: "Cómo Evitar Estafas de Soporte Técnico" },
+      { url: "/scans.html#step-1", expectedIds: ["4t678eUmhvU", "wuj5tvnbJwg"], esSnippet: "Cómo Usar Have I Been Pwned" }
+    ];
+
+    for (const entry of pagesWithVideos) {
+      await page.goto(entry.url);
+
+      // Zero embedded YouTube iframes (privacy guarantee)
+      await expect(page.locator("iframe")).toHaveCount(0);
+
+      for (const vid of entry.expectedIds) {
+        const pill = page.locator(`a.video-pill[href="https://www.youtube.com/watch?v=${vid}"]`).first();
+        await expect(pill, `${entry.url} should display vetted video ${vid}`).toBeVisible();
+        await expect(pill).toHaveAttribute("target", "_blank");
+        await expect(pill).toHaveAttribute("rel", /noopener/);
+        await expect(pill).toHaveAttribute("rel", /noreferrer/);
+        // Ensure pill sits outside <label class="step"> so clicking it never toggles a step checkbox
+        const insideStepLabel = await pill.evaluate(el => Boolean(el.closest("label.step")));
+        expect(insideStepLabel, `video pill ${vid} must be outside <label class="step">`).toBe(false);
+      }
+
+      // Switch to Spanish -> translates walkthrough label & title cleanly, notes English/subtitles
+      await page.locator("#langToggleBtn").click();
+      await expect(page.locator("main.sheet")).toContainText(entry.esSnippet);
+      await expect(page.locator("main.sheet")).toContainText("subtítulos");
+
+      // Zero horizontal overflow
+      const overflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `${entry.url} should not overflow in Spanish`).toBeLessThanOrEqual(1);
+
+      // Restore English for next iteration
+      await page.locator("#langToggleBtn").click();
     }
   });
 });

@@ -903,18 +903,84 @@
 
     function clampTooltip(tip) {
       const card = tip.querySelector(".tooltip-card");
-      if (!card || window.innerWidth <= 640) return;
-      card.style.left = "50%";
-      card.style.transform = "translateX(-50%)";
-      const rect = card.getBoundingClientRect();
+      if (!card) return;
+      const tipRect = tip.getBoundingClientRect();
       const pad = 12;
-      if (rect.right > window.innerWidth - pad) {
-        const shift = rect.right - (window.innerWidth - pad);
-        card.style.transform = `translateX(calc(-50% - ${Math.ceil(shift)}px))`;
-      } else if (rect.left < pad) {
-        const shift = pad - rect.left;
-        card.style.transform = `translateX(calc(-50% + ${Math.ceil(shift)}px))`;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // Never overlap the visible desktop left sidebar column
+      const sidebar = document.getElementById("siteNav");
+      let minLeft = pad;
+      if (sidebar && vw > 860) {
+        const sbRect = sidebar.getBoundingClientRect();
+        if (sbRect.right > 0 && sbRect.left >= -2) {
+          minLeft = Math.max(pad, Math.ceil(sbRect.right) + pad);
+        }
       }
+      const maxRight = vw - pad;
+      const availW = Math.max(200, maxRight - minLeft);
+      const cardW = Math.min(345, availW);
+      card.style.width = cardW + "px";
+
+      // Measure natural height & containing-block origin even if an ancestor has transform
+      const prevDisplay = card.style.display;
+      const prevVis = card.style.visibility;
+      if (window.getComputedStyle(card).display === "none") {
+        card.style.visibility = "hidden";
+        card.style.display = "block";
+      }
+      card.style.left = "0px";
+      card.style.top = "0px";
+      const origin = card.getBoundingClientRect();
+      const cardH = card.offsetHeight || 120;
+      card.style.display = prevDisplay;
+      card.style.visibility = prevVis;
+
+      // Never go underneath the sticky top level bar or top of viewport
+      let topLimit = pad;
+      const levelBar = document.getElementById("levelBar");
+      if (levelBar && window.getComputedStyle(levelBar).position === "sticky") {
+        const lbRect = levelBar.getBoundingClientRect();
+        if (lbRect.bottom > 0) {
+          topLimit = Math.max(pad, Math.ceil(lbRect.bottom) + 8);
+        }
+      }
+
+      const gap = 12;
+      let top = tipRect.top - cardH - gap;
+      let flipBelow = false;
+      if (top < topLimit) {
+        const belowTop = tipRect.bottom + gap;
+        if (belowTop + cardH <= vh - pad || (vh - belowTop) > (tipRect.top - topLimit)) {
+          top = belowTop;
+          flipBelow = true;
+        }
+      }
+      const maxTop = Math.max(topLimit, vh - cardH - pad);
+      top = Math.max(topLimit, Math.min(top, maxTop));
+
+      const triggerCenterX = tipRect.left + tipRect.width / 2;
+      let left = triggerCenterX - cardW / 2;
+      left = Math.max(minLeft, Math.min(left, maxRight - cardW));
+
+      const arrowX = Math.max(18, Math.min(cardW - 18, triggerCenterX - left));
+      card.classList.toggle("flip-below", flipBelow);
+      card.style.left = Math.round(left - origin.left) + "px";
+      card.style.top = Math.round(top - origin.top) + "px";
+      card.style.setProperty("--arrow-left", Math.round(arrowX) + "px");
+    }
+
+    function repositionOpenTips() {
+      document.querySelectorAll(".router-tip.open").forEach(t => {
+        const r = t.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) {
+          t.classList.remove("open");
+          t.setAttribute("aria-expanded", "false");
+        } else {
+          clampTooltip(t);
+        }
+      });
     }
 
     tips.forEach(tip => {
@@ -959,6 +1025,8 @@
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") closeAllTips(null, true);
       });
+      window.addEventListener("scroll", repositionOpenTips, { passive: true });
+      window.addEventListener("resize", repositionOpenTips, { passive: true });
     }
   }
 
