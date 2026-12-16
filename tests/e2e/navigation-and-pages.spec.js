@@ -356,5 +356,121 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
     await page.keyboard.press("ArrowLeft");
     await expect(page.locator('input[data-save="step1"]')).toBeVisible();
+
+    // Gap #2: Arrow keys inside text inputs must NOT accidentally switch steps
+    const pmInput = page.locator("#pm_app");
+    await pmInput.click();
+    await pmInput.fill("Bitwarden");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator('input[data-save="step1"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step2"]')).toBeHidden();
+  });
+
+  test("Personal Plan Quiz Back button and remaining branches (replace/privacy/calm & unsure/simple/passwords)", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    // Start with keep-isp, then use Back button to change to replace
+    await page.locator('.quiz-opt[data-opt="keep-isp"]').click();
+    await expect(page.locator("#quizStepLabel")).toHaveText("Question 2 of 3");
+    await page.locator("#quizBackBtn").click();
+    await expect(page.locator("#quizStepLabel")).toHaveText("Question 1 of 3");
+
+    // Branch A: replace + privacy + calm
+    await page.locator('.quiz-opt[data-opt="replace"]').click();
+    await page.locator('.quiz-opt[data-opt="privacy"]').click();
+    await page.locator('.quiz-opt[data-opt="calm"]').click();
+
+    await expect(page.locator("#planResult")).toBeVisible();
+    await expect(page.locator("#planFirstCta")).toHaveAttribute("href", "you-can-do-this.html");
+    await expect(page.locator("#planRouterPick")).toContainText("Ubiquiti UniFi");
+    await expect(page.locator("#planVaultPick")).toContainText("Proton Pass");
+    await expect(page.locator('#roadmapGrid [data-card-id="router"]')).toHaveAttribute("href", "buying-router.html");
+
+    // Retake -> Branch B: unsure + simple + passwords
+    await page.locator("#quizRetakeBtn").click();
+    await page.locator('.quiz-opt[data-opt="unsure"]').click();
+    await page.locator('.quiz-opt[data-opt="simple"]').click();
+    await page.locator('.quiz-opt[data-opt="passwords"]').click();
+
+    await expect(page.locator("#planFirstCta")).toHaveAttribute("href", "passwords.html");
+    await expect(page.locator("#planRouterPick")).toContainText("ISP Router Risks");
+    await expect(page.locator("#planVaultPick")).toContainText("1Password");
+    const firstCardId = await page.locator("#roadmapGrid .roadmap-card").first().getAttribute("data-card-id");
+    expect(firstCardId).toBe("passwords");
+  });
+
+  test("external links inside Security Scans steps open safely without toggling step checkboxes", async ({ page, context }) => {
+    await page.goto("/scans.html");
+    await page.locator("#stepperModeBtn").click();
+
+    const links = page.locator(".step a[href^='https://']");
+    const count = await links.count();
+    expect(count).toBeGreaterThanOrEqual(3);
+
+    for (let i = 0; i < count; i++) {
+      const link = links.nth(i);
+      await expect(link).toHaveAttribute("target", "_blank");
+      const rel = (await link.getAttribute("rel")) || "";
+      expect(rel).toContain("noopener");
+      expect(rel).toContain("noreferrer");
+    }
+
+    // Intercept popup so clicking external link doesn't require internet, and verify Step 1 stays unchecked
+    await context.route("https://haveibeenpwned.com/**", route => route.abort());
+    const step1 = page.locator('input[data-save="step1"]');
+    await expect(step1).not.toBeChecked();
+    const popupPromise = page.waitForEvent("popup");
+    await page.locator('.step a[href*="haveibeenpwned.com"]').click();
+    const popup = await popupPromise;
+    await popup.close();
+    await expect(step1).not.toBeChecked();
+  });
+
+  test("sidebar group toggles, router submenu collapse, and mobile drawer close controls work cleanly", async ({ page }) => {
+    await page.goto("/");
+
+    const mobileBtn = page.locator("#mobileMenuBtn");
+    const navWrap = page.locator("#siteNav");
+    const isMobile = await mobileBtn.isVisible();
+
+    if (isMobile) {
+      await mobileBtn.click();
+      await expect(navWrap).toHaveClass(/\bopen\b/);
+
+      // Escape closes mobile drawer
+      await page.keyboard.press("Escape");
+      await expect(navWrap).not.toHaveClass(/\bopen\b/);
+
+      // Reopen for group/submenu collapse checks
+      await mobileBtn.click();
+      await expect(navWrap).toHaveClass(/\bopen\b/);
+    }
+
+    // Collapse & re-expand a sidebar section group
+    const externalGroup = page.locator('.nav-group[data-group-id="external"]');
+    const externalToggle = externalGroup.locator(".nav-group-toggle");
+    await expect(externalGroup.locator(".nav-link")).toBeVisible();
+    await externalToggle.click();
+    await expect(externalGroup).toHaveClass(/\bcollapsed\b/);
+    await expect(externalToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(externalGroup.locator(".nav-link")).toBeHidden();
+    await externalToggle.click();
+    await expect(externalGroup.locator(".nav-link")).toBeVisible();
+
+    // Collapse & re-expand Secure Your Router submenu
+    const routerSubWrap = page.locator('.nav-sub-wrap[data-sub-parent="router"]');
+    const subToggle = routerSubWrap.locator(".nav-sub-toggle");
+    await expect(routerSubWrap.locator(".nav-sublist")).toBeVisible();
+    await subToggle.click();
+    await expect(routerSubWrap).toHaveClass(/\bcollapsed\b/);
+    await expect(routerSubWrap.locator(".nav-sublist")).toBeHidden();
+    await subToggle.click();
+    await expect(routerSubWrap.locator(".nav-sublist")).toBeVisible();
+
+    if (isMobile) {
+      await page.locator("#sidebarCloseBtn").click();
+      await expect(navWrap).not.toHaveClass(/\bopen\b/);
+    }
   });
 });
