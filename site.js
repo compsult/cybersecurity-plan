@@ -907,7 +907,7 @@
       if (!completionBanner || !nextTarget) return;
       const es = isEs();
       const u = ui();
-      const title = es && u ? u.completionTitle : "Worksheet complete &mdash; nicely done!";
+      const title = es && u ? u.completionTitle : "Guide complete &mdash; nicely done!";
       const sub = es && u ? u.completionSub : "Your progress is saved and your home is meaningfully safer today.";
       const cta = es && u && u.nextByPage[activePage] ? u.nextByPage[activePage] : nextTarget.label;
       completionBanner.innerHTML = `

@@ -125,7 +125,7 @@
     stepperNext: "Siguiente paso \u2192",
     stepperQuickCheck: "Ir a la verificación rápida \u2193",
     stepperOf: (cur, total) => `Paso ${cur} de ${total}<span class="stepper-kbd-hint">(&larr;/&rarr;)</span>`,
-    completionTitle: "¡Hoja completada — excelente trabajo!",
+    completionTitle: "¡Guía completada — excelente trabajo!",
     completionSub: "Tu progreso quedó guardado y tu casa está mucho más segura hoy.",
     nextByPage: {
       "configure-router": "Siguiente: Gestores de Contraseñas \u2192",
@@ -293,10 +293,10 @@
     },
 
     passwords: {
-      docTitle: "Hoja #2 — Gestores de Contraseñas y 2FA",
+      docTitle: "Guía #2 — Gestores de Contraseñas y 2FA",
       html: [
         [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Externo (Cuentas en Línea)"],
-        [".top-bar h1", "Hoja 2: Gestores de Contraseñas y 2FA"],
+        [".top-bar h1", "Guía 2: Gestores de Contraseñas y 2FA"],
         [".top-bar .subtitle", "Dale a cada cuenta en línea su propia contraseña fuerte e imposible de adivinar — mientras solo memorizas <strong>una</strong>."],
         [".section-title", 0, "1. La Amenaza (Por Qué Esto Importa)"],
         [".risk-card.high .badge", "Riesgo Alto"],
@@ -334,10 +334,10 @@
     },
 
     scans: {
-      docTitle: "Hoja #3 — Escaneos de Seguridad y Revisión Mensual",
+      docTitle: "Guía #3 — Escaneos de Seguridad y Revisión Mensual",
       html: [
         [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Chequeo de Salud Digital"],
-        [".top-bar h1", "Hoja 3: Escaneos de Seguridad y Revisión"],
+        [".top-bar h1", "Guía 3: Escaneos de Seguridad y Revisión"],
         [".top-bar .subtitle", "Cuatro revisiones rápidas y gratuitas para detectar claves filtradas, intrusos en tu Wi-Fi o programas maliciosos ocultos."],
         [".section-title", 0, "1. ¿Por Qué Hacer Chequeos Sencillos?"],
         [".risk-card.high .badge", "Riesgo Alto"],
@@ -375,10 +375,10 @@
     },
 
     preparedness: {
-      docTitle: "Hoja #4 — Preparación ante Apagones Cibernéticos",
+      docTitle: "Guía #4 — Preparación ante Apagones Cibernéticos",
       html: [
         [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Resiliencia y Preparación"],
-        [".top-bar h1", "Hoja 4: Preparación ante Apagones Cibernéticos"],
+        [".top-bar h1", "Guía 4: Preparación ante Apagones Cibernéticos"],
         [".top-bar .subtitle", "Preparación sencilla y tranquila fuera de línea para que una caída de días en un banco, servicio público o cadena de suministro sea solo una molestia — no una crisis."],
         [".section-title", 0, "1. ¿Por Qué Prepararse Si Hackean a Otra Empresa?"],
         [".risk-card.high .badge", "Alta Interrupción"],
@@ -421,9 +421,9 @@
     overview: {
       docTitle: "Plan Personal de Ciberseguridad — Resumen",
       html: [
-        [".top-bar .eyebrow", "Empieza Aquí &bull; Hoja de Ruta Personalizada"],
+        [".top-bar .eyebrow", "Empieza Aquí &bull; Ruta Personalizada"],
         [".top-bar h1", "Plan Personal de Ciberseguridad"],
-        [".top-bar .subtitle", "Cuatro hojas tranquilas e imprimibles para proteger la <strong>red de tu casa (Interno)</strong>, tus <strong>cuentas en línea (Externo)</strong> y tu <strong>resiliencia fuera de línea</strong>."],
+        [".top-bar .subtitle", "Cuatro guías rápidas, tranquilas e imprimibles para proteger la <strong>red de tu casa (Interno)</strong>, tus <strong>cuentas en línea (Externo)</strong> y tu <strong>resiliencia fuera de línea</strong>."],
         ["#quizFlow .eyebrow", "Crea tu Plan Personal en 15 Segundos"],
         [".quiz-footer span", "100% privado — tus respuestas se quedan en tu navegador y nunca salen de tu equipo."],
         ["#quizBackBtn", "&larr; Atrás"],
@@ -475,11 +475,11 @@
         [".technique-list li:nth-child(2) h3", "Pausa de Conexión 5-4-3-2-1"],
         [".technique-list li:nth-child(2) p", "Quita la vista de la pantalla y nombra <strong>5</strong> cosas que ves, <strong>4</strong> que sientes (los pies en el piso, tu silla), <strong>3</strong> sonidos que escuchas, <strong>2</strong> olores y <strong>1</strong> cosa por la que te sientes agradecido hoy."],
         [".technique-list li:nth-child(3) h3", 'Pon un temporizador de "Solo 10 Minutos"'],
-        [".technique-list li:nth-child(3) p", "Dite a ti mismo: <em>&ldquo;Solo le voy a dedicar 10 minutos hoy y listo.&rdquo;</em> Tener una hora clara de parada quita el agobio — y 10 minutos bastan para completar el Paso 1 de cualquier hoja."],
+        [".technique-list li:nth-child(3) p", "Dite a ti mismo: <em>&ldquo;Solo le voy a dedicar 10 minutos hoy y listo.&rdquo;</em> Tener una hora clara de parada quita el agobio — y 10 minutos bastan para completar el Paso 1 de cualquier guía rápida."],
         [".technique-list li:nth-child(4) h3", "Suelta los Hombros y Relaja la Mandíbula"],
         [".technique-list li:nth-child(4) p", "El estrés tecnológico se mete en la postura sin avisar. Bota el aire despacio, baja los hombros, afloja la mandíbula y tómate un vaso de agua antes de tocar nada."],
         [".technique-list li:nth-child(5) h3", "Hazlo Tomando Café (Llama a un Amigo)"],
-        [".technique-list li:nth-child(5) p", "Toca <strong>Imprimir / Guardar PDF</strong> en cualquier hoja y revísala con un amigo o familiar de confianza. Las tareas técnicas se sienten 10&times; más livianas acompañado."],
+        [".technique-list li:nth-child(5) p", "Toca <strong>Imprimir / Guardar PDF</strong> en cualquier guía rápida y revísala con un amigo o familiar de confianza. Las tareas técnicas se sienten 10&times; más livianas acompañado."],
         [".section-title", 2, "¿Listo para Un Pequeño Paso? Elige el Más Fácil"],
         [".next-wins a:nth-child(1)", "1. Protege tu Router &rarr;"],
         [".next-wins a:nth-child(2)", "2. Gestores de Contraseñas &rarr;"],
@@ -498,7 +498,7 @@
         [".legal-card:nth-child(1) h2", "1. Solo con Fines Educativos e Informativos"],
         [".legal-card:nth-child(1) p", "Todas las listas, diagramas, guías de routers y herramientas sugeridas en <strong>Plan Personal de Ciberseguridad</strong> se ofrecen estrictamente con fines educativos e informativos generales. Nada en este sitio constituye consultoría profesional de ciberseguridad, soporte técnico formal, asesoría legal, médica/psicológica (incluyendo ejercicios de respiración) ni asesoría financiera. Para redes comerciales, casos de alto riesgo o sospecha de hackeo activo, consulta a un especialista calificado."],
         [".legal-card:nth-child(2) h2", "2. Sin Garantías y Tecnología en Constante Cambio"],
-        [".legal-card:nth-child(2) p", "Las amenazas informáticas, menús de routers, políticas de proveedores de internet, precios de apps y reputación de marcas cambian continuamente. Aunque revisamos y verificamos las recomendaciones con cuidado, este sitio se entrega <strong>&ldquo;TAL CUAL&rdquo; y &ldquo;SEGÚN DISPONIBILIDAD&rdquo;</strong> sin garantías de ningún tipo. Seguir estas hojas reduce riesgos comunes del día a día, pero <strong>ninguna guía ni herramienta garantiza protección del 100%</strong> contra ciberataques, filtraciones o apagones."],
+        [".legal-card:nth-child(2) p", "Las amenazas informáticas, menús de routers, políticas de proveedores de internet, precios de apps y reputación de marcas cambian continuamente. Aunque revisamos y verificamos las recomendaciones con cuidado, este sitio se entrega <strong>&ldquo;TAL CUAL&rdquo; y &ldquo;SEGÚN DISPONIBILIDAD&rdquo;</strong> sin garantías de ningún tipo. Seguir estas guías reduce riesgos comunes del día a día, pero <strong>ninguna guía ni herramienta garantiza protección del 100%</strong> contra ciberataques, filtraciones o apagones."],
         [".legal-card:nth-child(3) h2", "3. Tu Responsabilidad y Asunción de Riesgos"],
         [".legal-card:nth-child(3) p", "Eres el único responsable de los cambios que hagas en la red de tu casa, tu router, tus cuentas, equipos o respaldos con base en esta información. En particular:"],
         [".legal-card:nth-child(3) ul li:nth-child(1)", "<strong>Cambios en el router y proveedor:</strong> Cambiar contraseñas de administrador, apagar Wi-Fi o activar Modo Puente puede interrumpir temporalmente tu internet o requerir ayuda de tu proveedor (Tigo, +Móvil u otro). Las pantallas mostradas aquí son guías ilustrativas; los nombres exactos de menú varían según la versión del equipo y firmware."],

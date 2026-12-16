@@ -14,7 +14,7 @@
       <div>
         <div class="eyebrow">Start Here &bull; Personalized Roadmap</div>
         <h1>Personal Cybersecurity Plan</h1>
-        <p class="subtitle">Four calm, printable worksheets protecting your <strong>home network (Internal)</strong>, your <strong>online accounts (External)</strong>, and your <strong>offline resilience</strong>.</p>
+        <p class="subtitle">Four calm, printable quick guides protecting your <strong>home network (Internal)</strong>, your <strong>online accounts (External)</strong>, and your <strong>offline resilience</strong>.</p>
       </div>
     </header>
 
@@ -88,7 +88,7 @@
       </div>
     </section>
 
-    <div class="section-title" id="worksheetsHeading">Your 4 Worksheets</div>
+    <div class="section-title" id="worksheetsHeading">Your 4 Quick Guides</div>
     <div class="roadmap-grid" id="roadmapGrid">
       <a class="roadmap-card" href="index.html" data-card-id="router">
         <div class="roadmap-left">
@@ -287,7 +287,7 @@
         qTitle.textContent = q.title;
         qSub.textContent = q.sub;
         backBtn.hidden = stepIdx === 0;
-        worksheetsHeading.textContent = es ? "Tus 4 Hojas de Trabajo" : "Your 4 Worksheets";
+        worksheetsHeading.textContent = es ? "Tus 4 Guías Rápidas" : "Your 4 Quick Guides";
 
         dotsWrap.innerHTML = QUESTIONS.map((_, i) => {
           const cls = i < stepIdx ? "done" : i === stepIdx ? "active" : "";
@@ -439,8 +439,8 @@
           if (card) roadmapGrid.appendChild(card);
         });
         worksheetsHeading.textContent = es
-          ? "Tus 4 Hojas de Trabajo (Ordenadas por tu Prioridad)"
-          : "Your 4 Worksheets (Ordered by Your Priority)";
+          ? "Tus 4 Guías Rápidas (Ordenadas por tu Prioridad)"
+          : "Your 4 Quick Guides (Ordered by Your Priority)";
       }
 
       backBtn.addEventListener("click", () => {

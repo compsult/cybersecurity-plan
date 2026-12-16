@@ -36,19 +36,19 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     // Navigate -> Password Managers
     await clickNav(page, "passwords");
     await expect(page).toHaveURL(/passwords\.html$/);
-    await expect(page.getByRole("heading", { name: /Worksheet 2: Password Managers/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Guide 2: Password Managers/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="passwords"]')).toHaveClass(/\bactive\b/);
 
     // Navigate -> Security Scans
     await clickNav(page, "scans");
     await expect(page).toHaveURL(/scans\.html$/);
-    await expect(page.getByRole("heading", { name: /Worksheet 3: Security Scans/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Guide 3: Security Scans/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="scans"]')).toHaveClass(/\bactive\b/);
 
     // Navigate -> Outage Preparedness
     await clickNav(page, "preparedness");
     await expect(page).toHaveURL(/preparedness\.html$/);
-    await expect(page.getByRole("heading", { name: /Worksheet 4: Cyber Outage Preparedness/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Guide 4: Cyber Outage Preparedness/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="preparedness"]')).toHaveClass(/\bactive\b/);
 
     // Verify no horizontal overflow on all pages
@@ -309,7 +309,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
     await expect(page.locator(".stepper-circle.completed")).toHaveCount(4);
     await expect(page.locator("#completionBanner")).toBeVisible();
-    await expect(page.locator("#completionBanner")).toContainText("Worksheet complete");
+    await expect(page.locator("#completionBanner")).toContainText("Guide complete");
 
     await page.reload();
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
