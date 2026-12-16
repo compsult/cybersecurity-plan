@@ -819,11 +819,128 @@
   };
 
   const SCREEN_TABS = [
-    { id: "login", label: "1. Login & Password", minLevel: "basic" },
-    { id: "wifi", label: "2. Wi-Fi & WPS Off", minLevel: "basic" },
-    { id: "security", label: "3. UPnP & Remote Off", minLevel: "basic" },
-    { id: "bridge", label: "4. Bridge Mode", minLevel: "intermediate" }
+    { id: "login", label: "1. Login & Password", labelEs: "1. Acceso y Contraseña", minLevel: "basic" },
+    { id: "wifi", label: "2. Wi-Fi & WPS Off", labelEs: "2. Wi-Fi y Apagar WPS", minLevel: "basic" },
+    { id: "security", label: "3. UPnP & Remote Off", labelEs: "3. Apagar UPnP y Remoto", minLevel: "basic" },
+    { id: "bridge", label: "4. Bridge Mode", labelEs: "4. Modo Puente (Bridge)", minLevel: "intermediate" }
   ];
+
+  const ES_TEXT_MAP = {
+    "HFC Cable & FTTH Fiber gateways": "Módems de Cable HFC y Fibra FTTH",
+    "FTTH Fiber ONTs & HFC Cable gateways": "ONTs de Fibra FTTH y módems de Cable HFC",
+    "Mi Tigo app chat or Tigo support": "chat de la app Mi Tigo o soporte de Tigo",
+    "+Móvil WhatsApp or Cable & Wireless support": "WhatsApp oficial de +Móvil o soporte C&W",
+    "Most common • Cable": "Más común • Cable",
+    "Most common • Fiber": "Más común • Fibra",
+    "DOCSIS 3.1 • Cable": "DOCSIS 3.1 • Cable",
+    "Wi-Fi 6 • Cable / Fiber": "Wi-Fi 6 • Cable / Fibra",
+    "HFC Cable": "Cable HFC",
+    "FTTH Fiber": "Fibra FTTH",
+    "OFF (Disabled)": "APAGADO (Desactivado)",
+    "OFF (Unchecked)": "APAGADO (Sin marcar)",
+    "Unchecked / OFF": "Sin marcar / APAGADO",
+    "OFF (Blocked)": "APAGADO (Bloqueado)",
+    "OFF (All WAN checkboxes unchecked)": "APAGADO (Desmarcar todo en WAN)",
+    "OFF (Enables Bridge Mode)": "APAGADO (Activa Modo Puente)",
+    "OFF (Pure Bridge Mode)": "APAGADO (Modo Puente puro)",
+    "Apply": "Aplicar",
+    "Save": "Guardar",
+    "Save Changes": "Guardar Cambios",
+    "Apply & Reboot": "Aplicar y Reiniciar",
+    "Save & Reboot": "Guardar y Reiniciar",
+    "Gateway Address": "Dirección del Router",
+    "ONT Gateway Address": "Dirección del ONT",
+    "Router Address": "Dirección del Router",
+    "Default Login": "Acceso de Fábrica",
+    "Sticker Credentials": "Datos de la Etiqueta",
+    "New Admin Password": "Nueva Contraseña de Admin",
+    "Modify Login Password": "Cambiar Contraseña de Acceso",
+    "New Login Password": "Nueva Contraseña de Acceso",
+    "Apply Changes": "Aplicar Cambios",
+    "Save Password": "Guardar Contraseña",
+    "Save Admin Login": "Guardar Acceso Admin",
+    "Save Login Password": "Guardar Contraseña",
+    "Confirm Change": "Confirmar Cambio",
+    "Network Name (SSID)": "Nombre de Red Wi-Fi (SSID)",
+    "Wi-Fi Network Name (SSID)": "Nombre de Red Wi-Fi (SSID)",
+    "Wi-Fi Name (SSID)": "Nombre de Wi-Fi (SSID)",
+    "SSID Name (2.4G & 5G)": "Nombre SSID (2.4G y 5G)",
+    "Security Mode": "Modo de Seguridad",
+    "Security Encryption": "Cifrado de Seguridad",
+    "Authentication Mode": "Modo de Autenticación",
+    "Encryption Type": "Tipo de Cifrado",
+    "Encryption": "Cifrado",
+    "Pre-Shared Key (Wi-Fi Password)": "Clave Wi-Fi (Pre-Shared Key)",
+    "Wi-Fi Password": "Contraseña de Wi-Fi",
+    "Passphrase": "Clave de Wi-Fi",
+    "Wi-Fi Passphrase": "Clave de Wi-Fi",
+    "Firewall Protection": "Protección de Firewall",
+    "Firewall Level": "Nivel de Firewall",
+    "Remote Management (WAN Access)": "Administración Remota (WAN)",
+    "Remote Management / WAN HTTP": "Administración Remota / WAN HTTP",
+    "Remote Management / WAN Access": "Administración Remota / Acceso WAN",
+    "Remote Management / WAN Admin": "Administración Remota / WAN Admin",
+    "Remote Management": "Administración Remota",
+    "Remote Web Access (WAN)": "Acceso Web Remoto (WAN)",
+    "Save Security Settings": "Guardar Ajustes de Seguridad",
+    "Save Security Rules": "Guardar Reglas de Seguridad",
+    "Apply Security Rules": "Aplicar Reglas de Seguridad",
+    "Save Configuration": "Guardar Configuración",
+    "Apply Settings": "Aplicar Ajustes",
+    "Save Settings": "Guardar Ajustes",
+    "2.4 GHz & 5 GHz Wireless Radios": "Señales Wi-Fi 2.4 GHz y 5 GHz",
+    "2.4 GHz & 5 GHz Wi-Fi Radios": "Señales Wi-Fi 2.4 GHz y 5 GHz",
+    "2.4G & 5G Wireless Radios": "Señales Wi-Fi 2.4G y 5G",
+    "Built-in Wi-Fi Radios": "Señales Wi-Fi Integradas",
+    "Physical Cable Rule": "Regla de Un Solo Cable",
+    "Single Cable Rule": "Regla de Un Solo Cable",
+    "Single Cable to Your Router": "Un Solo Cable a tu Router",
+    "Ethernet Connection": "Conexión por Cable Ethernet",
+    "Confirm & Reboot": "Confirmar y Reiniciar",
+    "Power Cycle Sequence": "Orden de Reinicio",
+    "If Locked by +Móvil": "Si +Móvil lo Bloquea"
+  };
+
+  function isEs() {
+    return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+  }
+
+  function tx(str) {
+    if (!isEs()) return str;
+    return ES_TEXT_MAP[str] || str;
+  }
+
+  const ES_SCREEN_LEGENDS = {
+    login: [
+      "Escribe la dirección IP de arriba en Chrome, Safari o Edge mientras estés conectado a tu red en casa.",
+      "Inicia sesión con el usuario y la contraseña únicos impresos en la calcomanía debajo o detrás del equipo.",
+      "Entra a la sección de contraseña de administrador y cámbiala por una clave fuerte y única (nunca repitas la de tu Wi-Fi).",
+      "Guarda/Aplica el cambio y anota tu nueva clave de administrador en tu gestor de contraseñas."
+    ],
+    wifi: [
+      "Cambia el nombre de tu red Wi-Fi (SSID) en 2.4 GHz y 5 GHz para que no revele el modelo ni el apellido de tu familia.",
+      "Elige seguridad WPA2-PSK (AES) o WPA2/WPA3 — evita WEP o TKIP.",
+      "Pon una contraseña de Wi-Fi fuerte de 14+ caracteres y guarda los cambios.",
+      "Abre el menú de WPS y APÁGALO para bloquear ataques de adivinación por PIN."
+    ],
+    security: [
+      "Mantén encendido el Firewall integrado (en nivel Estándar, Medio o Alto).",
+      "Apaga la Administración Remota / Acceso WAN para que nadie desde fuera de casa pueda abrir tu pantalla de inicio.",
+      "Apaga UPnP para impedir que un dispositivo infectado abra puertos automáticamente en tu red.",
+      "Guarda los cambios y desconecta el router 30 segundos el 1.º de cada mes para recibir actualizaciones."
+    ],
+    bridge: [
+      "Cambia el modo a Bridge / Modo Puente (si el proveedor lo tiene bloqueado, usa el mensaje copiable de soporte abajo).",
+      "Apaga las señales Wi-Fi de 2.4 GHz y 5 GHz del equipo del proveedor para que solo tu router emita Wi-Fi.",
+      "Deja conectado UN SOLO cable Ethernet desde el Puerto LAN 1 del módem hacia el puerto WAN de tu propio router.",
+      "Guarda los cambios, reinicia primero el equipo del proveedor, espera 2 minutos y luego enciende tu router."
+    ]
+  };
+
+  const ES_REALITY_NOTES = {
+    tigo: "Tigo administra sus equipos a distancia (TR-069). Si Tigo bloquea el Modo Puente o revierte tus ajustes, escríbele al chat de Mi Tigo usando el mensaje copiable de abajo.",
+    movil: "+Móvil suele bloquear el menú avanzado de Modo Puente detrás de una cuenta de operador. Igual puedes asegurar Wi-Fi y WPS aquí, y pedir por WhatsApp de +Móvil que activen Modo Puente en el Puerto LAN 1."
+  };
 
   function escapeHtml(str) {
     return String(str)
@@ -834,7 +951,7 @@
   }
 
   function renderControl(row) {
-    const val = escapeHtml(row.value);
+    const val = escapeHtml(tx(row.value));
     if (row.type === "toggle-off") {
       return `<span class="mock-toggle mock-toggle-off" aria-label="${val}"><span class="mock-toggle-knob"></span><span class="mock-toggle-text">${val}</span></span>`;
     }
@@ -868,6 +985,7 @@
     }
 
     function render() {
+      const es = isEs();
       const prov = PROVIDERS[activeProvider];
       const model = currentModel();
       const level = (window.CyberSite && window.CyberSite.getSecurityLevel)
@@ -885,7 +1003,7 @@
         const isAct = p.id === activeProvider;
         return `<button type="button" class="isp-provider-btn${isAct ? " active" : ""}" data-provider="${p.id}" aria-pressed="${isAct}">
           <strong>${escapeHtml(p.name)}</strong>
-          <span>${escapeHtml(p.subtitle)}</span>
+          <span>${escapeHtml(tx(p.subtitle))}</span>
         </button>`;
       }).join("");
 
@@ -893,14 +1011,14 @@
         const isAct = m.id === model.id;
         return `<button type="button" class="isp-model-pill${isAct ? " active" : ""}" data-model="${m.id}" aria-pressed="${isAct}">
           <span class="isp-model-name">${escapeHtml(m.name)}</span>
-          <span class="isp-model-badge">${escapeHtml(m.badge)}</span>
+          <span class="isp-model-badge">${escapeHtml(tx(m.badge))}</span>
         </button>`;
       }).join("");
 
       const screenTabs = SCREEN_TABS.map(t => {
         const isAct = t.id === activeScreen;
         const levelAttr = t.minLevel !== "basic" ? ` data-min-level="${t.minLevel}"` : "";
-        return `<button type="button" class="isp-screen-tab${isAct ? " active" : ""}" data-screen="${t.id}" aria-pressed="${isAct}"${levelAttr}>${escapeHtml(t.label)}</button>`;
+        return `<button type="button" class="isp-screen-tab${isAct ? " active" : ""}" data-screen="${t.id}" aria-pressed="${isAct}"${levelAttr}>${escapeHtml(es ? t.labelEs : t.label)}</button>`;
       }).join("");
 
       const mockTabs = model.tabs.map(tab => {
@@ -912,7 +1030,7 @@
         <div class="mock-row tone-${row.tone}">
           <div class="mock-row-left">
             <span class="mock-pin" aria-hidden="true">${row.pin}</span>
-            <span class="mock-label">${escapeHtml(row.label)}</span>
+            <span class="mock-label">${escapeHtml(tx(row.label))}</span>
           </div>
           <div class="mock-row-right">
             ${renderControl(row)}
@@ -920,38 +1038,41 @@
         </div>
       `).join("");
 
-      const legendItems = screen.legend.map((txt, idx) => `
+      const legendSource = es ? (ES_SCREEN_LEGENDS[activeScreen] || screen.legend) : screen.legend;
+      const legendItems = legendSource.map((txt, idx) => `
         <li><span class="legend-num">${idx + 1}</span><span>${escapeHtml(txt)}</span></li>
       `).join("");
+
+      const realityNote = es ? (ES_REALITY_NOTES[prov.id] || model.ispNote) : model.ispNote;
 
       root.innerHTML = `
         <div class="isp-guide-header">
           <div>
-            <h3>Visual Router Walkthroughs: Tigo &amp; +M&oacute;vil</h3>
-            <p class="isp-guide-sub">Check the sticker on the bottom or back of your ISP box, pick your provider and model below, and follow the numbered callouts on each screen.</p>
+            <h3>${es ? "Guías Visuales de Routers: Tigo y +Móvil" : "Visual Router Walkthroughs: Tigo &amp; +M&oacute;vil"}</h3>
+            <p class="isp-guide-sub">${es ? "Mira la calcomanía debajo o detrás de tu caja del proveedor, elige tu compañía y modelo abajo, y sigue los círculos numerados en cada pantalla." : "Check the sticker on the bottom or back of your ISP box, pick your provider and model below, and follow the numbered callouts on each screen."}</p>
           </div>
-          <div class="isp-quick-facts" aria-label="Selected router quick facts">
-            <div><span>Admin IP</span><strong>http://${escapeHtml(model.ip)}</strong></div>
-            <div><span>Default User</span><strong>${escapeHtml(model.loginUser)}</strong></div>
+          <div class="isp-quick-facts" aria-label="${es ? "Datos rápidos del router seleccionado" : "Selected router quick facts"}">
+            <div><span>${es ? "IP de Acceso" : "Admin IP"}</span><strong>http://${escapeHtml(model.ip)}</strong></div>
+            <div><span>${es ? "Usuario Inicial" : "Default User"}</span><strong>${escapeHtml(model.loginUser)}</strong></div>
           </div>
         </div>
 
-        <div class="isp-picker-label">1. Choose your Internet Provider</div>
-        <div class="isp-provider-row" role="group" aria-label="Choose ISP provider">
+        <div class="isp-picker-label">${es ? "1. Elige tu Proveedor de Internet" : "1. Choose your Internet Provider"}</div>
+        <div class="isp-provider-row" role="group" aria-label="${es ? "Elegir proveedor de internet" : "Choose ISP provider"}">
           ${providerBtns}
         </div>
 
-        <div class="isp-picker-label">2. Pick the model printed on your router's sticker</div>
-        <div class="isp-model-grid" role="group" aria-label="Choose router model">
+        <div class="isp-picker-label">${es ? "2. Elige el modelo impreso en la calcomanía de tu router" : "2. Pick the model printed on your router's sticker"}</div>
+        <div class="isp-model-grid" role="group" aria-label="${es ? "Elegir modelo de router" : "Choose router model"}">
           ${modelPills}
         </div>
 
-        <div class="isp-picker-label">3. Click a screen to see exactly what to change</div>
-        <div class="isp-screen-tabs" role="group" aria-label="Choose walkthrough screen">
+        <div class="isp-picker-label">${es ? "3. Toca cada pantalla para ver exactamente qué cambiar" : "3. Click a screen to see exactly what to change"}</div>
+        <div class="isp-screen-tabs" role="group" aria-label="${es ? "Elegir pantalla de guía" : "Choose walkthrough screen"}">
           ${screenTabs}
         </div>
 
-        <div class="mock-browser theme-${escapeHtml(model.theme)}" role="region" aria-label="Illustrated admin screen for ${escapeHtml(model.name)}">
+        <div class="mock-browser theme-${escapeHtml(model.theme)}" role="region" aria-label="${es ? "Pantalla ilustrada de administración para" : "Illustrated admin screen for"} ${escapeHtml(model.name)}">
           <div class="mock-chrome">
             <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="mock-url-bar">
@@ -979,15 +1100,15 @@
 
         <div class="isp-reality-box">
           <div class="isp-reality-note">
-            <strong>${escapeHtml(prov.name)} Reality Check:</strong> ${escapeHtml(model.ispNote)}
+            <strong>${escapeHtml(prov.name)} ${es ? "Nota Real:" : "Reality Check:"}</strong> ${escapeHtml(realityNote)}
           </div>
           <div class="isp-script-card">
             <div class="isp-script-top">
-              <span class="isp-script-label">Copyable message for ${escapeHtml(prov.supportChannel)}</span>
+              <span class="isp-script-label">${es ? "Mensaje copiable para" : "Copyable message for"} ${escapeHtml(tx(prov.supportChannel))}</span>
               <div class="isp-script-actions">
                 <button type="button" class="isp-lang-btn${scriptLang === "es" ? " active" : ""}" data-lang="es">Espa&ntilde;ol</button>
                 <button type="button" class="isp-lang-btn${scriptLang === "en" ? " active" : ""}" data-lang="en">English</button>
-                <button type="button" class="isp-copy-btn" id="ispCopyScriptBtn">Copy message</button>
+                <button type="button" class="isp-copy-btn" id="ispCopyScriptBtn">${es ? "Copiar mensaje" : "Copy message"}</button>
               </div>
             </div>
             <p class="isp-script-text" id="ispScriptText">&ldquo;${escapeHtml(supportScript)}&rdquo;</p>
@@ -1011,28 +1132,32 @@
         btn.addEventListener("click", () => {
           activeProvider = btn.dataset.provider;
           activeModelId = PROVIDERS[activeProvider].models[0].id;
-          render();
+          window.addEventListener("cyber:langchange", render);
+    render();
         });
       });
 
       root.querySelectorAll(".isp-model-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           activeModelId = btn.dataset.model;
-          render();
+          window.addEventListener("cyber:langchange", render);
+    render();
         });
       });
 
       root.querySelectorAll(".isp-screen-tab").forEach(btn => {
         btn.addEventListener("click", () => {
           activeScreen = btn.dataset.screen;
-          render();
+          window.addEventListener("cyber:langchange", render);
+    render();
         });
       });
 
       root.querySelectorAll(".isp-lang-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           scriptLang = btn.dataset.lang;
-          render();
+          window.addEventListener("cyber:langchange", render);
+    render();
         });
       });
 
@@ -1041,10 +1166,10 @@
         copyBtn.addEventListener("click", () => {
           const text = supportScript;
           const finish = () => {
-            copyBtn.textContent = "Copied!";
+            copyBtn.textContent = isEs() ? "¡Copiado!" : "Copied!";
             copyBtn.classList.add("copied");
             setTimeout(() => {
-              copyBtn.textContent = "Copy message";
+              copyBtn.textContent = isEs() ? "Copiar mensaje" : "Copy message";
               copyBtn.classList.remove("copied");
             }, 1800);
           };
@@ -1066,10 +1191,12 @@
         : "basic";
       if (activeScreen === "bridge" && level === "basic") {
         activeScreen = "login";
-        render();
+        window.addEventListener("cyber:langchange", render);
+    render();
       }
     };
 
+    window.addEventListener("cyber:langchange", render);
     render();
   }
 

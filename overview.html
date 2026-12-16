@@ -148,60 +148,105 @@
     </div>
   </main>
 
+  <script src="i18n-es.js"></script>
   <script src="site.js"></script>
   <script>
     (function () {
       const PROFILE_KEY = "cyber_personal_profile_v1";
 
-      // Update live worksheet completion statuses
-      if (window.CyberSite) {
+      function isEs() {
+        return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+      }
+
+      function updateRoadmapStatuses() {
+        if (!window.CyberSite) return;
+        const es = isEs();
         window.CyberSite.PAGES.forEach(p => {
           const el = document.querySelector(`[data-status-for="${p.id}"]`);
           if (!el || !p.storageKey) return;
           const prog = window.CyberSite.getWorksheetProgress(p);
           if (prog.done >= prog.total && prog.total > 0) {
-            el.textContent = `Complete (${prog.done}/${prog.total}) \u2713`;
+            el.textContent = es ? `Listo (${prog.done}/${prog.total}) \u2713` : `Complete (${prog.done}/${prog.total}) \u2713`;
             el.classList.add("complete");
           } else if (prog.done > 0) {
-            el.textContent = `${prog.done} of ${prog.total} done \u2192`;
+            el.textContent = es ? `${prog.done} de ${prog.total} listos \u2192` : `${prog.done} of ${prog.total} done \u2192`;
+            el.classList.remove("complete");
+          } else {
+            el.textContent = es ? "Abrir \u2192" : "Open \u2192";
+            el.classList.remove("complete");
           }
         });
       }
 
-      // 3-Question Personal Plan Builder
-      const QUESTIONS = [
-        {
-          key: "router",
-          title: "Can you swap out your internet company's router?",
-          sub: "If you have an Ethernet (RJ45) wall cable coming in, you can usually unplug the ISP box completely.",
-          options: [
-            { value: "replace", title: "Yes, I can replace it", desc: "I have an Ethernet (RJ45) cable and can return the ISP box." },
-            { value: "keep-isp", title: "No, I must keep their box", desc: "My ISP requires their gateway, or I'm renting a combo box." },
-            { value: "unsure", title: "I'm not sure yet", desc: "Show me the risks first and help me decide." }
-          ]
-        },
-        {
-          key: "vault",
-          title: "How do you want to manage your passwords?",
-          sub: "All picks are independently audited — choose the style that fits your comfort level.",
-          options: [
-            { value: "simple", title: "Effortless auto-sync", desc: "Automatic phone + computer sync with easy family sharing." },
-            { value: "privacy", title: "Privacy-first + email aliases", desc: "Open-source apps with hide-my-email aliases and strong privacy." },
-            { value: "offline", title: "100% offline local file", desc: "Zero cloud servers — I'm comfortable managing my own file backups." }
-          ]
-        },
-        {
-          key: "priority",
-          title: "What feels most important to tackle first today?",
-          sub: "We'll put your #1 priority right at the top so you can start with one calm win.",
-          options: [
-            { value: "router", title: "My Home Wi-Fi & Router", desc: "Remove ISP remote access and lock down my home network." },
-            { value: "passwords", title: "Passwords & Banking", desc: "Lock down email, bank accounts, and 2-step verification." },
-            { value: "preparedness", title: "Outage Readiness", desc: "Prepare calmly for multi-day bank or utility disruptions." },
-            { value: "calm", title: "Start gently (feeling nervous)", desc: "Take a 1-minute calming reset first, then one tiny step." }
-          ]
-        }
-      ];
+      // 3-Question Personal Plan Builder (EN + es-PA)
+      const QUESTIONS_BY_LANG = {
+        en: [
+          {
+            key: "router",
+            title: "Can you swap out your internet company's router?",
+            sub: "If you have an Ethernet (RJ45) wall cable coming in, you can usually unplug the ISP box completely.",
+            options: [
+              { value: "replace", title: "Yes, I can replace it", desc: "I have an Ethernet (RJ45) cable and can return the ISP box." },
+              { value: "keep-isp", title: "No, I must keep their box", desc: "My ISP requires their gateway, or I'm renting a combo box." },
+              { value: "unsure", title: "I'm not sure yet", desc: "Show me the risks first and help me decide." }
+            ]
+          },
+          {
+            key: "vault",
+            title: "How do you want to manage your passwords?",
+            sub: "All picks are independently audited — choose the style that fits your comfort level.",
+            options: [
+              { value: "simple", title: "Effortless auto-sync", desc: "Automatic phone + computer sync with easy family sharing." },
+              { value: "privacy", title: "Privacy-first + email aliases", desc: "Open-source apps with hide-my-email aliases and strong privacy." },
+              { value: "offline", title: "100% offline local file", desc: "Zero cloud servers — I'm comfortable managing my own file backups." }
+            ]
+          },
+          {
+            key: "priority",
+            title: "What feels most important to tackle first today?",
+            sub: "We'll put your #1 priority right at the top so you can start with one calm win.",
+            options: [
+              { value: "router", title: "My Home Wi-Fi & Router", desc: "Remove ISP remote access and lock down my home network." },
+              { value: "passwords", title: "Passwords & Banking", desc: "Lock down email, bank accounts, and 2-step verification." },
+              { value: "preparedness", title: "Outage Readiness", desc: "Prepare calmly for multi-day bank or utility disruptions." },
+              { value: "calm", title: "Start gently (feeling nervous)", desc: "Take a 1-minute calming reset first, then one tiny step." }
+            ]
+          }
+        ],
+        es: [
+          {
+            key: "router",
+            title: "¿Puedes cambiar el router de tu compañía de internet?",
+            sub: "Si a tu casa entra un cable de red Ethernet (RJ45), normalmente puedes desconectar y devolver la caja del proveedor.",
+            options: [
+              { value: "replace", title: "Sí, puedo reemplazarlo", desc: "Tengo cable Ethernet (RJ45) y puedo devolver la caja del proveedor." },
+              { value: "keep-isp", title: "No, debo quedarme con su caja", desc: "Tigo / +Móvil exige su módem o tengo una caja combinada." },
+              { value: "unsure", title: "Todavía no estoy seguro", desc: "Muéstrame primero los riesgos para ayudarme a decidir." }
+            ]
+          },
+          {
+            key: "vault",
+            title: "¿Cómo prefieres manejar tus contraseñas?",
+            sub: "Todas las opciones están auditadas — elige la que te haga sentir más cómodo.",
+            options: [
+              { value: "simple", title: "Sincronización automática fácil", desc: "Se sincroniza sola entre celular y computadora, fácil para la familia." },
+              { value: "privacy", title: "Privacidad primero + alias de correo", desc: "Código abierto con alias para ocultar tu correo real." },
+              { value: "offline", title: "Archivo 100% local sin nube", desc: "Cero servidores externos — yo mismo manejo mis respaldos." }
+            ]
+          },
+          {
+            key: "priority",
+            title: "¿Qué te parece más importante asegurar primero hoy?",
+            sub: "Pondremos tu prioridad #1 arriba del todo para que empieces con un logro tranquilo.",
+            options: [
+              { value: "router", title: "El Wi-Fi y Router de mi Casa", desc: "Quitar el acceso remoto del proveedor y proteger la red familiar." },
+              { value: "passwords", title: "Contraseñas y Bancos", desc: "Asegurar correo, cuentas bancarias y verificación en 2 pasos." },
+              { value: "preparedness", title: "Preparación ante Apagones", desc: "Prepararme con calma ante caídas de bancos o servicios públicos." },
+              { value: "calm", title: "Empezar despacio (me siento nervioso)", desc: "Hacer un respiro guiado de 1 minuto primero y luego un paso chiquito." }
+            ]
+          }
+        ]
+      };
 
       const quizFlow = document.getElementById("quizFlow");
       const planResult = document.getElementById("planResult");
@@ -231,13 +276,18 @@
       }
 
       function renderQuestion() {
+        const es = isEs();
+        const QUESTIONS = es ? QUESTIONS_BY_LANG.es : QUESTIONS_BY_LANG.en;
         quizFlow.hidden = false;
         planResult.hidden = true;
         const q = QUESTIONS[stepIdx];
-        stepLabel.textContent = `Question ${stepIdx + 1} of ${QUESTIONS.length}`;
+        stepLabel.textContent = es
+          ? `Pregunta ${stepIdx + 1} de ${QUESTIONS.length}`
+          : `Question ${stepIdx + 1} of ${QUESTIONS.length}`;
         qTitle.textContent = q.title;
         qSub.textContent = q.sub;
         backBtn.hidden = stepIdx === 0;
+        worksheetsHeading.textContent = es ? "Tus 4 Hojas de Trabajo" : "Your 4 Worksheets";
 
         dotsWrap.innerHTML = QUESTIONS.map((_, i) => {
           const cls = i < stepIdx ? "done" : i === stepIdx ? "active" : "";
@@ -274,35 +324,74 @@
       }
 
       function renderPlan(profile) {
+        const es = isEs();
         quizFlow.hidden = true;
         planResult.hidden = false;
 
-        // Tailored Router recommendation
         let routerHref = "index.html";
         let routerPickText = "";
         if (profile.router === "replace") {
           routerHref = "buying-router.html";
-          routerPickText = "Replace your ISP box completely with Ubiquiti UniFi (Express 7 or Dream Router 7) or Firewalla, then plug your RJ45 cable straight in.";
+          routerPickText = es
+            ? "Reemplaza por completo la caja del proveedor con Ubiquiti UniFi (Express 7 o Dream Router 7) o Firewalla, y conecta tu cable RJ45 directo."
+            : "Replace your ISP box completely with Ubiquiti UniFi (Express 7 or Dream Router 7) or Firewalla, then plug your RJ45 cable straight in.";
         } else if (profile.router === "keep-isp") {
           routerHref = "configure-isp.html";
-          routerPickText = "Follow Configuring ISP Router to harden the ISP box — or lock it into Strict Pass-Through (Bridge Mode) behind your own router.";
+          routerPickText = es
+            ? "Sigue Configurar Router del Proveedor para asegurar tu equipo de Tigo/+Móvil — o déjalo en Modo Puente estricto detrás de tu propio router."
+            : "Follow Configuring ISP Router to harden the ISP box — or lock it into Strict Pass-Through (Bridge Mode) behind your own router.";
         } else {
           routerHref = "index.html";
-          routerPickText = "Start at ISP Router Risks to check your home wall cable, then choose Replace (best) or Lock Down ISP Box.";
+          routerPickText = es
+            ? "Empieza en Riesgos del Router del Proveedor para revisar el cable de tu casa y elegir entre Reemplazar (mejor) o Asegurar la caja actual."
+            : "Start at ISP Router Risks to check your home wall cable, then choose Replace (best) or Lock Down ISP Box.";
         }
 
-        // Tailored Vault recommendation
         let vaultPickText = "";
         if (profile.vault === "offline") {
-          vaultPickText = "KeePassXC (100% local .kdbx file) paired with redundant backups (e.g., encrypted drive / restic) and unlabeled Brother P-Touch labels.";
+          vaultPickText = es
+            ? "KeePassXC (archivo local .kdbx sin nube) junto con respaldos redundantes (disco cifrado / restic) y etiquetas sin rotular con Brother P-Touch."
+            : "KeePassXC (100% local .kdbx file) paired with redundant backups (e.g., encrypted drive / restic) and unlabeled Brother P-Touch labels.";
         } else if (profile.vault === "privacy") {
-          vaultPickText = "Proton Pass (Swiss privacy + built-in email aliases) or Bitwarden (open-source), plus 2FA on your Big 3 accounts.";
+          vaultPickText = es
+            ? "Proton Pass (privacidad suiza + alias de correo) o Bitwarden (código abierto), más 2FA en tus 3 cuentas principales."
+            : "Proton Pass (Swiss privacy + built-in email aliases) or Bitwarden (open-source), plus 2FA on your Big 3 accounts.";
         } else {
-          vaultPickText = "1Password (smoothest phone/family experience) or Bitwarden (best free open-source), plus 2FA on your Big 3 accounts.";
+          vaultPickText = es
+            ? "1Password (la experiencia más fluida en celular y familia) o Bitwarden (mejor opción gratuita de código abierto), más 2FA en tus 3 cuentas clave."
+            : "1Password (smoothest phone/family experience) or Bitwarden (best free open-source), plus 2FA on your Big 3 accounts.";
         }
 
-        // Recommended #1 First Step
-        const FIRST_STEPS = {
+        const FIRST_STEPS = es ? {
+          router: {
+            title: profile.router === "keep-isp" ? "Asegura el Router de tu Proveedor" : profile.router === "replace" ? "Elige tu Propio Router" : "Revisa los Riesgos del Router",
+            desc: "Proteger tu router cuida a la vez cada celular, computadora y televisor en tu casa.",
+            href: routerHref,
+            cta: "Empezar Paso del Router \u2192",
+            order: ["router", "passwords", "scans", "preparedness"]
+          },
+          passwords: {
+            title: "Configura tu Bóveda de Contraseñas y 2FA",
+            desc: "Protege primero tu Correo, Banco y cuenta Apple/Google para que una filtración nunca se propague.",
+            href: "passwords.html",
+            cta: "Abrir Gestores de Contraseñas \u2192",
+            order: ["passwords", "router", "scans", "preparedness"]
+          },
+          preparedness: {
+            title: "Arma tu Respaldo ante Apagones",
+            desc: "Prepara un segundo banco, copias offline y una reserva tranquila de 3–7 días en casa.",
+            href: "preparedness.html",
+            cta: "Abrir Preparación ante Apagones \u2192",
+            order: ["preparedness", "passwords", "router", "scans"]
+          },
+          calm: {
+            title: "Tómate un Respiro de 1 Minuto Primero",
+            desc: "No tienes que terminar todo hoy. Haz una respiración guiada y luego elige solo una casilla.",
+            href: "you-can-do-this.html",
+            cta: "Abrir ¡Tú Puedes Hacerlo! \u2192",
+            order: ["router", "passwords", "scans", "preparedness"]
+          }
+        } : {
           router: {
             title: profile.router === "keep-isp" ? "Lock Down Your ISP Router" : profile.router === "replace" ? "Pick Your New Router" : "Review ISP Router Risks",
             desc: "Securing your router protects every phone, laptop, and smart TV in your home at once.",
@@ -342,7 +431,6 @@
         document.getElementById("planRouterPick").textContent = routerPickText;
         document.getElementById("planVaultPick").textContent = vaultPickText;
 
-        // Update the Router card link to match their exact router path & reorder roadmap cards by priority
         const routerCard = roadmapGrid.querySelector('[data-card-id="router"]');
         if (routerCard) routerCard.setAttribute("href", routerHref);
 
@@ -350,7 +438,9 @@
           const card = roadmapGrid.querySelector(`[data-card-id="${id}"]`);
           if (card) roadmapGrid.appendChild(card);
         });
-        worksheetsHeading.textContent = "Your 4 Worksheets (Ordered by Your Priority)";
+        worksheetsHeading.textContent = es
+          ? "Tus 4 Hojas de Trabajo (Ordenadas por tu Prioridad)"
+          : "Your 4 Worksheets (Ordered by Your Priority)";
       }
 
       backBtn.addEventListener("click", () => {
@@ -364,17 +454,22 @@
         clearProfile();
         answers = {};
         stepIdx = 0;
-        worksheetsHeading.textContent = "Your 4 Worksheets";
         renderQuestion();
       });
 
-      const saved = loadProfile();
-      if (saved && saved.router && saved.vault && saved.priority) {
-        answers = saved;
-        renderPlan(saved);
-      } else {
-        renderQuestion();
+      function syncAll() {
+        updateRoadmapStatuses();
+        const saved = loadProfile();
+        if (saved && saved.router && saved.vault && saved.priority) {
+          answers = saved;
+          renderPlan(saved);
+        } else {
+          renderQuestion();
+        }
       }
+
+      window.addEventListener("cyber:langchange", syncAll);
+      syncAll();
     })();
   </script>
 </body>

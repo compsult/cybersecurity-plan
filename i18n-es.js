@@ -1,0 +1,621 @@
+// Panamanian Spanish (es-PA) translation engine for Personal Cybersecurity Plan
+// Reversible in-place DOM translation preserving all checkbox states, typed notes, and event listeners.
+(function () {
+  const LANG_KEY = "cyber_lang_v1";
+  const ORIGINAL_HTML = new WeakMap();
+  const ORIGINAL_PLACEHOLDER = new WeakMap();
+  let originalDocTitle = null;
+
+  function getLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === "es" || saved === "en") return saved;
+    } catch (e) {}
+    return "en";
+  }
+
+  function isEs() {
+    return getLang() === "es";
+  }
+
+  // Panama Flag SVG (4 crisp quadrants with blue star & red star — renders sharply on every OS)
+  const PANAMA_FLAG_SVG = `<svg class="lang-flag" width="24" height="16" viewBox="0 0 36 24" aria-hidden="true">
+    <rect width="36" height="24" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="18" y="0" width="18" height="12" fill="#d21034"/>
+    <rect x="0" y="12" width="18" height="12" fill="#005293"/>
+    <polygon points="9,2.6 10.1,5.6 13.2,5.6 10.7,7.4 11.6,10.3 9,8.5 6.4,10.3 7.3,7.4 4.8,5.6 7.9,5.6" fill="#005293"/>
+    <polygon points="27,13.6 28.1,16.6 31.2,16.6 28.7,18.4 29.6,21.3 27,19.5 24.4,21.3 25.3,18.4 22.8,16.6 25.9,16.6" fill="#d21034"/>
+  </svg>`;
+
+  // Clean US/EN Flag SVG when toggling back to English
+  const US_FLAG_SVG = `<svg class="lang-flag" width="24" height="16" viewBox="0 0 36 24" aria-hidden="true">
+    <rect width="36" height="24" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect y="0" width="36" height="2.4" fill="#b22234"/>
+    <rect y="4.8" width="36" height="2.4" fill="#b22234"/>
+    <rect y="9.6" width="36" height="2.4" fill="#b22234"/>
+    <rect y="14.4" width="36" height="2.4" fill="#b22234"/>
+    <rect y="19.2" width="36" height="2.4" fill="#b22234"/>
+    <rect x="0" y="0" width="16" height="12.5" fill="#3c3b6e"/>
+    <circle cx="4" cy="3.5" r="0.9" fill="#ffffff"/><circle cx="8" cy="3.5" r="0.9" fill="#ffffff"/><circle cx="12" cy="3.5" r="0.9" fill="#ffffff"/>
+    <circle cx="6" cy="6.4" r="0.9" fill="#ffffff"/><circle cx="10" cy="6.4" r="0.9" fill="#ffffff"/>
+    <circle cx="4" cy="9.3" r="0.9" fill="#ffffff"/><circle cx="8" cy="9.3" r="0.9" fill="#ffffff"/><circle cx="12" cy="9.3" r="0.9" fill="#ffffff"/>
+  </svg>`;
+
+  const UI_ES = {
+    brandTitle: "Plan Personal de Ciberseguridad",
+    brandSub: "Pasos tranquilos y claros para tu casa y tus cuentas",
+    mobileBrand: "Plan de Ciberseguridad",
+    menuBtn: "Menú",
+    closeBtn: "Cerrar",
+    overviewLink: "Resumen del Plan",
+    areasDone: (done, total) => `${done} de ${total} áreas listas`,
+    sidebarFooter: "Tu progreso se guarda en privado en tu navegador — nada se envía a ningún servidor.",
+    legalLink: "Términos de Servicio y Aviso Legal",
+    footerDisclaimer: 'Guía educativa solamente — se ofrece "tal cual" sin garantía. Tu progreso se guarda en privado en tu navegador.',
+    groups: {
+      start: "Para Empezar",
+      internal: "Interno (Red de tu Casa)",
+      external: "Externo (Cuentas en Línea)",
+      checkup: "Revisión y Resiliencia"
+    },
+    pages: {
+      overview: "Resumen del Plan",
+      calm: "¡Tú Puedes Hacerlo!",
+      router: "Protege tu Router",
+      "isp-risks": "Riesgos del Router del Proveedor",
+      "buying-router": "Comprar tu Propio Router",
+      "configure-router": "Configurar tu Router",
+      "configure-isp": "Configurar Router del Proveedor",
+      passwords: "Gestores de Contraseñas",
+      scans: "Escaneos de Seguridad",
+      preparedness: "Preparación ante Apagones"
+    },
+    steps: {
+      "configure-router": [
+        "Retirar router del proveedor",
+        "Configurar tu router nuevo",
+        "Actualizaciones y acceso remoto"
+      ],
+      "configure-isp": [
+        "Cambiar clave de administrador",
+        "Nombre y clave Wi-Fi",
+        "Apagar acceso remoto, WPS y UPnP",
+        "Recordatorio mensual"
+      ],
+      passwords: [
+        "Elegir gestor de contraseñas",
+        "Frase maestra y respaldos",
+        "Proteger tus 3 cuentas clave",
+        "Apagar guardado del navegador"
+      ],
+      scans: [
+        "Revisar filtraciones de correo",
+        "Revisar Wi-Fi y router",
+        "Escaneo de malware y sistema",
+        "Guardar VirusTotal"
+      ],
+      preparedness: [
+        "Respaldo financiero",
+        "Guardar documentos offline",
+        "Reserva de 3 a 7 días",
+        "Ignorar estafas de apagones"
+      ]
+    },
+    levelLabel: "Nivel de Seguridad",
+    levels: {
+      basic: "Básico",
+      intermediate: "Intermedio",
+      advanced: "Avanzado"
+    },
+    levelMeta: {
+      basic: "Solo los pasos esenciales y fáciles para empezar",
+      intermediate: "Agrega controles más fuertes de red, privacidad y Modo Puente",
+      advanced: "Protección completa: Firewalla, KeePassXC, lista MAC y cinta térmica"
+    },
+    calmPill: "Respiro tranquilo",
+    calmPillTitle: "¿Te sientes nervioso? Prueba técnicas de calma de 1 minuto",
+    calmRibbonHtml: `<span><strong>¡Tú puedes hacerlo!</strong> ¿Te sientes un poco nervioso o abrumado con temas de tecnología?</span><a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Prueba técnicas rápidas de calma &rarr;</a>`,
+    resetBtn: "Reiniciar",
+    printBtn: "Imprimir / Guardar PDF",
+    progressComplete: (done, total) => `${done} de ${total} completados`,
+    bonusCount: (done, total) => `${done} de ${total} opcionales`,
+    stepperShowAll: "Mostrar todos los pasos",
+    stepperOneAtATime: "Un paso a la vez",
+    stepperPrev: "\u2190 Paso anterior",
+    stepperNext: "Siguiente paso \u2192",
+    stepperQuickCheck: "Ir a la verificación rápida \u2193",
+    stepperOf: (cur, total) => `Paso ${cur} de ${total}<span class="stepper-kbd-hint">(&larr;/&rarr;)</span>`,
+    completionTitle: "¡Hoja completada — excelente trabajo!",
+    completionSub: "Tu progreso quedó guardado y tu casa está mucho más segura hoy.",
+    nextByPage: {
+      "configure-router": "Siguiente: Gestores de Contraseñas \u2192",
+      "configure-isp": "Siguiente: Gestores de Contraseñas \u2192",
+      passwords: "Siguiente: Escaneos de Seguridad \u2192",
+      scans: "Siguiente: Preparación ante Apagones \u2192",
+      preparedness: "Ver Resumen del Plan \u2192"
+    }
+  };
+
+  // Page-by-page Panamanian Spanish translations (selectors target text/innerHTML containers without touching <input> nodes)
+  const PAGE_ES = {
+    "isp-risks": {
+      docTitle: "Riesgos del Router del Proveedor — Protege tu Router",
+      html: [
+        [".top-bar .eyebrow", "Protege tu Router &bull; Paso 1 de 3"],
+        [".top-bar h1", "Riesgos del Router del Proveedor"],
+        [".top-bar .subtitle", "Por qué el router que te entrega la compañía de internet es el punto más débil de tu red en casa — y cómo elegir tu siguiente paso."],
+        [".section-title", 0, "Por Qué Esto Importa"],
+        [".risk-card.high .badge", "Riesgo Alto"],
+        [".risk-card.high h2", "Router del Proveedor (Tigo / +Móvil)"],
+        [".risk-card.high p", "Los equipos del proveedor incluyen una puerta trasera de acceso remoto para soporte técnico y suelen recibir actualizaciones de seguridad lentas. Incluso si cambias tus ajustes, el proveedor puede seguir entrando o reiniciar el equipo a distancia."],
+        [".risk-card.low .badge", "Riesgo Muy Bajo"],
+        [".risk-card.low h2", "Tu Propio Router (Sin Caja del Proveedor)"],
+        [".risk-card.low p", "Devolver el router del proveedor elimina esa puerta trasera por completo. Tu propio router maneja tu Wi-Fi, se actualiza automáticamente y bloquea cualquier control externo."],
+        [".scenario-box", "<strong>¿Qué pasa si hackean a Tigo o +Móvil?</strong> Como sus sistemas de soporte mantienen acceso remoto a cada router alquilado, los atacantes que entren a Tigo o +Móvil también podrían tomar control de tu router en casa sin que te des cuenta. Desde ahí podrían redirigirte a páginas falsas de tu banco o correo, ver qué sitios visita tu familia o intentar entrar a los celulares y computadoras conectados a tu Wi-Fi."],
+        [".section-title", 1, "Elige tu Camino"],
+        ['[data-choice="replace"] .path-pill', "Mejor Opción &bull; Riesgo Muy Bajo"],
+        ['[data-choice="replace"] h3', "Puedo Reemplazar el Router del Proveedor"],
+        ['[data-choice="replace"] p', "Desconecta y devuelve la caja del proveedor, compra tu propio router seguro y conecta tu cable de internet (RJ45) directamente en él."],
+        ['[data-choice="replace"] .path-choice-cta', "Siguiente: Comprar tu Propio Router &rarr;"],
+        ['[data-choice="keep-isp"] .path-pill', "Plan Alterno &bull; Riesgo Moderado"],
+        ['[data-choice="keep-isp"] h3', "Tengo que Quedarme con el Router del Proveedor"],
+        ['[data-choice="keep-isp"] p', "Refuerza la configuración del router del proveedor — o ponlo en Modo Puente estricto (Bridge Mode) detrás de tu propio router."],
+        ['[data-choice="keep-isp"] .path-choice-cta', "Ir a: Configurar Router del Proveedor &rarr;"]
+      ]
+    },
+
+    "buying-router": {
+      docTitle: "Comprar tu Propio Router — Protege tu Router",
+      html: [
+        [".top-bar .eyebrow", "Protege tu Router &bull; Paso 2 de 3"],
+        [".top-bar h1", "Comprar tu Propio Router"],
+        [".top-bar .subtitle", "Elige un router confiable, con actualizaciones activas, control local y cero cuotas mensuales obligatorias."],
+        [".section-title", 0, "Routers Validados por Seguridad"],
+        [".pick-card.featured .path-pill", "Mejor Equilibrio General"],
+        [".pick-card.featured h2", `<span class="router-tip" tabindex="0" role="button" aria-expanded="false">Ubiquiti UniFi<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Ubiquiti UniFi &mdash; Mejor Equilibrio General</strong><ul><li>Confiabilidad sólida y actualizaciones rápidas de seguridad</li><li>Control local &mdash; sin puerta trasera obligatoria ni pagos mensuales</li><li>Opciones simples todo-en-uno: <em>Express 7</em> (apartamentos/casas pequeñas) o <em>Dream Router 7</em> (casas grandes)</li></ul></span></span>`],
+        [".pick-card.featured > p", "La mejor opción para la mayoría de los hogares — confiabilidad profesional en una app limpia y fácil de usar."],
+        [".pick-card.featured .pick-list li:nth-child(1)", "Actualizaciones automáticas rápidas y excelente soporte a largo plazo"],
+        [".pick-card.featured .pick-list li:nth-child(2)", "Control local — sin puerta trasera del proveedor y <strong>sin suscripciones mensuales</strong>"],
+        [".pick-card.featured .pick-list li:nth-child(3)", "Separación integrada para Wi-Fi de Invitados y dispositivos inteligentes (IoT)"],
+        [".pick-card.featured .pick-models", "<strong>Opciones simples de una sola caja:</strong> <em>UniFi Express 7</em> (apartamentos / casas pequeñas) o <em>UniFi Dream Router 7</em> (casas más grandes / más puertos Ethernet)."],
+        ['.pick-card[data-min-level="advanced"] .path-pill', "Máxima Seguridad &bull; Avanzado"],
+        ['.pick-card[data-min-level="advanced"] h2', `<span class="router-tip" tabindex="0" role="button" aria-expanded="false">Firewalla<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Firewalla &mdash; Máxima Seguridad Pura</strong><ul><li>Firewall residencial reforzado con superficie de ataque mínima</li><li>Bloquea amenazas automáticamente y pone en cuarentena dispositivos desconocidos</li><li>Sin pagos mensuales; se combina con un punto de acceso Wi-Fi (como Firewalla AP7)</li></ul></span></span>`],
+        ['.pick-card[data-min-level="advanced"] > p', "Firewall de seguridad diseñado especialmente para hogares que buscan máxima visibilidad y defensa."],
+        ['.pick-card[data-min-level="advanced"] .pick-list li:nth-child(1)', "Superficie de ataque mínima diseñada estrictamente para seguridad"],
+        ['.pick-card[data-min-level="advanced"] .pick-list li:nth-child(2)', "Bloquea amenazas automáticamente y aísla equipos desconocidos"],
+        ['.pick-card[data-min-level="advanced"] .pick-list li:nth-child(3)', "App móvil sencilla con <strong>cero cuotas mensuales</strong>"],
+        ['.pick-card[data-min-level="advanced"] .pick-models', "<strong>Configuración típica:</strong> <em>Firewalla Purple</em> o <em>Gold</em> combinado con un punto de acceso Wi-Fi (como <em>Firewalla AP7</em>)."],
+        [".future-box", "<strong>¿Quieres un firewall dedicado aparte?</strong> Toca <strong>Avanzado</strong> arriba para ver nuestra opción de 2 equipos con máxima seguridad."],
+        [".section-title", 1, "Tu Paso de Acción"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Elige y compra tu propio router"],
+        [".steps > li:nth-child(1) .step-desc", "Compra un router nuevo y con soporte activo de <strong>Ubiquiti UniFi</strong> o <strong>Firewalla</strong> (evita equipos viejos o usados que ya no reciben parches de seguridad)."],
+        [".box h3", "Anota tu Elección (Se Guarda Automáticamente)"],
+        ['label[for="router"]', "Marca / Modelo del Router"],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Riesgos del Router del Proveedor"],
+        [".page-pager a:nth-child(2)", "Siguiente: Configurar tu Router &rarr;"]
+      ],
+      placeholders: [
+        ["#router", "ej., UniFi Express 7, Dream Router 7, Firewalla"]
+      ]
+    },
+
+    "configure-router": {
+      docTitle: "Configurar tu Router — Protege tu Router",
+      html: [
+        [".top-bar .eyebrow", "Protege tu Router &bull; Paso 3 de 3"],
+        [".top-bar h1", "Configurar tu Router"],
+        [".top-bar .subtitle", "Cambia la caja del proveedor, crea una contraseña Wi-Fi fuerte y activa las actualizaciones automáticas."],
+        [".diagram-card figcaption", "<strong>Cómo se conecta:</strong> Cable de internet de la pared (RJ45) &rarr; directo a <strong>tu propio router</strong> &rarr; Wi-Fi para tus dispositivos. El router viejo del proveedor va de vuelta en su caja."],
+        [".section-title", 0, "Pasos de Configuración"],
+        [".steps > li:nth-child(1) .step-title", "Paso 2: Retira por completo el router del proveedor"],
+        [".steps > li:nth-child(1) .step-desc", `Si a tu casa entra un cable de red Ethernet (RJ45), desconecta el router del proveedor, devuélvelo y conecta ese cable RJ45 directo al puerto WAN de tu router nuevo &mdash; eliminando por completo la puerta trasera del proveedor. <em>(Si tu conexión es cable coaxial de rosca o fibra directa en vez de RJ45, necesitarás dejar un módem/ONT sencillo en Modo Puente &mdash; ver <a href="configure-isp.html">Configurar Router del Proveedor</a>.)</em>`],
+        [".steps > li:nth-child(2) .step-title", "Paso 3: Configura tu router nuevo"],
+        [".steps > li:nth-child(2) .step-desc", "Enciende tu router nuevo y sigue su app para crear un <strong>nombre nuevo de Wi-Fi</strong> y una <strong>contraseña fuerte</strong> (usando WPA3 o WPA2/WPA3)."],
+        [".steps > li:nth-child(3) .step-title", "Paso 4: Activa Actualizaciones Automáticas y bloquea el acceso remoto"],
+        [".steps > li:nth-child(3) .step-desc", "En la app o configuración de tu router nuevo, asegúrate de que las <strong>Actualizaciones Automáticas</strong> estén ENCENDIDAS y la <strong>Administración Remota</strong> esté APAGADA. Si compras o tienes otro router que no ofrece actualizaciones automáticas, pon un recordatorio el primero de cada mes para descargar las actualizaciones más recientes."],
+        [".lockdown-eyebrow", "Opcional &bull; Nivel 2 de Protección"],
+        [".lockdown-heading", "Ajustes Extra para Blindar tu Router"],
+        [".lockdown-sub", "5 formas adicionales de reforzar tu Wi-Fi (red de invitados/IoT, DNS seguro, lista blanca MAC y más)"],
+        [".lockdown-list > li:nth-child(1) .lockdown-item-title", `Separa el Wi-Fi de Invitados y Smart-Home (IoT) <span class="lvl-tag rec">Recomendado</span>`],
+        [".lockdown-list > li:nth-child(1) .lockdown-item-desc", "Coloca visitas, televisores inteligentes, cámaras y enchufes Wi-Fi en una red separada de <strong>Invitados / IoT</strong> con <em>Aislamiento de Clientes</em> activado para que nunca puedan llegar a tus celulares ni computadoras personales."],
+        [".lockdown-list > li:nth-child(2) .lockdown-item-title", `Usa DNS que Bloquea Malware <span class="lvl-tag rec">Recomendado</span>`],
+        [".lockdown-list > li:nth-child(2) .lockdown-item-desc", "En los ajustes de internet/DNS de tu router, cambia el DNS del proveedor por <strong>Quad9 (<code>9.9.9.9</code>)</strong> o <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> para bloquear automáticamente sitios conocidos de estafas (phishing) y virus en toda la casa."],
+        [".lockdown-list > li:nth-child(3) .lockdown-item-title", `Apaga UPnP, WPS y Archivos por USB <span class="lvl-tag rec">Recomendado</span>`],
+        [".lockdown-list > li:nth-child(3) .lockdown-item-desc", "Desactiva <strong>UPnP</strong> (impide que apps abran puertos del firewall en silencio), <strong>WPS</strong> (botón vulnerable de conexión rápida) y cualquier opción de compartir archivos por <strong>USB</strong> que no uses."],
+        [".lockdown-list > li:nth-child(4) .lockdown-item-title", `Activa Alertas de Dispositivos Nuevos (o Cuarentena) <span class="lvl-tag rec">Recomendado</span>`],
+        [".lockdown-list > li:nth-child(4) .lockdown-item-desc", "Activa avisos en tu celular cada vez que un equipo desconocido se conecte a tu Wi-Fi. En <strong>Firewalla</strong>, enciende <em>New Device Quarantine</em> para bloquear desconocidos hasta que tú los apruebes."],
+        [".lockdown-list > li:nth-child(5) .lockdown-item-title", `Lista Blanca de Direcciones MAC <span class="lvl-tag adv">Avanzado</span>`],
+        [".lockdown-list > li:nth-child(5) .lockdown-item-desc", `Restringe tu Wi-Fi para que solo puedan conectarse equipos con su identificador físico (MAC) aprobado previamente.<span class="mac-note"><strong>Ojo antes de activarlo:</strong> Los iPhones y Androids modernos cambian su dirección MAC al azar (&ldquo;Dirección Wi-Fi privada&rdquo;). Apaga esa opción <strong>solo para el Wi-Fi de tu casa</strong> en cada celular de la familia primero para que nadie quede afuera &mdash; y recuerda que esto es una capa extra, nunca reemplaza una contraseña WPA3 fuerte.</span>`],
+        [".section-title", 1, "Verificación Rápida y Mis Notas"],
+        [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mi celular y mi computadora funcionan en mi <strong>nuevo</strong> Wi-Fi."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "El nombre viejo del Wi-Fi del proveedor ya no aparece."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "El router del proveedor está desconectado y listo para devolver."],
+        [".bottom-grid .box:nth-child(2) h3", "Notas de mi Configuración"],
+        ['label[for="isp"]', "Proveedor de Internet"],
+        ['label[for="router"]', "Marca / Modelo del Router"],
+        ['label[for="date"]', "Fecha Completada"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Guarda las contraseñas de tu router y Wi-Fi en un gestor de contraseñas, no en un papelito pegado."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Comprar tu Propio Router"],
+        [".page-pager a:nth-child(2)", "Siguiente: Gestores de Contraseñas &rarr;"]
+      ],
+      placeholders: [
+        ["#isp", "ej., Tigo, +Móvil o tu proveedor"],
+        ["#router", "ej., UniFi Express 7, Dream Router 7"],
+        ["#date", "DD / MM / AAAA"]
+      ]
+    },
+
+    "configure-isp": {
+      docTitle: "Configurar Router del Proveedor — Protege tu Router",
+      html: [
+        [".top-bar .eyebrow", "Protege tu Router &bull; Plan Alterno"],
+        [".top-bar h1", "Configurar Router del Proveedor"],
+        [".top-bar .subtitle", "Cómo asegurar la caja de tu proveedor de internet — o convertirla en un equipo estrictamente en Modo Puente (Bridge Mode)."],
+        [".backup-note", `<strong>Nota honesta:</strong> Asegurar tu router del proveedor baja el riesgo, pero <strong>no elimina la puerta trasera de soporte remoto del proveedor</strong>. Apenas puedas cambiar a tu propio router, visita <a href="buying-router.html" style="color:#92400e; font-weight:700;">Comprar tu Propio Router</a>.`],
+        [".section-title", 0, "Blindaje en 4 Pasos (Si Usas el Router del Proveedor Directamente)"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Cambia la Contraseña de Administrador de fábrica"],
+        [".steps > li:nth-child(1) .step-desc", "Abre la app o página de administración de tu router (mira la calcomanía debajo o detrás del equipo para ver la dirección y el usuario). Cambia la <strong>Contraseña de Administrador</strong> de fábrica por una clave fuerte y única — nunca repitas aquí la contraseña de tu Wi-Fi."],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Pon un nombre nuevo de Wi-Fi y contraseña fuerte"],
+        [".steps > li:nth-child(2) .step-desc", "Cambia el nombre y la contraseña de Wi-Fi que venían en la etiqueta. Escoge seguridad <strong>WPA3</strong> (o <strong>WPA2/WPA3</strong>) si aparece, y apaga cualquier red pública de hotspot del proveedor si la ves."],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Apaga funciones riesgosas de acceso remoto y compartir"],
+        [".steps > li:nth-child(3) .step-desc", "En el menú del router, <strong>APAGA</strong> las opciones de <strong>Administración Remota</strong> (entrar desde fuera de casa), <strong>WPS</strong> (conexión rápida con botón) y <strong>UPnP</strong> (apertura automática de puertos)."],
+        [".steps > li:nth-child(4) .step-title", "Paso 4: Pon un recordatorio el 1.º de cada mes para reiniciar y actualizar"],
+        [".steps > li:nth-child(4) .step-desc", "Crea un recordatorio mensual para el <strong>1.º de cada mes</strong> para revisar actualizaciones y desconectar el router de la corriente por 30 segundos (esto ayuda a recibir parches del proveedor y limpia amenazas temporales)."],
+        [".section-title", 1, "Guías Visuales: Routers de Tigo y +Móvil"],
+        [".passthrough-card h3", "Opción Más Fuerte (Intermedio): Dejar la Caja del Proveedor en Modo Puente Estricto (Bridge Mode)"],
+        [".passthrough-card > p", "Si tienes que mantener el equipo del proveedor pero puedes poner tu propio router <strong>Ubiquiti UniFi</strong> o <strong>Firewalla</strong> detrás, reduce la caja del proveedor al mínimo:"],
+        [".passthrough-card figcaption", "<strong>Configuración Modo Puente:</strong> Caja del proveedor (Wi-Fi APAGADO) &rarr; <strong>1 solo cable Ethernet</strong> &rarr; tu propio router &rarr; Wi-Fi para tus dispositivos."],
+        [".passthrough-list li:nth-child(1)", "<strong>Activa Modo Puente (Bridge Mode / IP Passthrough):</strong> Cámbialo en el menú del proveedor (o pídelo a soporte) para que la caja deje de enrutar y entregue internet directo a tu router."],
+        [".passthrough-list li:nth-child(2)", "<strong>Apaga TODAS las señales inalámbricas:</strong> Desactiva 2.4 GHz, 5 GHz, 6 GHz, Wi-Fi de Invitados y cualquier hotspot público para que la caja no emita nada de Wi-Fi."],
+        [".passthrough-list li:nth-child(3)", "<strong>Apaga servicios sobrantes de red:</strong> Desactiva <strong>Servidor DHCP</strong>, <strong>UPnP</strong>, <strong>WPS</strong>, <strong>DNS proxy</strong> y compartir archivos por <strong>USB</strong> (si siguen activos)."],
+        [".passthrough-list li:nth-child(4)", "<strong>Cierra accesos de administración remota:</strong> Pon una <strong>Contraseña de Administrador</strong> fuerte y apaga <strong>Administración Remota / WAN Admin</strong>, <strong>Telnet / SSH</strong>, <strong>SNMP</strong> y respuestas de ping externo donde sea posible."],
+        [".passthrough-list li:nth-child(5)", "<strong>Limítalo a 1 solo cable físico:</strong> Desconecta todo de la caja del proveedor excepto <strong>un cable Ethernet</strong> desde el <strong>Puerto LAN 1</strong> hacia el puerto <strong>WAN / Internet</strong> de tu propio router."],
+        [".passthrough-list li:nth-child(6)", "<strong>Reinicia en orden y verifica:</strong> Reinicia primero la caja del proveedor, espera 2 minutos y luego enciende tu router. Confirma que el Wi-Fi viejo desapareció y todos en casa se conectan solo a tu router."],
+        [".section-title", 2, "Verificación Rápida y Mis Notas"],
+        [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Cambié la Contraseña de Administrador de fábrica de la etiqueta."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Mis equipos se conectan a mi nuevo nombre de Wi-Fi y contraseña fuerte."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Apagué las funciones riesgosas y puse mi recordatorio mensual de reinicio."],
+        [".bottom-grid .box:nth-child(2) h3", "Notas de mi Configuración"],
+        ['label[for="isp"]', "Proveedor de Internet"],
+        ['label[for="router"]', "Modelo del Router del Proveedor"],
+        ['label[for="date"]', "Fecha Completada"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Guarda las contraseñas de tu router y Wi-Fi en un gestor de contraseñas, no en un papelito pegado."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Riesgos del Router del Proveedor"],
+        [".page-pager a:nth-child(2)", "Siguiente: Gestores de Contraseñas &rarr;"]
+      ],
+      placeholders: [
+        ["#isp", "ej., Tigo, +Móvil o tu proveedor"],
+        ["#router", "ej., Arris TG2482A, Huawei HG8245W5"],
+        ["#date", "DD / MM / AAAA"]
+      ]
+    },
+
+    passwords: {
+      docTitle: "Hoja #2 — Gestores de Contraseñas y 2FA",
+      html: [
+        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Externo (Cuentas en Línea)"],
+        [".top-bar h1", "Hoja 2: Gestores de Contraseñas y 2FA"],
+        [".top-bar .subtitle", "Dale a cada cuenta en línea su propia contraseña fuerte e imposible de adivinar — mientras solo memorizas <strong>una</strong>."],
+        [".section-title", 0, "1. La Amenaza (Por Qué Esto Importa)"],
+        [".risk-card.high .badge", "Riesgo Alto"],
+        [".risk-card.high h2", "Contraseñas Repetidas o Guardadas en el Navegador"],
+        [".risk-card.high p", "Cuando cualquier página pequeña sufre una filtración, los hackers prueban automáticamente tu correo y clave filtrados en tu banco, correo y tiendas en cuestión de minutos."],
+        [".risk-card.low .badge", "Riesgo Muy Bajo"],
+        [".risk-card.low h2", "Gestor de Contraseñas Dedicado + 2FA"],
+        [".risk-card.low p", "Cada sitio recibe una contraseña aleatoria de 20 caracteres guardada en una bóveda cifrada. Aunque hackeen una página, todas tus demás cuentas siguen completamente seguras."],
+        [".diagram-card figcaption", "<strong>Cómo funciona un gestor de contraseñas:</strong> Memoriza solo <strong>1 Frase Maestra</strong> para abrir tu bóveda cifrada, la cual crea y llena una contraseña fuerte distinta para cada cuenta."],
+        [".section-title", 1, "2. Tu Solución en 4 Pasos"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Elige un gestor de contraseñas confiable y auditado"],
+        [".steps > li:nth-child(1) .step-desc", `Elige una bóveda validada por seguridad como <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Bitwarden<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Bitwarden &mdash; Mejor Relación Valor y Código Abierto</strong><ul><li>100% código abierto y auditado de forma independiente</li><li>Plan gratuito muy completo en dispositivos ilimitados (plan pago económico opcional)</li><li>Cifrado de conocimiento cero: ni siquiera Bitwarden puede leer tu bóveda</li></ul></span></span>, <span class="router-tip" tabindex="0" role="button" aria-expanded="false">1Password<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>1Password &mdash; Más Fácil de Usar y Compartir en Familia</strong><ul><li>Autocompletado muy fluido en celulares y computadoras; ideal para familia no técnica</li><li>Usa Contraseña Maestra + Secret Key única para mayor protección ante filtraciones</li><li>Solo pago (~$4/mes plan individual o familiar), historial de seguridad impecable</li></ul></span></span>, o <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Proton Pass<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Proton Pass &mdash; Mejor Privacidad y Alias de Correo</strong><ul><li>Apps de código abierto respaldadas por leyes suizas de privacidad</li><li>Incluye alias para ocultar tu correo real y reducir spam y rastreo</li><li>Buen plan gratuito; combina perfecto si usas Proton Mail</li></ul></span></span>.<span data-min-level="advanced"> ¿Prefieres un archivo 100% local sin nube? Usa <span class="router-tip" tabindex="0" role="button" aria-expanded="false">KeePassXC<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>KeePassXC &mdash; Mejor Bóveda 100% Local / Sin Internet</strong><ul><li>Gratis, de código abierto y auditado independientemente</li><li>Tu archivo cifrado <code>.kdbx</code> vive solo en tus propios equipos &mdash; cero servidores en la nube</li><li>Compatible con llaves físicas (YubiKey) y con KeePassium/Strongbox (iPhone) o KeePassDX (Android)</li></ul></span></span> <span class="router-tip adv-tip" tabindex="0" role="button" aria-expanded="false">Avanzado<span class="info-dot" aria-hidden="true">?</span><span class="tooltip-card" role="tooltip"><strong>Por qué KeePassXC es &ldquo;Avanzado&rdquo; si no eres técnico</strong><ul><li><strong>Tú manejas los respaldos:</strong> Si tu computadora se daña y no respaldaste tu archivo <code>.kdbx</code>, pierdes tus contraseñas para siempre.</li><li><strong>Sincronización manual al celular:</strong> Sincronizar entre celular y laptop requiere configuración extra (no tiene nube automática).</li><li><strong>Regla práctica:</strong> Excelente si ya manejas respaldos regulares; si no, empieza con Bitwarden, 1Password o Proton Pass.</li></ul></span></span>.</span> Instala la app elegida en tu celular y en el navegador de tu computadora.`],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Crea una Frase Maestra fuerte e imprime Etiquetas de Emergencia redundantes"],
+        [".steps > li:nth-child(2) .step-desc", `Crea tu Contraseña Maestra con 4 a 5 palabras al azar fáciles de recordar (ej., <em>mango-rio-farol-74-nube</em>). <span data-max-level="basic">Guarda una <strong>copia de respaldo sin etiqueta</strong> fuera de internet en 2 o más lugares seguros (como una caja fuerte en casa más la casa de un familiar de confianza), dejando una parte solo en tu memoria. <em>(Cambia a <strong>Intermedio</strong> o <strong>Avanzado</strong> arriba para ver nuestros consejos con etiquetadora sin Wi-Fi.)</em></span><span data-min-level="intermediate">Usa una <strong>etiquetadora sin internet</strong> (ej., <em>Brother P-Touch PTD220</em> &mdash; sin Wi-Fi ni conexión a computadora) para imprimirla nítida (junto con tu Secret Key de 1Password, si la usas), evitando confusiones a mano como <code>0</code>/<code>O</code> o <code>1</code>/<code>l</code>.</span><span class="mac-note" data-min-level="intermediate"><strong>Reglas seguras de respaldo e impresora:</strong><ul style="margin:5px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:4px;"><li><strong>Nunca pongas qué es:</strong> No imprimas tu correo, el nombre de la bóveda ni &ldquo;Contraseña Maestra&rdquo; en la etiqueta.</li><li><strong>Deja una pieza solo en tu cabeza:</strong> Omite a propósito una parte de tu frase (en el lugar que tú elijas) para que la etiqueta sola no pueda abrir tu bóveda si alguien la encuentra.</li><li><strong>Guárdala en 2+ lugares seguros (redundancia):</strong> Mantén copias en sitios separados (ej., caja fuerte a prueba de fuego en casa más un familiar de confianza, o una copia <strong>sin rotular e incompleta</strong> que lleves contigo para emergencias &mdash; nunca cargues la clave completa y rotulada en tu cartera).</li><li data-min-level="advanced"><strong>Limpia la memoria y destruye la cinta (OPSEC Avanzado):</strong> Nunca guardes la clave en la memoria de Archivos (File) de la impresora &mdash; borra el texto en pantalla y <strong>apaga y vuelve a encender</strong> la etiquetadora (esto borra la memoria temporal). Como la cinta térmica conserva el negativo legible de lo impreso, <strong>destruye el cartucho de cinta antes de botarlo</strong>.</li></ul></span>`],
+        [".steps > li:nth-child(3) .step-title", 'Paso 3: Asegura primero tus "3 Grandes" cuentas'],
+        [".steps > li:nth-child(3) .step-desc", "No intentes cambiar 100 contraseñas en un solo día. Empieza por las 3 cuentas que controlan todo lo demás: tu <strong>Correo Principal</strong>, tus <strong>Cuentas Bancarias / Financieras</strong> y tu cuenta de <strong>Apple / Google</strong>. Dale a cada una una contraseña nueva generada y enciende la <strong>Verificación en 2 Pasos (2FA)</strong> (prefiere una app autenticadora o passkey en vez de mensajes SMS cuando esté disponible)."],
+        [".steps > li:nth-child(4) .step-title", "Paso 4: Apaga el guardado de contraseñas de Chrome/Safari/Edge"],
+        [".steps > li:nth-child(4) .step-desc", "Cuando tu nueva bóveda ya funcione bien, apaga la opción de &ldquo;Ofrecer guardar contraseñas&rdquo; en tu navegador para que cada clave nueva entre directo a tu bóveda cifrada."],
+        [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
+        [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mi gestor de contraseñas rellena mis accesos en mi celular y computadora."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Mi Correo, Banco y cuenta Apple/Google tienen contraseñas únicas + 2FA."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Mis etiquetas de emergencia sin rotular están guardadas en 2+ lugares seguros fuera de línea."],
+        [".bottom-grid .box:nth-child(2) h3", "Notas de mi Bóveda"],
+        ['label[for="pm_app"]', "Gestor de Contraseñas Elegido"],
+        ['label[for="pm_sheet"]', "Lugares de Respaldo de Emergencia (2+)"],
+        ['label[for="pm_date"]', "Fecha Completada"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Nunca escribas tu Contraseña Maestra real en este formulario — solo anota dónde guardaste tu respaldo impreso."]
+      ],
+      placeholders: [
+        ["#pm_app", "ej., Bitwarden, 1Password, Proton Pass, KeePassXC"],
+        ["#pm_sheet", "ej., Caja fuerte en casa + familiar de confianza"],
+        ["#pm_date", "DD / MM / AAAA"]
+      ]
+    },
+
+    scans: {
+      docTitle: "Hoja #3 — Escaneos de Seguridad y Revisión Mensual",
+      html: [
+        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Chequeo de Salud Digital"],
+        [".top-bar h1", "Hoja 3: Escaneos de Seguridad y Revisión"],
+        [".top-bar .subtitle", "Cuatro revisiones rápidas y gratuitas para detectar claves filtradas, intrusos en tu Wi-Fi o programas maliciosos ocultos."],
+        [".section-title", 0, "1. ¿Por Qué Hacer Chequeos Sencillos?"],
+        [".risk-card.high .badge", "Riesgo Alto"],
+        [".risk-card.high h2", '"Configurar Una Vez y Olvidarse"'],
+        [".risk-card.high p", "Cuentas filtradas, equipos desconocidos en tu Wi-Fi y programas espía silenciosos pueden pasar meses sin notarse hasta que desaparece dinero o información personal."],
+        [".risk-card.low .badge", "Riesgo Muy Bajo"],
+        [".risk-card.low h2", "Revisión Periódica de 10 Minutos"],
+        [".risk-card.low p", "Un par de herramientas confiables y gratuitas te dejan verificar tu correo, tu Wi-Fi y tu computadora en minutos — sin pagar por antivirus pesados."],
+        [".diagram-card figcaption", "<strong>Tu chequeo en 3 partes:</strong> Revisa si tu correo salió en filtraciones, verifica cada dispositivo en tu Wi-Fi y haz un escaneo limpio de tu equipo."],
+        [".section-title", 1, "2. Tu Chequeo en 4 Pasos"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Revisa si tu correo apareció en filtraciones de datos"],
+        [".steps > li:nth-child(1) .step-desc", `Visita <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a> e ingresa tu correo electrónico (y activa las alertas gratuitas). Si aparece algún sitio, cambia esa contraseña de inmediato usando tu gestor de contraseñas.`],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Revisa tu Wi-Fi de casa y exposición del router"],
+        [".steps > li:nth-child(2) .step-desc", `Abre la app de tu router (ej., UniFi o Firewalla) &mdash; o la app gratuita <strong>Fing</strong> en tu celular &mdash; para confirmar que reconoces cada equipo conectado.<span data-min-level="intermediate"> Luego ejecuta <a href="https://www.grc.com/shieldsup" target="_blank" rel="noopener noreferrer">GRC ShieldsUP!</a> (<em>All Service Ports</em>) para verificar que todo salga verde (&ldquo;Stealth&rdquo;) sin puertos abiertos. <em>(Nota: Si tu proveedor usa IP residencial compartida / CGNAT, ShieldsUP! evalúa el equipo del proveedor y no tu router directamente.)</em></span>`],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Haz un escaneo limpio de malware y revisa actualizaciones"],
+        [".steps > li:nth-child(3) .step-desc", `Confirma que las actualizaciones automáticas estén ENCENDIDAS en tu celular y computadora. En Windows, mantén activo <strong>Seguridad de Windows (Defender)</strong> y corre de vez en cuando un escaneo gratis de segunda opinión con <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Malwarebytes Free<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Malwarebytes Free &mdash; Escáner Confiable a Demanda</strong><ul><li>Detecta adware molesto y secuestradores de navegador que Defender puede pasar por alto</li><li>Usa el modo manual gratuito (no hace falta suscripción paga)</li><li>Deja que Seguridad de Windows maneje la protección diaria en tiempo real</li></ul></span></span> (o <strong>ESET Online Scanner</strong>). En Mac, mantén activas las actualizaciones de seguridad de Apple (Malwarebytes Free también funciona en Mac).`],
+        [".steps > li:nth-child(4) .step-title", "Paso 4: Guarda VirusTotal para enlaces y descargas sospechosas"],
+        [".steps > li:nth-child(4) .step-desc", `Cuando recibas un enlace inesperado o un archivo adjunto desconocido, revísalo primero en <a href="https://www.virustotal.com" target="_blank" rel="noopener noreferrer">virustotal.com</a> (analiza archivos y enlaces con más de 70 motores de seguridad antes de abrirlos). <strong>Regla de privacidad:</strong> Nunca subas documentos privados o personales (como estados bancarios, cédulas o declaraciones de impuestos) a VirusTotal, porque los archivos subidos se comparten con investigadores de seguridad.`],
+        [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
+        [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Revisé mi correo en Have I Been Pwned y activé las alertas."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Reconozco cada dispositivo conectado al Wi-Fi de mi casa."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Mi computadora y celular están actualizados y limpios."],
+        [".bottom-grid .box:nth-child(2) h3", "Notas de mi Chequeo"],
+        ['label[for="sc_breaches"]', "Filtraciones Encontradas / Claves Cambiadas"],
+        ['label[for="sc_devices"]', "Cantidad de Equipos Conocidos en mi Wi-Fi"],
+        ['label[for="sc_date"]', "Fecha del Último Chequeo"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Combina este chequeo rápido con tu recordatorio del 1.º de cada mes para el router."]
+      ],
+      placeholders: [
+        ["#sc_breaches", "ej., 2 sitios viejos actualizados"],
+        ["#sc_devices", "ej., 8 dispositivos"],
+        ["#sc_date", "DD / MM / AAAA"]
+      ]
+    },
+
+    preparedness: {
+      docTitle: "Hoja #4 — Preparación ante Apagones Cibernéticos",
+      html: [
+        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Resiliencia y Preparación"],
+        [".top-bar h1", "Hoja 4: Preparación ante Apagones Cibernéticos"],
+        [".top-bar .subtitle", "Preparación sencilla y tranquila fuera de línea para que una caída de días en un banco, servicio público o cadena de suministro sea solo una molestia — no una crisis."],
+        [".section-title", 0, "1. ¿Por Qué Prepararse Si Hackean a Otra Empresa?"],
+        [".risk-card.high .badge", "Alta Interrupción"],
+        [".risk-card.high h2", "Todos los Huevos en Una Sola Canasta Digital"],
+        [".risk-card.high p", "Aunque tu casa esté bien protegida, un banco, fondo de retiro, supermercado o servicio de agua/luz puede quedar fuera de línea de 1 a 2 semanas tras un ciberataque."],
+        [".risk-card.low .badge", "Tranquilo y Resiliente"],
+        [".risk-card.low h2", "Respaldo Sencillo Fuera de Línea"],
+        [".risk-card.low p", "Igual que tener una linterna para un aguacero fuerte, contar con un segundo banco, copias offline y básicos para unos días te permite pasar cualquier apagón con calma."],
+        [".scenario-box", "<strong>Ejemplos reales:</strong> Grandes administradores de retiro (como Principal Financial a finales de 2026) tuvieron que sacar de línea sus páginas web, apps y líneas telefónicas por casi dos semanas tras incidentes de seguridad, mientras supermercados y redes de agua/electricidad enfrentan crecientes riesgos cibernéticos. Prepararte con calma mantiene tu día a día andando."],
+        [".diagram-card figcaption", "<strong>Preparación tranquila en 4 partes:</strong> Segundo banco + efectivo discreto, documentos guardados fuera de línea, reserva básica de 3–7 días en casa e ignorar enlaces falsos de &ldquo;cuenta restaurada&rdquo;."],
+        [".section-title", 1, "2. Tu Plan de Preparación en 4 Pasos"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Ten respaldo financiero (2 bancos + efectivo moderado)"],
+        [".steps > li:nth-child(1) .step-desc", "No dependas de un solo banco para tus gastos diarios. Mantén una cuenta o tarjeta de respaldo en un <strong>banco completamente distinto</strong>, más una reserva moderada de <strong>efectivo en billetes pequeños</strong> guardada bajo llave en casa por si falla un banco o red de pagos. <strong>Mantenlo estrictamente privado:</strong> no le cuentes a nadie que guardas efectivo en casa (solo a tu pareja o quien deba saberlo en el hogar)."],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Guarda copias trimestrales offline de tus documentos y teléfonos"],
+        [".steps > li:nth-child(2) .step-desc", "Cada pocos meses, guarda en PDF tus estados bancarios/de retiro recientes, pólizas de seguro y teléfonos reales de atención (impresos en una caja fuerte en casa o en un disco cifrado). Si una plataforma se cae por dos semanas, sigues teniendo prueba de saldos y números directos."],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Mantén una reserva tranquila en casa para 3 a 7 días"],
+        [".steps > li:nth-child(3) .step-desc", "Mantén una provisión sensata de <strong>agua potable</strong>, <strong>alimentos no perecederos</strong>, un pequeño extra de <strong>medicamentos esenciales</strong> y una <strong>batería portátil (power bank) cargada</strong> para tu celular. Este hábito te sirve igual para tormentas, apagones eléctricos o fallas de suministro."],
+        [".steps > li:nth-child(4) .step-title", 'Paso 4: Ignora estafas falsas de "Cuenta Restaurada"'],
+        [".steps > li:nth-child(4) .step-desc", "Cada vez que un banco, aseguradora o servicio sufre una caída, los estafadores mandan mensajes y correos falsos diciendo <em>&ldquo;¡Tu cuenta ya volvió — haz clic aquí para verificar!&rdquo;</em>. <strong>Regla sencilla:</strong> Nunca hagas clic en enlaces de mensajes sobre fallas — escribe tú mismo la dirección oficial o llama al número impreso detrás de tu tarjeta física."],
+        [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
+        [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Estás Listo"],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Tengo acceso a un banco/tarjeta de respaldo y una reserva moderada de efectivo en casa."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Mis estados recientes y teléfonos reales están guardados fuera de línea."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Tengo reserva de agua, comida y power bank para 3–7 días y mi familia sabe no tocar enlaces falsos."],
+        [".bottom-grid .box:nth-child(2) h3", "Notas de mi Preparación"],
+        ['label[for="pr_bank"]', "Banco / Tarjeta de Respaldo"],
+        ['label[for="pr_records"]', "Dónde Guardé mis Estados Offline"],
+        ['label[for="pr_date"]', "Última Fecha de Revisión"],
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Revisa tus estados offline y tu reserva de agua/baterías dos veces al año."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Escaneos de Seguridad"],
+        [".page-pager a:nth-child(2)", "Volver al Resumen del Plan &rarr;"]
+      ],
+      placeholders: [
+        ["#pr_bank", "ej., Cuenta en segundo banco + tarjeta alterna"],
+        ["#pr_records", "ej., Caja fuerte en casa + respaldo cifrado"],
+        ["#pr_date", "DD / MM / AAAA"]
+      ]
+    },
+
+    overview: {
+      docTitle: "Plan Personal de Ciberseguridad — Resumen",
+      html: [
+        [".top-bar .eyebrow", "Empieza Aquí &bull; Hoja de Ruta Personalizada"],
+        [".top-bar h1", "Plan Personal de Ciberseguridad"],
+        [".top-bar .subtitle", "Cuatro hojas tranquilas e imprimibles para proteger la <strong>red de tu casa (Interno)</strong>, tus <strong>cuentas en línea (Externo)</strong> y tu <strong>resiliencia fuera de línea</strong>."],
+        ["#quizFlow .eyebrow", "Crea tu Plan Personal en 15 Segundos"],
+        [".quiz-footer span", "100% privado — tus respuestas se quedan en tu navegador y nunca salen de tu equipo."],
+        ["#quizBackBtn", "&larr; Atrás"],
+        ["#planResult .eyebrow", "Hecho a tu Medida"],
+        ["#planResult .quiz-q-title", "Tu Plan Personal de Ciberseguridad"],
+        ["#quizRetakeBtn", "Repetir Cuestionario (15s)"],
+        [".plan-hero-action .path-pill", "Primer Paso Recomendado"],
+        [".plan-pick-box:nth-child(1) strong", "Tu Camino con el Router"],
+        [".plan-pick-box:nth-child(2) strong", "Tu Gestor de Contraseñas"],
+        [".section-title", 0, "Cómo Funciona tu Defensa"],
+        [".compare .risk-card:nth-child(1) .badge", "Defensa Interna"],
+        [".compare .risk-card:nth-child(1) h2", "Dentro de la Red de tu Casa"],
+        [".compare .risk-card:nth-child(1) p", "Tu router es la puerta principal de cada celular, computadora y televisor en casa. Reemplazar o asegurar el router del proveedor protege a toda tu familia a la vez."],
+        [".compare .risk-card:nth-child(2) .badge", "Defensa Externa"],
+        [".compare .risk-card:nth-child(2) h2", "Tus Cuentas en Línea"],
+        [".compare .risk-card:nth-child(2) p", "Tu correo, banco y tiendas viven fuera de casa. Un gestor de contraseñas confiable, verificación en 2 pasos y chequeos de filtraciones frenan el robo de cuentas."],
+        ['[data-card-id="router"] .pillar-tag', "Interno &bull; Red de tu Casa"],
+        ['[data-card-id="router"] h2', "1. Protege tu Router"],
+        ['[data-card-id="router"] p', "Reemplaza el router del proveedor (eliminando su puerta trasera remota) o déjalo en Modo Puente estricto."],
+        ['[data-card-id="passwords"] .pillar-tag', "Externo &bull; Cuentas"],
+        ['[data-card-id="passwords"] h2', "2. Gestores de Contraseñas y 2FA"],
+        ['[data-card-id="passwords"] p', "Deja de repetir contraseñas. Configura una bóveda confiable, activa 2FA en tus cuentas clave e imprime respaldos seguros."],
+        ['[data-card-id="scans"] .pillar-tag', "Revisión &bull; Seguridad Continua"],
+        ['[data-card-id="scans"] h2', "3. Escaneos de Seguridad y Revisión Mensual"],
+        ['[data-card-id="scans"] p', "Revisa si tu correo salió en filtraciones, detecta intrusos en tu Wi-Fi y corre chequeos gratuitos de malware."],
+        ['[data-card-id="preparedness"] .pillar-tag', "Resiliencia &bull; Preparación Offline"],
+        ['[data-card-id="preparedness"] h2', "4. Preparación ante Apagones Cibernéticos"],
+        ['[data-card-id="preparedness"] p', "Mantén la calma si un banco, plataforma o servicio público se cae por días — segundo banco, copias offline, básicos en casa y defensa contra estafas."]
+      ]
+    },
+
+    calm: {
+      docTitle: "¡Tú Puedes Hacerlo! — Inicio Tranquilo y Apoyo",
+      html: [
+        [".calm-hero .eyebrow", "Respira Hondo &bull; No Necesitas Ser Técnico"],
+        [".calm-hero h1", "¡Tú Puedes Hacerlo!"],
+        [".calm-hero .subtitle", "La ciberseguridad suena intimidante casi solo porque en tecnología se usan palabras complicadas para hábitos sencillos. No tienes que entenderlo todo ni terminar hoy — incluso <strong>un paso chiquito</strong> te deja más seguro que ayer."],
+        [".diagram-card figcaption", "<strong>Tómatelo con calma:</strong> Prepárate un cafecito o un té, elige un solo recuadro y avanza a tu ritmo."],
+        [".section-title", 0, "3 Verdades Tranquilizadoras Antes de Empezar"],
+        [".truths-grid .truth-card:nth-child(1) h3", 'No vas a "dañar" nada'],
+        [".truths-grid .truth-card:nth-child(1) p", "Si un menú se ve confuso, puedes cerrar la pestaña, tomar un descanso o reiniciar el router. Los ajustes del router siempre se pueden revertir — solo asegúrate de respaldar bien tu Contraseña Maestra antes de cerrar tu bóveda."],
+        [".truths-grid .truth-card:nth-child(2) h3", "Un solo paso hoy ya es ganancia"],
+        [".truths-grid .truth-card:nth-child(2) p", "Tu avance se guarda automáticamente en este navegador. Marca aunque sea una casilla hoy y vuelve cuando te sientas listo."],
+        [".truths-grid .truth-card:nth-child(3) h3", "Aquí no hay exámenes de jerga técnica"],
+        [".truths-grid .truth-card:nth-child(3) p", "Cada término raro tiene una explicación sencilla que puedes tocar o leer — y pedirle una mano a un amigo siempre es buena idea."],
+        [".section-title", 1, "¿Esto te pone un poco nervioso? Prueba estas técnicas"],
+        [".technique-list li:nth-child(1) h3", "Respiración Cuadrada (4 &ndash; 4 &ndash; 4 &ndash; 4)"],
+        [".technique-list li:nth-child(1) p", "Usa el círculo guiado de arriba — o cuenta en silencio: inhala despacio 4 segundos, sostén suave 4, exhala 4 y descansa 4. Exhalar lento le avisa a tu sistema nervioso que estás seguro y en control."],
+        [".technique-list li:nth-child(2) h3", "Pausa de Conexión 5-4-3-2-1"],
+        [".technique-list li:nth-child(2) p", "Quita la vista de la pantalla y nombra <strong>5</strong> cosas que ves, <strong>4</strong> que sientes (los pies en el piso, tu silla), <strong>3</strong> sonidos que escuchas, <strong>2</strong> olores y <strong>1</strong> cosa por la que te sientes agradecido hoy."],
+        [".technique-list li:nth-child(3) h3", 'Pon un temporizador de "Solo 10 Minutos"'],
+        [".technique-list li:nth-child(3) p", "Dite a ti mismo: <em>&ldquo;Solo le voy a dedicar 10 minutos hoy y listo.&rdquo;</em> Tener una hora clara de parada quita el agobio — y 10 minutos bastan para completar el Paso 1 de cualquier hoja."],
+        [".technique-list li:nth-child(4) h3", "Suelta los Hombros y Relaja la Mandíbula"],
+        [".technique-list li:nth-child(4) p", "El estrés tecnológico se mete en la postura sin avisar. Bota el aire despacio, baja los hombros, afloja la mandíbula y tómate un vaso de agua antes de tocar nada."],
+        [".technique-list li:nth-child(5) h3", "Hazlo Tomando Café (Llama a un Amigo)"],
+        [".technique-list li:nth-child(5) p", "Toca <strong>Imprimir / Guardar PDF</strong> en cualquier hoja y revísala con un amigo o familiar de confianza. Las tareas técnicas se sienten 10&times; más livianas acompañado."],
+        [".section-title", 2, "¿Listo para Un Pequeño Paso? Elige el Más Fácil"],
+        [".next-wins a:nth-child(1)", "1. Protege tu Router &rarr;"],
+        [".next-wins a:nth-child(2)", "2. Gestores de Contraseñas &rarr;"],
+        [".next-wins a:nth-child(3)", "3. Escaneo Rápido de Filtraciones &rarr;"],
+        [".next-wins a:nth-child(4)", "Volver al Resumen del Plan"]
+      ]
+    },
+
+    disclaimer: {
+      docTitle: "Términos de Servicio y Aviso Legal — Plan Personal de Ciberseguridad",
+      html: [
+        [".top-bar .eyebrow", "Legal y Transparencia &bull; Actualizado el 16 de diciembre de 2026"],
+        [".top-bar h1", "Términos de Servicio y Aviso Legal"],
+        [".top-bar .subtitle", "Términos en español sencillo sobre cómo funciona esta guía educativa, qué podemos y no podemos garantizar, y cómo protegemos tu privacidad."],
+        [".legal-summary", "<strong>Versión corta:</strong> Este sitio es una guía educativa gratuita e independiente para ayudar a personas comunes a mejorar su ciberseguridad personal. Se ofrece <strong>&ldquo;tal cual&rdquo;</strong> sin garantía y no sustituye asesoría profesional de tecnología, legal ni financiera. Todo tu avance queda en privado dentro de tu propio navegador — nada se envía a ningún servidor."],
+        [".legal-card:nth-child(1) h2", "1. Solo con Fines Educativos e Informativos"],
+        [".legal-card:nth-child(1) p", "Todas las listas, diagramas, guías de routers y herramientas sugeridas en <strong>Plan Personal de Ciberseguridad</strong> se ofrecen estrictamente con fines educativos e informativos generales. Nada en este sitio constituye consultoría profesional de ciberseguridad, soporte técnico formal, asesoría legal, médica/psicológica (incluyendo ejercicios de respiración) ni asesoría financiera. Para redes comerciales, casos de alto riesgo o sospecha de hackeo activo, consulta a un especialista calificado."],
+        [".legal-card:nth-child(2) h2", "2. Sin Garantías y Tecnología en Constante Cambio"],
+        [".legal-card:nth-child(2) p", "Las amenazas informáticas, menús de routers, políticas de proveedores de internet, precios de apps y reputación de marcas cambian continuamente. Aunque revisamos y verificamos las recomendaciones con cuidado, este sitio se entrega <strong>&ldquo;TAL CUAL&rdquo; y &ldquo;SEGÚN DISPONIBILIDAD&rdquo;</strong> sin garantías de ningún tipo. Seguir estas hojas reduce riesgos comunes del día a día, pero <strong>ninguna guía ni herramienta garantiza protección del 100%</strong> contra ciberataques, filtraciones o apagones."],
+        [".legal-card:nth-child(3) h2", "3. Tu Responsabilidad y Asunción de Riesgos"],
+        [".legal-card:nth-child(3) p", "Eres el único responsable de los cambios que hagas en la red de tu casa, tu router, tus cuentas, equipos o respaldos con base en esta información. En particular:"],
+        [".legal-card:nth-child(3) ul li:nth-child(1)", "<strong>Cambios en el router y proveedor:</strong> Cambiar contraseñas de administrador, apagar Wi-Fi o activar Modo Puente puede interrumpir temporalmente tu internet o requerir ayuda de tu proveedor (Tigo, +Móvil u otro). Las pantallas mostradas aquí son guías ilustrativas; los nombres exactos de menú varían según la versión del equipo y firmware."],
+        [".legal-card:nth-child(3) ul li:nth-child(2)", "<strong>Gestores de contraseñas y respaldos:</strong> Perder tu Contraseña Maestra, Secret Key o archivo local (como un <code>.kdbx</code> de KeePassXC) puede causar la pérdida permanente e irrecuperable de acceso a tus cuentas. Verifica siempre tus respaldos antes de borrar accesos anteriores."],
+        [".legal-card:nth-child(3) ul li:nth-child(3)", "<strong>Preparación fuera de línea:</strong> Las decisiones sobre bancos, emergencias y efectivo en casa son totalmente personales y debes adaptarlas a tu hogar, leyes locales y situación de seguridad."],
+        [".legal-card:nth-child(4) h2", "4. Recomendaciones Independientes y Marcas de Terceros"],
+        [".legal-card:nth-child(4) p", "Todos los nombres de productos, servicios y proveedores mencionados aquí (incluyendo Ubiquiti UniFi, Firewalla, Bitwarden, 1Password, Proton Pass, KeePassXC, Brother, Have I Been Pwned, Malwarebytes, ESET, VirusTotal, Fing, GRC ShieldsUP!, Tigo, +Móvil / Cable &amp; Wireless, Arris, Technicolor, Sagemcom, Hitron, Huawei, ZTE y Sercomm) pertenecen a sus respectivos dueños. Mencionarlos no implica afiliación ni patrocinio. No recibimos <strong>comisiones de afiliados ni pagos por mención</strong>, y no somos responsables de sitios web externos ni cambios de terceros."],
+        [".legal-card:nth-child(5) h2", "5. Privacidad y Almacenamiento Local en tu Navegador"],
+        [".legal-card:nth-child(5) p", "Este sitio es 100% estático y corre solo en tu navegador. <strong>No</strong> usamos cuentas de usuario, cookies de rastreo, analítica ni bases de datos en servidor, y no recolectamos ni vendemos tus datos. Tus casillas marcadas, notas, respuestas del cuestionario y nivel de seguridad se guardan únicamente en el almacenamiento local de tu navegador (<code>localStorage</code>). Puedes borrarlo en cualquier momento con el botón <strong>Reiniciar</strong> o limpiando los datos del sitio. <em>Nunca escribas contraseñas reales ni números sensibles en las cajas de notas.</em>"],
+        [".legal-card:nth-child(6) h2", "6. Limitación de Responsabilidad"],
+        [".legal-card:nth-child(6) p", "Hasta el máximo permitido por la ley aplicable, los creadores y colaboradores de Plan Personal de Ciberseguridad no serán responsables por daños directos, indirectos, incidentales o consecuentes — incluyendo pérdida de datos, bloqueo de cuentas, interrupciones de internet o pérdidas económicas — derivados del uso de este sitio o de cualquier enlace externo."],
+        [".legal-card:nth-child(7) h2", "7. Aceptación y Actualizaciones"],
+        [".legal-card:nth-child(7) p", "Al utilizar este sitio web, confirmas que leíste y aceptas estos Términos de Servicio y Aviso Legal. Podemos actualizar esta guía y estos términos a medida que evolucionen las mejores prácticas; la fecha en la parte superior muestra la última revisión."],
+        [".page-pager a:nth-child(1)", "&larr; Volver al Resumen del Plan"],
+        [".page-pager a:nth-child(2)", "Ir a Protege tu Router &rarr;"]
+      ]
+    }
+  };
+
+  function applyStaticTranslations(lang) {
+    const activePage = document.body.dataset.page || "";
+    const spec = PAGE_ES[activePage];
+    if (!spec) return;
+
+    if (originalDocTitle === null) {
+      originalDocTitle = document.title;
+    }
+
+    if (lang === "es") {
+      if (spec.docTitle) document.title = spec.docTitle;
+      (spec.html || []).forEach(entry => {
+        const el = entry.length === 3
+          ? document.querySelectorAll(entry[0])[entry[1]]
+          : document.querySelector(entry[0]);
+        const esHtml = entry.length === 3 ? entry[2] : entry[1];
+        if (!el) return;
+        if (!ORIGINAL_HTML.has(el)) ORIGINAL_HTML.set(el, el.innerHTML);
+        el.innerHTML = esHtml;
+      });
+      (spec.placeholders || []).forEach(([sel, esPh]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        if (!ORIGINAL_PLACEHOLDER.has(el)) ORIGINAL_PLACEHOLDER.set(el, el.getAttribute("placeholder") || "");
+        el.setAttribute("placeholder", esPh);
+      });
+    } else {
+      if (originalDocTitle !== null) document.title = originalDocTitle;
+      (spec.html || []).forEach(entry => {
+        const el = entry.length === 3
+          ? document.querySelectorAll(entry[0])[entry[1]]
+          : document.querySelector(entry[0]);
+        if (el && ORIGINAL_HTML.has(el)) {
+          el.innerHTML = ORIGINAL_HTML.get(el);
+        }
+      });
+      (spec.placeholders || []).forEach(([sel]) => {
+        const el = document.querySelector(sel);
+        if (el && ORIGINAL_PLACEHOLDER.has(el)) {
+          el.setAttribute("placeholder", ORIGINAL_PLACEHOLDER.get(el));
+        }
+      });
+    }
+
+    // Translate standard action buttons on the page header
+    const resetBtn = document.getElementById("resetBtn");
+    if (resetBtn) {
+      if (!ORIGINAL_HTML.has(resetBtn)) ORIGINAL_HTML.set(resetBtn, resetBtn.innerHTML);
+      resetBtn.textContent = lang === "es" ? UI_ES.resetBtn : ORIGINAL_HTML.get(resetBtn);
+    }
+    const printBtn = document.querySelector('.top-bar .actions button.primary');
+    if (printBtn) {
+      if (!ORIGINAL_HTML.has(printBtn)) ORIGINAL_HTML.set(printBtn, printBtn.innerHTML);
+      printBtn.textContent = lang === "es" ? UI_ES.printBtn : ORIGINAL_HTML.get(printBtn);
+    }
+  }
+
+  function applyLanguage(lang) {
+    const clean = lang === "es" ? "es" : "en";
+    document.documentElement.lang = clean === "es" ? "es-PA" : "en";
+    document.documentElement.dataset.lang = clean;
+
+    applyStaticTranslations(clean);
+
+    // Re-apply security level visibility (for translated innerHTML containing data-min-level / data-max-level)
+    if (window.CyberSite) {
+      if (typeof window.CyberSite.renderNav === "function") window.CyberSite.renderNav();
+      if (typeof window.CyberSite.applySecurityLevel === "function") {
+        window.CyberSite.applySecurityLevel(window.CyberSite.getSecurityLevel());
+      }
+      if (typeof window.CyberSite.initTooltips === "function") window.CyberSite.initTooltips();
+      if (typeof window.CyberSite.initStepLinks === "function") window.CyberSite.initStepLinks();
+    }
+
+    // Notify page-specific interactive widgets (Overview quiz, Breathing guide, ISP router walkthroughs)
+    window.dispatchEvent(new CustomEvent("cyber:langchange", { detail: { lang: clean } }));
+  }
+
+  function setLang(lang) {
+    const clean = lang === "es" ? "es" : "en";
+    try {
+      localStorage.setItem(LANG_KEY, clean);
+    } catch (e) {}
+    applyLanguage(clean);
+  }
+
+  function toggleLang() {
+    setLang(isEs() ? "en" : "es");
+  }
+
+  window.CyberI18n = {
+    getLang,
+    setLang,
+    toggleLang,
+    isEs,
+    applyLanguage,
+    PANAMA_FLAG_SVG,
+    US_FLAG_SVG,
+    UI_ES
+  };
+})();

@@ -495,7 +495,8 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page).toHaveURL(/disclaimer\.html$/);
     await expect(page.getByRole("heading", { name: /Terms of Service & Disclaimer/i })).toBeVisible();
     await expect(page.locator(".legal-card")).toHaveCount(7);
-    await expect(page.locator("#levelBar")).toHaveCount(0);
+    await expect(page.locator("#levelBar .level-btn")).toHaveCount(0);
+    await expect(page.locator("#langToggleBtn")).toBeVisible();
 
     const text = await page.locator("main.sheet").innerText();
     expect(text).toContain("Educational & Informational Purpose Only");
@@ -507,5 +508,108 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflow, "disclaimer.html should not overflow horizontally").toBeLessThanOrEqual(1);
+  });
+
+  test("Top Espanol button switches full site to Panamanian Spanish, persists across pages, and toggles cleanly back to English", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    // Prominent Basic / Intermediate / Advanced buttons + Panama-flag Espanol button
+    const langBtn = page.locator("#langToggleBtn");
+    await expect(langBtn).toBeVisible();
+    await expect(langBtn).toContainText("Español");
+    await expect(langBtn.locator("svg.lang-flag")).toBeVisible();
+
+    const basicBox = await page.locator('.level-btn[data-level="basic"]').boundingBox();
+    expect(basicBox && basicBox.height, "Level buttons should be noticeably tall & easy to tap").toBeGreaterThanOrEqual(36);
+
+    // Switch to Panamanian Spanish
+    await langBtn.click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
+    await expect(langBtn).toContainText("English");
+    await expect(page.locator('.level-btn[data-level="basic"]')).toHaveText("Básico");
+    await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveText("Intermedio");
+    await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveText("Avanzado");
+    await expect(page.getByRole("heading", { name: /Plan Personal de Ciberseguridad/i })).toBeVisible();
+    await expect(page.locator("#quizQuestion")).toContainText("¿Puedes cambiar el router");
+
+    // Language persists across page navigation -> Configuring ISP Router + Tigo/+Movil visual guides
+    await page.goto("/configure-isp.html");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
+    await expect(page.getByRole("heading", { name: /Configurar Router del Proveedor/i })).toBeVisible();
+    await expect(page.locator("#ispVisualGuide")).toContainText("Guías Visuales de Routers: Tigo y +Móvil");
+
+    // Check a step in Spanish, then toggle back to English -> progress stays checked!
+    await page.locator('input[data-save="b_step1"]').check();
+    await page.locator("#langToggleBtn").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { name: /Configuring ISP Router/i })).toBeVisible();
+    await expect(page.locator('input[data-save="b_step1"]')).toBeChecked();
+    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+
+    // Verify Spanish works cleanly on Disclaimer & You Can Do This pages with zero overflow
+    await page.locator("#langToggleBtn").click();
+    for (const url of ["/passwords.html", "/scans.html", "/preparedness.html", "/you-can-do-this.html", "/disclaimer.html"]) {
+      await page.goto(url);
+      await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
+      const overflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `${url} in Spanish should not overflow horizontally`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("left sidebar lists each step as a sub-menu, deep-links to exact step, highlights active, shows checkmarks, and translates", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    const openDrawerIfMobile = async () => {
+      const mobileBtn = page.locator("#mobileMenuBtn");
+      if (await mobileBtn.isVisible()) {
+        const navWrap = page.locator("#siteNav");
+        if (!(await navWrap.evaluate(el => el.classList.contains("open")))) {
+          await mobileBtn.click();
+        }
+      }
+    };
+
+    await openDrawerIfMobile();
+    // Password Managers, Security Scans, and Outage Preparedness each list 4 step sub-links
+    await expect(page.locator('.nav-steplink[data-step-page="passwords"]')).toHaveCount(4);
+    await expect(page.locator('.nav-steplink[data-step-page="scans"]')).toHaveCount(4);
+    await expect(page.locator('.nav-steplink[data-step-page="preparedness"]')).toHaveCount(4);
+
+    // Click Step 3 under Password Managers from Overview -> deep-links straight to Step 3 in the stepper
+    await page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="2"]').click();
+    await expect(page).toHaveURL(/passwords\.html#step-3$/);
+    await expect(page.locator('input[data-save="step3"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step1"]')).toBeHidden();
+
+    // Check Step 3 -> green checkmark appears on its sidebar step sub-link
+    await page.locator('input[data-save="step3"]').check();
+    await openDrawerIfMobile();
+    const step3Nav = page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="2"]');
+    await expect(step3Nav).toHaveClass(/\bactive\b/);
+    await expect(step3Nav).toHaveClass(/\bdone\b/);
+    await expect(step3Nav.locator(".nav-step-check")).toBeVisible();
+
+    // Click Step 2 on the same page -> switches stepper in-place to Step 2
+    await page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="1"]').click();
+    await expect(page.locator('input[data-save="step2"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step3"]')).toBeHidden();
+
+    // Configuring Your Router expands its 3 nested step sub-links when visited
+    await page.goto("/configure-router.html#step-4");
+    await expect(page.locator('input[data-save="step4"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step2"]')).toBeHidden();
+    await openDrawerIfMobile();
+    await expect(page.locator('.nav-steplink[data-step-page="configure-router"]')).toHaveCount(3);
+    await expect(page.locator('.nav-steplink[data-step-page="configure-router"][data-step-index="2"]')).toBeVisible();
+
+    // Close drawer if mobile, switch to Spanish -> step sub-menus translate cleanly
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
+    await page.locator("#langToggleBtn").click();
+    await openDrawerIfMobile();
+    await expect(page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="0"]')).toContainText("Elegir gestor de contraseñas");
   });
 });

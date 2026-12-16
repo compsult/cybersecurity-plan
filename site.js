@@ -1,13 +1,21 @@
-// Shared left-sidebar navigation, mobile drawer, merge-safe storage, progress badges, and tooltips
+// Shared left-sidebar navigation, mobile drawer, merge-safe storage, progress badges, level switcher, i18n, and tooltips
 (function () {
   const ROUTER_SUB_IDS = ["isp-risks", "buying-router", "configure-router", "configure-isp"];
   const LEVEL_KEY = "cyber_security_level_v1";
   const LEVEL_RANK = { basic: 1, intermediate: 2, advanced: 3 };
-  const LEVEL_META = {
+  const LEVEL_META_EN = {
     basic: "Essential, beginner-friendly steps only",
-    intermediate: "Adds stronger home network & privacy controls",
+    intermediate: "Adds stronger home network, privacy controls & Bridge Mode",
     advanced: "Full hardening: Firewalla, KeePassXC, MAC allow-list & label OPSEC"
   };
+
+  function isEs() {
+    return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+  }
+
+  function ui() {
+    return (window.CyberI18n && window.CyberI18n.UI_ES) || null;
+  }
 
   function getSecurityLevel() {
     try {
@@ -55,7 +63,10 @@
         btn.setAttribute("aria-pressed", String(isActive));
       });
       const hint = bar.querySelector("#levelHint");
-      if (hint) hint.textContent = LEVEL_META[level] || "";
+      if (hint) {
+        const meta = isEs() && ui() ? ui().levelMeta : LEVEL_META_EN;
+        hint.textContent = meta[level] || "";
+      }
     }
 
     if (typeof window._refreshWorksheetUI === "function") {
@@ -63,33 +74,69 @@
     }
   }
 
+  function buildLangButtonHtml() {
+    const es = isEs();
+    const flag = es
+      ? (window.CyberI18n ? window.CyberI18n.US_FLAG_SVG : "")
+      : (window.CyberI18n ? window.CyberI18n.PANAMA_FLAG_SVG : "");
+    const label = es ? "English" : "Español";
+    const title = es ? "Switch to English" : "Cambiar a español (Panamá)";
+    return `<button type="button" class="lang-toggle-btn" id="langToggleBtn" lang="${es ? "en" : "es-PA"}" title="${title}" aria-label="${title}">${flag}<span>${label}</span></button>`;
+  }
+
   function ensureLevelBar(activePage) {
-    if (activePage === "calm" || activePage === "disclaimer") return;
     const main = document.querySelector("main.sheet");
-    if (!main || document.getElementById("levelBar")) return;
+    if (!main) return;
 
-    const bar = document.createElement("div");
-    bar.id = "levelBar";
-    bar.className = "level-bar";
-    bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "Choose cybersecurity level");
-    bar.innerHTML = `
-      <div class="level-bar-left">
-        <span class="level-bar-label">Level</span>
-        <div class="level-segmented" role="group" aria-label="Cybersecurity measure level">
-          <button type="button" class="level-btn" data-level="basic" aria-pressed="false">Basic</button>
-          <button type="button" class="level-btn" data-level="intermediate" aria-pressed="false">Intermediate</button>
-          <button type="button" class="level-btn" data-level="advanced" aria-pressed="false">Advanced</button>
+    const es = isEs();
+    const u = ui();
+    const langOnly = activePage === "calm" || activePage === "disclaimer";
+
+    let bar = document.getElementById("levelBar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "levelBar";
+      bar.setAttribute("role", "region");
+      main.insertBefore(bar, main.firstChild);
+    }
+
+    bar.className = langOnly ? "level-bar lang-only" : "level-bar";
+    bar.setAttribute("aria-label", es ? "Nivel de seguridad e idioma" : "Choose cybersecurity level and language");
+
+    if (langOnly) {
+      bar.innerHTML = buildLangButtonHtml();
+    } else {
+      const lbl = es && u ? u.levelLabel : "Security Level";
+      const lBasic = es && u ? u.levels.basic : "Basic";
+      const lInt = es && u ? u.levels.intermediate : "Intermediate";
+      const lAdv = es && u ? u.levels.advanced : "Advanced";
+      const curLevel = getSecurityLevel();
+      const meta = es && u ? u.levelMeta : LEVEL_META_EN;
+
+      bar.innerHTML = `
+        <div class="level-bar-left">
+          <div class="level-bar-top-row">
+            <span class="level-bar-label">${lbl}</span>
+            <span class="level-hint" id="levelHint">${meta[curLevel] || ""}</span>
+          </div>
+          <div class="level-segmented" role="group" aria-label="${es ? "Nivel de medidas de ciberseguridad" : "Cybersecurity measure level"}">
+            <button type="button" class="level-btn${curLevel === "basic" ? " active" : ""}" data-level="basic" aria-pressed="${curLevel === "basic"}">${lBasic}</button>
+            <button type="button" class="level-btn${curLevel === "intermediate" ? " active" : ""}" data-level="intermediate" aria-pressed="${curLevel === "intermediate"}">${lInt}</button>
+            <button type="button" class="level-btn${curLevel === "advanced" ? " active" : ""}" data-level="advanced" aria-pressed="${curLevel === "advanced"}">${lAdv}</button>
+          </div>
         </div>
-      </div>
-      <span class="level-hint" id="levelHint"></span>
-    `;
+        ${buildLangButtonHtml()}
+      `;
 
-    main.insertBefore(bar, main.firstChild);
+      bar.querySelectorAll(".level-btn").forEach(btn => {
+        btn.addEventListener("click", () => setSecurityLevel(btn.dataset.level));
+      });
+    }
 
-    bar.querySelectorAll(".level-btn").forEach(btn => {
-      btn.addEventListener("click", () => setSecurityLevel(btn.dataset.level));
-    });
+    const langBtn = bar.querySelector("#langToggleBtn");
+    if (langBtn && window.CyberI18n) {
+      langBtn.addEventListener("click", () => window.CyberI18n.toggleLang());
+    }
   }
 
   const PAGES = [
@@ -105,14 +152,89 @@
       children: [
         { id: "isp-risks", label: "ISP Router Risks", href: "index.html" },
         { id: "buying-router", label: "Buying Your Own Router", href: "buying-router.html" },
-        { id: "configure-router", label: "Configuring Your Router", href: "configure-router.html" },
-        { id: "configure-isp", label: "Configuring ISP Router", href: "configure-isp.html" }
+        {
+          id: "configure-router",
+          label: "Configuring Your Router",
+          href: "configure-router.html",
+          steps: [
+            { hash: "step-2", saveKey: "step2", label: "Remove ISP Router" },
+            { hash: "step-3", saveKey: "step3", label: "Set Up New Router" },
+            { hash: "step-4", saveKey: "step4", label: "Auto-Updates & Remote Off" }
+          ]
+        },
+        {
+          id: "configure-isp",
+          label: "Configuring ISP Router",
+          href: "configure-isp.html",
+          steps: [
+            { hash: "step-1", saveKey: "b_step1", label: "Replace Admin Password" },
+            { hash: "step-2", saveKey: "b_step2", label: "Set Wi-Fi Name & Password" },
+            { hash: "step-3", saveKey: "b_step3", label: "Turn Off Remote, WPS & UPnP" },
+            { hash: "step-4", saveKey: "b_step4", label: "Monthly Reboot Reminder" }
+          ]
+        }
       ]
     },
-    { id: "passwords", label: "Password Managers", href: "passwords.html", storageKey: "cyber_worksheet_passwords_v1", total: 7, group: "external" },
-    { id: "scans", label: "Security Scans", href: "scans.html", storageKey: "cyber_worksheet_scans_v1", total: 7, group: "checkup" },
-    { id: "preparedness", label: "Outage Preparedness", href: "preparedness.html", storageKey: "cyber_worksheet_preparedness_v1", total: 7, group: "checkup" }
+    {
+      id: "passwords",
+      label: "Password Managers",
+      href: "passwords.html",
+      storageKey: "cyber_worksheet_passwords_v1",
+      total: 7,
+      group: "external",
+      steps: [
+        { hash: "step-1", saveKey: "step1", label: "Pick a Password Manager" },
+        { hash: "step-2", saveKey: "step2", label: "Master Passphrase & Backups" },
+        { hash: "step-3", saveKey: "step3", label: 'Upgrade "Big 3" Accounts' },
+        { hash: "step-4", saveKey: "step4", label: "Turn Off Browser Saving" }
+      ]
+    },
+    {
+      id: "scans",
+      label: "Security Scans",
+      href: "scans.html",
+      storageKey: "cyber_worksheet_scans_v1",
+      total: 7,
+      group: "checkup",
+      steps: [
+        { hash: "step-1", saveKey: "step1", label: "Scan Email for Breaches" },
+        { hash: "step-2", saveKey: "step2", label: "Scan Home Wi-Fi & Router" },
+        { hash: "step-3", saveKey: "step3", label: "Run Malware & OS Scan" },
+        { hash: "step-4", saveKey: "step4", label: "Bookmark VirusTotal" }
+      ]
+    },
+    {
+      id: "preparedness",
+      label: "Outage Preparedness",
+      href: "preparedness.html",
+      storageKey: "cyber_worksheet_preparedness_v1",
+      total: 7,
+      group: "checkup",
+      steps: [
+        { hash: "step-1", saveKey: "step1", label: "Financial Redundancy" },
+        { hash: "step-2", saveKey: "step2", label: "Save Offline Records" },
+        { hash: "step-3", saveKey: "step3", label: "3-to-7-Day Home Buffer" },
+        { hash: "step-4", saveKey: "step4", label: "Ignore Outage Scam Links" }
+      ]
+    }
   ];
+
+  function stepLabel(pageId, idx, fallback) {
+    if (isEs() && ui() && ui().steps && ui().steps[pageId] && ui().steps[pageId][idx]) {
+      return ui().steps[pageId][idx];
+    }
+    return fallback;
+  }
+
+  function isStepDone(storageKey, saveKey) {
+    if (!storageKey || !saveKey) return false;
+    try {
+      const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      return Boolean(data[saveKey]);
+    } catch (e) {
+      return false;
+    }
+  }
 
   const GROUPS = [
     { id: "start", title: "Getting Started" },
@@ -120,6 +242,16 @@
     { id: "external", title: "External (Accounts)" },
     { id: "checkup", title: "Checkup & Resilience" }
   ];
+
+  function pageLabel(id, fallback) {
+    if (isEs() && ui() && ui().pages[id]) return ui().pages[id];
+    return fallback;
+  }
+
+  function groupTitle(id, fallback) {
+    if (isEs() && ui() && ui().groups[id]) return ui().groups[id];
+    return fallback;
+  }
 
   function getWorksheetProgress(page) {
     if (!page.storageKey) return { done: 0, total: 0 };
@@ -141,45 +273,55 @@
   }
 
   function ensureMobileChrome() {
-    if (document.getElementById("mobileHeader")) return;
+    const es = isEs();
+    const u = ui();
+    let header = document.getElementById("mobileHeader");
+    let backdrop = document.getElementById("navBackdrop");
 
-    const header = document.createElement("div");
-    header.id = "mobileHeader";
-    header.className = "mobile-header";
+    if (!header) {
+      header = document.createElement("div");
+      header.id = "mobileHeader";
+      header.className = "mobile-header";
+
+      backdrop = document.createElement("div");
+      backdrop.id = "navBackdrop";
+      backdrop.className = "nav-backdrop";
+
+      document.body.insertBefore(header, document.body.firstChild);
+      document.body.appendChild(backdrop);
+
+      function toggleDrawer(open) {
+        const navWrap = document.getElementById("siteNav");
+        const btn = document.getElementById("mobileMenuBtn");
+        if (!navWrap) return;
+        const shouldOpen = typeof open === "boolean" ? open : !navWrap.classList.contains("open");
+        navWrap.classList.toggle("open", shouldOpen);
+        backdrop.classList.toggle("open", shouldOpen);
+        if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
+      }
+
+      backdrop.addEventListener("click", () => toggleDrawer(false));
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") toggleDrawer(false);
+      });
+
+      window._toggleMobileDrawer = toggleDrawer;
+    }
+
+    const brandTxt = es && u ? u.mobileBrand : "Personal Cyber Plan";
+    const menuTxt = es && u ? u.menuBtn : "Menu";
     header.innerHTML = `
       <a class="mobile-brand" href="overview.html">
         <span aria-hidden="true">&#128737;</span>
-        <span>Personal Cyber Plan</span>
+        <span>${brandTxt}</span>
       </a>
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="siteNav">
-        <span aria-hidden="true">&#9776;</span> Menu
+        <span aria-hidden="true">&#9776;</span> ${menuTxt}
       </button>
     `;
-
-    const backdrop = document.createElement("div");
-    backdrop.id = "navBackdrop";
-    backdrop.className = "nav-backdrop";
-
-    document.body.insertBefore(header, document.body.firstChild);
-    document.body.appendChild(backdrop);
-
-    function toggleDrawer(open) {
-      const navWrap = document.getElementById("siteNav");
-      const btn = document.getElementById("mobileMenuBtn");
-      if (!navWrap) return;
-      const shouldOpen = typeof open === "boolean" ? open : !navWrap.classList.contains("open");
-      navWrap.classList.toggle("open", shouldOpen);
-      backdrop.classList.toggle("open", shouldOpen);
-      if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
-    }
-
-    header.querySelector("#mobileMenuBtn").addEventListener("click", () => toggleDrawer());
-    backdrop.addEventListener("click", () => toggleDrawer(false));
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") toggleDrawer(false);
+    header.querySelector("#mobileMenuBtn").addEventListener("click", () => {
+      if (window._toggleMobileDrawer) window._toggleMobileDrawer();
     });
-
-    window._toggleMobileDrawer = toggleDrawer;
   }
 
   function getOverallProgress() {
@@ -198,52 +340,69 @@
   }
 
   function ensureCalmEntry(activePage) {
-    // Keep worksheets clean above the fold: place a quiet "Calm Reset" pill inside .actions
-    // instead of repeating a heavy banner across every single page.
     if (activePage === "calm") return;
+    const es = isEs();
+    const u = ui();
     const actions = document.querySelector(".top-bar .actions");
     if (actions) {
-      if (!actions.querySelector('[data-calm-link="true"]')) {
-        const pill = document.createElement("a");
+      let pill = actions.querySelector('[data-calm-link="true"]');
+      if (!pill) {
+        pill = document.createElement("a");
         pill.className = "calm-inline-pill";
         pill.href = "you-can-do-this.html";
         pill.setAttribute("data-calm-link", "true");
-        pill.setAttribute("title", "Feeling nervous? Try 1-minute calming techniques");
-        pill.innerHTML = `<span aria-hidden="true">&#127807;</span> Calm Reset`;
         actions.insertBefore(pill, actions.firstChild);
       }
+      pill.setAttribute("title", es && u ? u.calmPillTitle : "Feeling nervous? Try 1-minute calming techniques");
+      pill.innerHTML = `<span aria-hidden="true">&#127807;</span> ${es && u ? u.calmPill : "Calm Reset"}`;
       return;
     }
 
-    // On pages without an .actions bar (like overview.html), show the friendly ribbon cleanly
     const main = document.querySelector("main.sheet");
-    if (!main || main.querySelector(".calm-ribbon")) return;
-    const ribbon = document.createElement("div");
-    ribbon.className = "calm-ribbon";
-    ribbon.setAttribute("role", "region");
-    ribbon.setAttribute("aria-label", "Encouragement and calming techniques");
-    ribbon.innerHTML = `
-      <span><strong>You can do this!</strong> Feeling a little nervous or overwhelmed by tech steps?</span>
-      <a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Try quick calming techniques &rarr;</a>
-    `;
-    main.insertBefore(ribbon, main.firstChild);
+    if (!main) return;
+    let ribbon = main.querySelector(".calm-ribbon");
+    if (!ribbon) {
+      ribbon = document.createElement("div");
+      ribbon.className = "calm-ribbon";
+      ribbon.setAttribute("role", "region");
+      const levelBar = document.getElementById("levelBar");
+      if (levelBar && levelBar.parentNode === main) {
+        levelBar.insertAdjacentElement("afterend", ribbon);
+      } else {
+        main.insertBefore(ribbon, main.firstChild);
+      }
+    }
+    ribbon.setAttribute("aria-label", es ? "Ánimo y técnicas de calma" : "Encouragement and calming techniques");
+    ribbon.innerHTML = es && u
+      ? u.calmRibbonHtml
+      : `<span><strong>You can do this!</strong> Feeling a little nervous or overwhelmed by tech steps?</span>
+         <a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Try quick calming techniques &rarr;</a>`;
   }
 
   function ensureLegalFooter(activePage) {
     const main = document.querySelector("main.sheet");
-    if (!main || main.querySelector(".site-footer")) return;
-    const footer = document.createElement("footer");
-    footer.className = "site-footer";
-    footer.setAttribute("aria-label", "Site disclaimer and legal links");
+    if (!main) return;
+    const es = isEs();
+    const u = ui();
+    let footer = main.querySelector(".site-footer");
+    if (!footer) {
+      footer = document.createElement("footer");
+      footer.className = "site-footer";
+      main.appendChild(footer);
+    }
+    footer.setAttribute("aria-label", es ? "Aviso legal y enlaces del sitio" : "Site disclaimer and legal links");
+    const legalTxt = es && u ? u.legalLink : "Terms of Service &amp; Disclaimer";
+    const discTxt = es && u
+      ? u.footerDisclaimer
+      : `Educational guide only &mdash; provided &ldquo;as is&rdquo; with no warranty. Progress saves privately in your browser.`;
     const linkHtml = activePage === "disclaimer"
-      ? `<span>Terms of Service &amp; Disclaimer</span>`
-      : `<a href="disclaimer.html" data-legal-link="true">Terms of Service &amp; Disclaimer</a>`;
+      ? `<span>${legalTxt}</span>`
+      : `<a href="disclaimer.html" data-legal-link="true">${legalTxt}</a>`;
     footer.innerHTML = `
-      <span>Educational guide only &mdash; provided &ldquo;as is&rdquo; with no warranty. Progress saves privately in your browser.</span>
+      <span>${discTxt}</span>
       <span class="site-footer-sep" aria-hidden="true">&bull;</span>
       ${linkHtml}
     `;
-    main.appendChild(footer);
   }
 
   function renderNav() {
@@ -252,6 +411,8 @@
     const activePage = document.body.dataset.page || "isp-risks";
     const isRouterSection = activePage === "router" || ROUTER_SUB_IDS.includes(activePage);
     const overviewIsCurrent = activePage === "overview";
+    const es = isEs();
+    const u = ui();
 
     ensureMobileChrome();
     ensureLevelBar(activePage);
@@ -265,34 +426,74 @@
         const isCurrent = p.id === activePage || (p.id === "router" && isRouterSection);
         const prog = getWorksheetProgress(p);
         const badge = prog.total > 0 && prog.done >= prog.total
-          ? `<span class="nav-done-badge" title="Completed" aria-label="Completed">&#10003;</span>`
+          ? `<span class="nav-done-badge" title="${es ? "Completado" : "Completed"}" aria-label="${es ? "Completado" : "Completed"}">&#10003;</span>`
           : "";
         const extraCls = p.id === "calm" ? " calm-nav" : "";
+        const lbl = pageLabel(p.id, p.label);
+
+        function buildStepLinksHtml(targetPageId, hrefBase, storageKey, steps, isNested) {
+          const curIdx = typeof window._activeStepIdx === "number" ? window._activeStepIdx : 0;
+          const itemsHtml = steps.map((st, idx) => {
+            const done = isStepDone(storageKey, st.saveKey);
+            const isStepActive = activePage === targetPageId && curIdx === idx;
+            const sLbl = stepLabel(targetPageId, idx, st.label);
+            const mark = done
+              ? `<span class="nav-step-check" aria-label="${es ? "Paso completado" : "Step completed"}">&#10003;</span>`
+              : `<span class="nav-step-dot" aria-hidden="true"></span>`;
+            return `<a class="nav-steplink${isStepActive ? " active" : ""}${done ? " done" : ""}" href="${hrefBase}#${st.hash}" data-step-page="${targetPageId}" data-step-index="${idx}">${mark}<span>${sLbl}</span></a>`;
+          }).join("");
+          return `<div class="nav-steplist${isNested ? " nested" : ""}">${itemsHtml}</div>`;
+        }
 
         if (p.children && p.children.length) {
           const subLinksHtml = p.children.map(c => {
             const subActive = activePage === c.id;
-            return `<a class="nav-sublink${subActive ? " active" : ""}" href="${c.href}"${subActive ? ' aria-current="page"' : ""} data-subnav="${c.id}">${c.label}</a>`;
+            const cLbl = pageLabel(c.id, c.label);
+            if (c.steps && c.steps.length) {
+              const collapsedCls = subActive ? "" : " collapsed";
+              return `
+                <div class="nav-sub-wrap nav-nested-steps${collapsedCls}" data-sub-parent="${c.id}">
+                  <div class="nav-parent-row">
+                    <a class="nav-sublink${subActive ? " active" : ""}" href="${c.href}"${subActive ? ' aria-current="page"' : ""} data-subnav="${c.id}">${cLbl}</a>
+                    <button type="button" class="nav-step-toggle" aria-expanded="${subActive}" aria-label="Toggle ${cLbl} steps">&#9662;</button>
+                  </div>
+                  ${buildStepLinksHtml(c.id, c.href, p.storageKey, c.steps, true)}
+                </div>
+              `;
+            }
+            return `<a class="nav-sublink${subActive ? " active" : ""}" href="${c.href}"${subActive ? ' aria-current="page"' : ""} data-subnav="${c.id}">${cLbl}</a>`;
           }).join("");
 
           return `
             <div class="nav-sub-wrap" data-sub-parent="${p.id}">
               <div class="nav-parent-row">
-                <a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}" data-nav="${p.id}"><span>${p.label}</span>${badge}</a>
-                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${p.label} submenu">&#9662;</button>
+                <a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}" data-nav="${p.id}"><span>${lbl}</span>${badge}</a>
+                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${lbl} submenu">&#9662;</button>
               </div>
               <div class="nav-sublist">${subLinksHtml}</div>
             </div>
           `;
         }
 
-        return `<a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${p.label}</span>${badge}</a>`;
+        if (p.steps && p.steps.length) {
+          return `
+            <div class="nav-sub-wrap" data-sub-parent="${p.id}">
+              <div class="nav-parent-row">
+                <a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${lbl}</span>${badge}</a>
+                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${lbl} steps">&#9662;</button>
+              </div>
+              ${buildStepLinksHtml(p.id, p.href, p.storageKey, p.steps, false)}
+            </div>
+          `;
+        }
+
+        return `<a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${lbl}</span>${badge}</a>`;
       }).join("");
 
       return `
         <div class="nav-group" data-group-id="${group.id}">
           <button type="button" class="nav-group-toggle" aria-expanded="true">
-            <span>${group.title}</span>
+            <span>${groupTitle(group.id, group.title)}</span>
             <span class="nav-group-caret" aria-hidden="true">&#9662;</span>
           </button>
           <div class="nav-group-items">${linksHtml}</div>
@@ -300,21 +501,29 @@
       `;
     }).join("");
 
+    const brandTitle = es && u ? u.brandTitle : "Personal Cyber Plan";
+    const brandSub = es && u ? u.brandSub : "Calm, plain-English steps for home &amp; accounts";
+    const closeLbl = es && u ? u.closeBtn : "Close";
+    const areasTxt = es && u ? u.areasDone(overall.areasDone, overall.areasTotal) : `${overall.areasDone} of ${overall.areasTotal} areas done`;
+    const overviewLbl = es && u ? u.overviewLink : "Plan Overview";
+    const footerTxt = es && u ? u.sidebarFooter : "Progress saves privately in your browser &mdash; nothing is sent to a server.";
+    const legalLbl = es && u ? u.legalLink : "Terms of Service &amp; Disclaimer";
+
     mount.innerHTML = `
-      <nav class="site-nav" aria-label="Cybersecurity Plan Sections">
+      <nav class="site-nav" aria-label="${es ? "Secciones del Plan de Ciberseguridad" : "Cybersecurity Plan Sections"}">
         <div class="sidebar-close-row">
-          <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times; Close</button>
+          <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times; ${closeLbl}</button>
         </div>
 
         <a class="sidebar-banner" href="overview.html">
           <div class="sidebar-banner-icon" aria-hidden="true">&#128737;</div>
-          <div class="sidebar-banner-title">Personal Cyber Plan</div>
-          <div class="sidebar-banner-sub">Calm, plain-English steps for home &amp; accounts</div>
+          <div class="sidebar-banner-title">${brandTitle}</div>
+          <div class="sidebar-banner-sub">${brandSub}</div>
         </a>
 
-        <div class="sidebar-progress" aria-label="Overall cybersecurity plan progress">
+        <div class="sidebar-progress" aria-label="${es ? "Progreso general del plan" : "Overall cybersecurity plan progress"}">
           <div class="sidebar-progress-top">
-            <span>${overall.areasDone} of ${overall.areasTotal} areas done</span>
+            <span>${areasTxt}</span>
             <span class="sidebar-progress-pct">${overall.pct}%</span>
           </div>
           <div class="sidebar-progress-bar">
@@ -323,14 +532,14 @@
         </div>
 
         <a class="sidebar-overview-link nav-link${overviewIsCurrent ? " active" : ""}" href="overview.html"${overviewIsCurrent ? ' aria-current="page"' : ""} data-nav="overview">
-          <span>&#129517; Plan Overview</span>
+          <span>&#129517; ${overviewLbl}</span>
         </a>
 
         ${groupsHtml}
 
         <div class="sidebar-footer">
-          Progress saves privately in your browser &mdash; nothing is sent to a server.
-          <a class="sidebar-legal-link${activePage === "disclaimer" ? " active" : ""}" href="disclaimer.html" data-nav="disclaimer"${activePage === "disclaimer" ? ' aria-current="page"' : ""}>Terms of Service &amp; Disclaimer</a>
+          ${footerTxt}
+          <a class="sidebar-legal-link${activePage === "disclaimer" ? " active" : ""}" href="disclaimer.html" data-nav="disclaimer"${activePage === "disclaimer" ? ' aria-current="page"' : ""}>${legalLbl}</a>
         </div>
       </nav>
     `;
@@ -344,12 +553,24 @@
       });
     });
 
-    mount.querySelectorAll(".nav-sub-toggle").forEach(btn => {
+    mount.querySelectorAll(".nav-sub-toggle, .nav-step-toggle").forEach(btn => {
       btn.addEventListener("click", () => {
         const wrap = btn.closest(".nav-sub-wrap");
         if (!wrap) return;
         const collapsed = wrap.classList.toggle("collapsed");
         btn.setAttribute("aria-expanded", String(!collapsed));
+      });
+    });
+
+    mount.querySelectorAll(".nav-steplink").forEach(link => {
+      link.addEventListener("click", e => {
+        const targetPage = link.dataset.stepPage;
+        const stepIdx = Number(link.dataset.stepIndex);
+        if (targetPage === activePage && typeof window._jumpToStep === "function" && !Number.isNaN(stepIdx)) {
+          e.preventDefault();
+          window._jumpToStep(stepIdx);
+          if (window._toggleMobileDrawer) window._toggleMobileDrawer(false);
+        }
       });
     });
 
@@ -359,12 +580,14 @@
     }
   }
 
+  let tooltipsGlobalBound = false;
+
   function initTooltips() {
     const tips = document.querySelectorAll(".router-tip");
     if (!tips.length) return;
 
     function closeAllTips(except) {
-      tips.forEach(t => {
+      document.querySelectorAll(".router-tip").forEach(t => {
         if (t !== except) {
           t.classList.remove("open");
           t.setAttribute("aria-expanded", "false");
@@ -389,6 +612,8 @@
     }
 
     tips.forEach(tip => {
+      if (tip.dataset.tipBound === "true") return;
+      tip.dataset.tipBound = "true";
       tip.addEventListener("mouseenter", () => clampTooltip(tip));
       tip.addEventListener("focus", () => clampTooltip(tip));
       tip.addEventListener("click", e => {
@@ -414,14 +639,19 @@
       });
     });
 
-    document.addEventListener("click", () => closeAllTips());
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeAllTips();
-    });
+    if (!tooltipsGlobalBound) {
+      tooltipsGlobalBound = true;
+      document.addEventListener("click", () => closeAllTips());
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeAllTips();
+      });
+    }
   }
 
   function initStepLinks() {
     document.querySelectorAll(".step a").forEach(link => {
+      if (link.dataset.linkBound === "true") return;
+      link.dataset.linkBound = "true";
       link.addEventListener("click", e => {
         e.stopPropagation();
       });
@@ -452,11 +682,15 @@
     const circles = [];
     const lines = [];
 
+    const stepNums = [];
+
     items.forEach((li, idx) => {
       const titleEl = li.querySelector(".step-title");
       const titleText = titleEl ? titleEl.textContent.trim() : `Step ${idx + 1}`;
-      const numMatch = titleText.match(/Step\s+(\d+)/i);
+      const numMatch = titleText.match(/(?:Step|Paso)\s+(\d+)/i);
       const displayNum = numMatch ? numMatch[1] : String(idx + 1);
+      stepNums.push(displayNum);
+      if (!li.id) li.id = `step-${displayNum}`;
 
       const node = document.createElement("div");
       node.className = "stepper-node";
@@ -530,7 +764,6 @@
       }
     });
 
-    // Support left/right keyboard arrow keys between steps (when not typing in a field)
     document.addEventListener("keydown", e => {
       if (showAll) return;
       const tag = document.activeElement && document.activeElement.tagName;
@@ -549,9 +782,50 @@
     shell.appendChild(stepsList);
     shell.appendChild(nav);
 
+    function syncSidebarStepActive() {
+      const activePage = document.body.dataset.page || "";
+      window._activeStepIdx = currentIdx;
+      document.querySelectorAll(`.nav-steplink[data-step-page="${activePage}"]`).forEach(link => {
+        const idx = Number(link.dataset.stepIndex);
+        link.classList.toggle("active", !showAll && idx === currentIdx);
+      });
+    }
+
+    function applyHashStep(shouldScroll) {
+      const m = (window.location.hash || "").match(/^#step-(\d+)$/i);
+      if (!m) return false;
+      const idx = stepNums.indexOf(m[1]);
+      if (idx === -1) return false;
+      showAll = false;
+      currentIdx = idx;
+      render();
+      if (shouldScroll) {
+        shell.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return true;
+    }
+
+    window._jumpToStep = function (idx) {
+      if (idx < 0 || idx >= items.length) return;
+      showAll = false;
+      currentIdx = idx;
+      render();
+      const targetNum = stepNums[idx];
+      if (targetNum && history && history.replaceState) {
+        history.replaceState(null, "", `#step-${targetNum}`);
+      }
+      shell.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.addEventListener("hashchange", () => applyHashStep(true));
+
     function render() {
+      const es = isEs();
+      const u = ui();
       stepsList.classList.toggle("wizard-active", !showAll);
-      modeBtn.textContent = showAll ? "One step at a time" : "Show all steps";
+      modeBtn.textContent = showAll
+        ? (es && u ? u.stepperOneAtATime : "One step at a time")
+        : (es && u ? u.stepperShowAll : "Show all steps");
       nav.hidden = showAll;
 
       items.forEach((li, idx) => {
@@ -573,15 +847,21 @@
       });
 
       prevBtn.disabled = currentIdx === 0;
-      indicator.innerHTML = `Step ${currentIdx + 1} of ${items.length}<span class="stepper-kbd-hint">(&larr;/&rarr;)</span>`;
+      prevBtn.textContent = es && u ? u.stepperPrev : "\u2190 Previous Step";
+      indicator.innerHTML = es && u
+        ? u.stepperOf(currentIdx + 1, items.length)
+        : `Step ${currentIdx + 1} of ${items.length}<span class="stepper-kbd-hint">(&larr;/&rarr;)</span>`;
       if (currentIdx < items.length - 1) {
-        nextBtn.textContent = "Next Step \u2192";
+        nextBtn.textContent = es && u ? u.stepperNext : "Next Step \u2192";
       } else {
-        nextBtn.textContent = "Go to Quick Check \u2193";
+        nextBtn.textContent = es && u ? u.stepperQuickCheck : "Go to Quick Check \u2193";
       }
+      syncSidebarStepActive();
     }
 
-    render();
+    if (!applyHashStep(false)) {
+      render();
+    }
     if (typeof onSyncReady === "function") onSyncReady(render);
     return { render };
   }
@@ -599,7 +879,6 @@
 
     let wizard = null;
 
-    // Quiet celebratory banner revealed automatically when all page steps are complete
     const NEXT_BY_PAGE = {
       "configure-router": { label: "Next: Password Managers \u2192", href: "passwords.html" },
       "configure-isp": { label: "Next: Password Managers \u2192", href: "passwords.html" },
@@ -616,20 +895,31 @@
       completionBanner.id = "completionBanner";
       completionBanner.hidden = true;
       completionBanner.setAttribute("role", "status");
+      const main = document.querySelector("main.sheet");
+      const pager = main && main.querySelector(".page-pager");
+      const footer = main && main.querySelector(".site-footer");
+      if (main && pager) main.insertBefore(completionBanner, pager);
+      else if (main && footer) main.insertBefore(completionBanner, footer);
+      else if (main) main.appendChild(completionBanner);
+    }
+
+    function syncCompletionBannerCopy() {
+      if (!completionBanner || !nextTarget) return;
+      const es = isEs();
+      const u = ui();
+      const title = es && u ? u.completionTitle : "Worksheet complete &mdash; nicely done!";
+      const sub = es && u ? u.completionSub : "Your progress is saved and your home is meaningfully safer today.";
+      const cta = es && u && u.nextByPage[activePage] ? u.nextByPage[activePage] : nextTarget.label;
       completionBanner.innerHTML = `
         <div class="completion-banner-left">
           <span class="completion-icon" aria-hidden="true">&#10003;</span>
           <div>
-            <div class="completion-title">Worksheet complete &mdash; nicely done!</div>
-            <div class="completion-sub">Your progress is saved and your home is meaningfully safer today.</div>
+            <div class="completion-title">${title}</div>
+            <div class="completion-sub">${sub}</div>
           </div>
         </div>
-        <a class="btn-link primary" href="${nextTarget.href}">${nextTarget.label}</a>
+        <a class="btn-link primary" href="${nextTarget.href}">${cta}</a>
       `;
-      const main = document.querySelector("main.sheet");
-      const pager = main && main.querySelector(".page-pager");
-      if (main && pager) main.insertBefore(completionBanner, pager);
-      else if (main) main.appendChild(completionBanner);
     }
 
     function readStore() {
@@ -647,6 +937,8 @@
     }
 
     function updateUI() {
+      const es = isEs();
+      const u = ui();
       let done = 0;
       let total = 0;
       let bonusDone = 0;
@@ -672,14 +964,17 @@
 
       const pct = total ? Math.round((done / total) * 100) : 0;
       if (progressFill) progressFill.style.width = pct + "%";
-      if (progressText) progressText.textContent = `${done} of ${total} complete`;
+      if (progressText) {
+        progressText.textContent = es && u ? u.progressComplete(done, total) : `${done} of ${total} complete`;
+      }
 
       if (bonusCount) {
-        bonusCount.textContent = `${bonusDone} of ${bonusTotal} bonus`;
+        bonusCount.textContent = es && u ? u.bonusCount(bonusDone, bonusTotal) : `${bonusDone} of ${bonusTotal} bonus`;
         bonusCount.classList.toggle("has-progress", bonusDone > 0);
       }
 
       if (completionBanner) {
+        syncCompletionBannerCopy();
         completionBanner.hidden = !(total > 0 && done >= total);
       }
 
@@ -750,8 +1045,10 @@
     getWorksheetProgress,
     getSecurityLevel,
     setSecurityLevel,
+    applySecurityLevel,
     renderNav,
     initTooltips,
+    initStepLinks,
     initSimpleWorksheet
   };
 
@@ -759,4 +1056,8 @@
   applySecurityLevel(getSecurityLevel());
   initTooltips();
   initStepLinks();
+
+  if (window.CyberI18n && window.CyberI18n.isEs()) {
+    window.CyberI18n.applyLanguage("es");
+  }
 })();
