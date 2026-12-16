@@ -154,6 +154,10 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     // Sidebar parent shows green completion badge (7/7 across Option A)
     const mobileBtn = page.locator("#mobileMenuBtn");
     if (await mobileBtn.isVisible()) await mobileBtn.click();
+    const internalGroup = page.locator('.nav-group[data-group-id="internal"]');
+    if (await internalGroup.evaluate(el => el.classList.contains("collapsed"))) {
+      await internalGroup.locator(".nav-group-toggle").click();
+    }
     await expect(page.locator('.nav-link[data-nav="router"] .nav-done-badge')).toBeVisible();
 
     // Reset clears page checkboxes and bonus items

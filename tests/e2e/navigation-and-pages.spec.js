@@ -1,6 +1,20 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
+async function openNavGroup(page, groupId) {
+  const mobileBtn = page.locator("#mobileMenuBtn");
+  if (await mobileBtn.isVisible()) {
+    const navWrap = page.locator("#siteNav");
+    if (!(await navWrap.evaluate(el => el.classList.contains("open")))) {
+      await mobileBtn.click();
+    }
+  }
+  const group = page.locator(`.nav-group[data-group-id="${groupId}"]`);
+  if (await group.count() && await group.evaluate(el => el.classList.contains("collapsed"))) {
+    await group.locator(".nav-group-toggle").click();
+  }
+}
+
 async function clickNav(page, navId) {
   const mobileBtn = page.locator("#mobileMenuBtn");
   if (await mobileBtn.isVisible()) {
@@ -9,7 +23,12 @@ async function clickNav(page, navId) {
       await mobileBtn.click();
     }
   }
-  await page.locator(`.nav-link[data-nav="${navId}"]`).click();
+  const link = page.locator(`.nav-link[data-nav="${navId}"]`);
+  const group = link.locator("xpath=ancestor::div[@data-group-id]");
+  if (await group.count() && await group.evaluate(el => el.classList.contains("collapsed"))) {
+    await group.locator(".nav-group-toggle").click();
+  }
+  await link.click();
 }
 
 test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
@@ -128,10 +147,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await expect(circles.nth(i)).toHaveClass(/\bcompleted\b/);
     }
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
-    const mobileBtn = page.locator("#mobileMenuBtn");
-    if (await mobileBtn.isVisible()) {
-      await mobileBtn.click();
-    }
+    await openNavGroup(page, "external");
     await expect(page.locator('.nav-link[data-nav="passwords"] .nav-done-badge')).toBeVisible();
 
     await page.locator('.nav-link[data-nav="overview"]').click();
@@ -251,6 +267,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     };
 
     await openMenuIfMobile();
+    await openNavGroup(page, "internal");
     const subLabels = await page.locator(".nav-sublink").allInnerTexts();
     expect(subLabels).toEqual([
       "ISP Router Risks",
@@ -299,7 +316,8 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(text).toContain("completely separate bank");
     expect(text).toContain("don't tell others you keep cash at home");
     expect(text).toContain("drinking water");
-    expect(text).toContain("Never click links in outage messages");
+    expect(text).toContain("never click links in unexpected messages");
+    expect(text).toContain("Urgency Trap");
 
     // Check progress, notes, completion celebration banner, and overall sidebar sync
     for (const key of ["step1", "step2", "step3", "step4", "check1", "check2", "check3"]) {
@@ -458,18 +476,28 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await expect(navWrap).toHaveClass(/\bopen\b/);
     }
 
-    // Collapse & re-expand a sidebar section group
+    // On initial load, all 5 left-menu section headers start collapsed!
+    const allGroups = page.locator(".nav-group");
+    await expect(allGroups).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
+      await expect(allGroups.nth(i)).toHaveClass(/\bcollapsed\b/);
+      await expect(allGroups.nth(i).locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "false");
+    }
+
+    // Expand & re-collapse a sidebar section group
     const externalGroup = page.locator('.nav-group[data-group-id="external"]');
     const externalToggle = externalGroup.locator(".nav-group-toggle");
+    await expect(externalGroup.locator(".nav-link")).toBeHidden();
+    await externalToggle.click();
+    await expect(externalGroup).not.toHaveClass(/\bcollapsed\b/);
+    await expect(externalToggle).toHaveAttribute("aria-expanded", "true");
     await expect(externalGroup.locator(".nav-link")).toBeVisible();
     await externalToggle.click();
     await expect(externalGroup).toHaveClass(/\bcollapsed\b/);
-    await expect(externalToggle).toHaveAttribute("aria-expanded", "false");
     await expect(externalGroup.locator(".nav-link")).toBeHidden();
-    await externalToggle.click();
-    await expect(externalGroup.locator(".nav-link")).toBeVisible();
 
-    // Collapse & re-expand Secure Your Router submenu
+    // Expand Internal group, then collapse & re-expand Secure Your Router submenu
+    await openNavGroup(page, "internal");
     const routerSubWrap = page.locator('.nav-sub-wrap[data-sub-parent="router"]');
     const subToggle = routerSubWrap.locator(".nav-sub-toggle");
     await expect(routerSubWrap.locator(".nav-sublist")).toBeVisible();
@@ -572,6 +600,8 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     };
 
     await openDrawerIfMobile();
+    await openNavGroup(page, "external");
+    await openNavGroup(page, "checkup");
     // Password Managers, Security Scans, and Outage Preparedness each list 4 step sub-links
     await expect(page.locator('.nav-steplink[data-step-page="passwords"]')).toHaveCount(4);
     await expect(page.locator('.nav-steplink[data-step-page="scans"]')).toHaveCount(4);
@@ -601,6 +631,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('input[data-save="step4"]')).toBeVisible();
     await expect(page.locator('input[data-save="step2"]')).toBeHidden();
     await openDrawerIfMobile();
+    await openNavGroup(page, "internal");
     await expect(page.locator('.nav-steplink[data-step-page="configure-router"]')).toHaveCount(3);
     await expect(page.locator('.nav-steplink[data-step-page="configure-router"][data-step-index="2"]')).toBeVisible();
 
@@ -783,5 +814,51 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await page.locator("h1").click();
       await expect(visibleTip.locator(".tooltip-card")).toBeHidden();
     }
+  });
+
+  test("Overview friendly video channels open safely with zero YouTube iframes, and senior tips render in EN & ES", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    // Zero embedded iframes (strict zero-tracking-cookies promise)
+    await expect(page.locator("iframe")).toHaveCount(0);
+
+    // Left sidebar shows YouTube Help top-level item with 3 safe external YouTube sub-links
+    await openNavGroup(page, "videos");
+    await expect(page.locator('.nav-link[data-nav="video-help"]')).toContainText("YouTube Help");
+    const sidebarVids = page.locator(".nav-extlink");
+    await expect(sidebarVids).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      await expect(sidebarVids.nth(i)).toHaveAttribute("target", "_blank");
+      const rel = (await sidebarVids.nth(i).getAttribute("rel")) || "";
+      expect(rel).toContain("noopener");
+      expect(rel).toContain("noreferrer");
+    }
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
+
+    const videoCards = page.locator("#videoGuidesSection .video-card");
+    await expect(videoCards).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      const card = videoCards.nth(i);
+      await expect(card).toHaveAttribute("target", "_blank");
+      const rel = (await card.getAttribute("rel")) || "";
+      expect(rel).toContain("noopener");
+      expect(rel).toContain("noreferrer");
+    }
+
+    // House-key analogy on Passwords & fake Virus Alert pop-up warning on Scans
+    await page.goto("/passwords.html");
+    await expect(page.locator("main.sheet")).toContainText("physical keys");
+
+    await page.goto("/scans.html");
+    await expect(page.locator("#fakePopupWarning")).toContainText("Microsoft or Apple");
+    await expect(page.locator("#fakePopupWarning")).toContainText("100% fake");
+
+    // Translates cleanly to Panamanian Spanish
+    await page.locator("#langToggleBtn").click();
+    await expect(page.locator("#fakePopupWarning")).toContainText("100% estafa");
+    await page.goto("/overview.html");
+    await expect(page.locator("#videosHeading")).toContainText("¿Prefieres Ver Videos?");
   });
 });

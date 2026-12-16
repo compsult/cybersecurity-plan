@@ -428,6 +428,19 @@
         { hash: "step-3", saveKey: "step3", label: "3-to-7-Day Home Buffer" },
         { hash: "step-4", saveKey: "step4", label: "Ignore Outage Scam Links" }
       ]
+    },
+    {
+      id: "video-help",
+      label: "YouTube Help",
+      href: "overview.html#videosHeading",
+      storageKey: null,
+      total: 0,
+      group: "videos",
+      externalLinks: [
+        { id: "vid-cisa", label: "CISA — Secure Our World", href: "https://www.youtube.com/@CISAgov" },
+        { id: "vid-cyberseniors", label: "Cyber-Seniors", href: "https://www.youtube.com/@cyberseniorscorner" },
+        { id: "vid-ats", label: "All Things Secured", href: "https://www.youtube.com/@AllThingsSecured" }
+      ]
     }
   ];
 
@@ -452,7 +465,8 @@
     { id: "start", title: "Getting Started" },
     { id: "internal", title: "Internal (Home Network)" },
     { id: "external", title: "External (Accounts)" },
-    { id: "checkup", title: "Checkup & Resilience" }
+    { id: "checkup", title: "Checkup & Resilience" },
+    { id: "videos", title: "Watch & Learn" }
   ];
 
   function pageLabel(id, fallback) {
@@ -617,6 +631,25 @@
     `;
   }
 
+  const NAV_OPEN_KEY = "cyber_nav_open_groups_v1";
+
+  function readOpenGroups() {
+    try {
+      const raw = sessionStorage.getItem(NAV_OPEN_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function writeOpenGroups(map) {
+    try {
+      sessionStorage.setItem(NAV_OPEN_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
   function renderNav() {
     const mount = document.getElementById("siteNav");
     if (!mount) return;
@@ -631,9 +664,11 @@
     ensureCalmEntry(activePage);
     ensureLegalFooter(activePage);
     const overall = getOverallProgress();
+    const openGroups = readOpenGroups();
 
     const groupsHtml = GROUPS.map(group => {
       const items = PAGES.filter(p => p.group === group.id);
+      const isGroupOpen = Boolean(openGroups[group.id]);
       const linksHtml = items.map(p => {
         const isCurrent = p.id === activePage || (p.id === "router" && isRouterSection);
         const prog = getWorksheetProgress(p);
@@ -699,12 +734,27 @@
           `;
         }
 
+        if (p.externalLinks && p.externalLinks.length) {
+          const extHtml = p.externalLinks.map(item =>
+            `<a class="nav-extlink" href="${item.href}" target="_blank" rel="noopener noreferrer" data-extnav="${item.id}"><span>${item.label}</span><span class="nav-ext-arrow" aria-hidden="true">&#8599;</span></a>`
+          ).join("");
+          return `
+            <div class="nav-sub-wrap" data-sub-parent="${p.id}">
+              <div class="nav-parent-row">
+                <a class="nav-link${extraCls}" href="${p.href}" data-nav="${p.id}"><span>${lbl}</span></a>
+                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${lbl} submenu">&#9662;</button>
+              </div>
+              <div class="nav-steplist">${extHtml}</div>
+            </div>
+          `;
+        }
+
         return `<a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${lbl}</span>${badge}</a>`;
       }).join("");
 
       return `
-        <div class="nav-group" data-group-id="${group.id}">
-          <button type="button" class="nav-group-toggle" aria-expanded="true">
+        <div class="nav-group${isGroupOpen ? "" : " collapsed"}" data-group-id="${group.id}">
+          <button type="button" class="nav-group-toggle" aria-expanded="${isGroupOpen}">
             <span>${groupTitle(group.id, group.title)}</span>
             <span class="nav-group-caret" aria-hidden="true">&#9662;</span>
           </button>
@@ -762,6 +812,12 @@
         if (!groupEl) return;
         const collapsed = groupEl.classList.toggle("collapsed");
         btn.setAttribute("aria-expanded", String(!collapsed));
+        const gid = groupEl.dataset.groupId;
+        if (gid) {
+          const map = readOpenGroups();
+          map[gid] = !collapsed;
+          writeOpenGroups(map);
+        }
       });
     });
 

@@ -56,7 +56,8 @@
       start: "Para Empezar",
       internal: "Interno (Red de tu Casa)",
       external: "Externo (Cuentas en Línea)",
-      checkup: "Revisión y Resiliencia"
+      checkup: "Revisión y Resiliencia",
+      videos: "Aprende Viendo"
     },
     pages: {
       overview: "Resumen del Plan",
@@ -68,7 +69,8 @@
       "configure-isp": "Configurar Router del Proveedor",
       passwords: "Gestores de Contraseñas",
       scans: "Escaneos de Seguridad",
-      preparedness: "Preparación ante Apagones"
+      preparedness: "Preparación ante Apagones",
+      "video-help": "Ayuda en YouTube"
     },
     steps: {
       "configure-router": [
@@ -374,7 +376,7 @@
         [".section-title", 0, "1. La Amenaza (Por Qué Esto Importa)"],
         [".risk-card.high .badge", "Riesgo Alto"],
         [".risk-card.high h2", "Contraseñas Repetidas o Guardadas en el Navegador"],
-        [".risk-card.high p", "Cuando cualquier página pequeña sufre una filtración, los hackers prueban automáticamente tu correo y clave filtrados en tu banco, correo y tiendas en cuestión de minutos."],
+        [".risk-card.high p", "Piensa en tus contraseñas como llaves físicas: nunca usarías la misma llave para la puerta de tu casa, tu carro y tu caja fuerte del banco. Cuando cualquier página pequeña sufre una filtración, los hackers prueban automáticamente tu correo y clave filtrados en tu banco y correo en minutos."],
         [".risk-card.low .badge", "Riesgo Muy Bajo"],
         [".risk-card.low h2", "Gestor de Contraseñas Dedicado + 2FA"],
         [".risk-card.low p", "Cada sitio recibe una contraseña aleatoria de 20 caracteres guardada en una bóveda cifrada. Aunque hackeen una página, todas tus demás cuentas siguen completamente seguras."],
@@ -388,6 +390,7 @@
         [".steps > li:nth-child(3) .step-desc", `No intentes cambiar 100 contraseñas en un solo día. Empieza por las 3 cuentas que controlan todo lo demás: tu <strong>Correo Principal</strong>, tus <strong>Cuentas Bancarias / Financieras</strong> y tu cuenta de <strong>Apple / Google</strong>. Dale a cada una una contraseña nueva generada y enciende la <span class="jargon-tip" data-term="2fa">Verificación en 2 Pasos (2FA)</span> (prefiere una app autenticadora o passkey en vez de mensajes SMS cuando esté disponible).`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Apaga el guardado de contraseñas de Chrome/Safari/Edge"],
         [".steps > li:nth-child(4) .step-desc", "Cuando tu nueva bóveda ya funcione bien, apaga la opción de &ldquo;Ofrecer guardar contraseñas&rdquo; en tu navegador para que cada clave nueva entre directo a tu bóveda cifrada."],
+        ["#fakePopupWarning", "<strong>Cuidado con los avisos falsos de &ldquo;¡Alerta de Virus!&rdquo;:</strong> Empresas reales como Microsoft o Apple <strong>nunca</strong> muestran una ventana escandalosa en tu pantalla pidiéndote llamar a un teléfono. Si aparece un aviso de virus en tu navegador, es 100% estafa &mdash; simplemente cierra el navegador (o reinicia tu computadora) y nunca llames al número."],
         [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
         [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mi gestor de contraseñas rellena mis accesos en mi celular y computadora."],
@@ -429,6 +432,7 @@
         [".steps > li:nth-child(3) .step-desc", `Confirma que las actualizaciones automáticas estén ENCENDIDAS en tu celular y computadora. En Windows, mantén activo <strong>Seguridad de Windows (Defender)</strong> y corre de vez en cuando un escaneo gratis de segunda opinión con <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Malwarebytes Free<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Malwarebytes Free &mdash; Escáner Confiable a Demanda</strong><ul><li>Detecta adware molesto y secuestradores de navegador que Defender puede pasar por alto</li><li>Usa el modo manual gratuito (no hace falta suscripción paga)</li><li>Deja que Seguridad de Windows maneje la protección diaria en tiempo real</li></ul></span></span> (o <strong>ESET Online Scanner</strong>). En Mac, mantén activas las actualizaciones de seguridad de Apple (Malwarebytes Free también funciona en Mac).`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Guarda VirusTotal para enlaces y descargas sospechosas"],
         [".steps > li:nth-child(4) .step-desc", `Cuando recibas un enlace inesperado o un archivo adjunto desconocido, revísalo primero en <a href="https://www.virustotal.com" target="_blank" rel="noopener noreferrer">virustotal.com</a> (analiza archivos y enlaces con más de 70 motores de seguridad antes de abrirlos). <strong>Regla de privacidad:</strong> Nunca subas documentos privados o personales (como estados bancarios, cédulas o declaraciones de impuestos) a VirusTotal, porque los archivos subidos se comparten con investigadores de seguridad.`],
+        ["#fakePopupWarning", "<strong>Cuidado con los avisos falsos de &ldquo;¡Alerta de Virus!&rdquo;:</strong> Empresas reales como Microsoft o Apple <strong>nunca</strong> muestran una ventana escandalosa en tu pantalla pidiéndote llamar a un teléfono. Si aparece un aviso de virus en tu navegador, es 100% estafa &mdash; simplemente cierra el navegador (o reinicia tu computadora) y nunca llames al número."],
         [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
         [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Revisé mi correo en Have I Been Pwned y activé las alertas."],
@@ -469,8 +473,9 @@
         [".steps > li:nth-child(2) .step-desc", "Cada pocos meses, guarda en PDF tus estados bancarios/de retiro recientes, pólizas de seguro y teléfonos reales de atención (impresos en una caja fuerte en casa o en un disco cifrado). Si una plataforma se cae por dos semanas, sigues teniendo prueba de saldos y números directos."],
         [".steps > li:nth-child(3) .step-title", "Paso 3: Mantén una reserva tranquila en casa para 3 a 7 días"],
         [".steps > li:nth-child(3) .step-desc", "Mantén una provisión sensata de <strong>agua potable</strong>, <strong>alimentos no perecederos</strong>, un pequeño extra de <strong>medicamentos esenciales</strong> y una <strong>batería portátil (power bank) cargada</strong> para tu celular. Este hábito te sirve igual para tormentas, apagones eléctricos o fallas de suministro."],
-        [".steps > li:nth-child(4) .step-title", 'Paso 4: Ignora estafas falsas de "Cuenta Restaurada"'],
-        [".steps > li:nth-child(4) .step-desc", "Cada vez que un banco, aseguradora o servicio sufre una caída, los estafadores mandan mensajes y correos falsos diciendo <em>&ldquo;¡Tu cuenta ya volvió — haz clic aquí para verificar!&rdquo;</em>. <strong>Regla sencilla:</strong> Nunca hagas clic en enlaces de mensajes sobre fallas — escribe tú mismo la dirección oficial o llama al número impreso detrás de tu tarjeta física."],
+        [".steps > li:nth-child(4) .step-title", 'Paso 4: Reconoce la "Trampa de Urgencia" (Apagones, Mensajes y QR Falsos)'],
+        [".steps > li:nth-child(4) .step-desc", "Los estafadores buscan asustarte &mdash; mandando alertas falsas de <em>&ldquo;¡Tu cuenta ya volvió!&rdquo;</em>, mensajes falsos de entrega de paquetes o códigos QR sospechosos exigiendo acción inmediata. <strong>Regla sencilla:</strong> Respira 10 segundos, nunca toques enlaces en mensajes inesperados y escribe tú mismo la dirección oficial o llama al número impreso detrás de tu tarjeta física."],
+        ["#fakePopupWarning", "<strong>Cuidado con los avisos falsos de &ldquo;¡Alerta de Virus!&rdquo;:</strong> Empresas reales como Microsoft o Apple <strong>nunca</strong> muestran una ventana escandalosa en tu pantalla pidiéndote llamar a un teléfono. Si aparece un aviso de virus en tu navegador, es 100% estafa &mdash; simplemente cierra el navegador (o reinicia tu computadora) y nunca llames al número."],
         [".section-title", 2, "3. Verificación Rápida y Mis Notas"],
         [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Estás Listo"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Tengo acceso a un banco/tarjeta de respaldo y una reserva moderada de efectivo en casa."],
@@ -524,7 +529,21 @@
         ['[data-card-id="scans"] p', "Revisa si tu correo salió en filtraciones, detecta intrusos en tu Wi-Fi y corre chequeos gratuitos de malware."],
         ['[data-card-id="preparedness"] .pillar-tag', "Resiliencia &bull; Preparación Offline"],
         ['[data-card-id="preparedness"] h2', "4. Preparación ante Apagones Cibernéticos"],
-        ['[data-card-id="preparedness"] p', "Mantén la calma si un banco, plataforma o servicio público se cae por días — segundo banco, copias offline, básicos en casa y defensa contra estafas."]
+        ['[data-card-id="preparedness"] p', "Mantén la calma si un banco, plataforma o servicio público se cae por días — segundo banco, copias offline, básicos en casa y defensa contra estafas."],
+        ["#videosHeading", "¿Prefieres Ver Videos? Canales Confiables y Sencillos"],
+        [".video-card:nth-child(1) .video-badge", "Oficial &bull; Animados 1&ndash;2 Min"],
+        [".video-card:nth-child(1) h3", "CISA &mdash; Secure Our World"],
+        [".video-card:nth-child(1) p", "Videos cortos y tranquilos sobre contraseñas fuertes, verificación en 2 pasos, estafas y actualizaciones &mdash; cero anuncios ni ventas."],
+        [".video-card:nth-child(1) .video-cta", "Ver en YouTube &nearr;"],
+        [".video-card:nth-child(2) .video-badge", "Para Adultos Mayores &bull; Sin Fines de Lucro"],
+        [".video-card:nth-child(2) h3", "Cyber-Seniors"],
+        [".video-card:nth-child(2) p", "Clases pacientes y paso a paso creadas especialmente para adultos mayores sobre estafas cotidianas, seguridad en el celular y contraseñas."],
+        [".video-card:nth-child(2) .video-cta", "Ver en YouTube &nearr;"],
+        [".video-card:nth-child(3) .video-badge", "Explicación Clara &bull; Paso a Paso"],
+        [".video-card:nth-child(3) h3", "All Things Secured"],
+        [".video-card:nth-child(3) p", "Guías visuales claras para personas comunes sobre asegurar tu Wi-Fi en casa, Bitwarden, 1Password y verificación en 2 pasos."],
+        [".video-card:nth-child(3) .video-cta", "Ver en YouTube &nearr;"],
+        ["#videoPrivacyNote", "Nota de privacidad: Los enlaces abren YouTube en una pestaña nueva &mdash; no incrustamos reproductores aquí para mantener este sitio 100% libre de cookies de rastreo."]
       ]
     },
 
