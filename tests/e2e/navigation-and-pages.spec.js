@@ -565,7 +565,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await page.goto("/configure-isp.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
     await expect(page.getByRole("heading", { name: /Configurar Router del Proveedor/i })).toBeVisible();
-    await expect(page.locator("#ispVisualGuide")).toContainText("Guías Visuales de Routers: Tigo y +Móvil");
+    await expect(page.locator("#ispVisualGuide")).toContainText("Guías Visuales de Routers: Tigo, +Móvil y Starlink");
 
     // Check a step in Spanish, then toggle back to English -> progress stays checked!
     await page.locator('input[data-save="b_step1"]').check();

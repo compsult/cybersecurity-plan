@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Configuring ISP Router (Tigo &amp; +Móvil Visual Guides) — Personal Cybersecurity Plan</title>
-  <meta name="description" content="Lock down your Tigo or +Móvil ISP router or enable strict Bridge Mode (Modo Puente). Includes visual walkthroughs for Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, and Sercomm." />
+  <title>Configuring ISP Router (Tigo, +Móvil &amp; Starlink Visual Guides) — Personal Cybersecurity Plan</title>
+  <meta name="description" content="Lock down your Tigo, +Móvil, or Starlink router or enable strict Bridge / Bypass Mode. Includes visual walkthroughs for Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm, and Starlink Gen 3/Gen 2/Mini." />
   <meta name="robots" content="index, follow" />
   <meta name="geo.region" content="PA" />
   <meta name="theme-color" content="#0f2f6b" />
@@ -12,13 +12,13 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Personal Cybersecurity Plan" />
-  <meta property="og:title" content="Configuring ISP Router — Tigo &amp; +Móvil Visual Walkthroughs" />
-  <meta property="og:description" content="Interactive visual guides for locking down or bridging Tigo and +Móvil routers (Arris TG2482A, Huawei HG8245W5, ZTE F670L, Technicolor CGA4233, Sagemcom, Hitron, Sercomm)." />
+  <meta property="og:title" content="Configuring ISP Router — Tigo, +Móvil &amp; Starlink Visual Walkthroughs" />
+  <meta property="og:description" content="Interactive visual guides for locking down or bridging Tigo, +Móvil, and Starlink routers (Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm, Starlink Gen 3 &amp; Mini)." />
   <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/configure-isp.html" />
   <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Configuring ISP Router — Tigo &amp; +Móvil Visual Guides" />
-  <meta name="twitter:description" content="Step-by-step visual walkthroughs and Spanish/English support scripts for securing or bridging Tigo and +Móvil routers in Panama." />
+  <meta name="twitter:title" content="Configuring ISP Router — Tigo, +Móvil &amp; Starlink Visual Guides" />
+  <meta name="twitter:description" content="Step-by-step visual walkthroughs and Spanish/English guides for securing or bridging Tigo, +Móvil, and Starlink routers in Panama." />
   <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg" />
   <script type="application/ld+json">
   {
@@ -58,10 +58,10 @@
           },
           {
             "@type": "Question",
-            "name": "How do I put a Tigo or +Móvil router into Bridge Mode (Modo Puente)?",
+            "name": "How do I put a Tigo, +Móvil, or Starlink router into Bridge / Bypass Mode?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Many Tigo and +Móvil gateways lock Bridge Mode behind operator accounts. Contact Mi Tigo chat or +Móvil WhatsApp support and request Bridge Mode (Modo Puente) on LAN Port 1 with the ISP Wi-Fi turned off, then connect a single Ethernet cable from LAN Port 1 to your own router's WAN port."
+              "text": "Many Tigo and +Móvil gateways lock Bridge Mode behind operator accounts — contact Mi Tigo chat or +Móvil WhatsApp support to request Bridge Mode (Modo Puente) on LAN Port 1 with ISP Wi-Fi turned off. On Starlink (Gen 3, Gen 2 with Ethernet Adapter, or Mini), open the Starlink app, go to Settings > Bypass Mode, and toggle it ON directly (no support call needed), then connect one Ethernet cable to your own router's WAN port."
             }
           }
         ]
@@ -139,8 +139,8 @@
       </li>
     </ul>
 
-    <div class="section-title">Tigo &amp; +M&oacute;vil Router Walkthroughs</div>
-    <section class="isp-guide-card" id="ispVisualGuide" aria-label="Tigo and Mas Movil router visual walkthroughs"></section>
+    <div class="section-title">Tigo, +M&oacute;vil &amp; Starlink Router Walkthroughs</div>
+    <section class="isp-guide-card" id="ispVisualGuide" aria-label="Tigo, Mas Movil, and Starlink router visual walkthroughs"></section>
 
     <div class="upgrade-prompt-card" data-max-level="basic" id="bridgeUpgradePrompt">
       <span><strong>Placing your own router behind the ISP box?</strong> Strip the ISP gateway down to strict Pass-Through (Bridge Mode).</span>
@@ -186,11 +186,11 @@
         <h3>My Setup Notes</h3>
         <div class="field">
           <label for="isp">Internet Provider</label>
-          <input id="isp" type="text" placeholder="e.g., Tigo, Movil, or your ISP" data-save="isp" />
+          <input id="isp" type="text" placeholder="e.g., Tigo, +Móvil, Starlink, or your ISP" data-save="isp" />
         </div>
         <div class="field">
           <label for="router">ISP Router Model</label>
-          <input id="router" type="text" placeholder="e.g., Tigo / Movil gateway model" data-save="router" />
+          <input id="router" type="text" placeholder="e.g., Arris, Huawei, Starlink Gen 3" data-save="router" />
         </div>
         <div class="field">
           <label for="date">Date Completed</label>

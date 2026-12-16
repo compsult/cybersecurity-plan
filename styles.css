@@ -3067,7 +3067,7 @@ button.primary:hover,
 
 .isp-provider-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
@@ -3268,6 +3268,7 @@ button.primary:hover,
 .mock-browser.theme-sagemcom .mock-router-header { background: linear-gradient(90deg, #115e59, #0d9488); }
 .mock-browser.theme-hitron .mock-router-header { background: linear-gradient(90deg, #334155, #475569); }
 .mock-browser.theme-sercomm .mock-router-header { background: linear-gradient(90deg, #1e1b4b, #4338ca); }
+.mock-browser.theme-starlink .mock-router-header { background: linear-gradient(90deg, #0f172a, #1e293b); }
 
 .mock-brand {
   font-size: 14px;
@@ -3443,6 +3444,10 @@ button.primary:hover,
   color: #b91c1c;
   font-size: 12px;
   font-weight: 800;
+}
+
+.mock-toggle-on {
+  padding: 4px 5px 4px 10px;
 }
 
 .mock-row.tone-safe .mock-toggle {

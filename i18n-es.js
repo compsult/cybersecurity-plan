@@ -362,7 +362,7 @@
         [".steps > li:nth-child(3) .step-desc", `En el menú del router, <strong>APAGA</strong> las opciones de <strong>Administración Remota</strong> (entrar desde fuera de casa), <span class="jargon-tip" data-term="wps">WPS</span> (conexión rápida con botón) y <span class="jargon-tip" data-term="upnp">UPnP</span> (apertura automática de puertos).`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Pon un recordatorio el 1.º de cada mes para reiniciar y actualizar"],
         [".steps > li:nth-child(4) .step-desc", "Crea un recordatorio mensual para el <strong>1.º de cada mes</strong> para revisar actualizaciones y desconectar el router de la corriente por 30 segundos (esto ayuda a recibir parches del proveedor y limpia amenazas temporales)."],
-        [".section-title", 1, "Guías Visuales: Routers de Tigo y +Móvil"],
+        [".section-title", 1, "Guías Visuales: Routers de Tigo, +Móvil y Starlink"],
         ["#bridgeUpgradePrompt", `<span><strong>¿Vas a poner tu propio router detrás de la caja del proveedor?</strong> Deja el equipo del proveedor en Modo Puente estricto.</span><button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-scroll-to=".passthrough-card">Activar Modo Puente (Intermedio) &rarr;</button>`],
         [".passthrough-card h3", "Opción Más Fuerte (Intermedio): Dejar la Caja del Proveedor en Modo Puente Estricto (Bridge Mode)"],
         [".passthrough-card > p", "Si tienes que mantener el equipo del proveedor pero puedes poner tu propio router <strong>Ubiquiti UniFi</strong> o <strong>Firewalla</strong> detrás, reduce la caja del proveedor al mínimo:"],
@@ -387,8 +387,8 @@
         [".page-pager a:nth-child(2)", "Siguiente: Gestores de Contraseñas &rarr;"]
       ],
       placeholders: [
-        ["#isp", "ej., Tigo, +Móvil o tu proveedor"],
-        ["#router", "ej., Arris TG2482A, Huawei HG8245W5"],
+        ["#isp", "ej., Tigo, +Móvil, Starlink o tu proveedor"],
+        ["#router", "ej., Arris TG2482A, Huawei HG8245W5, Starlink Gen 3"],
         ["#date", "DD / MM / AAAA"]
       ]
     },

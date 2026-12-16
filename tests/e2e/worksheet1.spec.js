@@ -246,6 +246,27 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await guide.locator('.isp-lang-btn[data-lang="en"]').click();
     await expect(guide.locator("#ispScriptText")).toContainText("Bridge Mode");
 
+    // Switch provider to Starlink -> shows Gen 3 & Gen 2 / Mini models, Custom DNS, and self-service Bypass Mode
+    await guide.locator('.isp-provider-btn[data-provider="starlink"]').click();
+    await expect(guide.locator(".isp-provider-btn[data-provider='starlink']")).toHaveClass(/\bactive\b/);
+    await expect(guide.locator(".isp-model-pill")).toHaveCount(2);
+    await expect(guide.locator(".mock-model-tag")).toContainText("Starlink Gen 3 Router");
+
+    // Check Custom DNS screen & Bypass Mode on Starlink
+    await guide.locator('.isp-screen-tab[data-screen="security"]').click();
+    await expect(guide.locator(".mock-body")).toContainText("9.9.9.9");
+    await bridgeTab.click();
+    await expect(guide.locator(".mock-body")).toContainText("Bypass Mode");
+
+    // Switch to Starlink Gen 2 / Mini model -> shows Ethernet Adapter / Mini note
+    await guide.locator('.isp-model-pill[data-model="starlink-gen2-mini"]').click();
+    await expect(guide.locator(".mock-body")).toContainText("Starlink Ethernet Adapter");
+
+    // Switch to Spanish -> Starlink legend & Bypass Mode translate cleanly
+    await page.locator("#langToggleBtn").click();
+    await expect(guide.locator(".mock-legend")).toContainText("Modo Bypass");
+    await page.locator("#langToggleBtn").click();
+
     // Switching back to Basic falls back gracefully to Login screen and shows Intermediate cue again
     await page.locator('.level-btn[data-level="basic"]').click();
     await expect(bridgeTab).toContainText("Intermediate");

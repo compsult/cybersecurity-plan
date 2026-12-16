@@ -815,6 +815,225 @@
           }
         }
       ]
+    },
+
+    starlink: {
+      id: "starlink",
+      name: "Starlink",
+      subtitle: "Satellite Wi-Fi routers (Starlink App)",
+      supportChannel: "Starlink App (Self-Service — no support chat needed)",
+      supportScriptEn:
+        "Starlink Bypass Mode quick reminder: Open Starlink App → Settings → Bypass Mode → Toggle ON (router light turns violet and Starlink Wi-Fi shuts off immediately). Plug 1 Ethernet cable into your own Ubiquiti UniFi or Firewalla WAN port. To undo Bypass Mode later, factory-reset the Starlink router.",
+      supportScriptEs:
+        "Recordatorio rápido de Modo Bypass en Starlink: Abre la App Starlink → Ajustes (Settings) → Modo Bypass → Activar (la luz cambia a violeta y el Wi-Fi de Starlink se apaga de inmediato). Conecta 1 cable Ethernet al puerto WAN de tu propio router Ubiquiti UniFi o Firewalla. Para desactivarlo después, haz un reinicio de fábrica al router Starlink.",
+      models: [
+        {
+          id: "starlink-gen3",
+          name: "Starlink Gen 3 Router (Wi-Fi 6)",
+          badge: "Most common • 2 LAN ports",
+          theme: "starlink",
+          brandLabel: "STARLINK App & Gen 3 Router",
+          ip: "192.168.1.1",
+          loginUser: "Starlink App + 2FA",
+          loginPass: "Your Starlink account login (enable 2FA)",
+          ispNote:
+            "Starlink Gen 3 gets automatic SpaceX security updates and has no WPS or UPnP mess, making it safer than typical ISP boxes for Basic use. However, it is still cloud-managed via your Starlink account — enable 2FA on your Starlink login, or flip Bypass Mode ON behind your own UniFi/Firewalla router.",
+          tabs: ["Account", "Wi-Fi", "DNS & Security", "Bypass Mode"],
+          screens: {
+            login: {
+              activeTab: "Account",
+              breadcrumb: "starlink.com / Starlink App → Account Security (2FA) & Auto-Updates",
+              rows: [
+                { pin: 1, label: "Starlink Account Password", type: "input", value: "Unique password (saved in Password Manager)", tone: "safe" },
+                { pin: 2, label: "Two-Step Verification (2FA)", type: "toggle-on", value: "ON (Enabled on Starlink Account)", tone: "safe" },
+                { pin: 3, label: "Dish & Router Firmware", type: "badge", value: "Automatic SpaceX Updates (Built-in)", tone: "info" },
+                { pin: 4, label: "Local Admin Web Login", type: "badge", value: "Managed via Starlink App (no admin/admin)", tone: "info" }
+              ],
+              legend: [
+                "Because your Starlink router is controlled through your Starlink cloud account, give that login a strong, unique password in your password manager.",
+                "Turn ON 2-Step Verification (2FA) on your Starlink account so nobody can hijack your Wi-Fi remotely.",
+                "Leave the router powered on — SpaceX automatically pushes firmware security patches to both the dish and Gen 3 router.",
+                "Note: Starlink has no vulnerable default admin/admin web page; all settings are managed right inside the Starlink mobile app."
+              ],
+              legendEs: [
+                "Como tu router Starlink se controla desde tu cuenta en la nube, ponle una contraseña fuerte y única guardada en tu gestor de contraseñas.",
+                "Enciende la Verificación en 2 Pasos (2FA) en tu cuenta de Starlink para que nadie pueda controlar tu Wi-Fi a distancia.",
+                "Déjalo encendido normalmente: SpaceX envía actualizaciones automáticas de seguridad tanto a la antena como al router Gen 3.",
+                "Nota: Starlink no usa una página web vulnerable con admin/admin; todos los ajustes se manejan desde la app móvil de Starlink."
+              ]
+            },
+            wifi: {
+              activeTab: "Wi-Fi",
+              breadcrumb: "Starlink App → Settings → Wi-Fi & Guest Network",
+              rows: [
+                { pin: 1, label: "Primary Wi-Fi Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Wi-Fi Security", type: "select", value: "WPA2/WPA3 (App Default)", tone: "safe" },
+                { pin: 3, label: "Strong Wi-Fi Password", type: "input", value: "highland-coffee-84-cloud", tone: "safe" },
+                { pin: 4, label: "Guest Network (Visitors & Smart Devices)", type: "toggle-on", value: "ON (Isolated from main devices)", tone: "safe" }
+              ],
+              legend: [
+                "Open the Starlink App → Settings → Wi-Fi and set a private network name (avoid using your family name).",
+                "Keep WPA2/WPA3 encryption enabled for modern devices.",
+                "Use a strong 14+ character passphrase and tap Save.",
+                "Tap Add Network → Guest Network so visitors, smart TVs, and cameras stay separated from your personal phones and computers."
+              ],
+              legendEs: [
+                "Abre la App Starlink → Ajustes → Wi-Fi y pon un nombre privado de red (evita usar tu apellido).",
+                "Mantén activo el cifrado WPA2/WPA3 para equipos modernos.",
+                "Usa una contraseña fuerte de 14+ caracteres y toca Guardar.",
+                "Toca Agregar Red → Red de Invitados (Guest Network) para separar visitas, televisores inteligentes y cámaras de tus equipos personales."
+              ]
+            },
+            security: {
+              activeTab: "DNS & Security",
+              breadcrumb: "Starlink App → Settings → Router → Custom DNS",
+              rows: [
+                { pin: 1, label: "Custom DNS (Malware Blocking)", type: "toggle-on", value: "ON (Custom DNS Enabled)", tone: "safe" },
+                { pin: 2, label: "Primary / Secondary DNS", type: "input", value: "9.9.9.9  (Quad9)  or  1.1.1.2  (Cloudflare)", tone: "safe" },
+                { pin: 3, label: "WPS & UPnP Exposure", type: "toggle-off", value: "Not Present (Safe by Default)", tone: "safe" },
+                { pin: 4, label: "Inbound Traffic (CGNAT)", type: "badge", value: "Unsolicited IPv4 inbound blocked by CGNAT", tone: "info" }
+              ],
+              legend: [
+                "In the Starlink App, go to Settings → Router → Custom DNS and switch Custom DNS ON.",
+                "Enter Quad9 (9.9.9.9 / 149.112.112.112) or Cloudflare Security (1.1.1.2 / 1.0.0.2) to block known phishing and malware sites automatically.",
+                "Good news: Starlink routers don't include risky WPS buttons or UPnP toggles.",
+                "Starlink residential plans use CGNAT by default, which naturally blocks unsolicited inbound IPv4 scans — though it still lacks intrusion alerts or device quarantine like UniFi/Firewalla."
+              ],
+              legendEs: [
+                "En la App Starlink, entra a Ajustes → Router → DNS Personalizado (Custom DNS) y actívalo.",
+                "Escribe Quad9 (9.9.9.9 / 149.112.112.112) o Cloudflare Security (1.1.1.2 / 1.0.0.2) para bloquear sitios de phishing y virus automáticamente.",
+                "Buena noticia: los routers Starlink no traen botones WPS riesgosos ni funciones UPnP abiertas.",
+                "Los planes residenciales de Starlink usan CGNAT por defecto, lo que bloquea conexiones entrantes IPv4 no solicitadas — aunque sigue sin alertas de intrusos ni cuarentena de equipos como UniFi o Firewalla."
+              ]
+            },
+            bridge: {
+              activeTab: "Bypass Mode",
+              breadcrumb: "Starlink App → Settings → Bypass Mode  +  Gen 3 LAN Port",
+              rows: [
+                { pin: 1, label: "Bypass Mode (Bridge Mode)", type: "toggle-on", value: "ON (Self-Service in Starlink App)", tone: "safe" },
+                { pin: 2, label: "Starlink Built-in Wi-Fi", type: "toggle-off", value: "OFF (Shuts down automatically)", tone: "danger" },
+                { pin: 3, label: "Single Cable Rule (Gen 3 LAN)", type: "badge", value: "1 cable: Gen 3 LAN port → Your Router WAN", tone: "info" },
+                { pin: 4, label: "Undo / Recovery Note", type: "badge", value: "Requires physical factory reset to revert", tone: "warn" }
+              ],
+              legend: [
+                "Open Starlink App → Settings → Bypass Mode and toggle it ON. (No support call needed — the front LED turns violet.)",
+                "Starlink's built-in Wi-Fi and routing turn OFF immediately; keep the Gen 3 unit plugged in because it still powers your dish.",
+                "Pop off the rubber cover on the back of the Gen 3 router and run ONE Ethernet cable from a LAN port into your Ubiquiti UniFi or Firewalla WAN port.",
+                "Heads-up: You cannot switch Bypass Mode back off from the app — if you ever want Starlink Wi-Fi back, press the recessed factory reset button on the Gen 3 router."
+              ],
+              legendEs: [
+                "Abre la App Starlink → Ajustes → Modo Bypass (Bypass Mode) y actívalo. (No necesitas llamar a soporte — la luz frontal cambia a violeta.)",
+                "El Wi-Fi y el enrutamiento de Starlink se apagan al instante; deja la caja Gen 3 conectada porque sigue alimentando de corriente a la antena.",
+                "Quita la tapa de goma detrás del router Gen 3 y conecta UN SOLO cable Ethernet desde un puerto LAN al puerto WAN de tu router Ubiquiti UniFi o Firewalla.",
+                "Ojo: No puedes apagar el Modo Bypass desde la app — si algún día quieres volver al Wi-Fi de Starlink, debes presionar el botón físico de reinicio de fábrica en el router Gen 3."
+              ]
+            }
+          }
+        },
+        {
+          id: "starlink-gen2-mini",
+          name: "Starlink Gen 2 / Mini",
+          badge: "Adapter or Mini built-in LAN",
+          theme: "starlink",
+          brandLabel: "STARLINK App (Gen 2 / Mini)",
+          ip: "192.168.1.1",
+          loginUser: "Starlink App + 2FA",
+          loginPass: "Your Starlink account login (enable 2FA)",
+          ispNote:
+            "Gen 2 has no built-in Ethernet port — you need the official Starlink Ethernet Adapter to connect your own UniFi/Firewalla router in Bypass Mode. Starlink Mini has its router built into the dish with a weatherproof Ethernet port underneath.",
+          tabs: ["Account", "Wi-Fi", "DNS & Security", "Bypass Mode"],
+          screens: {
+            login: {
+              activeTab: "Account",
+              breadcrumb: "starlink.com / Starlink App → Account Security (2FA) & Auto-Updates",
+              rows: [
+                { pin: 1, label: "Starlink Account Password", type: "input", value: "Unique password (saved in Password Manager)", tone: "safe" },
+                { pin: 2, label: "Two-Step Verification (2FA)", type: "toggle-on", value: "ON (Enabled on Starlink Account)", tone: "safe" },
+                { pin: 3, label: "Automatic Updates", type: "badge", value: "SpaceX OTA updates active automatically", tone: "info" },
+                { pin: 4, label: "Hardware Note", type: "badge", value: "Gen 2: Router indoors • Mini: Router inside dish", tone: "info" }
+              ],
+              legend: [
+                "Give your Starlink account a strong unique password in your password manager.",
+                "Enable 2-Step Verification (2FA) on your Starlink account.",
+                "SpaceX delivers automatic firmware security updates in the background.",
+                "Both Gen 2 and Mini are managed inside the Starlink mobile app (no default admin/admin web portal)."
+              ],
+              legendEs: [
+                "Ponle a tu cuenta de Starlink una contraseña fuerte y única en tu gestor de contraseñas.",
+                "Activa la Verificación en 2 Pasos (2FA) en tu cuenta de Starlink.",
+                "SpaceX envía actualizaciones automáticas de seguridad en segundo plano.",
+                "Tanto Gen 2 como Mini se administran desde la app móvil de Starlink (sin portal web vulnerable admin/admin)."
+              ]
+            },
+            wifi: {
+              activeTab: "Wi-Fi",
+              breadcrumb: "Starlink App → Settings → Wi-Fi & Guest Network",
+              rows: [
+                { pin: 1, label: "Wi-Fi Name (SSID)", type: "input", value: "MyHomeNet-Private", tone: "safe" },
+                { pin: 2, label: "Security Encryption", type: "select", value: "WPA2/WPA3", tone: "safe" },
+                { pin: 3, label: "Strong Wi-Fi Password", type: "input", value: "volcan-breeze-62-mist", tone: "safe" },
+                { pin: 4, label: "Guest Network", type: "toggle-on", value: "ON (For visitors & smart devices)", tone: "safe" }
+              ],
+              legend: [
+                "Rename the Wi-Fi network in Starlink App → Settings → Wi-Fi.",
+                "Keep WPA2/WPA3 security active.",
+                "Set a strong 14+ character Wi-Fi password and save.",
+                "Enable a Guest Network for visitors and smart-home devices (cameras, smart TVs, plugs)."
+              ],
+              legendEs: [
+                "Cambia el nombre de la red Wi-Fi en App Starlink → Ajustes → Wi-Fi.",
+                "Mantén activa la seguridad WPA2/WPA3.",
+                "Crea una contraseña de Wi-Fi fuerte de 14+ caracteres y guarda.",
+                "Activa una Red de Invitados (Guest Network) para visitas y dispositivos inteligentes (cámaras, TVs, enchufes)."
+              ]
+            },
+            security: {
+              activeTab: "DNS & Security",
+              breadcrumb: "Starlink App → Settings → Router → Custom DNS",
+              rows: [
+                { pin: 1, label: "Custom DNS (Malware Blocking)", type: "toggle-on", value: "ON (Custom DNS Enabled)", tone: "safe" },
+                { pin: 2, label: "DNS Servers", type: "input", value: "9.9.9.9  (Quad9)  or  1.1.1.2  (Cloudflare)", tone: "safe" },
+                { pin: 3, label: "WPS & UPnP", type: "toggle-off", value: "Not Present (Safe by Default)", tone: "safe" },
+                { pin: 4, label: "CGNAT Protection", type: "badge", value: "Blocks unsolicited inbound IPv4 traffic", tone: "info" }
+              ],
+              legend: [
+                "In Starlink App → Settings → Router → Custom DNS, switch Custom DNS ON.",
+                "Enter Quad9 (9.9.9.9) or Cloudflare Security (1.1.1.2) to filter phishing and malware domains.",
+                "WPS and UPnP are not present on Starlink routers.",
+                "For full intrusion blocking, new-device alerts, and IoT VLANs, use Bypass Mode with UniFi or Firewalla."
+              ],
+              legendEs: [
+                "En App Starlink → Ajustes → Router → DNS Personalizado, activa Custom DNS.",
+                "Ingresa Quad9 (9.9.9.9) o Cloudflare Security (1.1.1.2) para filtrar sitios de estafas y malware.",
+                "Los routers Starlink no incluyen WPS ni UPnP.",
+                "Para bloqueo de intrusos, alertas de equipos nuevos y redes IoT separadas, usa Modo Bypass con UniFi o Firewalla."
+              ]
+            },
+            bridge: {
+              activeTab: "Bypass Mode",
+              breadcrumb: "Starlink App → Settings → Bypass Mode  +  Ethernet Adapter / Mini Port",
+              rows: [
+                { pin: 1, label: "Bypass Mode", type: "toggle-on", value: "ON (Self-Service in Starlink App)", tone: "safe" },
+                { pin: 2, label: "Required Ethernet Connection", type: "badge", value: "Gen 2: Starlink Ethernet Adapter • Mini: Dish LAN port", tone: "info" },
+                { pin: 3, label: "Starlink Wi-Fi Radio", type: "toggle-off", value: "OFF (Disabled automatically)", tone: "danger" },
+                { pin: 4, label: "Undo / Recovery Note", type: "badge", value: "Power-cycle 6× (Gen 2) or reset button (Mini)", tone: "warn" }
+              ],
+              legend: [
+                "First connect the Ethernet cable (via the official Starlink Ethernet Adapter on Gen 2, or the dish's RJ45 port on Starlink Mini) to your own UniFi or Firewalla WAN port.",
+                "Open Starlink App → Settings → Bypass Mode and toggle it ON.",
+                "Starlink's Wi-Fi shuts off immediately while the Starlink unit continues powering the dish.",
+                "To undo Bypass Mode later: power-cycle Gen 2 six times quickly, or hold the recessed reset icon on the back of Starlink Mini."
+              ],
+              legendEs: [
+                "Primero conecta el cable Ethernet (usando el Adaptador Ethernet oficial en Gen 2, o el puerto RJ45 de la antena en Starlink Mini) al puerto WAN de tu propio router UniFi o Firewalla.",
+                "Abre la App Starlink → Ajustes → Modo Bypass (Bypass Mode) y actívalo.",
+                "El Wi-Fi de Starlink se apaga al instante mientras la unidad sigue alimentando de corriente a la antena.",
+                "Para desactivar Modo Bypass después: desconecta y reconecta la corriente 6 veces seguidas en Gen 2, o mantén presionado el botón de reinicio detrás de Starlink Mini."
+              ]
+            }
+          }
+        }
+      ]
     }
   };
 
@@ -828,10 +1047,57 @@
   const ES_TEXT_MAP = {
     "HFC Cable & FTTH Fiber gateways": "Módems de Cable HFC y Fibra FTTH",
     "FTTH Fiber ONTs & HFC Cable gateways": "ONTs de Fibra FTTH y módems de Cable HFC",
+    "Satellite Wi-Fi routers (Starlink App)": "Routers satelitales (App Starlink)",
     "Mi Tigo app chat or Tigo support": "chat de la app Mi Tigo o soporte de Tigo",
     "+Móvil WhatsApp or Cable & Wireless support": "WhatsApp oficial de +Móvil o soporte C&W",
+    "Starlink App (Self-Service — no support chat needed)": "App Starlink (autoservicio — sin llamar a soporte)",
     "Most common • Cable": "Más común • Cable",
     "Most common • Fiber": "Más común • Fibra",
+    "Most common • 2 LAN ports": "Más común • 2 puertos LAN",
+    "Adapter or Mini built-in LAN": "Adaptador o puerto LAN en Mini",
+    "Starlink Account Password": "Contraseña de Cuenta Starlink",
+    "Two-Step Verification (2FA)": "Verificación en 2 Pasos (2FA)",
+    "Dish & Router Firmware": "Firmware de Antena y Router",
+    "Local Admin Web Login": "Acceso Web Local",
+    "Primary Wi-Fi Name (SSID)": "Nombre de Wi-Fi Principal (SSID)",
+    "Wi-Fi Security": "Seguridad Wi-Fi",
+    "Strong Wi-Fi Password": "Contraseña Wi-Fi Fuerte",
+    "Guest Network (Visitors & Smart Devices)": "Red de Invitados (Visitas y Smart-Home)",
+    "Guest Network": "Red de Invitados",
+    "Custom DNS (Malware Blocking)": "DNS Personalizado (Bloquea Malware)",
+    "Primary / Secondary DNS": "DNS Primario / Secundario",
+    "DNS Servers": "Servidores DNS",
+    "WPS & UPnP Exposure": "Exposición WPS y UPnP",
+    "Inbound Traffic (CGNAT)": "Tráfico Entrante (CGNAT)",
+    "CGNAT Protection": "Protección CGNAT",
+    "Bypass Mode (Bridge Mode)": "Modo Bypass (Modo Puente)",
+    "Bypass Mode": "Modo Bypass",
+    "Starlink Built-in Wi-Fi": "Wi-Fi Integrado de Starlink",
+    "Starlink Wi-Fi Radio": "Señal Wi-Fi de Starlink",
+    "Single Cable Rule (Gen 3 LAN)": "Regla de Un Solo Cable (LAN Gen 3)",
+    "Required Ethernet Connection": "Conexión Ethernet Requerida",
+    "Undo / Recovery Note": "Nota para Revertir",
+    "Hardware Note": "Nota de Hardware",
+    "Automatic Updates": "Actualizaciones Automáticas",
+    "ON (Enabled on Starlink Account)": "ACTIVADO (En cuenta Starlink)",
+    "ON (Isolated from main devices)": "ACTIVADO (Separado de tus equipos)",
+    "ON (For visitors & smart devices)": "ACTIVADO (Para visitas y smart-home)",
+    "ON (Custom DNS Enabled)": "ACTIVADO (DNS Personalizado)",
+    "ON (Self-Service in Starlink App)": "ACTIVADO (Directo en App Starlink)",
+    "Not Present (Safe by Default)": "No existe (Seguro por defecto)",
+    "OFF (Shuts down automatically)": "APAGADO (Se desactiva solo)",
+    "OFF (Disabled automatically)": "APAGADO (Se desactiva solo)",
+    "Unique password (saved in Password Manager)": "Clave única (en tu Gestor de Contraseñas)",
+    "Automatic SpaceX Updates (Built-in)": "Actualizaciones automáticas de SpaceX",
+    "SpaceX OTA updates active automatically": "Actualizaciones automáticas activas",
+    "Managed via Starlink App (no admin/admin)": "Desde la App Starlink (sin admin/admin)",
+    "Unsolicited IPv4 inbound blocked by CGNAT": "CGNAT bloquea tráfico IPv4 entrante",
+    "Blocks unsolicited inbound IPv4 traffic": "Bloquea tráfico IPv4 entrante",
+    "1 cable: Gen 3 LAN port → Your Router WAN": "1 cable: Puerto LAN Gen 3 → WAN de tu router",
+    "Requires physical factory reset to revert": "Requiere reinicio físico de fábrica para revertir",
+    "Power-cycle 6× (Gen 2) or reset button (Mini)": "Reiniciar corriente 6× (Gen 2) o botón reset (Mini)",
+    "Gen 2: Starlink Ethernet Adapter • Mini: Dish LAN port": "Gen 2: Adaptador Ethernet • Mini: Puerto LAN en antena",
+    "Gen 2: Router indoors • Mini: Router inside dish": "Gen 2: Router interior • Mini: Router en la antena",
     "DOCSIS 3.1 • Cable": "DOCSIS 3.1 • Cable",
     "Wi-Fi 6 • Cable / Fiber": "Wi-Fi 6 • Cable / Fibra",
     "HFC Cable": "Cable HFC",
@@ -939,7 +1205,8 @@
 
   const ES_REALITY_NOTES = {
     tigo: "Tigo administra sus equipos a distancia (TR-069). Si Tigo bloquea el Modo Puente o revierte tus ajustes, escríbele al chat de Mi Tigo usando el mensaje copiable de abajo.",
-    movil: "+Móvil suele bloquear el menú avanzado de Modo Puente detrás de una cuenta de operador. Igual puedes asegurar Wi-Fi y WPS aquí, y pedir por WhatsApp de +Móvil que activen Modo Puente en el Puerto LAN 1."
+    movil: "+Móvil suele bloquear el menú avanzado de Modo Puente detrás de una cuenta de operador. Igual puedes asegurar Wi-Fi y WPS aquí, y pedir por WhatsApp de +Móvil que activen Modo Puente en el Puerto LAN 1.",
+    starlink: "Starlink Gen 3 recibe actualizaciones automáticas de SpaceX y no trae WPS ni UPnP, por lo que es más seguro que un router típico para nivel Básico. Aun así sigue administrado desde tu cuenta en la nube: activa 2FA en tu cuenta Starlink, o enciende Modo Bypass detrás de tu propio router UniFi o Firewalla."
   };
 
   function escapeHtml(str) {
@@ -954,6 +1221,9 @@
     const val = escapeHtml(tx(row.value));
     if (row.type === "toggle-off") {
       return `<span class="mock-toggle mock-toggle-off" aria-label="${val}"><span class="mock-toggle-knob"></span><span class="mock-toggle-text">${val}</span></span>`;
+    }
+    if (row.type === "toggle-on") {
+      return `<span class="mock-toggle mock-toggle-on" aria-label="${val}"><span class="mock-toggle-text">${val}</span><span class="mock-toggle-knob"></span></span>`;
     }
     if (row.type === "select") {
       return `<span class="mock-select tone-${row.tone}">${val} <span aria-hidden="true">&#9662;</span></span>`;
@@ -1043,7 +1313,7 @@
         </div>
       `).join("");
 
-      const legendSource = es ? (ES_SCREEN_LEGENDS[activeScreen] || screen.legend) : screen.legend;
+      const legendSource = es ? (screen.legendEs || ES_SCREEN_LEGENDS[activeScreen] || screen.legend) : screen.legend;
       const legendItems = legendSource.map((txt, idx) => `
         <li><span class="legend-num">${idx + 1}</span><span>${escapeHtml(txt)}</span></li>
       `).join("");
@@ -1061,12 +1331,12 @@
       root.innerHTML = `
         <div class="isp-guide-header">
           <div>
-            <h3>${es ? "Guías Visuales de Routers: Tigo y +Móvil" : "Visual Router Walkthroughs: Tigo &amp; +M&oacute;vil"}</h3>
-            <p class="isp-guide-sub">${es ? "Mira la calcomanía debajo o detrás de tu caja del proveedor, elige tu compañía y modelo abajo, y sigue los círculos numerados en cada pantalla." : "Check the sticker on the bottom or back of your ISP box, pick your provider and model below, and follow the numbered callouts on each screen."}</p>
+            <h3>${es ? "Guías Visuales de Routers: Tigo, +Móvil y Starlink" : "Visual Router Walkthroughs: Tigo, +M&oacute;vil &amp; Starlink"}</h3>
+            <p class="isp-guide-sub">${es ? "Mira la calcomanía debajo o detrás de tu equipo (o elige Starlink), escoge tu compañía y modelo abajo, y sigue los círculos numerados en cada pantalla." : "Check the sticker on the bottom or back of your ISP box (or pick Starlink), choose your provider and model below, and follow the numbered callouts on each screen."}</p>
           </div>
           <div class="isp-quick-facts" aria-label="${es ? "Datos rápidos del router seleccionado" : "Selected router quick facts"}">
             <div><span><span class="jargon-tip" data-term="ip">${es ? "IP de Acceso" : "Admin IP"}</span></span><strong>http://${escapeHtml(model.ip)}</strong></div>
-            <div><span>${es ? "Usuario Inicial" : "Default User"}</span><strong>${escapeHtml(model.loginUser)}</strong></div>
+            <div><span>${es ? "Acceso" : "Admin Login"}</span><strong>${escapeHtml(model.loginUser)}</strong></div>
           </div>
         </div>
 
