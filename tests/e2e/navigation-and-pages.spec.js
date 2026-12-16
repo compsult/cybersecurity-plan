@@ -65,21 +65,15 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(failedRequests).toEqual([]);
   });
 
-  test("Password Managers worksheet enforces tool guardrails, tooltips, progress, and overview sync", async ({ page }) => {
+  test("Password Managers worksheet enforces tool guardrails, stepper circles, tooltips, progress, and overview sync", async ({ page }) => {
     await page.goto("/passwords.html");
 
-    const text = await page.locator("main.sheet").innerText();
-    expect(text).toContain("Bitwarden");
-    expect(text).toContain("1Password");
-    expect(text).toContain("Proton Pass");
-    expect(text).toContain("KeePassXC");
-    expect(text).toContain("Brother P-Touch PTD220");
-    expect(text).toContain("Never label what it is");
-    expect(text).toContain("Leave one piece strictly in your head");
-    expect(text).toContain("redundancy");
-    expect(text).toContain("this clears the memory");
-    expect(text).toContain("destroy the ribbon cartridge");
-    expect(text).not.toContain("LastPass");
+    // Numbered stepper defaults to Step 1 of 4 with circles 1, 2, 3, 4
+    const circles = page.locator(".stepper-circle");
+    await expect(circles).toHaveCount(4);
+    expect(await circles.allInnerTexts()).toEqual(["1", "2", "3", "4"]);
+    await expect(page.locator('input[data-save="step1"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step2"]')).toBeHidden();
 
     // Tooltip click opens Bitwarden card without toggling Step 1 checkbox
     const step1 = page.locator('input[data-save="step1"]');
@@ -105,9 +99,28 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(step1).not.toBeChecked();
     await page.keyboard.press("Escape");
 
-    // Complete all 7 items -> sidebar shows green completion badge and overview reflects completion
+    // Toggle "Show all steps" to check all guardrails across steps
+    await page.locator("#stepperModeBtn").click();
+    await expect(page.locator('input[data-save="step2"]')).toBeVisible();
+    const text = await page.locator("main.sheet").innerText();
+    expect(text).toContain("Bitwarden");
+    expect(text).toContain("1Password");
+    expect(text).toContain("Proton Pass");
+    expect(text).toContain("KeePassXC");
+    expect(text).toContain("Brother P-Touch PTD220");
+    expect(text).toContain("Never label what it is");
+    expect(text).toContain("Leave one piece strictly in your head");
+    expect(text).toContain("redundancy");
+    expect(text).toContain("this clears the memory");
+    expect(text).toContain("destroy the ribbon cartridge");
+    expect(text).not.toContain("LastPass");
+
+    // Complete all 7 items -> all 4 stepper circles shade green, sidebar shows green badge, overview syncs
     for (const key of ["step1", "step2", "step3", "step4", "check1", "check2", "check3"]) {
       await page.locator(`input[data-save="${key}"]`).check();
+    }
+    for (let i = 0; i < 4; i++) {
+      await expect(circles.nth(i)).toHaveClass(/\bcompleted\b/);
     }
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
     const mobileBtn = page.locator("#mobileMenuBtn");
@@ -123,19 +136,22 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
   test("Security Scans worksheet includes validated free tools, tooltip, and persistence", async ({ page }) => {
     await page.goto("/scans.html");
 
+    // Jump to Step 3 via circle 3 -> Malwarebytes tooltip works without checking Step 3
+    await page.locator(".stepper-circle").nth(2).click();
+    const step3 = page.locator('input[data-save="step3"]');
+    const mbTip = page.locator(".router-tip", { hasText: "Malwarebytes Free" });
+    await mbTip.click();
+    await expect(mbTip).toHaveClass(/\bopen\b/);
+    await expect(step3).not.toBeChecked();
+
+    // Expand all steps to verify full content guardrails
+    await page.locator("#stepperModeBtn").click();
     const text = await page.locator("main.sheet").innerText();
     expect(text).toContain("haveibeenpwned.com");
     expect(text).toContain("GRC ShieldsUP!");
     expect(text).toContain("Malwarebytes Free");
     expect(text).toContain("virustotal.com");
     expect(text).not.toContain("Kaspersky");
-
-    // Malwarebytes tooltip works without checking Step 3
-    const step3 = page.locator('input[data-save="step3"]');
-    const mbTip = page.locator(".router-tip", { hasText: "Malwarebytes Free" });
-    await mbTip.click();
-    await expect(mbTip).toHaveClass(/\bopen\b/);
-    await expect(step3).not.toBeChecked();
 
     // Check progress & reload persistence
     await page.locator('input[data-save="step1"]').check();
@@ -145,10 +161,12 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await page.reload();
     await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
     await expect(page.locator("#sc_devices")).toHaveValue("9 devices");
+    await expect(page.locator(".stepper-circle").nth(0)).toHaveClass(/\bcompleted\b/);
 
-    // Print hides the top navbar
+    // Print hides the top navbar and stepper
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(".site-nav-wrap")).toBeHidden();
+    await expect(page.locator(".stepper-bar")).toBeHidden();
   });
 
   test("encouragement ribbon opens You Can Do This page with calming techniques and breathing timer", async ({ page }) => {
@@ -265,6 +283,8 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
   test("Cyber Outage Preparedness covers financial redundancy, offline records, home buffer, phishing defense, and persists", async ({ page }) => {
     await page.goto("/preparedness.html");
 
+    // Show all steps to verify full worksheet copy and check all 7 items
+    await page.locator("#stepperModeBtn").click();
     const text = await page.locator("main.sheet").innerText();
     expect(text).toContain("Principal Financial");
     expect(text).toContain("completely separate bank");
@@ -272,18 +292,69 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(text).toContain("drinking water");
     expect(text).toContain("Never click links in outage messages");
 
-    // Check progress, notes, and completion sync
+    // Check progress, notes, completion celebration banner, and overall sidebar sync
     for (const key of ["step1", "step2", "step3", "step4", "check1", "check2", "check3"]) {
       await page.locator(`input[data-save="${key}"]`).check();
     }
     await page.locator("#pr_bank").fill("Local Credit Union");
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+    await expect(page.locator(".stepper-circle.completed")).toHaveCount(4);
+    await expect(page.locator("#completionBanner")).toBeVisible();
+    await expect(page.locator("#completionBanner")).toContainText("Worksheet complete");
 
     await page.reload();
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
     await expect(page.locator("#pr_bank")).toHaveValue("Local Credit Union");
+    await expect(page.locator("#completionBanner")).toBeVisible();
 
     await clickNav(page, "overview");
     await expect(page.locator('[data-status-for="preparedness"]')).toContainText("Complete (7/7)");
+    await expect(page.locator(".sidebar-progress")).toContainText("1 of 4 areas done");
+  });
+
+  test("3-Question Personal Plan Builder generates tailored recommendations, reorders worksheets, and persists", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    await expect(page.locator("#quizStepLabel")).toHaveText("Question 1 of 3");
+    await page.locator('.quiz-opt[data-opt="keep-isp"]').click();
+
+    await expect(page.locator("#quizStepLabel")).toHaveText("Question 2 of 3");
+    await page.locator('.quiz-opt[data-opt="offline"]').click();
+
+    await expect(page.locator("#quizStepLabel")).toHaveText("Question 3 of 3");
+    await page.locator('.quiz-opt[data-opt="preparedness"]').click();
+
+    // Tailored plan renders immediately
+    await expect(page.locator("#planResult")).toBeVisible();
+    await expect(page.locator("#planFirstCta")).toHaveAttribute("href", "preparedness.html");
+    await expect(page.locator("#planRouterPick")).toContainText("Configuring ISP Router");
+    await expect(page.locator("#planVaultPick")).toContainText("KeePassXC");
+
+    // Roadmap cards reordered with Outage Preparedness first
+    const firstCardId = await page.locator("#roadmapGrid .roadmap-card").first().getAttribute("data-card-id");
+    expect(firstCardId).toBe("preparedness");
+
+    // Persists across reload
+    await page.reload();
+    await expect(page.locator("#planResult")).toBeVisible();
+    await expect(page.locator("#planVaultPick")).toContainText("KeePassXC");
+
+    // Retake Quiz resets cleanly back to Question 1
+    await page.locator("#quizRetakeBtn").click();
+    await expect(page.locator("#quizFlow")).toBeVisible();
+    await expect(page.locator("#quizStepLabel")).toHaveText("Question 1 of 3");
+  });
+
+  test("stepper supports keyboard ArrowRight and ArrowLeft navigation", async ({ page }) => {
+    await page.goto("/passwords.html");
+    await expect(page.locator('input[data-save="step1"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step2"]')).toBeHidden();
+
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator('input[data-save="step2"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step1"]')).toBeHidden();
+
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.locator('input[data-save="step1"]')).toBeVisible();
   });
 });

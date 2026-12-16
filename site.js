@@ -92,16 +92,42 @@
     window._toggleMobileDrawer = toggleDrawer;
   }
 
-  function ensureCalmRibbon(activePage) {
-    const main = document.querySelector("main.sheet");
-    if (!main) return;
-    const existing = main.querySelector(".calm-ribbon");
-    if (activePage === "calm") {
-      if (existing) existing.remove();
+  function getOverallProgress() {
+    const tracked = PAGES.filter(p => p.storageKey);
+    let areasDone = 0;
+    let totalChecks = 0;
+    let totalDone = 0;
+    tracked.forEach(p => {
+      const prog = getWorksheetProgress(p);
+      totalChecks += prog.total;
+      totalDone += Math.min(prog.done, prog.total);
+      if (prog.total > 0 && prog.done >= prog.total) areasDone++;
+    });
+    const pct = totalChecks ? Math.round((totalDone / totalChecks) * 100) : 0;
+    return { areasDone, areasTotal: tracked.length, pct };
+  }
+
+  function ensureCalmEntry(activePage) {
+    // Keep worksheets clean above the fold: place a quiet "Calm Reset" pill inside .actions
+    // instead of repeating a heavy banner across every single page.
+    if (activePage === "calm") return;
+    const actions = document.querySelector(".top-bar .actions");
+    if (actions) {
+      if (!actions.querySelector('[data-calm-link="true"]')) {
+        const pill = document.createElement("a");
+        pill.className = "calm-inline-pill";
+        pill.href = "you-can-do-this.html";
+        pill.setAttribute("data-calm-link", "true");
+        pill.setAttribute("title", "Feeling nervous? Try 1-minute calming techniques");
+        pill.innerHTML = `<span aria-hidden="true">&#127807;</span> Calm Reset`;
+        actions.insertBefore(pill, actions.firstChild);
+      }
       return;
     }
-    if (existing) return;
 
+    // On pages without an .actions bar (like overview.html), show the friendly ribbon cleanly
+    const main = document.querySelector("main.sheet");
+    if (!main || main.querySelector(".calm-ribbon")) return;
     const ribbon = document.createElement("div");
     ribbon.className = "calm-ribbon";
     ribbon.setAttribute("role", "region");
@@ -121,7 +147,8 @@
     const overviewIsCurrent = activePage === "overview";
 
     ensureMobileChrome();
-    ensureCalmRibbon(activePage);
+    ensureCalmEntry(activePage);
+    const overall = getOverallProgress();
 
     const groupsHtml = GROUPS.map(group => {
       const items = PAGES.filter(p => p.group === group.id);
@@ -175,6 +202,16 @@
           <div class="sidebar-banner-title">Personal Cyber Plan</div>
           <div class="sidebar-banner-sub">Calm, plain-English steps for home &amp; accounts</div>
         </a>
+
+        <div class="sidebar-progress" aria-label="Overall cybersecurity plan progress">
+          <div class="sidebar-progress-top">
+            <span>${overall.areasDone} of ${overall.areasTotal} areas done</span>
+            <span class="sidebar-progress-pct">${overall.pct}%</span>
+          </div>
+          <div class="sidebar-progress-bar">
+            <div class="sidebar-progress-fill" style="width:${overall.pct}%"></div>
+          </div>
+        </div>
 
         <a class="sidebar-overview-link nav-link${overviewIsCurrent ? " active" : ""}" href="overview.html"${overviewIsCurrent ? ' aria-current="page"' : ""} data-nav="overview">
           <span>&#129517; Plan Overview</span>
@@ -281,6 +318,164 @@
     });
   }
 
+  // Numbered circle stepper wizard (1 - 2 - 3 - 4) for multi-step .steps lists
+  function initStepWizard(onSyncReady) {
+    const stepsList = document.querySelector("ul.steps");
+    if (!stepsList) return null;
+    const items = Array.from(stepsList.children).filter(el => el.tagName === "LI");
+    if (items.length <= 1) return null;
+
+    let currentIdx = 0;
+    let showAll = false;
+
+    const shell = document.createElement("div");
+    shell.className = "stepper-shell";
+
+    const bar = document.createElement("div");
+    bar.className = "stepper-bar";
+    bar.setAttribute("role", "navigation");
+    bar.setAttribute("aria-label", "Fix steps");
+
+    const track = document.createElement("div");
+    track.className = "stepper-track";
+
+    const circles = [];
+    const lines = [];
+
+    items.forEach((li, idx) => {
+      const titleEl = li.querySelector(".step-title");
+      const titleText = titleEl ? titleEl.textContent.trim() : `Step ${idx + 1}`;
+      const numMatch = titleText.match(/Step\s+(\d+)/i);
+      const displayNum = numMatch ? numMatch[1] : String(idx + 1);
+
+      const node = document.createElement("div");
+      node.className = "stepper-node";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stepper-circle";
+      btn.dataset.stepIndex = String(idx);
+      btn.dataset.stepNum = displayNum;
+      btn.textContent = displayNum;
+      btn.setAttribute("title", titleText);
+      btn.setAttribute("aria-label", titleText);
+
+      btn.addEventListener("click", () => {
+        showAll = false;
+        currentIdx = idx;
+        render();
+      });
+
+      node.appendChild(btn);
+      circles.push(btn);
+
+      if (idx < items.length - 1) {
+        const line = document.createElement("div");
+        line.className = "stepper-line";
+        node.appendChild(line);
+        lines.push(line);
+      }
+
+      track.appendChild(node);
+    });
+
+    const modeBtn = document.createElement("button");
+    modeBtn.type = "button";
+    modeBtn.className = "stepper-mode-btn";
+    modeBtn.id = "stepperModeBtn";
+    modeBtn.addEventListener("click", () => {
+      showAll = !showAll;
+      render();
+    });
+
+    bar.appendChild(track);
+    bar.appendChild(modeBtn);
+
+    const nav = document.createElement("div");
+    nav.className = "stepper-nav";
+    nav.innerHTML = `
+      <button type="button" id="stepperPrevBtn">&larr; Previous Step</button>
+      <span class="stepper-indicator" id="stepperIndicator"></span>
+      <button type="button" class="primary" id="stepperNextBtn">Next Step &rarr;</button>
+    `;
+
+    const prevBtn = nav.querySelector("#stepperPrevBtn");
+    const nextBtn = nav.querySelector("#stepperNextBtn");
+    const indicator = nav.querySelector("#stepperIndicator");
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIdx < items.length - 1) {
+        currentIdx++;
+        render();
+      } else {
+        const quickCheck = document.querySelector(".bottom-grid");
+        if (quickCheck) quickCheck.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // Support left/right keyboard arrow keys between steps (when not typing in a field)
+    document.addEventListener("keydown", e => {
+      if (showAll) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight" && currentIdx < items.length - 1) {
+        currentIdx++;
+        render();
+      } else if (e.key === "ArrowLeft" && currentIdx > 0) {
+        currentIdx--;
+        render();
+      }
+    });
+
+    stepsList.parentNode.insertBefore(shell, stepsList);
+    shell.appendChild(bar);
+    shell.appendChild(stepsList);
+    shell.appendChild(nav);
+
+    function render() {
+      stepsList.classList.toggle("wizard-active", !showAll);
+      modeBtn.textContent = showAll ? "One step at a time" : "Show all steps";
+      nav.hidden = showAll;
+
+      items.forEach((li, idx) => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        const isDone = Boolean(cb && cb.checked);
+        const isCurrent = !showAll && idx === currentIdx;
+
+        li.classList.toggle("step-hidden", !showAll && idx !== currentIdx);
+
+        const circle = circles[idx];
+        circle.classList.toggle("active", isCurrent);
+        circle.classList.toggle("completed", isDone);
+        if (isCurrent) circle.setAttribute("aria-current", "step");
+        else circle.removeAttribute("aria-current");
+
+        if (lines[idx]) {
+          lines[idx].classList.toggle("completed", isDone);
+        }
+      });
+
+      prevBtn.disabled = currentIdx === 0;
+      indicator.innerHTML = `Step ${currentIdx + 1} of ${items.length}<span class="stepper-kbd-hint">(&larr;/&rarr;)</span>`;
+      if (currentIdx < items.length - 1) {
+        nextBtn.textContent = "Next Step \u2192";
+      } else {
+        nextBtn.textContent = "Go to Quick Check \u2193";
+      }
+    }
+
+    render();
+    if (typeof onSyncReady === "function") onSyncReady(render);
+    return { render };
+  }
+
   // Merge-safe worksheet state controller (works for both standalone and multi-page shared keys)
   function initSimpleWorksheet(storageKey, options) {
     const opts = options || {};
@@ -291,6 +486,41 @@
     const bonusCount = document.getElementById("bonusCount");
     const lockdownDrawer = document.getElementById("lockdownDrawer");
     const resetBtn = document.getElementById("resetBtn");
+
+    let wizard = null;
+
+    // Quiet celebratory banner revealed automatically when all page steps are complete
+    const NEXT_BY_PAGE = {
+      "configure-router": { label: "Next: Password Managers \u2192", href: "passwords.html" },
+      "configure-isp": { label: "Next: Password Managers \u2192", href: "passwords.html" },
+      "passwords": { label: "Next: Security Scans \u2192", href: "scans.html" },
+      "scans": { label: "Next: Outage Preparedness \u2192", href: "preparedness.html" },
+      "preparedness": { label: "View Plan Overview \u2192", href: "overview.html" }
+    };
+    const activePage = document.body.dataset.page || "";
+    const nextTarget = NEXT_BY_PAGE[activePage];
+    let completionBanner = null;
+    if (progressText && nextTarget) {
+      completionBanner = document.createElement("div");
+      completionBanner.className = "completion-banner";
+      completionBanner.id = "completionBanner";
+      completionBanner.hidden = true;
+      completionBanner.setAttribute("role", "status");
+      completionBanner.innerHTML = `
+        <div class="completion-banner-left">
+          <span class="completion-icon" aria-hidden="true">&#10003;</span>
+          <div>
+            <div class="completion-title">Worksheet complete &mdash; nicely done!</div>
+            <div class="completion-sub">Your progress is saved and your home is meaningfully safer today.</div>
+          </div>
+        </div>
+        <a class="btn-link primary" href="${nextTarget.href}">${nextTarget.label}</a>
+      `;
+      const main = document.querySelector("main.sheet");
+      const pager = main && main.querySelector(".page-pager");
+      if (main && pager) main.insertBefore(completionBanner, pager);
+      else if (main) main.appendChild(completionBanner);
+    }
 
     function readStore() {
       try {
@@ -337,6 +567,11 @@
         bonusCount.classList.toggle("has-progress", bonusDone > 0);
       }
 
+      if (completionBanner) {
+        completionBanner.hidden = !(total > 0 && done >= total);
+      }
+
+      if (wizard) wizard.render();
       renderNav();
     }
 
@@ -363,6 +598,8 @@
       });
       updateUI();
     }
+
+    wizard = initStepWizard();
 
     if (lockdownDrawer) {
       lockdownDrawer.addEventListener("toggle", () => saveState());

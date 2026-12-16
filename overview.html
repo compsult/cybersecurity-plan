@@ -12,11 +12,67 @@
   <main class="sheet">
     <header class="top-bar">
       <div>
-        <div class="eyebrow">Start Here &bull; Plain-English Roadmap</div>
+        <div class="eyebrow">Start Here &bull; Personalized Roadmap</div>
         <h1>Personal Cybersecurity Plan</h1>
-        <p class="subtitle">Four short, printable worksheets to protect your <strong>home network (Internal)</strong>, your <strong>online accounts (External)</strong>, and your <strong>offline resilience</strong>.</p>
+        <p class="subtitle">Four calm, printable worksheets protecting your <strong>home network (Internal)</strong>, your <strong>online accounts (External)</strong>, and your <strong>offline resilience</strong>.</p>
       </div>
     </header>
+
+    <!-- 15-SECOND APPLE-STYLE PERSONAL PLAN BUILDER -->
+    <section class="quiz-card" id="personalQuiz" aria-label="Build Your Personal Cybersecurity Plan">
+      <div id="quizFlow">
+        <div class="quiz-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px;">15-Second Personal Plan Builder</div>
+            <div id="quizStepLabel" style="font-size:13px; color:var(--muted); font-weight:600;">Question 1 of 3</div>
+          </div>
+          <div class="quiz-dots" id="quizDots" aria-hidden="true">
+            <span class="quiz-dot active"></span>
+            <span class="quiz-dot"></span>
+            <span class="quiz-dot"></span>
+          </div>
+        </div>
+
+        <h2 class="quiz-q-title" id="quizQuestion"></h2>
+        <p class="quiz-q-sub" id="quizSub"></p>
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-footer">
+          <button type="button" id="quizBackBtn" hidden>&larr; Back</button>
+          <span>100% private &mdash; answers stay in your browser and never leave your device.</span>
+        </div>
+      </div>
+
+      <div id="planResult" class="plan-result" hidden>
+        <div class="plan-result-top">
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px;">Tailored Just For You</div>
+            <h2 class="quiz-q-title" style="margin-bottom:0;">Your Personal Cybersecurity Plan</h2>
+          </div>
+          <button type="button" id="quizRetakeBtn">Retake 15-Second Quiz</button>
+        </div>
+
+        <div class="plan-hero-action">
+          <div>
+            <span class="path-pill best">Recommended First Step</span>
+            <h3 id="planFirstTitle"></h3>
+            <p id="planFirstDesc"></p>
+          </div>
+          <a class="btn-link primary" id="planFirstCta" href="index.html">Start Now &rarr;</a>
+        </div>
+
+        <div class="plan-picks">
+          <div class="plan-pick-box">
+            <strong>Your Router Path</strong>
+            <span id="planRouterPick"></span>
+          </div>
+          <div class="plan-pick-box">
+            <strong>Your Password Vault Pick</strong>
+            <span id="planVaultPick"></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="section-title">How Your Defense Works</div>
     <section class="compare">
@@ -32,11 +88,11 @@
       </div>
     </section>
 
-    <div class="section-title">Your 4 Worksheets</div>
-    <div class="roadmap-grid">
-      <a class="roadmap-card" href="index.html">
+    <div class="section-title" id="worksheetsHeading">Your 4 Worksheets</div>
+    <div class="roadmap-grid" id="roadmapGrid">
+      <a class="roadmap-card" href="index.html" data-card-id="router">
         <div class="roadmap-left">
-          <img class="roadmap-thumb" src="images/router-direct.jpg" alt="" aria-hidden="true" width="108" height="62" />
+          <img class="roadmap-thumb" src="images/router-direct.jpg" alt="" aria-hidden="true" width="116" height="66" />
           <div>
             <div class="roadmap-meta">
               <span class="pillar-tag internal">Internal &bull; Home Network</span>
@@ -48,23 +104,23 @@
         <div class="roadmap-status" data-status-for="router">Open &rarr;</div>
       </a>
 
-      <a class="roadmap-card" href="passwords.html">
+      <a class="roadmap-card" href="passwords.html" data-card-id="passwords">
         <div class="roadmap-left">
-          <img class="roadmap-thumb" src="images/password-vault.jpg" alt="" aria-hidden="true" width="108" height="62" />
+          <img class="roadmap-thumb" src="images/password-vault.jpg" alt="" aria-hidden="true" width="116" height="66" />
           <div>
             <div class="roadmap-meta">
               <span class="pillar-tag external">External &bull; Accounts</span>
             </div>
             <h2>2. Password Managers &amp; 2FA</h2>
-            <p>Stop reusing passwords across sites. Set up a trusted vault, protect your top accounts with 2-step login, and make a safe emergency backup.</p>
+            <p>Stop reusing passwords across sites. Set up a trusted vault, protect your top accounts with 2-step login, and print safe redundant backups.</p>
           </div>
         </div>
         <div class="roadmap-status" data-status-for="passwords">Open &rarr;</div>
       </a>
 
-      <a class="roadmap-card" href="scans.html">
+      <a class="roadmap-card" href="scans.html" data-card-id="scans">
         <div class="roadmap-left">
-          <img class="roadmap-thumb" src="images/security-checkup.jpg" alt="" aria-hidden="true" width="108" height="62" />
+          <img class="roadmap-thumb" src="images/security-checkup.jpg" alt="" aria-hidden="true" width="116" height="66" />
           <div>
             <div class="roadmap-meta">
               <span class="pillar-tag checkup">Checkup &bull; Ongoing Safety</span>
@@ -76,9 +132,9 @@
         <div class="roadmap-status" data-status-for="scans">Open &rarr;</div>
       </a>
 
-      <a class="roadmap-card" href="preparedness.html">
+      <a class="roadmap-card" href="preparedness.html" data-card-id="preparedness">
         <div class="roadmap-left">
-          <img class="roadmap-thumb" src="images/outage-preparedness.jpg" alt="" aria-hidden="true" width="108" height="62" />
+          <img class="roadmap-thumb" src="images/outage-preparedness.jpg" alt="" aria-hidden="true" width="116" height="66" />
           <div>
             <div class="roadmap-meta">
               <span class="pillar-tag resilience">Resilience &bull; Offline Readiness</span>
@@ -90,27 +146,227 @@
         <div class="roadmap-status" data-status-for="preparedness">Open &rarr;</div>
       </a>
     </div>
-
-    <div class="future-box">
-      <strong>Coming Next &mdash; Personalized Plan Builder:</strong> Soon you'll be able to answer a few quick questions about your home setup (ISP, devices, family size) and automatically generate a custom step-by-step cybersecurity plan tailored just for you.
-    </div>
   </main>
 
   <script src="site.js"></script>
   <script>
     (function () {
-      if (!window.CyberSite) return;
-      window.CyberSite.PAGES.forEach(p => {
-        const el = document.querySelector(`[data-status-for="${p.id}"]`);
-        if (!el || !p.storageKey) return;
-        const prog = window.CyberSite.getWorksheetProgress(p);
-        if (prog.done >= prog.total && prog.total > 0) {
-          el.textContent = `Complete (${prog.done}/${prog.total}) \u2713`;
-          el.classList.add("complete");
-        } else if (prog.done > 0) {
-          el.textContent = `${prog.done} of ${prog.total} done \u2192`;
+      const PROFILE_KEY = "cyber_personal_profile_v1";
+
+      // Update live worksheet completion statuses
+      if (window.CyberSite) {
+        window.CyberSite.PAGES.forEach(p => {
+          const el = document.querySelector(`[data-status-for="${p.id}"]`);
+          if (!el || !p.storageKey) return;
+          const prog = window.CyberSite.getWorksheetProgress(p);
+          if (prog.done >= prog.total && prog.total > 0) {
+            el.textContent = `Complete (${prog.done}/${prog.total}) \u2713`;
+            el.classList.add("complete");
+          } else if (prog.done > 0) {
+            el.textContent = `${prog.done} of ${prog.total} done \u2192`;
+          }
+        });
+      }
+
+      // 3-Question Personal Plan Builder
+      const QUESTIONS = [
+        {
+          key: "router",
+          title: "Can you swap out your internet company's router?",
+          sub: "If you have an Ethernet (RJ45) wall cable coming in, you can usually unplug the ISP box completely.",
+          options: [
+            { value: "replace", title: "Yes, I can replace it", desc: "I have an Ethernet (RJ45) cable and can return the ISP box." },
+            { value: "keep-isp", title: "No, I must keep their box", desc: "My ISP requires their gateway, or I'm renting a combo box." },
+            { value: "unsure", title: "I'm not sure yet", desc: "Show me the risks first and help me decide." }
+          ]
+        },
+        {
+          key: "vault",
+          title: "How do you want to manage your passwords?",
+          sub: "All picks are independently audited — choose the style that fits your comfort level.",
+          options: [
+            { value: "simple", title: "Effortless auto-sync", desc: "Automatic phone + computer sync with easy family sharing." },
+            { value: "privacy", title: "Privacy-first + email aliases", desc: "Open-source apps with hide-my-email aliases and strong privacy." },
+            { value: "offline", title: "100% offline local file", desc: "Zero cloud servers — I'm comfortable managing my own file backups." }
+          ]
+        },
+        {
+          key: "priority",
+          title: "What feels most important to tackle first today?",
+          sub: "We'll put your #1 priority right at the top so you can start with one calm win.",
+          options: [
+            { value: "router", title: "My Home Wi-Fi & Router", desc: "Remove ISP remote access and lock down my home network." },
+            { value: "passwords", title: "Passwords & Banking", desc: "Lock down email, bank accounts, and 2-step verification." },
+            { value: "preparedness", title: "Outage Readiness", desc: "Prepare calmly for multi-day bank or utility disruptions." },
+            { value: "calm", title: "Start gently (feeling nervous)", desc: "Take a 1-minute calming reset first, then one tiny step." }
+          ]
+        }
+      ];
+
+      const quizFlow = document.getElementById("quizFlow");
+      const planResult = document.getElementById("planResult");
+      const stepLabel = document.getElementById("quizStepLabel");
+      const dotsWrap = document.getElementById("quizDots");
+      const qTitle = document.getElementById("quizQuestion");
+      const qSub = document.getElementById("quizSub");
+      const qOptions = document.getElementById("quizOptions");
+      const backBtn = document.getElementById("quizBackBtn");
+      const retakeBtn = document.getElementById("quizRetakeBtn");
+      const roadmapGrid = document.getElementById("roadmapGrid");
+      const worksheetsHeading = document.getElementById("worksheetsHeading");
+
+      let stepIdx = 0;
+      let answers = {};
+
+      function saveProfile(data) {
+        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(data)); } catch (e) {}
+      }
+
+      function loadProfile() {
+        try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"); } catch (e) { return null; }
+      }
+
+      function clearProfile() {
+        try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+      }
+
+      function renderQuestion() {
+        quizFlow.hidden = false;
+        planResult.hidden = true;
+        const q = QUESTIONS[stepIdx];
+        stepLabel.textContent = `Question ${stepIdx + 1} of ${QUESTIONS.length}`;
+        qTitle.textContent = q.title;
+        qSub.textContent = q.sub;
+        backBtn.hidden = stepIdx === 0;
+
+        dotsWrap.innerHTML = QUESTIONS.map((_, i) => {
+          const cls = i < stepIdx ? "done" : i === stepIdx ? "active" : "";
+          return `<span class="quiz-dot ${cls}"></span>`;
+        }).join("");
+
+        qOptions.innerHTML = q.options.map(opt => `
+          <button type="button" class="quiz-opt${answers[q.key] === opt.value ? " selected" : ""}" data-opt="${opt.value}">
+            <span class="quiz-opt-title">${opt.title}</span>
+            <span class="quiz-opt-desc">${opt.desc}</span>
+          </button>
+        `).join("");
+
+        qOptions.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            answers[q.key] = btn.dataset.opt;
+            if (stepIdx < QUESTIONS.length - 1) {
+              stepIdx++;
+              renderQuestion();
+            } else {
+              saveProfile(answers);
+              renderPlan(answers);
+            }
+          });
+        });
+      }
+
+      function renderPlan(profile) {
+        quizFlow.hidden = true;
+        planResult.hidden = false;
+
+        // Tailored Router recommendation
+        let routerHref = "index.html";
+        let routerPickText = "";
+        if (profile.router === "replace") {
+          routerHref = "buying-router.html";
+          routerPickText = "Replace your ISP box completely with Ubiquiti UniFi (Express 7 or Dream Router 7) or Firewalla, then plug your RJ45 cable straight in.";
+        } else if (profile.router === "keep-isp") {
+          routerHref = "configure-isp.html";
+          routerPickText = "Follow Configuring ISP Router to harden the ISP box — or lock it into Strict Pass-Through (Bridge Mode) behind your own router.";
+        } else {
+          routerHref = "index.html";
+          routerPickText = "Start at ISP Router Risks to check your home wall cable, then choose Replace (best) or Lock Down ISP Box.";
+        }
+
+        // Tailored Vault recommendation
+        let vaultPickText = "";
+        if (profile.vault === "offline") {
+          vaultPickText = "KeePassXC (100% local .kdbx file) paired with redundant backups (e.g., encrypted drive / restic) and unlabeled Brother P-Touch labels.";
+        } else if (profile.vault === "privacy") {
+          vaultPickText = "Proton Pass (Swiss privacy + built-in email aliases) or Bitwarden (open-source), plus 2FA on your Big 3 accounts.";
+        } else {
+          vaultPickText = "1Password (smoothest phone/family experience) or Bitwarden (best free open-source), plus 2FA on your Big 3 accounts.";
+        }
+
+        // Recommended #1 First Step
+        const FIRST_STEPS = {
+          router: {
+            title: profile.router === "keep-isp" ? "Lock Down Your ISP Router" : profile.router === "replace" ? "Pick Your New Router" : "Review ISP Router Risks",
+            desc: "Securing your router protects every phone, laptop, and smart TV in your home at once.",
+            href: routerHref,
+            cta: "Start Router Step \u2192",
+            order: ["router", "passwords", "scans", "preparedness"]
+          },
+          passwords: {
+            title: "Set Up Your Password Vault & 2FA",
+            desc: "Protect your Email, Bank, and Apple/Google accounts first so a breach on one site can never spread.",
+            href: "passwords.html",
+            cta: "Open Password Managers \u2192",
+            order: ["passwords", "router", "scans", "preparedness"]
+          },
+          preparedness: {
+            title: "Build Your Offline Outage Buffer",
+            desc: "Set up backup banking, offline records, and a calm 3–7 day home buffer so multi-day outages never catch you off guard.",
+            href: "preparedness.html",
+            cta: "Open Outage Preparedness \u2192",
+            order: ["preparedness", "passwords", "router", "scans"]
+          },
+          calm: {
+            title: "Take a 1-Minute Calm Reset First",
+            desc: "You don't need to finish everything today. Try a quick guided breath, then pick just one single checkbox.",
+            href: "you-can-do-this.html",
+            cta: "Open You Can Do This! \u2192",
+            order: ["router", "passwords", "scans", "preparedness"]
+          }
+        };
+
+        const first = FIRST_STEPS[profile.priority] || FIRST_STEPS.router;
+        document.getElementById("planFirstTitle").textContent = first.title;
+        document.getElementById("planFirstDesc").textContent = first.desc;
+        const ctaEl = document.getElementById("planFirstCta");
+        ctaEl.textContent = first.cta;
+        ctaEl.href = first.href;
+        document.getElementById("planRouterPick").textContent = routerPickText;
+        document.getElementById("planVaultPick").textContent = vaultPickText;
+
+        // Update the Router card link to match their exact router path & reorder roadmap cards by priority
+        const routerCard = roadmapGrid.querySelector('[data-card-id="router"]');
+        if (routerCard) routerCard.setAttribute("href", routerHref);
+
+        first.order.forEach(id => {
+          const card = roadmapGrid.querySelector(`[data-card-id="${id}"]`);
+          if (card) roadmapGrid.appendChild(card);
+        });
+        worksheetsHeading.textContent = "Your 4 Worksheets (Ordered by Your Priority)";
+      }
+
+      backBtn.addEventListener("click", () => {
+        if (stepIdx > 0) {
+          stepIdx--;
+          renderQuestion();
         }
       });
+
+      retakeBtn.addEventListener("click", () => {
+        clearProfile();
+        answers = {};
+        stepIdx = 0;
+        worksheetsHeading.textContent = "Your 4 Worksheets";
+        renderQuestion();
+      });
+
+      const saved = loadProfile();
+      if (saved && saved.router && saved.vault && saved.priority) {
+        answers = saved;
+        renderPlan(saved);
+      } else {
+        renderQuestion();
+      }
     })();
   </script>
 </body>

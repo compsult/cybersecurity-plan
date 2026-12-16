@@ -75,8 +75,18 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await page.locator('input[data-save="step1"]').check();
 
     await page.goto("/configure-router.html");
-    await expect(page.locator("main.sheet")).toContainText("first of every month");
     await expect(page.locator("#progressText")).toHaveText("0 of 6 complete");
+
+    // Stepper circles show 2, 3, 4 on Configuring Your Router and display one step at a time
+    const circles = page.locator(".stepper-circle");
+    await expect(circles).toHaveCount(3);
+    expect(await circles.allInnerTexts()).toEqual(["2", "3", "4"]);
+    await expect(page.locator('input[data-save="step2"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step4"]')).toBeHidden();
+
+    // Jump directly to circle 4 -> verifies monthly update reminder
+    await circles.nth(2).click();
+    await expect(page.locator("main.sheet")).toContainText("first of every month");
 
     // Level 2 Extra Router Lockdown drawer starts collapsed and tracks bonus count independently
     const drawer = page.locator("#lockdownDrawer");
@@ -98,8 +108,20 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await expect(bonusCount).toHaveText("2 of 5 bonus");
     await expect(page.locator("#progressText")).toHaveText("0 of 6 complete");
 
-    // Complete all 6 items on Configuring page (total 7 across Buying + Configuring)
-    for (const key of ["step2", "step3", "step4", "check1", "check2", "check3"]) {
+    // Step through Steps 2, 3, 4 and verify each completed circle shades green (.completed)
+    await circles.nth(0).click();
+    await page.locator('input[data-save="step2"]').check();
+    await expect(circles.nth(0)).toHaveClass(/\bcompleted\b/);
+
+    await page.locator("#stepperNextBtn").click();
+    await page.locator('input[data-save="step3"]').check();
+    await expect(circles.nth(1)).toHaveClass(/\bcompleted\b/);
+
+    await page.locator("#stepperNextBtn").click();
+    await page.locator('input[data-save="step4"]').check();
+    await expect(circles.nth(2)).toHaveClass(/\bcompleted\b/);
+
+    for (const key of ["check1", "check2", "check3"]) {
       await page.locator(`input[data-save="${key}"]`).check();
     }
     await expect(page.locator("#progressText")).toHaveText("6 of 6 complete");
@@ -140,10 +162,13 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
     await expect(page.locator("#isp")).toHaveValue("Tigo");
 
-    // Print hides navigation chrome and progress bar
+    // Print hides navigation chrome, progress bar, and stepper bar while making ALL steps visible
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(".site-nav-wrap")).toBeHidden();
     await expect(page.locator(".actions")).toBeHidden();
     await expect(page.locator(".progress-wrap")).toBeHidden();
+    await expect(page.locator(".stepper-bar")).toBeHidden();
+    await expect(page.locator('input[data-save="b_step1"]')).toBeVisible();
+    await expect(page.locator('input[data-save="b_step4"]')).toBeVisible();
   });
 });
