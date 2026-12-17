@@ -193,9 +193,14 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
   });
 
   test("encouragement ribbon opens You Can Do This page with calming techniques and breathing timer", async ({ page }) => {
+    // Overview uses the compact inline Calm Reset pill (not the wide banner)
+    await page.goto("/overview.html");
+    await expect(page.locator(".calm-ribbon")).toHaveCount(0);
+    await expect(page.locator(".top-bar .calm-inline-pill")).toContainText("Calm Reset");
+
     await page.goto("/");
 
-    // Warm encouragement ribbon is visible on worksheets
+    // Calm Reset pill is visible on guides and opens You Can Do This
     const calmLink = page.locator('[data-calm-link="true"]');
     await expect(calmLink).toBeVisible();
     await calmLink.click();
