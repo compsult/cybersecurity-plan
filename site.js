@@ -72,6 +72,9 @@
         btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-pressed", String(isActive));
       });
+      bar.querySelectorAll(".level-slot").forEach(slot => {
+        slot.classList.toggle("active", slot.dataset.slot === level);
+      });
       const hint = bar.querySelector("#levelHint");
       if (hint) {
         const meta = isEs() && ui() ? ui().levelMeta : LEVEL_META_EN;
@@ -284,6 +287,262 @@
     if (trigger) trigger.focus();
   }
 
+  function readStorageJson(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  const LEVEL_CHECKLISTS_EN = {
+    basic: {
+      eyebrow: "Basic Level &bull; Start Here",
+      title: "6 simple wins — take one at a time",
+      note: "These cover the essentials. You don't need to finish them all today.",
+      items: [
+        {
+          text: "Lock down your home Wi-Fi (swap or secure your router)",
+          href: "index.html",
+          done: () => {
+            const d = readStorageJson("cyber_worksheet_router_v1");
+            return Boolean((d.step3 && d.step4) || (d.b_step1 && d.b_step2));
+          }
+        },
+        {
+          text: "Start a password manager (Bitwarden or 1Password)",
+          href: "passwords.html#step-1",
+          done: () => Boolean(readStorageJson("cyber_worksheet_passwords_v1").step1)
+        },
+        {
+          text: "Turn on 2-step login on your Big 3 accounts",
+          href: "passwords.html#step-3",
+          done: () => Boolean(readStorageJson("cyber_worksheet_passwords_v1").step3)
+        },
+        {
+          text: "Freeze your credit & lock your phone SIM",
+          href: "identity-defense.html#step-1",
+          done: () => {
+            const d = readStorageJson("cyber_worksheet_identity_v1");
+            return Boolean(d.step1 && d.step2);
+          }
+        },
+        {
+          text: "Check your email for leaks & hidden forwarding",
+          href: "scans.html#step-1",
+          done: () => {
+            const s = readStorageJson("cyber_worksheet_scans_v1");
+            const id = readStorageJson("cyber_worksheet_identity_v1");
+            return Boolean(s.step1 && id.step4);
+          }
+        },
+        {
+          text: "Keep a simple 3-day offline backup plan",
+          href: "preparedness.html#step-1",
+          done: () => {
+            const d = readStorageJson("cyber_worksheet_preparedness_v1");
+            return Boolean(d.step1 && d.step3);
+          }
+        }
+      ]
+    },
+    intermediate: {
+      eyebrow: "Intermediate Level &bull; Builds on Basic",
+      title: "4 helpful upgrades when you're ready",
+      note: "Includes everything in Basic, plus these stronger home & backup steps.",
+      items: [
+        {
+          text: "Put your ISP box in Bridge Mode behind your own router",
+          href: "configure-isp.html",
+          done: () => Boolean(readStorageJson("cyber_worksheet_router_v1").step2)
+        },
+        {
+          text: "Separate Guest/smart-home Wi-Fi & malware-blocking DNS",
+          href: "configure-router.html#lockdownDrawer",
+          done: () => {
+            const d = readStorageJson("cyber_worksheet_router_v1");
+            return Boolean(d.l2_guest && d.l2_dns);
+          }
+        },
+        {
+          text: "Print unlabeled emergency password backups (label printer)",
+          href: "passwords.html#step-2",
+          done: () => Boolean(readStorageJson("cyber_worksheet_passwords_v1").step2)
+        },
+        {
+          text: "Check for open router ports & clean old app logins",
+          href: "scans.html#step-2",
+          done: () => Boolean(readStorageJson("cyber_worksheet_scans_v1").step2)
+        }
+      ]
+    },
+    advanced: {
+      eyebrow: "Advanced Level &bull; Optional Pro Steps",
+      title: "4 optional maximum-privacy defenses",
+      note: "Totally optional — for folks who enjoy extra hardware & offline privacy.",
+      items: [
+        {
+          text: "Add a dedicated Firewalla firewall with auto-quarantine",
+          href: "buying-router.html",
+          done: () => Boolean(readStorageJson("cyber_worksheet_router_v1").l2_alerts)
+        },
+        {
+          text: "Use a 100% offline password vault (KeePassXC)",
+          href: "passwords.html#step-1",
+          done: () => {
+            const d = readStorageJson("cyber_worksheet_passwords_v1");
+            return Boolean(d.step1 && /keepass/i.test(d.pm_app || ""));
+          }
+        },
+        {
+          text: "Add physical hardware security keys (YubiKey)",
+          href: "identity-defense.html#step-3",
+          done: () => Boolean(readStorageJson("cyber_worksheet_identity_v1").step3)
+        },
+        {
+          text: "Turn on Wi-Fi device allow-listing & label-ribbon OPSEC",
+          href: "configure-router.html#lockdownDrawer",
+          done: () => Boolean(readStorageJson("cyber_worksheet_router_v1").l2_mac)
+        }
+      ]
+    }
+  };
+
+  let activeChecklistLevel = null;
+  let lastChecklistTrigger = null;
+
+  function ensureLevelChecklistModal() {
+    let backdrop = document.getElementById("levelChecklistBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "levelChecklistBackdrop";
+      backdrop.className = "help-modal-backdrop";
+      backdrop.hidden = true;
+      backdrop.innerHTML = `<div class="help-modal level-checklist-modal" id="levelChecklistModal" role="dialog" aria-modal="true" aria-labelledby="levelChecklistTitle" tabindex="-1"></div>`;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeLevelChecklist();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !backdrop.hidden) {
+          closeLevelChecklist();
+        }
+      });
+    }
+    return backdrop;
+  }
+
+  function renderLevelChecklist(level) {
+    const backdrop = ensureLevelChecklistModal();
+    const modal = backdrop.querySelector("#levelChecklistModal");
+    if (!modal) return;
+
+    const cleanLvl = LEVEL_RANK[level] ? level : "basic";
+    const es = isEs();
+    const u = ui();
+    const enSpec = LEVEL_CHECKLISTS_EN[cleanLvl];
+    const esSpec = es && u && u.levelChecklists ? u.levelChecklists[cleanLvl] : null;
+    const eyebrow = esSpec ? esSpec.eyebrow : enSpec.eyebrow;
+    const title = esSpec ? esSpec.title : enSpec.title;
+    const note = esSpec ? esSpec.note : enSpec.note;
+
+    let doneCount = 0;
+    const rowsHtml = enSpec.items.map((item, idx) => {
+      const isDone = item.done();
+      if (isDone) doneCount++;
+      const labelText = (esSpec && esSpec.items && esSpec.items[idx]) ? esSpec.items[idx] : item.text;
+      return `
+        <li>
+          <a class="lc-item${isDone ? " is-done" : ""}" href="${item.href}" data-lc-level="${cleanLvl}">
+            <span class="lc-dot" aria-hidden="true">${isDone ? "&#10003;" : (idx + 1)}</span>
+            <span class="lc-text">${labelText}</span>
+            <span class="lc-go" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      `;
+    }).join("");
+
+    const totalCount = enSpec.items.length;
+    const curLevel = getSecurityLevel();
+    const lvlName = es && u ? u.levels[cleanLvl] : (cleanLvl.charAt(0).toUpperCase() + cleanLvl.slice(1));
+    const progressText = es ? `${doneCount} de ${totalCount} listos` : `${doneCount} of ${totalCount} done`;
+    const switchBtnHtml = curLevel !== cleanLvl
+      ? `<button type="button" class="primary lc-switch-btn" id="lcSwitchLevelBtn">${es ? `Cambiar a ${lvlName}` : `Switch to ${lvlName}`}</button>`
+      : "";
+    const closeLabel = curLevel === cleanLvl
+      ? (es ? "¡Entendido!" : "Got it")
+      : (es ? "Cerrar" : "Close");
+
+    modal.dataset.level = cleanLvl;
+    modal.innerHTML = `
+      <div class="help-modal-head">
+        <div>
+          <div class="eyebrow lc-eyebrow">${eyebrow}</div>
+          <h2 id="levelChecklistTitle">${title}</h2>
+        </div>
+        <button type="button" class="help-modal-close" id="lcCloseX" aria-label="${es ? "Cerrar" : "Close"}">&times;</button>
+      </div>
+      <div class="lc-subrow">
+        <p class="lc-note">${note}</p>
+        <span class="lc-progress-pill${doneCount === totalCount ? " complete" : ""}">${progressText}</span>
+      </div>
+      <ol class="lc-list">${rowsHtml}</ol>
+      <div class="help-modal-foot">
+        <button type="button" id="lcCloseBtn" class="${curLevel === cleanLvl ? "primary" : ""}">${closeLabel}</button>
+        ${switchBtnHtml}
+      </div>
+    `;
+
+    modal.querySelector("#lcCloseX").addEventListener("click", closeLevelChecklist);
+    modal.querySelector("#lcCloseBtn").addEventListener("click", closeLevelChecklist);
+
+    const switchBtn = modal.querySelector("#lcSwitchLevelBtn");
+    if (switchBtn) {
+      switchBtn.addEventListener("click", () => {
+        setSecurityLevel(cleanLvl, { pulse: true });
+        closeLevelChecklist();
+      });
+    }
+
+    modal.querySelectorAll(".lc-item").forEach(link => {
+      link.addEventListener("click", () => {
+        if ((LEVEL_RANK[cleanLvl] || 1) > (LEVEL_RANK[getSecurityLevel()] || 1)) {
+          setSecurityLevel(cleanLvl, { pulse: true });
+        }
+        closeLevelChecklist(true);
+      });
+    });
+  }
+
+  function openLevelChecklist(level, triggerEl) {
+    activeChecklistLevel = LEVEL_RANK[level] ? level : "basic";
+    lastChecklistTrigger = triggerEl || null;
+    renderLevelChecklist(activeChecklistLevel);
+    const backdrop = document.getElementById("levelChecklistBackdrop");
+    if (!backdrop) return;
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    document.querySelectorAll(".level-info-btn").forEach(b => {
+      b.setAttribute("aria-expanded", String(b.dataset.levelInfo === activeChecklistLevel));
+    });
+    const modal = backdrop.querySelector("#levelChecklistModal");
+    if (modal) modal.focus();
+  }
+
+  function closeLevelChecklist(skipFocus) {
+    const backdrop = document.getElementById("levelChecklistBackdrop");
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    activeChecklistLevel = null;
+    document.body.classList.remove("modal-open");
+    document.querySelectorAll(".level-info-btn").forEach(b => b.setAttribute("aria-expanded", "false"));
+    if (!skipFocus && lastChecklistTrigger && document.body.contains(lastChecklistTrigger)) {
+      lastChecklistTrigger.focus();
+    }
+  }
+
   function buildLangButtonHtml() {
     const es = isEs();
     const flag = es
@@ -323,6 +582,10 @@
       const curLevel = getSecurityLevel();
       const meta = es && u ? u.levelMeta : LEVEL_META_EN;
 
+      const infoBasic = es ? "Ver lista rápida de Básico" : "See Basic quick checklist";
+      const infoInt = es ? "Ver lista rápida de Intermedio" : "See Intermediate quick checklist";
+      const infoAdv = es ? "Ver lista rápida de Avanzado" : "See Advanced quick checklist";
+
       bar.innerHTML = `
         <div class="level-bar-left">
           <div class="level-bar-top-row">
@@ -330,9 +593,18 @@
             <span class="level-hint" id="levelHint">${meta[curLevel] || ""}</span>
           </div>
           <div class="level-segmented" role="group" aria-label="${es ? "Nivel de medidas de ciberseguridad" : "Cybersecurity measure level"}">
-            <button type="button" class="level-btn${curLevel === "basic" ? " active" : ""}" data-level="basic" aria-pressed="${curLevel === "basic"}">${lBasic}</button>
-            <button type="button" class="level-btn${curLevel === "intermediate" ? " active" : ""}" data-level="intermediate" aria-pressed="${curLevel === "intermediate"}">${lInt}</button>
-            <button type="button" class="level-btn${curLevel === "advanced" ? " active" : ""}" data-level="advanced" aria-pressed="${curLevel === "advanced"}">${lAdv}</button>
+            <span class="level-slot${curLevel === "basic" ? " active" : ""}" data-slot="basic">
+              <button type="button" class="level-btn${curLevel === "basic" ? " active" : ""}" data-level="basic" aria-pressed="${curLevel === "basic"}">${lBasic}</button>
+              <button type="button" class="level-info-btn" data-level-info="basic" title="${infoBasic}" aria-label="${infoBasic}" aria-haspopup="dialog" aria-controls="levelChecklistModal" aria-expanded="false">?</button>
+            </span>
+            <span class="level-slot${curLevel === "intermediate" ? " active" : ""}" data-slot="intermediate">
+              <button type="button" class="level-btn${curLevel === "intermediate" ? " active" : ""}" data-level="intermediate" aria-pressed="${curLevel === "intermediate"}">${lInt}</button>
+              <button type="button" class="level-info-btn" data-level-info="intermediate" title="${infoInt}" aria-label="${infoInt}" aria-haspopup="dialog" aria-controls="levelChecklistModal" aria-expanded="false">?</button>
+            </span>
+            <span class="level-slot${curLevel === "advanced" ? " active" : ""}" data-slot="advanced">
+              <button type="button" class="level-btn${curLevel === "advanced" ? " active" : ""}" data-level="advanced" aria-pressed="${curLevel === "advanced"}">${lAdv}</button>
+              <button type="button" class="level-info-btn" data-level-info="advanced" title="${infoAdv}" aria-label="${infoAdv}" aria-haspopup="dialog" aria-controls="levelChecklistModal" aria-expanded="false">?</button>
+            </span>
           </div>
         </div>
         <div class="top-utility-btns">
@@ -344,6 +616,17 @@
       bar.querySelectorAll(".level-btn").forEach(btn => {
         btn.addEventListener("click", () => setSecurityLevel(btn.dataset.level));
       });
+
+      bar.querySelectorAll(".level-info-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          openLevelChecklist(btn.dataset.levelInfo, btn);
+        });
+      });
+
+      if (activeChecklistLevel) {
+        renderLevelChecklist(activeChecklistLevel);
+      }
     }
 
     ensureHelpModal();

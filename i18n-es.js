@@ -129,6 +129,43 @@
       intermediate: "Agrega controles más fuertes de red, privacidad y Modo Puente",
       advanced: "Protección completa: Firewalla, KeePassXC, lista MAC y cinta térmica"
     },
+    levelChecklists: {
+      basic: {
+        eyebrow: "Nivel Básico &bull; Empieza Aquí",
+        title: "6 pasos sencillos — haz uno a la vez",
+        note: "Esto cubre lo esencial. No necesitas terminarlos todos hoy.",
+        items: [
+          "Asegura el Wi-Fi de tu casa (cambia o protege tu router)",
+          "Empieza un gestor de contraseñas (Bitwarden o 1Password)",
+          "Activa inicio en 2 pasos (2FA) en tus 3 cuentas clave",
+          "Congela tu crédito / alertas APC y protege tu SIM",
+          "Revisa tu correo por filtraciones y reenvíos ocultos",
+          "Ten un plan sencillo fuera de línea para 3 días"
+        ]
+      },
+      intermediate: {
+        eyebrow: "Nivel Intermedio &bull; Suma sobre Básico",
+        title: "4 mejoras útiles cuando te sientas listo",
+        note: "Incluye todo lo de Básico, más estos refuerzos para tu hogar y respaldos.",
+        items: [
+          "Pon la caja del proveedor en Modo Puente detrás de tu router",
+          "Separa Wi-Fi de Invitados/Smart-Home y usa DNS seguro",
+          "Imprime respaldos de emergencia sin rotular (etiquetadora)",
+          "Revisa puertos abiertos del router y limpia apps viejas"
+        ]
+      },
+      advanced: {
+        eyebrow: "Nivel Avanzado &bull; Opciones Extra",
+        title: "4 defensas opcionales de máxima privacidad",
+        note: "Totalmente opcional — para quienes buscan privacidad y hardware extra.",
+        items: [
+          "Agrega un firewall dedicado Firewalla con cuarentena",
+          "Usa una bóveda 100% local sin nube (KeePassXC)",
+          "Agrega llaves físicas de seguridad (YubiKey)",
+          "Activa lista blanca MAC y destrucción de cinta térmica"
+        ]
+      }
+    },
     calmPill: "Respiro tranquilo",
     calmPillTitle: "¿Te sientes nervioso? Prueba técnicas de calma de 1 minuto",
     calmRibbonHtml: `<span><strong>¡Tú puedes hacerlo!</strong> ¿Te sientes un poco nervioso o abrumado con temas de tecnología?</span><a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Prueba técnicas rápidas de calma &rarr;</a>`,

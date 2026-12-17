@@ -1115,4 +1115,57 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await page.locator("#langToggleBtn").click();
     }
   });
+
+  test("top-bar Basic/Intermediate/Advanced ? buttons open calm per-level checklists with live progress, level switch, and Spanish support", async ({ page }) => {
+    await page.goto("/passwords.html");
+
+    // All 3 ? buttons are visible in the top bar without overflowing horizontally
+    await expect(page.locator('.level-info-btn[data-level-info="basic"]')).toBeVisible();
+    await expect(page.locator('.level-info-btn[data-level-info="intermediate"]')).toBeVisible();
+    await expect(page.locator('.level-info-btn[data-level-info="advanced"]')).toBeVisible();
+
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    // Open Basic ? checklist -> shows 6 plain-English items and 0 of 6 done
+    await page.locator('.level-info-btn[data-level-info="basic"]').click();
+    const modal = page.locator("#levelChecklistModal");
+    await expect(modal).toBeVisible();
+    await expect(modal.locator(".lc-item")).toHaveCount(6);
+    await expect(modal.locator(".lc-progress-pill")).toHaveText("0 of 6 done");
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+
+    // Check Step 1 on Passwords -> re-open Basic ? -> live progress updates to 1 of 6 done!
+    await page.locator('input[data-save="step1"]').check();
+    await page.locator('.level-info-btn[data-level-info="basic"]').click();
+    await expect(modal.locator(".lc-progress-pill")).toHaveText("1 of 6 done");
+    await expect(modal.locator(".lc-item.is-done")).toHaveCount(1);
+    await modal.locator("#lcCloseBtn").click();
+    await expect(modal).toBeHidden();
+
+    // Open Intermediate ? while on Basic -> shows 4 items and Switch to Intermediate button
+    await page.locator('.level-info-btn[data-level-info="intermediate"]').click();
+    await expect(modal.locator(".lc-item")).toHaveCount(4);
+    await expect(modal.locator("#lcSwitchLevelBtn")).toContainText("Switch to Intermediate");
+    await modal.locator("#lcSwitchLevelBtn").click();
+    await expect(modal).toBeHidden();
+    await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveClass(/\bactive\b/);
+
+    // Switch to Spanish -> open Advanced ? -> translates cleanly with zero overflow
+    await page.locator("#langToggleBtn").click();
+    await page.locator('.level-info-btn[data-level-info="advanced"]').click();
+    await expect(modal).toContainText("4 defensas opcionales de máxima privacidad");
+    await expect(modal.locator(".lc-item")).toHaveCount(4);
+    await expect(modal.locator("#lcSwitchLevelBtn")).toContainText("Cambiar a Avanzado");
+    await modal.locator("#lcCloseX").click();
+    await expect(modal).toBeHidden();
+
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs).toBeLessThanOrEqual(1);
+  });
 });
