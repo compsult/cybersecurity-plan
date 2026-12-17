@@ -1168,4 +1168,117 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     );
     expect(overflowEs).toBeLessThanOrEqual(1);
   });
+
+  test("Spotlight search pill (sidebar on desktop, header icon on mobile) finds topics in EN & ES, shows quick topics, and auto-unlocks levels", async ({ page }) => {
+    await page.goto("/overview.html");
+
+    const viewportWidth = page.viewportSize()?.width || 1280;
+    const trigger = viewportWidth > 860
+      ? page.locator("#sidebarSearchBtn")
+      : page.locator("#mobileSearchBtn");
+    await expect(trigger).toBeVisible();
+
+    // Open search modal -> displays 6 zero-typing Quick Topics; Clear is hidden; X closes cleanly
+    await trigger.click();
+    const modal = page.locator("#searchModal");
+    const input = page.locator("#siteSearchInput");
+    const clearBtn = page.locator("#searchClearBtn");
+    const closeX = page.locator("#searchCloseBtn");
+    await expect(modal).toBeVisible();
+    await expect(clearBtn).toBeHidden();
+    await expect(modal.locator(".search-topic-chip")).toHaveCount(6);
+
+    // X button closes search modal cleanly
+    await closeX.click();
+    await expect(modal).toBeHidden();
+
+    // Re-open -> typing reveals Clear button, clicking Clear resets to Quick Topics
+    await trigger.click();
+    await input.fill("Starlink");
+    await expect(clearBtn).toBeVisible();
+    await expect(modal.locator(".search-result-item").first()).toContainText("Starlink");
+    await clearBtn.click();
+    await expect(clearBtn).toBeHidden();
+    await expect(modal.locator(".search-topic-chip")).toHaveCount(6);
+
+    // Search "Bridge Mode" while on Basic -> clicking result upgrades level to Intermediate
+    await input.fill("Bridge Mode");
+    const bridgeResult = modal.locator('.search-result-item[data-search-min-level="intermediate"]').first();
+    await expect(bridgeResult).toBeVisible();
+    await bridgeResult.click();
+    await expect(page).toHaveURL(/configure-isp\.html/);
+    await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveClass(/\bactive\b/);
+
+    // Press "/" shortcut to open search, search "gmail forwarding" -> jumps straight to Step 4 of Guide 5
+    await page.keyboard.press("/");
+    await expect(modal).toBeVisible();
+    await input.fill("gmail forwarding");
+    await expect(modal.locator(".search-result-item").first()).toContainText("Auto-Forwarding");
+    await modal.locator(".search-result-item").first().click();
+    await expect(page).toHaveURL(/identity-defense\.html#step-4$/);
+    await expect(page.locator('input[data-save="step4"]')).toBeVisible();
+
+    // Switch to Spanish -> search translates cleanly & supports accent-insensitive queries ("credito")
+    await page.locator("#langToggleBtn").click();
+    await trigger.click();
+    await expect(modal).toContainText("Temas rápidos");
+    await input.fill("credito");
+    await expect(modal.locator(".search-result-item").first()).toContainText("Congelar Crédito");
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+
+    // Zero horizontal overflow
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test("edge cases: Search keyboard/empty state, same-page step jumps from Search & ? checklist, and Reset on Guide 5 & Emergency", async ({ page }) => {
+    // 1. Same-page jump from Basic ? checklist on passwords.html (Step 1 -> Step 3 in-place)
+    await page.goto("/passwords.html");
+    await expect(page.locator('input[data-save="step1"]')).toBeVisible();
+    await page.locator('.level-info-btn[data-level-info="basic"]').click();
+    await page.locator('#levelChecklistModal .lc-item[href="passwords.html#step-3"]').click();
+    await expect(page.locator("#levelChecklistModal")).toBeHidden();
+    await expect(page.locator('input[data-save="step3"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step1"]')).toBeHidden();
+
+    // 2. Spotlight Search empty state ("No exact matches found") + ArrowDown/Enter same-page jump (Step 3 -> Step 4)
+    await page.keyboard.press("/");
+    const input = page.locator("#siteSearchInput");
+    const modal = page.locator("#searchModal");
+    await input.fill("zzzz-not-a-real-topic-999");
+    await expect(modal).toContainText("No exact matches found");
+
+    await input.fill("chrome safari edge browser password");
+    await expect(modal.locator(".search-result-item").first()).toContainText("Turn Off Chrome");
+    await input.press("ArrowDown");
+    await expect(modal.locator(".search-result-item").first()).toHaveClass(/\bis-selected\b/);
+    await input.press("Enter");
+    await expect(modal).toBeHidden();
+    await expect(page.locator('input[data-save="step4"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step3"]')).toBeHidden();
+
+    // 3. Reset button on Guide 5 (identity-defense.html) & Emergency (hacked.html) clears checks and notes
+    await page.goto("/identity-defense.html");
+    await page.locator('input[data-save="step1"]').check();
+    await page.locator("#id_credit").fill("Equifax + APC");
+    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await page.locator("#resetBtn").click();
+    await expect(page.locator("#progressText")).toHaveText("0 of 7 complete");
+    await expect(page.locator("#id_credit")).toHaveValue("");
+    await page.reload();
+    await expect(page.locator("#progressText")).toHaveText("0 of 7 complete");
+
+    await page.goto("/hacked.html");
+    await page.locator('input[data-save="e_step1"]').check();
+    await page.locator("#hk_case").fill("Case #777");
+    await expect(page.locator("#progressText")).toHaveText("1 of 5 complete");
+    await page.locator("#resetBtn").click();
+    await expect(page.locator("#progressText")).toHaveText("0 of 5 complete");
+    await expect(page.locator("#hk_case")).toHaveValue("");
+    await page.reload();
+    await expect(page.locator("#progressText")).toHaveText("0 of 5 complete");
+  });
 });

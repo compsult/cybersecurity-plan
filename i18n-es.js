@@ -571,7 +571,7 @@
         [".top-bar .eyebrow", "Empieza Aquí &bull; Ruta Personalizada"],
         [".top-bar h1", "Plan Personal de Ciberseguridad"],
         [".top-bar .subtitle", "Cinco guías rápidas, tranquilas e imprimibles para proteger la <strong>red de tu casa (Interno)</strong>, tus <strong>cuentas e identidad (Externo)</strong> y tu <strong>resiliencia fuera de línea</strong>."],
-        ["#emergencyStrip", `<span><strong>¿Crees que ya pasó algo?</strong> ¿Tocaste un enlace sospechoso, diste una clave o viste un cargo extraño?</span><a href="hacked.html">Abrir &ldquo;¡Creo que Me Hackearon!&rdquo; &rarr;</a>`],
+        ["#emergencyStrip", `<span><strong>¿Necesitas ayuda rápida?</strong> ¿Tocaste un enlace sospechoso, diste una clave o viste un cargo extraño?</span><a href="hacked.html">Pasos de Rescate Rápido &rarr;</a>`],
         ["#quizFlow .eyebrow", "Crea tu Plan Personal en 15 Segundos"],
         [".quiz-footer span", "100% privado — tus respuestas se quedan en tu navegador y nunca salen de tu equipo."],
         ["#quizBackBtn", "&larr; Atrás"],

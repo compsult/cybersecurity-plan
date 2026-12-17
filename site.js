@@ -543,6 +543,472 @@
     }
   }
 
+  const MAGNIFIER_SVG = `<svg class="search-mag-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+
+  const QUICK_TOPICS = [
+    { en: "Tigo / +Móvil / Starlink", es: "Tigo / +Móvil / Starlink", href: "configure-isp.html" },
+    { en: "Wi-Fi password", es: "Contraseña Wi-Fi", href: "configure-router.html#step-3" },
+    { en: "Password manager", es: "Gestor de contraseñas", href: "passwords.html#step-1" },
+    { en: "Credit freeze / APC", es: "Congelar crédito / APC", href: "identity-defense.html#step-1" },
+    { en: "Fake virus pop-up", es: "Aviso falso de virus", href: "hacked.html" },
+    { en: "Email forwarding", es: "Reenvío de correo", href: "identity-defense.html#step-4" }
+  ];
+
+  const SEARCH_ITEMS = [
+    {
+      href: "hacked.html",
+      badgeEn: "Emergency • 5 Steps",
+      badgeEs: "Emergencia • 5 Pasos",
+      titleEn: "I Think I Was Hacked! (Emergency Triage)",
+      titleEs: "¡Creo que Me Hackearon! (Lista de Emergencia)",
+      descEn: "Calm 5-step checklist if you clicked a scam link, saw an unauthorized bank/Yappy/Zelle charge, or got a fake virus pop-up.",
+      descEs: "Lista tranquila en 5 pasos si tocaste un enlace falso, viste un cargo extraño en el banco/Yappy/Zelle o salió un aviso falso de virus.",
+      keywords: "hacked scam phishing virus alert pop-up popup microsoft apple remote access stolen card fraud bank yappy zelle panic emergency estafa hackeado robaron fraude tarjeta"
+    },
+    {
+      href: "identity-defense.html#step-4",
+      badgeEn: "Guide 5 • Step 4",
+      badgeEs: "Guía 5 • Paso 4",
+      titleEn: "Check Email Auto-Forwarding & Hidden Rules",
+      titleEs: "Revisar Reenvío Automático y Reglas de Correo",
+      descEn: "Step-by-step instructions for Gmail, Outlook/Hotmail, Yahoo Mail, and Apple iCloud to remove secret attacker forwarding rules.",
+      descEs: "Instrucciones paso a paso para Gmail, Outlook/Hotmail, Yahoo Mail y Apple iCloud para borrar reglas ocultas de reenvío.",
+      keywords: "email autoforwarding auto forwarding gmail outlook hotmail yahoo icloud apple recovery filters rules backdoor correo reenvio reglas filtros recuperacion"
+    },
+    {
+      href: "identity-defense.html#step-1",
+      badgeEn: "Guide 5 • Step 1",
+      badgeEs: "Guía 5 • Paso 1",
+      titleEn: "Freeze Your Credit (U.S.) & Panama APC Experian Alerts",
+      titleEs: "Congelar Crédito (EE.UU.) y Alertas APC Experian (Panamá)",
+      descEn: "Official 100% free credit freeze links & phone numbers for Equifax, Experian, TransUnion, plus Panama APC Experian alerts.",
+      descEs: "Enlaces oficiales 100% gratis para Equifax, Experian y TransUnion, más alertas APC Experian en Panamá.",
+      keywords: "credit freeze equifax experian transunion apc panama identity theft loan ssn bureau congelar credito historial prestamo robo identidad"
+    },
+    {
+      href: "identity-defense.html#step-2",
+      badgeEn: "Guide 5 • Step 2",
+      badgeEs: "Guía 5 • Paso 2",
+      titleEn: "Lock Your Mobile Number Against SIM-Swapping",
+      titleEs: "Proteger tu Celular Contra Robo de SIM (SIM-Swap)",
+      descEn: "Set a carrier Port-Out / Number Lock PIN on Verizon, AT&T, T-Mobile, Tigo, or +Móvil plus a phone SIM PIN.",
+      descEs: "Activa un PIN de portabilidad o restricción de cambio de SIM en Tigo, +Móvil, Verizon, AT&T o T-Mobile y PIN de chip.",
+      keywords: "sim swap swapping cell phone number hijack port out pin verizon att tmobile tigo movil chip celular portabilidad numero"
+    },
+    {
+      href: "identity-defense.html#step-3",
+      badgeEn: "Guide 5 • Step 3",
+      badgeEs: "Guía 5 • Paso 3",
+      titleEn: "Move Off SMS Text Codes (Authenticator App & YubiKey)",
+      titleEs: "Dejar Atrás Códigos SMS (App Autenticadora y YubiKey)",
+      descEn: "Switch your primary email, bank, and Apple/Google logins from text codes to an authenticator app, passkey, or YubiKey.",
+      descEs: "Cambia tus cuentas principales de mensajes SMS a una app autenticadora, passkey o llave física YubiKey.",
+      keywords: "sms text 2fa mfa authenticator app google authenticator passkey yubikey hardware security key codigo mensaje verificacion llave fisica"
+    },
+    {
+      href: "configure-isp.html",
+      badgeEn: "Router • Visual Guides",
+      badgeEs: "Router • Guías Visuales",
+      titleEn: "Tigo, +Móvil & Starlink Router Visual Guides",
+      titleEs: "Guías Visuales de Routers: Tigo, +Móvil y Starlink",
+      descEn: "Step-by-step screens for Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm, and Starlink Gen 3 / Gen 2 / Mini.",
+      descEs: "Pantallas paso a paso para Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm y Starlink Gen 3 / Gen 2 / Mini.",
+      keywords: "tigo movil cable wireless starlink gen 3 gen 2 mini arris huawei zte technicolor sagemcom hitron sercomm 192.168.0.1 192.168.1.1 192.168.100.1 admin ip sticker bypass bridge mode modo puente proveedor"
+    },
+    {
+      href: "configure-isp.html",
+      minLevel: "intermediate",
+      badgeEn: "Intermediate • Router",
+      badgeEs: "Intermedio • Router",
+      titleEn: "Put Your ISP Box Into Bridge Mode / Starlink Bypass Mode",
+      titleEs: "Activar Modo Puente (Bridge) o Modo Bypass en Starlink",
+      descEn: "Strip your ISP modem down to a plain pass-through pipe with Wi-Fi off behind your own UniFi or Firewalla router.",
+      descEs: "Deja la caja del proveedor en modo puente estricto con Wi-Fi apagado detrás de tu propio router UniFi o Firewalla.",
+      keywords: "bridge mode modo puente pass through passthrough bypass mode starlink coax fiber ont modem tigo movil"
+    },
+    {
+      href: "index.html",
+      badgeEn: "Router • Step 1",
+      badgeEs: "Router • Paso 1",
+      titleEn: "Why ISP Routers Carry Hidden Risks (TR-069 Backdoor)",
+      titleEs: "Por Qué el Router del Proveedor Tiene Riesgos (TR-069)",
+      descEn: "Understand remote ISP management access and choose whether to replace your ISP box or lock it down.",
+      descEs: "Entiende el acceso remoto del proveedor y elige si reemplazar la caja del proveedor o asegurarla.",
+      keywords: "isp router risks backdoor tr-069 tr069 remote access tigo movil replace keep riesgos proveedor puerta trasera"
+    },
+    {
+      href: "buying-router.html",
+      badgeEn: "Router • Step 2",
+      badgeEs: "Router • Paso 2",
+      titleEn: "Buying Your Own Secure Router (Ubiquiti UniFi & Firewalla)",
+      titleEs: "Comprar tu Propio Router Seguro (Ubiquiti UniFi y Firewalla)",
+      descEn: "Zero-subscription security-validated picks: UniFi Express 7, Dream Router 7, and Firewalla Purple/Gold.",
+      descEs: "Equipos confiables sin cuotas mensuales: UniFi Express 7, Dream Router 7 y Firewalla Purple/Gold.",
+      keywords: "buy router ubiquiti unifi express 7 dream router firewalla purple gold ap7 firewall comprar equipo"
+    },
+    {
+      href: "configure-router.html#step-3",
+      badgeEn: "Router • Setup & Videos",
+      badgeEs: "Router • Configuración",
+      titleEn: "Set Up Your New Router, Wi-Fi Name & WPA3 Password",
+      titleEs: "Configurar tu Router Nuevo, Nombre Wi-Fi y Clave WPA3",
+      descEn: "Plug in your new router, set WPA3 security, enable automatic updates, and watch vetted UniFi & Firewalla setup videos.",
+      descEs: "Conecta tu router nuevo, activa seguridad WPA3, actualizaciones automáticas y mira guías verificadas de UniFi y Firewalla.",
+      keywords: "wifi wi-fi password ssid wpa3 setup configure unifi crosstalk firewalla automatic updates remote management rj45 ethernet video youtube clave red"
+    },
+    {
+      href: "configure-router.html#lockdownDrawer",
+      minLevel: "intermediate",
+      badgeEn: "Intermediate • Wi-Fi Lockdown",
+      badgeEs: "Intermedio • Blindaje Wi-Fi",
+      titleEn: "Extra Router Lockdown: Guest/IoT Wi-Fi, Quad9 DNS, UPnP & WPS",
+      titleEs: "Blindaje Extra: Wi-Fi Invitados/IoT, DNS Quad9, UPnP y WPS",
+      descEn: "Isolate smart TVs & cameras, switch DNS to Quad9 (9.9.9.9) or Cloudflare (1.1.1.2), turn off UPnP/WPS, and set alerts.",
+      descEs: "Separa televisores y cámaras, cambia DNS a Quad9 (9.9.9.9) o Cloudflare (1.1.1.2), apaga UPnP/WPS y activa alertas.",
+      keywords: "guest wifi iot smart home tv camera dns quad9 9.9.9.9 cloudflare 1.1.1.2 upnp wps mac address whitelist allowlist quarantine invitados camaras"
+    },
+    {
+      href: "passwords.html#step-1",
+      badgeEn: "Guide 2 • Step 1",
+      badgeEs: "Guía 2 • Paso 1",
+      titleEn: "Pick a Trusted Password Manager (Bitwarden, 1Password, Proton Pass)",
+      titleEs: "Elegir un Gestor de Contraseñas (Bitwarden, 1Password, Proton Pass)",
+      descEn: "Stop reusing passwords with an independently audited vault—includes vetted beginner setup videos for Bitwarden & 1Password.",
+      descEs: "Deja de repetir claves con una bóveda auditada—incluye videos verificados para configurar Bitwarden y 1Password.",
+      keywords: "password manager vault bitwarden 1password proton pass keepassxc offline local autofill lastpass gestor contraseñas boveda"
+    },
+    {
+      href: "passwords.html#step-2",
+      badgeEn: "Guide 2 • Step 2",
+      badgeEs: "Guía 2 • Paso 2",
+      titleEn: "Master Passphrase & Offline Backup Labels (Brother P-Touch)",
+      titleEs: "Frase Maestra y Etiquetas de Respaldo (Brother P-Touch)",
+      descEn: "Create a 4–5 word passphrase and keep redundant unlabeled offline copies (with optional air-gapped label printer & ribbon tips).",
+      descEs: "Crea una frase de 4–5 palabras y guarda copias sin rotular en 2+ sitios seguros (con consejos de etiquetadora y cinta).",
+      keywords: "master password passphrase backup emergency kit label printer brother p-touch ptd220 ribbon memory safe wallet frase maestra respaldo etiquetadora cinta"
+    },
+    {
+      href: "passwords.html#step-3",
+      badgeEn: "Guide 2 • Step 3",
+      badgeEs: "Guía 2 • Paso 3",
+      titleEn: "Protect Your Big 3 Accounts + Set Up an Authenticator App (2FA)",
+      titleEs: "Asegurar tus 3 Cuentas Clave + App Autenticadora (2FA)",
+      descEn: "Upgrade your Primary Email, Bank, and Apple/Google logins first and turn on 2-Step Verification with a 3-minute video guide.",
+      descEs: "Cambia primero tu Correo, Banco y cuenta Apple/Google y activa Verificación en 2 Pasos con guía en video de 3 minutos.",
+      keywords: "big 3 email bank apple google 2fa two factor authentication authenticator app qr code verificacion dos pasos"
+    },
+    {
+      href: "passwords.html#step-4",
+      badgeEn: "Guide 2 • Step 4",
+      badgeEs: "Guía 2 • Paso 4",
+      titleEn: "Turn Off Chrome, Safari & Edge Built-In Password Saving",
+      titleEs: "Apagar el Guardado de Contraseñas del Navegador",
+      descEn: "Disable browser password pop-ups so every new login saves cleanly into your encrypted password manager.",
+      descEs: "Desactiva el aviso del navegador para que todas tus claves nuevas entren directo a tu bóveda cifrada.",
+      keywords: "chrome safari edge browser password saving disable turn off navegador guardar contraseñas"
+    },
+    {
+      href: "scans.html#step-1",
+      badgeEn: "Guide 3 • Step 1",
+      badgeEs: "Guía 3 • Paso 1",
+      titleEn: "Check If Your Email Was in a Data Breach (Have I Been Pwned)",
+      titleEs: "Revisar Filtraciones de Correo (Have I Been Pwned)",
+      descEn: "Free 1-minute check at haveibeenpwned.com with breach alerts and a 4-minute walkthrough video.",
+      descEs: "Revisión gratis de 1 minuto en haveibeenpwned.com con alertas y demostración en video de 4 minutos.",
+      keywords: "have i been pwned hibp breach leak email leaked password check filtracion correo filtrado"
+    },
+    {
+      href: "scans.html#step-2",
+      badgeEn: "Guide 3 • Step 2",
+      badgeEs: "Guía 3 • Paso 2",
+      titleEn: "Audit Home Wi-Fi Devices (Fing) & Open Router Ports (ShieldsUP!)",
+      titleEs: "Revisar Equipos en tu Wi-Fi (Fing) y Puertos (ShieldsUP!)",
+      descEn: "Spot unknown devices on your home Wi-Fi and optionally test router ports for Stealth status.",
+      descEs: "Detecta equipos desconocidos en tu Wi-Fi y prueba si tu router tiene puertos abiertos.",
+      keywords: "fing unknown devices wifi scan grc shieldsup open ports stealth cgnat dispositivos desconocidos puertos"
+    },
+    {
+      href: "scans.html#step-3",
+      badgeEn: "Guide 3 • Step 3",
+      badgeEs: "Guía 3 • Paso 3",
+      titleEn: "Run a Clean Malware Scan & Check System Updates",
+      titleEs: "Hacer un Escaneo Limpio de Malware y Actualizaciones",
+      descEn: "Use built-in Windows Security (Defender) or Apple updates plus free on-demand Malwarebytes Free or ESET scans.",
+      descEs: "Usa Seguridad de Windows (Defender) o actualizaciones de Apple más escaneos gratis con Malwarebytes Free o ESET.",
+      keywords: "malware virus scan antivirus windows defender security malwarebytes eset mac updates escaneo limpieza actualizaciones"
+    },
+    {
+      href: "scans.html#step-4",
+      badgeEn: "Guide 3 • Step 4",
+      badgeEs: "Guía 3 • Paso 4",
+      titleEn: "Check Suspicious Links & Downloads Safely (VirusTotal)",
+      titleEs: "Revisar Enlaces y Archivos Sospechosos (VirusTotal)",
+      descEn: "Scan unknown URLs or attachments across 70+ engines—and never upload private bank or ID documents.",
+      descEs: "Analiza enlaces o adjuntos desconocidos en más de 70 motores—y nunca subas documentos privados o bancarios.",
+      keywords: "virustotal suspicious link attachment download pdf privacy rule enlace sospechoso archivo descarga"
+    },
+    {
+      href: "preparedness.html#step-1",
+      badgeEn: "Guide 4 • Outage Resilience",
+      badgeEs: "Guía 4 • Preparación Offline",
+      titleEn: "Cyber Outage Preparedness (2nd Bank, Offline Records & 3–7 Day Buffer)",
+      titleEs: "Preparación ante Apagones (2.º Banco, Copias Offline y Reserva 3–7 Días)",
+      descEn: "Stay calm if a bank, retirement platform, or utility goes offline for days—backup bank, discreet cash, water/food, and scam defense.",
+      descEs: "Mantén la calma si un banco o servicio público se cae por días—segundo banco, efectivo discreto, agua/comida y defensa contra estafas.",
+      keywords: "outage preparedness cyber attack bank down cash water food medicine power bank offline statements pdf principal financial urgency trap qr code apagon efectivo agua comida medicamentos respaldo"
+    },
+    {
+      href: "you-can-do-this.html",
+      badgeEn: "Getting Started • Calm Reset",
+      badgeEs: "Para Empezar • Pausa Tranquila",
+      titleEn: "You Can Do This! (1-Minute Breathing & Anti-Anxiety Guide)",
+      titleEs: "¡Tú Puedes Hacerlo! (Respiración de 1 Minuto y Apoyo)",
+      descEn: "Guided 4-4-4-4 box breathing circle and reassuring truths if cybersecurity feels intimidating or stressful.",
+      descEs: "Círculo guiado de respiración cuadrada 4-4-4-4 y verdades tranquilizadoras si la tecnología te genera estrés.",
+      keywords: "calm anxiety overwhelmed nervous stress breathe breathing timer encouragement senior beginner tranquilo estres respiracion ansiedad"
+    },
+    {
+      href: "overview.html#videosHeading",
+      badgeEn: "Watch & Learn",
+      badgeEs: "Aprende Viendo",
+      titleEn: "Trusted YouTube Help Channels (CISA, Cyber-Seniors, All Things Secured)",
+      titleEs: "Canales Confiables en YouTube (CISA, Cyber-Seniors, All Things Secured)",
+      descEn: "Plain-English video libraries for seniors and everyday people—external links only with zero tracking cookies.",
+      descEs: "Canales educativos claros y sin cookies de rastreo para adultos mayores y personas comunes.",
+      keywords: "youtube videos cisa cyber-seniors cyber seniors all things secured watch learn tutoriales canales"
+    },
+    {
+      href: "disclaimer.html",
+      badgeEn: "Legal & Privacy",
+      badgeEs: "Legal y Privacidad",
+      titleEn: "Terms of Service, Privacy Promise & Disclaimer",
+      titleEs: "Términos de Servicio, Privacidad y Aviso Legal",
+      descEn: "How this free educational guide works, why nothing leaves your browser, and zero affiliate commissions.",
+      descEs: "Cómo funciona esta guía gratuita, por qué nada sale de tu navegador y cero comisiones de afiliados.",
+      keywords: "terms of service disclaimer legal privacy localStorage cookies tracking aviso legal terminos privacidad"
+    }
+  ];
+
+  let searchGlobalBound = false;
+  let lastSearchTrigger = null;
+  let searchActiveIndex = -1;
+
+  function normSearch(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  }
+
+  function scoreSearchItem(item, tokens) {
+    const titleEn = normSearch(item.titleEn);
+    const titleEs = normSearch(item.titleEs);
+    const descEn = normSearch(item.descEn);
+    const descEs = normSearch(item.descEs);
+    const kw = normSearch(item.keywords);
+    const badge = normSearch(item.badgeEn + " " + item.badgeEs);
+    const all = `${titleEn} ${titleEs} ${descEn} ${descEs} ${kw} ${badge}`;
+
+    let score = 0;
+    for (const tok of tokens) {
+      if (!all.includes(tok)) return 0;
+      if (titleEn.includes(tok) || titleEs.includes(tok)) score += 12;
+      else if (kw.includes(tok)) score += 7;
+      else if (badge.includes(tok)) score += 5;
+      else score += 3;
+    }
+    return score;
+  }
+
+  function ensureSearchModal() {
+    let backdrop = document.getElementById("searchModalBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "searchModalBackdrop";
+      backdrop.className = "help-modal-backdrop search-modal-backdrop";
+      backdrop.hidden = true;
+      backdrop.innerHTML = `<div class="help-modal search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalLabel" tabindex="-1"></div>`;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeSearchModal();
+      });
+    }
+
+    if (!searchGlobalBound) {
+      searchGlobalBound = true;
+      document.addEventListener("keydown", e => {
+        const bd = document.getElementById("searchModalBackdrop");
+        if (e.key === "Escape" && bd && !bd.hidden) {
+          closeSearchModal();
+          return;
+        }
+        if (e.key === "/" && (!bd || bd.hidden)) {
+          const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+          const editable = document.activeElement && document.activeElement.isContentEditable;
+          if (tag === "input" || tag === "textarea" || tag === "select" || editable) return;
+          e.preventDefault();
+          openSearchModal(document.getElementById("sidebarSearchBtn") || document.getElementById("mobileSearchBtn"));
+        }
+      });
+    }
+    return backdrop;
+  }
+
+  function renderSearchResults(query) {
+    const body = document.getElementById("searchResultsBody");
+    const clearBtn = document.getElementById("searchClearBtn");
+    if (!body) return;
+
+    const es = isEs();
+    const raw = (query || "").trim();
+    if (clearBtn) clearBtn.hidden = !raw;
+    searchActiveIndex = -1;
+
+    if (!raw) {
+      const chipsHtml = QUICK_TOPICS.map(t => `
+        <a class="search-topic-chip" href="${t.href}">${es ? t.es : t.en} &rarr;</a>
+      `).join("");
+      body.innerHTML = `
+        <div class="search-section-label">${es ? "Temas rápidos (toca cualquiera)" : "Quick topics (tap any)"}</div>
+        <div class="search-topics-grid">${chipsHtml}</div>
+      `;
+      body.querySelectorAll(".search-topic-chip").forEach(a => {
+        a.addEventListener("click", () => closeSearchModal(true));
+      });
+      return;
+    }
+
+    const tokens = normSearch(raw).split(/\s+/).filter(Boolean);
+    const ranked = SEARCH_ITEMS
+      .map(item => ({ item, score: scoreSearchItem(item, tokens) }))
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6);
+
+    if (!ranked.length) {
+      body.innerHTML = `
+        <div class="search-empty">
+          <strong>${es ? "No encontramos coincidencias exactas" : "No exact matches found"}</strong>
+          <p>${es ? 'Prueba palabras sencillas como <em>Tigo</em>, <em>Starlink</em>, <em>Wi-Fi</em>, <em>correo</em>, <em>estafa</em>, <em>crédito</em> o <em>Bitwarden</em>.' : 'Try everyday words like <em>Wi-Fi</em>, <em>Tigo</em>, <em>Starlink</em>, <em>credit</em>, <em>scam</em>, <em>Gmail</em>, or <em>Bitwarden</em>.'}</p>
+        </div>
+      `;
+      return;
+    }
+
+    const resultsLabel = es
+      ? `${ranked.length} ${ranked.length === 1 ? "resultado" : "resultados"}`
+      : `${ranked.length} ${ranked.length === 1 ? "match" : "matches"}`;
+
+    const listHtml = ranked.map(({ item }, idx) => {
+      const badge = es ? item.badgeEs : item.badgeEn;
+      const title = es ? item.titleEs : item.titleEn;
+      const desc = es ? item.descEs : item.descEn;
+      const lvlAttr = item.minLevel ? ` data-search-min-level="${item.minLevel}"` : "";
+      return `
+        <li>
+          <a class="search-result-item" href="${item.href}" data-result-idx="${idx}"${lvlAttr}>
+            <div class="search-result-top">
+              <span class="search-result-badge">${badge}</span>
+              <span class="search-result-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <div class="search-result-title">${title}</div>
+            <div class="search-result-desc">${desc}</div>
+          </a>
+        </li>
+      `;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="search-section-label">${resultsLabel}</div>
+      <ul class="search-result-list">${listHtml}</ul>
+    `;
+
+    body.querySelectorAll(".search-result-item").forEach(link => {
+      link.addEventListener("click", () => {
+        const reqLvl = link.dataset.searchMinLevel;
+        if (reqLvl && (LEVEL_RANK[reqLvl] || 1) > (LEVEL_RANK[getSecurityLevel()] || 1)) {
+          setSecurityLevel(reqLvl, { pulse: true });
+        }
+        closeSearchModal(true);
+      });
+    });
+  }
+
+  function openSearchModal(triggerEl) {
+    lastSearchTrigger = triggerEl || null;
+    if (window._toggleMobileDrawer) window._toggleMobileDrawer(false);
+    const backdrop = ensureSearchModal();
+    const modal = backdrop.querySelector("#searchModal");
+    if (!modal) return;
+
+    const es = isEs();
+    const placeholder = es
+      ? "Busca un tema (ej., Wi-Fi, Tigo, Starlink, estafa, correo...)"
+      : "Search anything (e.g., Wi-Fi, Tigo, Starlink, scam, Gmail...)";
+
+    modal.innerHTML = `
+      <div class="search-input-row">
+        <span class="search-input-icon" aria-hidden="true">${MAGNIFIER_SVG}</span>
+        <label id="searchModalLabel" for="siteSearchInput" class="sr-only">${es ? "Buscar en el Plan Personal de Ciberseguridad" : "Search Personal Cybersecurity Plan"}</label>
+        <input id="siteSearchInput" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="${placeholder}" />
+        <button type="button" class="search-clear-btn" id="searchClearBtn" hidden>${es ? "Borrar" : "Clear"}</button>
+        <button type="button" class="help-modal-close search-close-btn" id="searchCloseBtn" aria-label="${es ? "Cerrar búsqueda" : "Close search"}" title="${es ? "Cerrar (Esc)" : "Close (Esc)"}">&times;</button>
+      </div>
+      <div class="search-results-body" id="searchResultsBody"></div>
+      <div class="search-modal-foot">
+        <span>${es ? "100% privado — busca localmente en tu navegador." : "100% private — searches locally inside your browser."}</span>
+      </div>
+    `;
+
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+
+    const input = modal.querySelector("#siteSearchInput");
+    const clearBtn = modal.querySelector("#searchClearBtn");
+    const closeBtn = modal.querySelector("#searchCloseBtn");
+
+    renderSearchResults("");
+
+    input.addEventListener("input", () => renderSearchResults(input.value));
+    input.addEventListener("keydown", e => {
+      const items = modal.querySelectorAll(".search-result-item");
+      if (!items.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        searchActiveIndex = (searchActiveIndex + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle("is-selected", i === searchActiveIndex));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        searchActiveIndex = (searchActiveIndex - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle("is-selected", i === searchActiveIndex));
+      } else if (e.key === "Enter" && searchActiveIndex >= 0 && items[searchActiveIndex]) {
+        e.preventDefault();
+        items[searchActiveIndex].click();
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      renderSearchResults("");
+      input.focus();
+    });
+
+    closeBtn.addEventListener("click", () => closeSearchModal());
+    setTimeout(() => input.focus(), 10);
+  }
+
+  function closeSearchModal(skipFocus) {
+    const backdrop = document.getElementById("searchModalBackdrop");
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (!skipFocus && lastSearchTrigger && document.body.contains(lastSearchTrigger)) {
+      lastSearchTrigger.focus();
+    }
+  }
+
   function buildLangButtonHtml() {
     const es = isEs();
     const flag = es
@@ -856,15 +1322,24 @@
 
     const brandTxt = es && u ? u.mobileBrand : "Personal Cyber Plan";
     const menuTxt = es && u ? u.menuBtn : "Menu";
+    const searchAria = es ? "Buscar guías" : "Search guides";
     header.innerHTML = `
       <a class="mobile-brand" href="overview.html">
         <span aria-hidden="true">&#128737;</span>
         <span>${brandTxt}</span>
       </a>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="siteNav">
-        <span aria-hidden="true">&#9776;</span> ${menuTxt}
-      </button>
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-search-btn" id="mobileSearchBtn" aria-haspopup="dialog" aria-controls="searchModal" aria-label="${searchAria}" title="${searchAria}">
+          ${MAGNIFIER_SVG}
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="siteNav">
+          <span aria-hidden="true">&#9776;</span> ${menuTxt}
+        </button>
+      </div>
     `;
+    header.querySelector("#mobileSearchBtn").addEventListener("click", e => {
+      openSearchModal(e.currentTarget);
+    });
     header.querySelector("#mobileMenuBtn").addEventListener("click", () => {
       if (window._toggleMobileDrawer) window._toggleMobileDrawer();
     });
@@ -1113,6 +1588,14 @@
           </div>
         </div>
 
+        <button type="button" class="sidebar-search-btn" id="sidebarSearchBtn" aria-haspopup="dialog" aria-controls="searchModal" aria-label="${es ? "Buscar guías" : "Search guides"}">
+          <span class="search-btn-left">
+            ${MAGNIFIER_SVG}
+            <span>${es ? "Buscar guías..." : "Search guides..."}</span>
+          </span>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </button>
+
         <a class="sidebar-overview-link nav-link${overviewIsCurrent ? " active" : ""}" href="overview.html"${overviewIsCurrent ? ' aria-current="page"' : ""} data-nav="overview">
           <span>&#129517; ${overviewLbl}</span>
         </a>
@@ -1166,6 +1649,12 @@
     if (closeBtn && window._toggleMobileDrawer) {
       closeBtn.addEventListener("click", () => window._toggleMobileDrawer(false));
     }
+
+    const sidebarSearchBtn = mount.querySelector("#sidebarSearchBtn");
+    if (sidebarSearchBtn) {
+      sidebarSearchBtn.addEventListener("click", () => openSearchModal(sidebarSearchBtn));
+    }
+    ensureSearchModal();
   }
 
   let tooltipsGlobalBound = false;
