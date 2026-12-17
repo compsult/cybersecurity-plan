@@ -582,9 +582,9 @@
       const curLevel = getSecurityLevel();
       const meta = es && u ? u.levelMeta : LEVEL_META_EN;
 
-      const infoBasic = es ? "Ver lista rápida de Básico" : "See Basic quick checklist";
-      const infoInt = es ? "Ver lista rápida de Intermedio" : "See Intermediate quick checklist";
-      const infoAdv = es ? "Ver lista rápida de Avanzado" : "See Advanced quick checklist";
+      const infoBasic = es ? "Haz clic para ver la lista rápida de Básico" : "Click to see Basic quick checklist";
+      const infoInt = es ? "Haz clic para ver la lista rápida de Intermedio" : "Click to see Intermediate quick checklist";
+      const infoAdv = es ? "Haz clic para ver la lista rápida de Avanzado" : "Click to see Advanced quick checklist";
 
       bar.innerHTML = `
         <div class="level-bar-left">
