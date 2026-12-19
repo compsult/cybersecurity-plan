@@ -829,6 +829,16 @@
       keywords: "false alarm reconnect wifi unlock card freeze sign out devices quarantine restore undo hacked mistake falsa alarma reconectar desbloquear cuarentena"
     },
     {
+      href: "#welcomeModal",
+      badgeEn: "Start Here • Welcome",
+      badgeEs: "Empieza Aquí • Bienvenida",
+      titleEn: "Welcome Summary (4 Plain-English Pillars)",
+      titleEs: "Resumen de Bienvenida (4 Pilares Claros)",
+      descEn: "Reopen the calm 4-pillar overview: home internet, passwords, important accounts, and credit protection.",
+      descEs: "Vuelve a abrir el resumen tranquilo de 4 pilares: internet de casa, contraseñas, cuentas clave y crédito.",
+      keywords: "welcome start here intro overview summary beginners seniors bienvenidos resumen inicio portada"
+    },
+    {
       href: "disclaimer.html",
       badgeEn: "Legal & Privacy",
       badgeEs: "Legal y Privacidad",
@@ -977,13 +987,18 @@
     `;
 
     body.querySelectorAll(".search-result-item").forEach(link => {
-      link.addEventListener("click", () => {
+      link.addEventListener("click", (e) => {
         const reqLvl = link.dataset.searchMinLevel;
         if (reqLvl && (LEVEL_RANK[reqLvl] || 1) > (LEVEL_RANK[getSecurityLevel()] || 1)) {
           setSecurityLevel(reqLvl, { pulse: true });
         }
         closeSearchModal(true);
         const href = link.getAttribute("href") || "";
+        if (href === "#welcomeModal") {
+          e.preventDefault();
+          openWelcomeModal();
+          return;
+        }
         const hashIdx = href.indexOf("#");
         if (hashIdx !== -1) {
           const targetId = href.slice(hashIdx + 1);
@@ -1661,6 +1676,11 @@
           <span>&#129517; ${overviewLbl}</span>
         </a>
 
+        <button type="button" class="sidebar-welcome-btn" id="sidebarWelcomeBtn" aria-haspopup="dialog" aria-controls="welcomeModal">
+          <svg class="sidebar-welcome-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>${es ? "Resumen de Bienvenida" : "Welcome Summary"}</span>
+        </button>
+
         ${groupsHtml}
 
         <div class="sidebar-footer">
@@ -1669,6 +1689,11 @@
         </div>
       </nav>
     `;
+
+    mount.querySelector("#sidebarWelcomeBtn")?.addEventListener("click", () => {
+      if (window._toggleMobileDrawer) window._toggleMobileDrawer(false);
+      openWelcomeModal();
+    });
 
     mount.querySelectorAll(".nav-group-toggle").forEach(btn => {
       btn.addEventListener("click", () => {

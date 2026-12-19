@@ -1417,5 +1417,29 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.locator("#welcomeModal")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("#welcomeModal")).toBeHidden();
+
+    // 6. Sidebar "Welcome Summary" button reopens modal from any inner page (desktop & mobile) + translates in ES
+    await page.goto("/configure-router.html");
+    const mobileMenu = page.locator("#mobileMenuBtn");
+    if (await mobileMenu.isVisible()) {
+      await mobileMenu.click();
+    }
+    const welcomeBtn = page.locator("#sidebarWelcomeBtn");
+    await expect(welcomeBtn).toBeVisible();
+    await expect(welcomeBtn).toContainText("Welcome Summary");
+    await welcomeBtn.click();
+    await expect(page.locator("#welcomeModal")).toBeVisible();
+    await page.locator("#welcomeStartBtn").click();
+    await expect(page.locator("#welcomeModal")).toBeHidden();
+
+    // Spotlight Search ("welcome") also reopens the Welcome Modal cleanly
+    await page.keyboard.press("/");
+    await page.locator("#siteSearchInput").fill("welcome");
+    const welcomeResult = page.locator("#searchModal .search-result-item").first();
+    await expect(welcomeResult).toContainText("Welcome Summary");
+    await welcomeResult.click();
+    await expect(page.locator("#welcomeModal")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#welcomeModal")).toBeHidden();
   });
 });
