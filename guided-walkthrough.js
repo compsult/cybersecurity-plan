@@ -352,25 +352,74 @@
 
   function svgCreditSim(es) {
     return `
-      <svg class="guided-svg" viewBox="0 0 640 280" role="img" aria-label="${es ? "Dibujo de tu reporte de crédito y tarjeta SIM celular protegidos con candado" : "Drawing of a credit report and phone SIM card safely locked"}">
-        <rect width="640" height="280" rx="18" fill="#fffbeb"/>
-        <!-- Credit card / Credit file card on left -->
-        <rect x="52" y="46" width="250" height="186" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.4"/>
-        <rect x="52" y="76" width="250" height="26" fill="#fef3c7"/>
-        <text x="74" y="130" font-size="14.5" font-weight="800" fill="#0f172a">${es ? "Tu Reporte de Crédito" : "Your Credit File"}</text>
-        <text x="74" y="150" font-size="12.5" fill="#475569">${es ? "EE.UU.: Congelar gratis" : "U.S.: Free Credit Freeze"}</text>
-        <text x="74" y="168" font-size="12.5" fill="#475569">${es ? "Panamá: Alertas APC" : "Panama: APC Experian Alerts"}</text>
-        <rect x="74" y="186" width="144" height="28" rx="14" fill="#dcfce7" stroke="#4ade80"/>
-        <text x="146" y="205" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">${es ? "✓ Sin afectar puntaje" : "✓ Zero score impact"}</text>
+      <svg class="guided-svg" viewBox="0 0 640 310" role="img" aria-label="${es ? "Dibujos amigables de dos pantallas típicas: congelar tu crédito gratis y encender el bloqueo de número en la app de tu operadora" : "Friendly drawings of two typical screens: turning on a free Security Freeze and toggling Number Lock ON in your mobile carrier app"}">
+        <defs>
+          <linearGradient id="gwBgCreditSim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="100%" stop-color="#eff6ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="310" rx="18" fill="url(#gwBgCreditSim)"/>
 
-        <!-- Phone SIM lock card on right -->
-        <rect x="338" y="46" width="250" height="186" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
-        <path d="M 432 72 L 478 72 L 494 88 L 494 134 L 432 134 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
-        <rect x="448" y="96" width="30" height="24" rx="4" fill="#93c5fd"/>
-        <text x="463" y="162" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">${es ? "Tu Número Celular" : "Your Mobile Number"}</text>
-        <text x="463" y="182" text-anchor="middle" font-size="12.5" fill="#475569">${es ? "PIN de portabilidad y SIM" : "Carrier Transfer / SIM PIN"}</text>
-        <rect x="386" y="194" width="154" height="24" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
-        <text x="463" y="210" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">${es ? "Bloquea robo de línea" : "Blocks SIM-swap theft"}</text>
+        <!-- LEFT: Typical Credit Bureau Screen -->
+        <rect x="24" y="20" width="292" height="270" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.4"/>
+        <!-- Mini browser bar -->
+        <path d="M 24 36 Q 24 20 40 20 L 300 20 Q 316 20 316 36 L 316 58 L 24 58 Z" fill="#fef3c7"/>
+        <circle cx="44" cy="39" r="4.5" fill="#f59e0b" opacity="0.7"/>
+        <circle cx="58" cy="39" r="4.5" fill="#fbbf24" opacity="0.8"/>
+        <text x="176" y="43" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${es ? "PANTALLA TÍPICA DE CRÉDITO" : "TYPICAL CREDIT BUREAU SCREEN"}</text>
+
+        <!-- Muted paid upsell row (Skip) -->
+        <rect x="40" y="74" width="260" height="52" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="54" y="96" font-size="12.5" font-weight="700" fill="#94a3b8">${es ? "“Credit Lock” ($25/mes)" : "Paid “Credit Lock” ($25/mo)"}</text>
+        <text x="54" y="114" font-size="11" fill="#94a3b8">${es ? "Anuncio pago — no hace falta" : "Optional upsell — not needed"}</text>
+        <rect x="236" y="88" width="52" height="24" rx="12" fill="#e2e8f0"/>
+        <text x="262" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">${es ? "Omitir" : "Skip"}</text>
+
+        <!-- Highlighted FREE Security Freeze row (Toggle ON) -->
+        <rect x="40" y="140" width="260" height="76" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="54" y="164" font-size="13.5" font-weight="800" fill="#14532d">${es ? "Security Freeze (Gratis)" : "Security Freeze (Free)"}</text>
+        <text x="54" y="182" font-size="11.5" fill="#166534">${es ? "Bloquea préstamos falsos" : "Blocks unauthorized loans"}</text>
+        <text x="54" y="200" font-size="11.5" font-weight="700" fill="#15803d">${es ? "✓ Sin afectar tu puntaje" : "✓ Zero credit score impact"}</text>
+        <!-- Friendly green toggle ON -->
+        <rect x="234" y="156" width="52" height="28" rx="14" fill="#16a34a"/>
+        <circle cx="272" cy="170" r="10.5" fill="#ffffff"/>
+        <text x="260" y="203" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">${es ? "ACTIVO" : "FROZEN"}</text>
+
+        <!-- Bottom Panama note inside left screen -->
+        <rect x="40" y="228" width="260" height="44" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="170" y="247" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">${es ? "En Panamá: APC Experian" : "In Panama: APC Experian"}</text>
+        <text x="170" y="263" text-anchor="middle" font-size="11" fill="#78350f">${es ? "Enciende Alertas por correo ✓" : "Turn ON Email Credit Alerts ✓"}</text>
+
+        <!-- RIGHT: Typical Mobile Carrier App Phone Screen -->
+        <rect x="348" y="16" width="268" height="278" rx="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.8"/>
+        <!-- Phone notch / speaker bar -->
+        <rect x="451" y="26" width="62" height="5" rx="2.5" fill="#cbd5e1"/>
+        <!-- App top header -->
+        <rect x="364" y="42" width="236" height="34" rx="10" fill="#eff6ff"/>
+        <text x="482" y="63" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">${es ? "APP OPERADORA → SEGURIDAD" : "CARRIER APP → SECURITY"}</text>
+
+        <!-- Setting Row 1: Number / Port-Out Lock ON -->
+        <rect x="364" y="88" width="236" height="66" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="378" y="111" font-size="13" font-weight="800" fill="#0f172a">${es ? "Bloqueo de Número" : "Number Lock"}</text>
+        <text x="378" y="128" font-size="11" fill="#166534">${es ? "Impide portar tu línea" : "Blocks SIM / port-out"}</text>
+        <text x="378" y="144" font-size="11" font-weight="700" fill="#15803d">${es ? "Toca para ENCENDER →" : "Tap to switch ON →"}</text>
+        <!-- Crisp green toggle ON -->
+        <rect x="536" y="102" width="52" height="28" rx="14" fill="#16a34a"/>
+        <circle cx="574" cy="116" r="10.5" fill="#ffffff"/>
+        <text x="562" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">ON ✓</text>
+
+        <!-- Setting Row 2: Account Security PIN -->
+        <rect x="364" y="164" width="236" height="58" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.8"/>
+        <text x="378" y="186" font-size="12.5" font-weight="800" fill="#0f172a">${es ? "PIN de Cuenta / SIM" : "Account Transfer PIN"}</text>
+        <text x="378" y="203" font-size="11" fill="#475569">${es ? "Clave secreta de 4–6 dígitos" : "Private 4–6 digit passcode"}</text>
+        <rect x="536" y="179" width="52" height="26" rx="8" fill="#dbeafe"/>
+        <text x="562" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">•••• ✓</text>
+
+        <!-- Bottom reassurance pill inside phone -->
+        <rect x="364" y="234" width="236" height="42" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+        <text x="482" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">${es ? "✓ Tu número queda blindado" : "✓ Your phone number is locked"}</text>
+        <text x="482" y="267" text-anchor="middle" font-size="10.5" fill="#475569">${es ? "(Se puede apagar si cambias de empresa)" : "(Easy to turn off if you switch carriers)"}</text>
       </svg>`;
   }
 
