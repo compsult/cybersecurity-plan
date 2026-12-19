@@ -1,6 +1,7 @@
 // Shared left-sidebar navigation, mobile drawer, merge-safe storage, progress badges, level switcher, i18n, and tooltips
 (function () {
   const ROUTER_SUB_IDS = ["isp-risks", "buying-router", "configure-router", "configure-isp"];
+  const IDENTITY_SUB_IDS = ["boost-mobile"];
   const LEVEL_KEY = "cyber_security_level_v1";
   const WELCOME_SEEN_KEY = "cyber_welcome_seen_v1";
   const LEVEL_RANK = { basic: 1, intermediate: 2, advanced: 3 };
@@ -592,9 +593,19 @@
       badgeEs: "Guía 5 • Paso 2",
       titleEn: "Lock Your Mobile Number Against SIM-Swapping",
       titleEs: "Proteger tu Celular Contra Robo de SIM (SIM-Swap)",
-      descEn: "Set a carrier Port-Out / Number Lock PIN on Verizon, AT&T, T-Mobile, Tigo, or +Móvil plus a phone SIM PIN.",
-      descEs: "Activa un PIN de portabilidad o restricción de cambio de SIM en Tigo, +Móvil, Verizon, AT&T o T-Mobile y PIN de chip.",
-      keywords: "sim swap swapping cell phone number hijack port out pin verizon att tmobile tigo movil chip celular portabilidad numero"
+      descEn: "Set a carrier Port-Out / Number Lock PIN on Verizon, AT&T, T-Mobile, Boost Mobile, Tigo, or +Móvil plus a phone SIM PIN.",
+      descEs: "Activa un PIN de portabilidad o restricción de cambio de SIM en Tigo, +Móvil, Boost Mobile, Verizon, AT&T o T-Mobile y PIN de chip.",
+      keywords: "sim swap swapping cell phone number hijack port out pin verizon att tmobile boost mobile tigo movil chip celular portabilidad numero"
+    },
+    {
+      href: "boost_mobile_number_lock_guide.html",
+      badgeEn: "Guide 5 • Boost Mobile",
+      badgeEs: "Guía 5 • Boost Mobile",
+      titleEn: "Boost Mobile: Lock Your Mobile Number & SIM PIN",
+      titleEs: "Boost Mobile: Bloquea tu Número Celular y PIN de SIM",
+      descEn: "How Boost Mobile's built-in Port-Out protection, 4-digit Account Security PIN, and iPhone/Android SIM PIN work — plus PUK & carrier-switch recovery.",
+      descEs: "Cómo funciona la protección de portabilidad de Boost Mobile, el PIN de seguridad de 4 dígitos y el PIN de SIM en iPhone/Android, con recuperación PUK.",
+      keywords: "boost mobile port out transfer pin account security pin sim pin puk 833-502-6678 611 rainbow esim iphone android pixel samsung number lock"
     },
     {
       href: "identity-defense.html#step-3",
@@ -1111,7 +1122,7 @@
 
     const es = isEs();
     const u = ui();
-    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked";
+    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked" || activePage === "boost-mobile";
 
     let bar = document.getElementById("levelBar");
     if (!bar) {
@@ -1268,7 +1279,14 @@
       group: "external",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Freeze Credit / APC Alerts" },
-        { hash: "step-2", saveKey: "step2", label: "Set Carrier Port-Out / SIM PIN" },
+        {
+          hash: "step-2",
+          saveKey: "step2",
+          label: "Set Carrier Port-Out / SIM PIN",
+          children: [
+            { id: "boost-mobile", label: "Boost Mobile Guide", href: "boost_mobile_number_lock_guide.html" }
+          ]
+        },
         { hash: "step-3", saveKey: "step3", label: "Move Off SMS Text Codes" },
         { hash: "step-4", saveKey: "step4", label: "Audit Email Forwarding" }
       ]
@@ -1536,6 +1554,7 @@
     if (!mount) return;
     const activePage = document.body.dataset.page || "isp-risks";
     const isRouterSection = activePage === "router" || ROUTER_SUB_IDS.includes(activePage);
+    const isIdentitySection = activePage === "identity-defense" || IDENTITY_SUB_IDS.includes(activePage);
     const overviewIsCurrent = activePage === "overview";
     const es = isEs();
     const u = ui();
@@ -1551,7 +1570,7 @@
       const items = PAGES.filter(p => p.group === group.id);
       const isGroupOpen = Boolean(openGroups[group.id]);
       const linksHtml = items.map(p => {
-        const isCurrent = p.id === activePage || (p.id === "router" && isRouterSection);
+        const isCurrent = p.id === activePage || (p.id === "router" && isRouterSection) || (p.id === "identity-defense" && isIdentitySection);
         const prog = getWorksheetProgress(p);
         const badge = prog.total > 0 && prog.done >= prog.total
           ? `<span class="nav-done-badge" title="${es ? "Completado" : "Completed"}" aria-label="${es ? "Completado" : "Completed"}">&#10003;</span>`
@@ -1568,7 +1587,26 @@
             const mark = done
               ? `<span class="nav-step-check" aria-label="${es ? "Paso completado" : "Step completed"}">&#10003;</span>`
               : `<span class="nav-step-dot" aria-hidden="true"></span>`;
-            return `<a class="nav-steplink${isStepActive ? " active" : ""}${done ? " done" : ""}" href="${hrefBase}#${st.hash}" data-step-page="${targetPageId}" data-step-index="${idx}">${mark}<span>${sLbl}</span></a>`;
+            const stepLinkHtml = `<a class="nav-steplink${isStepActive ? " active" : ""}${done ? " done" : ""}" href="${hrefBase}#${st.hash}" data-step-page="${targetPageId}" data-step-index="${idx}">${mark}<span>${sLbl}</span></a>`;
+
+            if (st.children && st.children.length) {
+              const childLinksHtml = st.children.map(c => {
+                const cActive = activePage === c.id;
+                const cLbl = pageLabel(c.id, c.label);
+                return `<a class="nav-step-childlink${cActive ? " active" : ""}" href="${c.href}"${cActive ? ' aria-current="page"' : ""} data-subnav="${c.id}">${cLbl}</a>`;
+              }).join("");
+              return `
+                <div class="nav-sub-wrap nav-step-children" data-sub-parent="${targetPageId}-${st.hash}">
+                  <div class="nav-parent-row">
+                    ${stepLinkHtml}
+                    <button type="button" class="nav-step-toggle" aria-expanded="true" aria-label="Toggle ${sLbl} submenu">&#9662;</button>
+                  </div>
+                  <div class="nav-steplist nested">${childLinksHtml}</div>
+                </div>
+              `;
+            }
+
+            return stepLinkHtml;
           }).join("");
           return `<div class="nav-steplist${isNested ? " nested" : ""}">${itemsHtml}</div>`;
         }

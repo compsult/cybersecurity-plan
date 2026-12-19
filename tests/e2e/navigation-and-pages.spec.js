@@ -963,6 +963,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       "/configure-isp.html",
       "/passwords.html",
       "/identity-defense.html",
+      "/boost_mobile_number_lock_guide.html",
       "/scans.html",
       "/preparedness.html",
       "/hacked.html",
@@ -1515,5 +1516,89 @@ test.describe("First-Visit Welcome Modal", () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflowEn, "guided-walkthrough should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+  });
+
+  test("Boost Mobile guide appears as a submenu under Set Carrier Port-Out / SIM PIN and works as its own page in EN & ES", async ({ page }) => {
+    const consoleErrors = [];
+    const pageErrors = [];
+    const failedRequests = [];
+
+    page.on("console", msg => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", err => pageErrors.push(err.message));
+    page.on("requestfailed", req => failedRequests.push(`${req.url()} (${req.failure()?.errorText})`));
+
+    await page.goto("/identity-defense.html#step-2");
+
+    // Step 2 includes a direct link to the Boost Mobile guide
+    await expect(page.locator('.steps a[href="boost_mobile_number_lock_guide.html"]')).toBeVisible();
+
+    // Open External group -> submenu under Set Carrier Port-Out / SIM PIN contains Boost Mobile Guide
+    await openNavGroup(page, "external");
+    const step2Submenu = page.locator('.nav-sub-wrap[data-sub-parent="identity-defense-step-2"]');
+    await expect(step2Submenu).toBeVisible();
+    const boostNavLink = step2Submenu.locator('.nav-step-childlink[data-subnav="boost-mobile"]');
+    await expect(boostNavLink).toBeVisible();
+    await expect(boostNavLink).toContainText("Boost Mobile Guide");
+
+    // Click submenu item -> opens dedicated Boost Mobile page within the app
+    await boostNavLink.click();
+    await expect(page).toHaveURL(/boost_mobile_number_lock_guide\.html$/);
+    await expect(page.getByRole("heading", { name: /Boost Mobile: Lock Your Mobile Number & SIM PIN/i })).toBeVisible();
+
+    // Active states in left sidebar
+    await openNavGroup(page, "external");
+    await expect(page.locator('.nav-link[data-nav="identity-defense"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toHaveAttribute("aria-current", "page");
+
+    // Close mobile drawer if open before interacting with page content
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
+
+    // iPhone / Android tabs switch cleanly
+    await expect(page.locator("#boostTabIphone")).toBeVisible();
+    await expect(page.locator("#boostTabAndroid")).toBeHidden();
+    await page.locator("#boostTabBtnAndroid").click();
+    await expect(page.locator("#boostTabAndroid")).toBeVisible();
+    await expect(page.locator("#boostTabAndroid")).toContainText("Google Pixel");
+    await expect(page.locator("#boostTabAndroid")).toContainText("Samsung Galaxy");
+
+    // Checklist persists across reload and resets cleanly
+    await page.locator('input[data-save="bm_pin"]').check();
+    await page.locator('input[data-save="bm_puk"]').check();
+    await expect(page.locator("#progressText")).toHaveText("2 of 5 complete");
+    await page.reload();
+    await expect(page.locator("#progressText")).toHaveText("2 of 5 complete");
+    await page.locator("#resetBtn").click();
+    await expect(page.locator("#progressText")).toHaveText("0 of 5 complete");
+
+    // Rollback & PUK drawer expands cleanly
+    await page.locator("#rollbackDrawer summary").click();
+    await expect(page.locator("#rollbackDrawer")).toContainText("8-digit PUK");
+    await expect(page.locator("#rollbackDrawer")).toContainText("Do NOT cancel your Boost line manually");
+
+    // Zero horizontal overflow in EN
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "boost_mobile_number_lock_guide.html should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // Switch to Spanish -> translates heading, submenu, and rollback drawer cleanly with zero overflow
+    await page.locator("#langToggleBtn").click();
+    await expect(page.getByRole("heading", { name: /Boost Mobile: Bloquea tu Número Celular y PIN de SIM/i })).toBeVisible();
+    await openNavGroup(page, "external");
+    await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toContainText("Guía de Boost Mobile");
+
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "boost_mobile_number_lock_guide.html should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(failedRequests).toEqual([]);
   });
 });

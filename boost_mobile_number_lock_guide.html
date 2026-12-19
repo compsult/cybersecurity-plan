@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boost Mobile: Lock Your Mobile Number &amp; SIM PIN — Personal Cybersecurity Plan</title>
+  <meta name="description" content="Plain-English guide to locking your Boost Mobile number against SIM-swap and port-out scams: built-in port-out protection, 4-digit Account Security PIN, and iPhone/Android Device SIM PIN." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/boost_mobile_number_lock_guide.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content="Boost Mobile: Lock Your Mobile Number &amp; SIM PIN" />
+  <meta property="og:description" content="How Boost Mobile port-out protection, Account Security PINs, and iPhone/Android SIM PINs work together to block SIM-swap attacks — with safe rollback &amp; PUK recovery steps." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/boost_mobile_number_lock_guide.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/password-vault.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Boost Mobile: Lock Your Mobile Number &amp; SIM PIN" />
+  <meta name="twitter:description" content="Step-by-step Boost Mobile number lock, Account Security PIN, and SIM PIN guide with safe undo &amp; PUK recovery." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/password-vault.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "Credit Freeze & SIM-Swap Defense", "item": "https://cybersecurity-plan-production.up.railway.app/identity-defense.html" },
+          { "@type": "ListItem", "position": 3, "name": "Boost Mobile Number Lock & SIM PIN Guide", "item": "https://cybersecurity-plan-production.up.railway.app/boost_mobile_number_lock_guide.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Lock Your Boost Mobile Number with a Carrier Port-Out & SIM PIN",
+        "description": "3-layer Boost Mobile defense against port-out scams and SIM-swap attacks, plus safe recovery and carrier-transfer steps.",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Understand Boost Mobile's built-in Port-Out Protection", "text": "Boost Mobile guards porting by default and does not offer self-serve Port-Out PIN generation online; leaving Boost requires calling Customer Care at (833) 502-6678 or 611." },
+          { "@type": "HowToStep", "position": 2, "name": "Set a strong 4-digit Boost Account Security PIN", "text": "Open the Boost Mobile app or boostmobile.com, go to Settings > Security > Change PIN, and choose a non-obvious 4-digit PIN." },
+          { "@type": "HowToStep", "position": 3, "name": "Optionally enable a Device SIM PIN on iPhone or Android", "text": "Locate your 8-digit PUK code first, then enable SIM PIN in iPhone Cellular settings or Android SIM lock settings and replace the carrier default." }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped styles for Boost Mobile guide inside main.sheet */
+    .boost-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #fff4eb 60%, #ffe8d6 100%);
+      border: 1px solid #ffd8be;
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .boost-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffede3;
+      color: #a83300;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .boost-hero h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #1e293b;
+    }
+
+    .boost-hero h2 span {
+      color: #c83e00;
+    }
+
+    .boost-hero p {
+      margin: 0 0 14px;
+      color: #475569;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    .boost-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .boost-anchor-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #fed7aa;
+      background: #ffffff;
+      color: #a83300;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .boost-anchor-btn:hover {
+      background: #ffede3;
+      border-color: #fb923c;
+    }
+
+    .boost-anchor-btn.primary {
+      background: #c83e00;
+      border-color: #c83e00;
+      color: #ffffff;
+    }
+
+    .boost-anchor-btn.primary:hover {
+      background: #a83300;
+      border-color: #a83300;
+    }
+
+    .boost-hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .boost-hero-art svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    /* At a glance 3-card grid */
+    .boost-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .boost-mini-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .boost-mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .boost-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .boost-badge.teal {
+      background: #e6f7f5;
+      color: #115e59;
+    }
+
+    .boost-badge.orange {
+      background: #ffede3;
+      color: #a83300;
+    }
+
+    .boost-badge.indigo {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .boost-mini-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    .boost-mini-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* Layer cards */
+    .boost-layer-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .boost-layer-art {
+      background: #fff3e8;
+      border: 1px solid #ffe4d1;
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .boost-layer-art.teal-bg {
+      background: #e6f7f5;
+      border-color: #b5ece6;
+    }
+
+    .boost-layer-art.indigo-bg {
+      background: #eef2ff;
+      border-color: #d6ddff;
+    }
+
+    .boost-layer-art svg {
+      width: 96px;
+      height: 96px;
+    }
+
+    .boost-layer-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .boost-layer-body h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .boost-layer-lead {
+      margin: 0 0 12px;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .boost-step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .boost-step-list li {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .boost-step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #c83e00;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .boost-step-dot.teal {
+      background: #0f766e;
+    }
+
+    .boost-step-dot.indigo {
+      background: #4338ca;
+    }
+
+    .boost-phone-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fff7ed;
+      border: 1px dashed #ea580c;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    .boost-copy-btn {
+      border: 1px solid #fb923c;
+      background: #ffffff;
+      color: #a83300;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .boost-copy-btn:hover {
+      background: #ffede3;
+    }
+
+    .boost-callout {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+
+    .boost-callout.amber {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .boost-callout.teal {
+      background: #e6f7f5;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+    }
+
+    .boost-callout.danger {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Device tabs */
+    .boost-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin: 10px 0 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .boost-tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .boost-tab-btn.active {
+      background: #ffffff;
+      color: #4338ca;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .boost-tab-panel {
+      display: none;
+    }
+
+    .boost-tab-panel.active {
+      display: block;
+    }
+
+    .boost-sub-heading {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4338ca;
+      margin: 12px 0 6px;
+    }
+
+    /* Comparison table */
+    .boost-table-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    .boost-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .boost-table th {
+      text-align: left;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .boost-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: #475569;
+      line-height: 1.48;
+    }
+
+    .boost-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .boost-table td strong {
+      color: #1e293b;
+    }
+
+    /* Checklist */
+    .boost-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .boost-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .boost-check-item:hover {
+      background: #fffaf5;
+      border-color: #fed7aa;
+    }
+
+    .boost-check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #0f766e;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .boost-check-item.done {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .boost-check-item.done .boost-check-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .boost-check-title {
+      font-weight: 700;
+      color: #1e293b;
+      display: block;
+      font-size: 15.5px;
+    }
+
+    .boost-check-desc {
+      font-size: 14px;
+      color: #475569;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Bonus banner */
+    .boost-tip-banner {
+      margin: 20px 0;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .boost-tip-banner h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .boost-tip-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #f0fdfa;
+    }
+
+    .boost-code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      color: #0f172a;
+    }
+
+    @media (max-width: 760px) {
+      .boost-hero {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+      }
+      .boost-overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .boost-layer-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .boost-layer-art {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+      }
+      .boost-layer-art svg {
+        width: 68px;
+        height: 68px;
+      }
+      .boost-tip-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .boost-quick-links,
+      .boost-copy-btn {
+        display: none !important;
+      }
+      .boost-tab-panel {
+        display: block !important;
+        margin-bottom: 10px;
+      }
+      .boost-hero,
+      .boost-layer-card,
+      .boost-table-wrap,
+      .boost-tip-banner {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-page="boost-mobile">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">Personal Cybersecurity Plan &bull; Guide 5 &bull; Carrier Sub-Guide</div>
+        <h1>Boost Mobile: Lock Your Mobile Number &amp; SIM PIN</h1>
+        <p class="subtitle">How Boost Mobile handles Port-Out Protection, Account Security PINs, and Device SIM PINs to stop SIM-swap hijackers &mdash; in plain English.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 of 5 complete</span>
+    </div>
+
+    <!-- FRIENDLY HERO BANNER -->
+    <section class="boost-hero" aria-label="Boost Mobile overview">
+      <div>
+        <div class="boost-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Boost Mobile Security Made Simple
+        </div>
+        <h2>3 Separate Locks Guard Your <span>Boost Mobile</span> Number</h2>
+        <p>
+          Unlike carriers with a self-serve &ldquo;Number Lock&rdquo; app switch, Boost Mobile splits protection across <strong>built-in carrier port-out protection</strong>, your <strong>4-digit Account Security PIN</strong>, and an optional <strong>Device SIM PIN</strong> on your phone.
+        </p>
+        <div class="boost-quick-links">
+          <a href="#boost-layers" class="boost-anchor-btn primary">See the 3 Layers &darr;</a>
+          <a href="#boost-compare" class="boost-anchor-btn">PINs Compared</a>
+          <a href="#boost-checklist" class="boost-anchor-btn">Checklist</a>
+          <a href="#rollbackDrawer" class="boost-anchor-btn">Undo &amp; PUK Recovery</a>
+        </div>
+      </div>
+
+      <!-- Friendly Vector Illustration -->
+      <div class="boost-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="170" cy="142" r="118" fill="#FFE8D6"/>
+          <circle cx="170" cy="142" r="88" fill="#FFF7F0" stroke="#FFCCAA" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="58" cy="76" r="7" fill="#FF5500" opacity="0.22"/>
+          <circle cx="288" cy="70" r="10" fill="#0F766E" opacity="0.2"/>
+          <circle cx="294" cy="212" r="6" fill="#4338CA" opacity="0.22"/>
+          <path d="M52 204l4-9 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FF5500" opacity="0.5"/>
+          <rect x="112" y="42" width="116" height="196" rx="22" fill="#1E293B"/>
+          <rect x="120" y="54" width="100" height="172" rx="15" fill="#FFFFFF"/>
+          <rect x="152" y="61" width="36" height="5" rx="2.5" fill="#CBD5E1"/>
+          <path d="M170 84l34 13v28c0 22-14.5 41.5-34 48-19.5-6.5-34-26-34-48V97l34-13z" fill="#FFEDE3" stroke="#FF5500" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="156" y="124" width="28" height="22" rx="5" fill="#FF5500"/>
+          <path d="M162 124v-7a8 8 0 0 1 16 0v7" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="170" cy="134" r="2.6" fill="#FFFFFF"/>
+          <rect x="168.8" y="135" width="2.4" height="5" rx="1" fill="#FFFFFF"/>
+          <rect x="134" y="185" width="72" height="22" rx="11" fill="#E6F7F5"/>
+          <circle cx="147" cy="196" r="5" fill="#0F766E"/>
+          <path d="M144.8 196l1.5 1.5 3-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="157" y="193" width="38" height="6" rx="3" fill="#0F766E" opacity="0.65"/>
+          <g transform="translate(212, 134)">
+            <rect x="0" y="0" width="74" height="86" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+            <path d="M18 14h26l12 12v44a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.5"/>
+            <rect x="24" y="34" width="22" height="26" rx="4" fill="#FBBF24" stroke="#B45309" stroke-width="1.8"/>
+            <line x1="24" y1="43" x2="46" y2="43" stroke="#B45309" stroke-width="1.5"/>
+            <line x1="24" y1="51" x2="46" y2="51" stroke="#B45309" stroke-width="1.5"/>
+            <line x1="35" y1="34" x2="35" y2="60" stroke="#B45309" stroke-width="1.5"/>
+            <circle cx="58" cy="18" r="11" fill="#0F766E"/>
+            <path d="M53.5 18l3 3 6-6" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(32, 92)">
+            <rect x="0" y="0" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#FFD0B5" stroke-width="2"/>
+            <circle cx="22" cy="22" r="5" fill="#FF5500"/>
+            <circle cx="40" cy="22" r="5" fill="#FF5500"/>
+            <circle cx="58" cy="22" r="5" fill="#FF5500"/>
+            <circle cx="76" cy="22" r="5" fill="#FF5500"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <div class="boost-overview-grid">
+      <div class="boost-mini-card">
+        <div class="boost-mini-top">
+          <span class="boost-badge teal">Built-in by Default</span>
+          <span aria-hidden="true">&#128225;</span>
+        </div>
+        <h3>1. Carrier Port-Out Protection</h3>
+        <p>Boost guards porting by default &mdash; no app switch needed. Leaving Boost requires calling Customer Care for a temporary Port-Out PIN.</p>
+      </div>
+      <div class="boost-mini-card">
+        <div class="boost-mini-top">
+          <span class="boost-badge orange">Set in Boost App</span>
+          <span aria-hidden="true">&#128272;</span>
+        </div>
+        <h3>2. Account Security PIN</h3>
+        <p>A strong 4-digit PIN stops scammers from impersonating you on the phone to request a <span class="jargon-tip" data-term="simswap">SIM swap</span> or Port-Out PIN.</p>
+      </div>
+      <div class="boost-mini-card">
+        <div class="boost-mini-top">
+          <span class="boost-badge indigo">Set on Your Phone</span>
+          <span aria-hidden="true">&#128179;</span>
+        </div>
+        <h3>3. Device SIM PIN</h3>
+        <p>Locks your physical SIM or eSIM so a thief cannot reuse your SIM in another phone &mdash; or receive texts after a restart &mdash; without your PIN.</p>
+      </div>
+    </div>
+
+    <!-- THE 3 LAYERS -->
+    <div id="boost-layers" class="section-title">1. How the 3 Layers Work on Boost Mobile</div>
+
+    <!-- Layer 1 -->
+    <article class="boost-layer-card">
+      <div class="boost-layer-art teal-bg">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 34v58" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+          <path d="M44 92l16-42 16 42" stroke="#0F766E" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="49" y1="76" x2="71" y2="76" stroke="#0F766E" stroke-width="3"/>
+          <path d="M43 42a22 22 0 0 1 0-20" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M77 22a22 22 0 0 1 0 20" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="60" cy="32" r="6" fill="#0F766E"/>
+          <path d="M88 58l16 6v13c0 10-6.8 19-16 22-9.2-3-16-12-16-22V64l16-6z" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+          <path d="M82.5 77l3.5 3.5 7.5-7.5" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="boost-layer-num">Layer 1 &bull; Carrier</span>
+      </div>
+      <div class="boost-layer-body">
+        <h3>
+          Carrier Port-Out Protection &amp; Port-Out PIN
+          <span class="boost-badge teal">Active by Default</span>
+        </h3>
+        <p class="boost-layer-lead">Stops criminals from secretly transferring (&ldquo;porting&rdquo;) your phone number away from Boost Mobile to another carrier.</p>
+        <ul class="boost-step-list">
+          <li>
+            <span class="boost-step-dot teal">&#10003;</span>
+            <span><strong>No self-serve toggle required:</strong> Unlike carriers that make you flip a &ldquo;Number Lock&rdquo; switch in an app, Boost Mobile guards your line by default and does not offer self-serve Port-Out PIN generation online.</span>
+          </li>
+          <li>
+            <span class="boost-step-dot teal">&#10003;</span>
+            <span><strong>Live verification required to leave:</strong> Porting out requires your <strong>Account Number</strong> (typically 12 digits; some older accounts use 9 digits) plus a temporary <strong>Port-Out (Transfer) PIN</strong> issued per line by Boost Customer Care after verifying your identity.</span>
+          </li>
+          <li>
+            <span class="boost-step-dot teal">&#10003;</span>
+            <span><strong>Optional peace-of-mind check:</strong> You can call Boost Customer Care anytime to confirm no Port-Out PIN is active and no transfer request is pending on your line.</span>
+          </li>
+        </ul>
+        <div class="boost-phone-box">
+          <span>&#128222; Boost Customer Care: <strong id="boost-phone">(833) 502-6678</strong> (1-833-50-BOOST) or dial <strong>611</strong> from your Boost phone</span>
+          <button type="button" class="boost-copy-btn" id="copyBoostPhoneBtn">Copy Number</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Layer 2 -->
+    <article class="boost-layer-card">
+      <div class="boost-layer-art">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="22" y="16" width="76" height="88" rx="14" fill="#FFFFFF" stroke="#FF5500" stroke-width="3"/>
+          <circle cx="60" cy="40" r="11" fill="#FFEDE3" stroke="#FF5500" stroke-width="2.5"/>
+          <circle cx="60" cy="37" r="3.5" fill="#FF5500"/>
+          <path d="M53 47c1.8-3 12.2-3 14 0" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="31" y="60" width="12" height="16" rx="4" fill="#FFF3E8" stroke="#FF5500" stroke-width="2"/>
+          <rect x="46" y="60" width="12" height="16" rx="4" fill="#FFF3E8" stroke="#FF5500" stroke-width="2"/>
+          <rect x="61" y="60" width="12" height="16" rx="4" fill="#FFF3E8" stroke="#FF5500" stroke-width="2"/>
+          <rect x="76" y="60" width="12" height="16" rx="4" fill="#FFF3E8" stroke="#FF5500" stroke-width="2"/>
+          <circle cx="37" cy="68" r="2.5" fill="#FF5500"/>
+          <circle cx="52" cy="68" r="2.5" fill="#FF5500"/>
+          <circle cx="67" cy="68" r="2.5" fill="#FF5500"/>
+          <circle cx="82" cy="68" r="2.5" fill="#FF5500"/>
+          <rect x="38" y="84" width="44" height="10" rx="5" fill="#C83E00"/>
+        </svg>
+        <span class="boost-layer-num">Layer 2 &bull; Account</span>
+      </div>
+      <div class="boost-layer-body">
+        <h3>
+          Account Security PIN (4 Digits)
+          <span class="boost-badge orange">Action Recommended</span>
+        </h3>
+        <p class="boost-layer-lead">Because scammers try to impersonate you on calls to Customer Care to request a SIM swap or Port-Out PIN, your <strong>Account Security PIN</strong> is your #1 carrier-side defense on Boost Mobile.</p>
+        <ul class="boost-step-list">
+          <li>
+            <span class="boost-step-dot">1</span>
+            <span>Open the <strong>Boost Mobile app</strong> or log in at <strong>boostmobile.com</strong>.</span>
+          </li>
+          <li>
+            <span class="boost-step-dot">2</span>
+            <span>Go to <strong>Settings</strong> (top-right in the app) &rarr; <strong>Security</strong> &rarr; <strong>Change PIN</strong> (under <em>Account security</em> on the web).</span>
+          </li>
+          <li>
+            <span class="boost-step-dot">3</span>
+            <span>Pick a random 4-digit PIN that is <strong>not</strong> your birth year, <code class="boost-code">0000</code>, <code class="boost-code">1234</code>, or digits from your phone number or street address.</span>
+          </li>
+          <li>
+            <span class="boost-step-dot">4</span>
+            <span>Protect the <strong>email address</strong> tied to your Boost account with a strong unique password and app-based 2FA.</span>
+          </li>
+        </ul>
+        <div class="boost-callout teal">
+          <span aria-hidden="true">&#128737;</span>
+          <span><strong>Phishing reminder:</strong> Boost Mobile will never call or text you out of the blue asking for your Account Security PIN or a one-time passcode.</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Layer 3 -->
+    <article class="boost-layer-card">
+      <div class="boost-layer-art indigo-bg">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M34 18h36l18 18v62a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="#FFFFFF" stroke="#4338CA" stroke-width="3.2"/>
+          <rect x="40" y="46" width="36" height="40" rx="6" fill="#FDE68A" stroke="#B45309" stroke-width="2.4"/>
+          <line x1="40" y1="59" x2="76" y2="59" stroke="#B45309" stroke-width="2"/>
+          <line x1="40" y1="73" x2="76" y2="73" stroke="#B45309" stroke-width="2"/>
+          <line x1="58" y1="46" x2="58" y2="86" stroke="#B45309" stroke-width="2"/>
+          <circle cx="84" cy="84" r="19" fill="#4338CA"/>
+          <rect x="76" y="83" width="16" height="12" rx="3" fill="#FFFFFF"/>
+          <path d="M79.5 83v-4a4.5 4.5 0 0 1 9 0v4" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="boost-layer-num">Layer 3 &bull; Device SIM</span>
+      </div>
+      <div class="boost-layer-body">
+        <h3>
+          Device SIM PIN (Physical SIM &amp; eSIM)
+          <span class="boost-badge indigo">Optional Extra Shield</span>
+        </h3>
+        <p class="boost-layer-lead">Set directly on your phone (not in the Boost app). On a <strong>physical SIM</strong>, it stops a thief from putting your SIM into another phone to receive your SMS codes. On both physical SIM and <strong>eSIM</strong>, it also blocks cellular calls/texts after a restart until you enter the PIN.</p>
+
+        <div class="boost-callout amber">
+          <span aria-hidden="true">&#9888;</span>
+          <span>
+            <strong>Before turning this on &mdash; DO NOT GUESS:</strong> Check your original SIM card packaging for your <strong>8-digit PUK code</strong> (or confirm your default SIM PIN &amp; PUK with Boost Customer Care first). Because Boost uses different underlying networks, default SIM PINs vary: often <code class="boost-code">1111</code> (AT&amp;T-network SIMs), <code class="boost-code">1234</code> (T-Mobile-network SIMs), or <code class="boost-code">0000</code>. <strong>Never type your Boost Account Security PIN here</strong> &mdash; 3 wrong attempts will lock the SIM.
+          </span>
+        </div>
+
+        <div class="boost-tabs" role="tablist" aria-label="Choose your phone type">
+          <button type="button" id="boostTabBtnIphone" class="boost-tab-btn active" role="tab" aria-selected="true" aria-controls="boostTabIphone" data-boost-tab="iphone">&#128241; iPhone</button>
+          <button type="button" id="boostTabBtnAndroid" class="boost-tab-btn" role="tab" aria-selected="false" aria-controls="boostTabAndroid" data-boost-tab="android">&#129302; Android (Pixel &amp; Samsung)</button>
+        </div>
+
+        <div id="boostTabIphone" class="boost-tab-panel active" role="tabpanel" aria-labelledby="boostTabBtnIphone">
+          <ul class="boost-step-list">
+            <li>
+              <span class="boost-step-dot indigo">1</span>
+              <span>Open <strong>Settings</strong> &rarr; <strong>Cellular</strong> (or <strong>Mobile Data</strong> / <strong>Mobile Service</strong>).</span>
+            </li>
+            <li>
+              <span class="boost-step-dot indigo">2</span>
+              <span>On a single-SIM iPhone, tap <strong>SIM PIN</strong> directly. On a Dual SIM / Dual eSIM iPhone, select your Boost Mobile line first, then tap <strong>SIM PIN</strong>.</span>
+            </li>
+            <li>
+              <span class="boost-step-dot indigo">3</span>
+              <span>Toggle <strong>SIM PIN</strong> to <strong>On</strong>, enter your verified current/default SIM PIN, and tap <strong>Done</strong>.</span>
+            </li>
+            <li>
+              <span class="boost-step-dot indigo">4</span>
+              <span>Tap <strong>Change PIN</strong> to set your own custom PIN, and store it safely in your password manager.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div id="boostTabAndroid" class="boost-tab-panel" role="tabpanel" aria-labelledby="boostTabBtnAndroid">
+          <div class="boost-sub-heading">Google Pixel (Stock Android)</div>
+          <ul class="boost-step-list">
+            <li>
+              <span class="boost-step-dot indigo">1</span>
+              <span>Open <strong>Settings</strong> &rarr; <strong>Security &amp; privacy</strong> &rarr; <strong>More security &amp; privacy</strong> &rarr; <strong>SIM lock</strong> (choose your Boost line if prompted).</span>
+            </li>
+            <li>
+              <span class="boost-step-dot indigo">2</span>
+              <span>Toggle <strong>Lock SIM</strong> to <strong>On</strong>, enter your verified current/default SIM PIN, then select <strong>Change SIM PIN</strong> to set your own.</span>
+            </li>
+          </ul>
+          <div class="boost-sub-heading">Samsung Galaxy (One UI)</div>
+          <ul class="boost-step-list">
+            <li>
+              <span class="boost-step-dot indigo">1</span>
+              <span>Open <strong>Settings</strong> &rarr; <strong>Security and privacy</strong> &rarr; <strong>Other security settings</strong> &rarr; <strong>Set up SIM card lock</strong>.<br /><em>(Newer One UI alternative:</em> <strong>Settings</strong> &rarr; <strong>Connections</strong> &rarr; <strong>SIM manager</strong> &rarr; <strong>More SIM settings</strong> / <strong>SIM card security</strong>.)</span>
+            </li>
+            <li>
+              <span class="boost-step-dot indigo">2</span>
+              <span>Toggle <strong>Lock SIM card</strong> to <strong>On</strong>, enter your verified current/default SIM PIN, then tap <strong>Change SIM card PIN</strong> to create your own and save it in your password manager.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUICK CHEAT SHEET -->
+    <div id="boost-compare" class="section-title">2. Quick Cheat Sheet: Don&rsquo;t Mix Up These 4 Terms</div>
+    <div class="boost-table-wrap">
+      <table class="boost-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>What It Protects / Does</th>
+            <th>Where You Manage It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Account Security PIN</strong></td>
+            <td>4-digit PIN used to prove you&rsquo;re the account owner when calling Boost support or filing a protection claim.</td>
+            <td>Boost Mobile app / website &rarr; <em>Settings &rarr; Security &rarr; Change PIN</em></td>
+          </tr>
+          <tr>
+            <td><strong>Port-Out (Transfer) PIN</strong></td>
+            <td>Temporary per-line PIN needed only when moving your phone number to a new carrier.</td>
+            <td>Call Boost Customer Care at <strong>(833) 502-6678</strong> or <strong>611</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Device SIM PIN</strong></td>
+            <td>Locks your physical SIM or eSIM so it can&rsquo;t be used in another phone (or after a reboot) without the PIN.</td>
+            <td>Your phone&rsquo;s <em>Settings</em> (iPhone Cellular / Android SIM lock)</td>
+          </tr>
+          <tr>
+            <td><strong>Device / Network Unlock</strong></td>
+            <td><em>Unrelated to number security</em> &mdash; only controls whether a Boost-bought phone works on another carrier.</td>
+            <td>Boost Mobile unlock policy / Customer Care</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INTERACTIVE CHECKLIST -->
+    <div id="boost-checklist" class="section-title">3. Your Boost Mobile Lock-Down Checklist</div>
+    <ul class="boost-checklist">
+      <li>
+        <label class="boost-check-item">
+          <input type="checkbox" data-save="bm_pin" />
+          <span>
+            <span class="boost-check-title">Set a strong 4-digit Boost Account Security PIN</span>
+            <span class="boost-check-desc">Updated via Boost app &rarr; Settings &rarr; Security &rarr; Change PIN (no obvious dates or repeats).</span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label class="boost-check-item">
+          <input type="checkbox" data-save="bm_email" />
+          <span>
+            <span class="boost-check-title">Lock down the email linked to your Boost account</span>
+            <span class="boost-check-desc">Unique password + non-SMS two-factor authentication on your email inbox.</span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label class="boost-check-item">
+          <input type="checkbox" data-save="bm_puk" />
+          <span>
+            <span class="boost-check-title">Locate your 8-digit PUK code &amp; default SIM PIN first</span>
+            <span class="boost-check-desc">Checked original SIM packaging or confirmed with Boost Care before turning on a SIM PIN.</span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label class="boost-check-item">
+          <input type="checkbox" data-save="bm_simpin" />
+          <span>
+            <span class="boost-check-title">Enable a custom Device SIM PIN on your phone (optional)</span>
+            <span class="boost-check-desc">Turned on in iPhone/Android Settings and changed away from the carrier default (<code class="boost-code">1111</code> / <code class="boost-code">1234</code> / <code class="boost-code">0000</code>).</span>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label class="boost-check-item">
+          <input type="checkbox" data-save="bm_2fa" />
+          <span>
+            <span class="boost-check-title">Move key accounts off SMS 2FA</span>
+            <span class="boost-check-desc">Switched banking, email, and password manager to an authenticator app or security key.</span>
+          </span>
+        </label>
+      </li>
+    </ul>
+
+    <!-- ROLLBACK / UNDO / SAFETY RECOVERY -->
+    <details class="rollback-drawer" id="rollbackDrawer">
+      <summary class="rollback-summary">
+        <span class="rollback-summary-left">
+          <span class="rollback-eyebrow">Safety Net &bull; Reversible Steps &amp; PUK Recovery</span>
+          <span class="rollback-heading">Need to Undo a SIM PIN, Recover from a Lockout, or Switch Carriers?</span>
+        </span>
+        <span class="chevron" aria-hidden="true">&#9656;</span>
+      </summary>
+      <div class="rollback-body">
+        <ul class="rollback-list">
+          <li><strong>Unlock &amp; port out when switching carriers:</strong> Call Boost Customer Care at <strong>(833) 502-6678</strong> (or <strong>611</strong>), verify with your Account Security PIN, and ask for your <strong>Account Number</strong> (typically 12 digits; some older accounts use 9 digits), a temporary <strong>Port-Out PIN</strong> per line, and confirmation that any port-out restriction is lifted. Expiration windows are short (often <strong>24 hours to 7 days</strong> &mdash; confirm with the rep). <em>Irreversible warning:</em> <strong>Do NOT cancel your Boost line manually</strong> before the port completes; canceling early can permanently forfeit your phone number.</li>
+          <li><strong>Turn off your Device SIM PIN:</strong> Return to <strong>Settings &rarr; Cellular &rarr; SIM PIN</strong> (iPhone), <strong>Settings &rarr; Security &amp; privacy &rarr; More security &amp; privacy &rarr; SIM lock</strong> (Pixel), or <strong>Settings &rarr; Security and privacy &rarr; Other security settings &rarr; Set up SIM card lock</strong> (Samsung), toggle it <strong>Off</strong>, and enter your current SIM PIN.</li>
+          <li><strong>Locked out after 3 wrong SIM PIN tries (PUK recovery):</strong> Enter the unique <strong>8-digit PUK</strong> from your original SIM card packaging or call Boost Customer Care at <strong>(833) 502-6678</strong> from another phone (or live chat at <strong>boostmobile.com/support</strong>). <em>Irreversible warning:</em> Entering the wrong PUK <strong>10 times permanently disables the SIM card</strong> and requires a replacement SIM/eSIM from Boost Mobile &mdash; never guess the PUK.</li>
+          <li><strong>Change or reset your Account Security PIN:</strong> Update anytime under <strong>Settings &rarr; Security &rarr; Change PIN</strong> in the Boost Mobile app or at <strong>boostmobile.com</strong>, or call Customer Care at <strong>(833) 502-6678</strong> if locked out.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- BONUS 2FA BANNER -->
+    <aside class="boost-tip-banner" aria-label="Extra protection tip">
+      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.16)"/>
+        <rect x="20" y="14" width="24" height="36" rx="5" stroke="#fff" stroke-width="2.6"/>
+        <circle cx="32" cy="30" r="6" stroke="#fff" stroke-width="2.4"/>
+        <path d="M32 27v3l2 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="28" y1="43" x2="36" y2="43" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>Best Extra Upgrade: Move Beyond SMS Codes</h3>
+        <p>Carrier locks greatly reduce risk, but the strongest defense against SIM swapping is moving critical logins (email, banking, password managers) from text-message codes to an <strong>authenticator app</strong> or a <strong>hardware security key</strong>.</p>
+      </div>
+    </aside>
+
+    <nav class="page-pager" aria-label="Plan navigation">
+      <a class="btn-link" href="identity-defense.html#step-2">&larr; Back: Credit Freeze &amp; SIM Defense</a>
+      <a class="btn-link primary" href="identity-defense.html#step-3">Next: Move Off SMS Text Codes &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="i18n-es.js"></script>
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      // iPhone / Android tabs
+      const tabBtns = document.querySelectorAll("[data-boost-tab]");
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.boostTab;
+          tabBtns.forEach(b => {
+            const active = b.dataset.boostTab === target;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.getElementById("boostTabIphone")?.classList.toggle("active", target === "iphone");
+          document.getElementById("boostTabAndroid")?.classList.toggle("active", target === "android");
+        });
+      });
+
+      // Copy Boost support number with reliable fallback
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      const copyBtn = document.getElementById("copyBoostPhoneBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const num = "833-502-6678";
+          const es = Boolean(window.CyberI18n && window.CyberI18n.isEs());
+          const copiedTxt = es ? "Copiado \u2713" : "Copied \u2713";
+          const orig = copyBtn.dataset.origLabel || copyBtn.textContent;
+          copyBtn.dataset.origLabel = orig;
+          const finish = ok => {
+            copyBtn.textContent = ok ? copiedTxt : num;
+            clearTimeout(copyBtn._timer);
+            copyBtn._timer = setTimeout(() => { copyBtn.textContent = copyBtn.dataset.origLabel; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(num).then(() => finish(true)).catch(() => finish(fallbackCopy(num)));
+          } else {
+            finish(fallbackCopy(num));
+          }
+        });
+      }
+
+      // Checklist persistence using the same storage pattern as other worksheets
+      const STORAGE_KEY = "cyber_boost_mobile_v1";
+      const boxes = Array.from(document.querySelectorAll('.boost-checklist input[type="checkbox"][data-save]'));
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+      const resetBtn = document.getElementById("resetBtn");
+
+      function updateChecklistUI() {
+        const es = Boolean(window.CyberI18n && window.CyberI18n.isEs());
+        const u = window.CyberI18n && window.CyberI18n.UI_ES;
+        let done = 0;
+        boxes.forEach(cb => {
+          if (cb.checked) done++;
+          cb.closest(".boost-check-item")?.classList.toggle("done", cb.checked);
+        });
+        const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+        if (progressFill) progressFill.style.width = pct + "%";
+        if (progressText) {
+          progressText.textContent = es && u ? u.progressComplete(done, boxes.length) : `${done} of ${boxes.length} complete`;
+        }
+      }
+
+      function saveChecklist() {
+        const data = {};
+        boxes.forEach(cb => { data[cb.dataset.save] = cb.checked; });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+      }
+
+      function loadChecklist() {
+        let data = {};
+        try { data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+        boxes.forEach(cb => { cb.checked = Boolean(data[cb.dataset.save]); });
+        updateChecklistUI();
+      }
+
+      boxes.forEach(cb => cb.addEventListener("change", () => { saveChecklist(); updateChecklistUI(); }));
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          boxes.forEach(cb => { cb.checked = false; });
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          updateChecklistUI();
+        });
+      }
+
+      window._refreshWorksheetUI = updateChecklistUI;
+      loadChecklist();
+
+      // Expand rollback drawer automatically when printing
+      let wasClosedBeforePrint = false;
+      window.addEventListener("beforeprint", () => {
+        const drawer = document.getElementById("rollbackDrawer");
+        if (drawer && !drawer.open) {
+          wasClosedBeforePrint = true;
+          drawer.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        const drawer = document.getElementById("rollbackDrawer");
+        if (drawer && wasClosedBeforePrint) {
+          drawer.open = false;
+          wasClosedBeforePrint = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

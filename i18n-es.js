@@ -71,6 +71,7 @@
       scans: "Escaneos de Seguridad",
       preparedness: "Preparación ante Apagones",
       "identity-defense": "Bloqueo de Crédito y SIM",
+      "boost-mobile": "Guía de Boost Mobile",
       hacked: "¡Creo que Me Hackearon!",
       "video-help": "Ayuda en YouTube"
     },
@@ -713,7 +714,7 @@
         [".steps > li:nth-child(1) .step-desc", `<strong>Si tienes historial en EE.UU.:</strong> Coloca una congelación <strong>100% gratuita</strong> en los 3 burós (ignora botones de planes pagos): <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax</a> (1-888-298-0045), <a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian</a> (1-888-397-3742) y <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion</a> (1-800-916-8800).<br /><strong>En Panamá:</strong> Entra a <a href="https://apcexperian.com" target="_blank" rel="noopener noreferrer">apcexperian.com</a> (o la app oficial <strong>APC Experian</strong>, tel. +507 261-8161) para revisar tu historial y encender <strong>APC Alertas</strong> para recibir correos inmediatos si alguien consulta tu historial o abre una referencia nueva.`],
         ["#videoCreditFreeze", `<div class="video-walkthrough-label">¿Prefieres verlo en video? Guía rápida para congelar crédito en EE.UU. (en inglés &bull; subtítulos disponibles)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=FA6pXv_fgEU" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Congela tu Crédito Gratis en los 3 Burós</span><span class="video-pill-meta">Financial Tutor &bull; 3 min &nearr;</span></span></a></div>`],
         [".steps > li:nth-child(2) .step-title", "Paso 2: Protege tu número celular con PIN de Portabilidad / SIM"],
-        [".steps > li:nth-child(2) .step-desc", `Evita que transfieran tu número a otro teléfono: <strong>En Panamá (Tigo / +Móvil):</strong> Contacta a soporte o ve a una sucursal para agregar un PIN de seguridad / restricción de cambio de SIM en tu cuenta, y activa un <strong>PIN de SIM</strong> en los ajustes de tu celular para que nadie pueda usar tu chip físico si te roban el teléfono. <strong>Operadoras de EE.UU.:</strong> Activa <em>Number Lock</em> (Verizon), <em>Transfer Passcode</em> (AT&amp;T) o <em>Block SIM Changes</em> (T-Mobile).`],
+        [".steps > li:nth-child(2) .step-desc", `Evita que transfieran tu número a otro teléfono: <strong>En Panamá (Tigo / +Móvil):</strong> Contacta a soporte o ve a una sucursal para agregar un PIN de seguridad / restricción de cambio de SIM en tu cuenta, y activa un <strong>PIN de SIM</strong> en los ajustes de tu celular para que nadie pueda usar tu chip físico si te roban el teléfono. <strong>Operadoras de EE.UU.:</strong> Activa <em>Number Lock</em> (Verizon), <em>Transfer Passcode</em> (AT&amp;T) o <em>Block SIM Changes</em> (T-Mobile) &mdash; o abre nuestra <a href="boost_mobile_number_lock_guide.html">Guía de Bloqueo y PIN SIM para Boost Mobile &rarr;</a>.`],
         ["#videoSimSwap", `<div class="video-walkthrough-label">Mira cómo ocurre el robo de SIM y cómo frenarlo (en inglés &bull; subtítulos disponibles)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=3YEvMPe-h98" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Cómo Protegerte Contra el SIM Swapping</span><span class="video-pill-meta">NBCLA Noticias &bull; 4 min &nearr;</span></span></a></div>`],
         [".steps > li:nth-child(3) .step-title", "Paso 3: Saca tus 3 cuentas principales de los códigos SMS"],
         [".steps > li:nth-child(3) .step-desc", `Como un número celular todavía puede ser blanco de engaños, cambia tu <strong>Correo Principal</strong>, <strong>Banco</strong> y cuenta <strong>Apple / Google</strong> de mensajes SMS a una <strong>app autenticadora</strong> (como Apple Passwords, Google Authenticator, Ente Auth o Aegis) o <strong>passkey</strong> cuando esté disponible.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">¿Quieres llaves físicas? (Avanzado)</button></span><span data-min-level="advanced"> <strong>Opción avanzada:</strong> Usa dos llaves físicas de seguridad (como <em>YubiKey</em> &mdash; una diaria y otra de respaldo en caja fuerte) para inicios de sesión a prueba de estafas.</span>`],
@@ -780,6 +781,41 @@
         ["#hk_what", "ej., Gmail, tarjeta terminada en 1234, laptop"],
         ["#hk_when", "ej., 16 de dic alrededor de las 2:30 PM"],
         ["#hk_case", "ej., Caso #98421 (hablé con María)"]
+      ]
+    },
+
+    "boost-mobile": {
+      docTitle: "Boost Mobile: Bloquea tu Número Celular y PIN de SIM — Plan Personal de Ciberseguridad",
+      html: [
+        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Guía 5 &bull; Sub-Guía de Operadora"],
+        [".top-bar h1", "Boost Mobile: Bloquea tu Número Celular y PIN de SIM"],
+        [".top-bar .subtitle", "Cómo funcionan la protección de portabilidad, el PIN de seguridad de cuenta y el PIN de SIM en Boost Mobile para frenar ataques SIM-swap &mdash; en lenguaje claro."],
+        [".boost-pill", "Seguridad de Boost Mobile Explicada Simple"],
+        [".boost-hero h2", "3 Candados Separados Protegen tu Número en <span>Boost Mobile</span>"],
+        [".boost-hero p", "A diferencia de operadoras con un botón de &ldquo;Number Lock&rdquo; en su app, Boost Mobile combina <strong>protección integrada contra portabilidad</strong>, tu <strong>PIN de seguridad de 4 dígitos</strong> y un <strong>PIN de SIM</strong> opcional en tu celular."],
+        [".boost-quick-links a:nth-child(1)", "Ver las 3 Capas &darr;"],
+        [".boost-quick-links a:nth-child(2)", "Comparar PINs"],
+        [".boost-quick-links a:nth-child(3)", "Lista de Control"],
+        [".boost-quick-links a:nth-child(4)", "Deshacer y PUK"],
+        [".boost-mini-card:nth-child(1) .boost-badge", "Activa por Defecto"],
+        [".boost-mini-card:nth-child(1) h3", "1. Protección de Portabilidad"],
+        [".boost-mini-card:nth-child(1) p", "Boost protege la portabilidad por defecto &mdash; no hay interruptor en la app. Salir de Boost exige llamar a Atención al Cliente para pedir un PIN de portabilidad temporal."],
+        [".boost-mini-card:nth-child(2) .boost-badge", "En la App de Boost"],
+        [".boost-mini-card:nth-child(2) h3", "2. PIN de Seguridad de Cuenta"],
+        [".boost-mini-card:nth-child(2) p", `Un PIN fuerte de 4 dígitos impide que estafadores se hagan pasar por ti por teléfono para pedir un <span class="jargon-tip" data-term="simswap">SIM-swap</span> o PIN de portabilidad.`],
+        [".boost-mini-card:nth-child(3) .boost-badge", "En tu Celular"],
+        [".boost-mini-card:nth-child(3) h3", "3. PIN de SIM del Equipo"],
+        [".boost-mini-card:nth-child(3) p", "Bloquea tu SIM física o eSIM para que un ladrón no pueda usar tu chip en otro teléfono &mdash; ni recibir SMS tras un reinicio &mdash; sin tu PIN."],
+        ["#boost-layers", "1. Cómo Funcionan las 3 Capas en Boost Mobile"],
+        ["#copyBoostPhoneBtn", "Copiar Número"],
+        ["#boost-compare", "2. Guía Rápida: No Confundas Estos 4 Términos"],
+        ["#boost-checklist", "3. Tu Lista de Seguridad en Boost Mobile"],
+        ["#rollbackDrawer .rollback-summary-left", `<span class="rollback-eyebrow">Red de Seguridad &bull; Pasos Reversibles y PUK</span><span class="rollback-heading">¿Necesitas Quitar el PIN SIM, Recuperarte de un Bloqueo o Cambiar de Operadora?</span>`],
+        ["#rollbackDrawer .rollback-body", `<ul class="rollback-list"><li><strong>Desbloquear y portar tu número al cambiar de operadora:</strong> Llama a Atención al Cliente de Boost al <strong>(833) 502-6678</strong> (o <strong>611</strong>), verifica tu identidad con tu PIN de Seguridad de Cuenta y solicita tu <strong>Número de Cuenta</strong> (normalmente 12 dígitos; cuentas antiguas pueden tener 9), un <strong>PIN de Portabilidad temporal</strong> por línea y confirmación de que se levantó cualquier restricción. El plazo suele ser corto (a menudo <strong>24 horas a 7 días</strong> &mdash; confírmalo con el agente). <em>Advertencia irreversible:</em> <strong>NO canceles tu línea de Boost manualmente</strong> antes de que termine la portabilidad; cancelar antes puede hacerte perder tu número permanentemente.</li><li><strong>Apagar el PIN de SIM del equipo:</strong> Vuelve a <strong>Configuración &rarr; Red celular &rarr; PIN de la SIM</strong> (iPhone), <strong>Configuración &rarr; Seguridad y privacidad &rarr; Más seguridad y privacidad &rarr; Bloqueo de SIM</strong> (Pixel) o <strong>Ajustes &rarr; Seguridad y privacidad &rarr; Otros ajustes de seguridad &rarr; Configurar bloqueo de tarjeta SIM</strong> (Samsung), apágalo e ingresa tu PIN de SIM actual.</li><li><strong>Bloqueo tras 3 intentos fallidos de PIN de SIM (recuperación PUK):</strong> Ingresa el código <strong>PUK único de 8 dígitos</strong> impreso en el empaque original de tu SIM o llama a Boost al <strong>(833) 502-6678</strong> desde otro teléfono (o chat en <strong>boostmobile.com/support</strong>). <em>Advertencia irreversible:</em> Ingresar un PUK incorrecto <strong>10 veces inutiliza la SIM de forma permanente</strong> y exige pedir un reemplazo a Boost Mobile &mdash; nunca adivines el PUK.</li><li><strong>Cambiar o restablecer tu PIN de Seguridad de Cuenta:</strong> Actualízalo en cualquier momento en <strong>Settings &rarr; Security &rarr; Change PIN</strong> en la app de Boost Mobile o en <strong>boostmobile.com</strong>, o llama al <strong>(833) 502-6678</strong> si quedaste bloqueado.</li></ul>`],
+        [".boost-tip-banner h3", "Mejor Mejora Adicional: Deja Atrás los Códigos SMS"],
+        [".boost-tip-banner p", "Los bloqueos de la operadora reducen mucho el riesgo, pero la defensa más fuerte contra el SIM-swapping es mover tus cuentas críticas (correo, banco, gestor de contraseñas) de códigos SMS a una <strong>app autenticadora</strong> o una <strong>llave física de seguridad</strong>."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Bloqueo de Crédito y Defensa SIM"],
+        [".page-pager a:nth-child(2)", "Siguiente: Dejar Atrás Códigos SMS &rarr;"]
       ]
     }
   };
