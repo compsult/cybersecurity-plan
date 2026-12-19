@@ -567,9 +567,10 @@
         phase: es ? "Parte 4 de 4 • Tu Crédito y Tu Celular" : "Part 4 of 4 • Your Credit &amp; Phone",
         title: es ? "Bloquea préstamos falsos y el robo de tu número" : "Block fake loans and phone-number theft",
         body: es
-          ? "Dos pasos tranquilos que frenan las estafas más costosas: (1) congela gratis tu crédito en EE.UU. (Equifax, Experian, TransUnion) — <strong>ignora botones pagos de “Credit Lock”</strong> y busca siempre <strong>“Security Freeze” (100% gratis)</strong> — y/o activa alertas en <strong>APC Experian</strong> en Panamá; (2) pide a tu operadora celular un <strong>bloqueo de portabilidad / PIN de cuenta</strong> primero. <a href='identity-defense.html'>Ver teléfonos y enlaces oficiales →</a>"
-          : "Two calm steps that stop the costliest scams: (1) freeze your U.S. credit reports for free (Equifax, Experian, TransUnion) — <strong>skip any paid “Credit Lock” upsells</strong> and choose <strong>“Security Freeze” (100% free, no credit card needed)</strong> — and/or turn ON <strong>APC Experian</strong> alerts in Panama; (2) ask your mobile carrier for an <strong>Account / Port-Out Lock PIN</strong> first. <a href='identity-defense.html'>See official links &amp; phone numbers →</a>",
+          ? "Todo lo que necesitas está aquí mismo abajo — elige solo lo que aplica a tu caso y hazlo sin prisa. En EE.UU., <strong>ignora botones pagos de “Credit Lock”</strong> y elige siempre <strong>“Security Freeze” (100% gratis)</strong>."
+          : "Everything you need is right below — pick only what applies to you and go at your own pace. In the U.S., <strong>skip paid “Credit Lock” upsells</strong> and choose <strong>“Security Freeze” (100% free, no credit card needed)</strong>.",
         svg: svgCreditSim(es),
+        hasCreditSimCards: true,
         whatIsTitle: es ? "¿Congelar mi crédito daña mi puntaje o bloquea mis tarjetas actuales?" : "Does freezing my credit hurt my score or stop my current cards?",
         whatIsBody: es
           ? "<strong>¡Para nada!</strong> Tus tarjetas actuales siguen funcionando exactamente igual, tu puntaje de crédito no cambia ni un punto, y es 100% gratis. Solo impide que un extraño saque un préstamo o tarjeta nueva usando tu nombre."
@@ -725,6 +726,41 @@
       </div>
     ` : "";
 
+    const creditSimCardsHtml = cur.hasCreditSimCards ? `
+      <div class="guided-quick-cards" id="guidedCreditSimCards">
+        <div class="guided-quick-card credit">
+          <h3>${es ? "Tu Reporte de Crédito" : "Your Credit File"}</h3>
+          <div class="guided-quick-sub">${es ? "EE.UU. (gratis — elige Security Freeze)" : "U.S. Credit (Free — pick Security Freeze)"}</div>
+          <ul class="guided-quick-list">
+            <li><a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax &nearr;</a> <span>1-888-298-0045</span></li>
+            <li><a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian &nearr;</a> <span>1-888-397-3742</span></li>
+            <li><a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion &nearr;</a> <span>1-800-916-8800</span></li>
+          </ul>
+          <div class="guided-quick-sub" style="margin-top:10px;">${es ? "Panamá (Alertas de crédito)" : "Panama (Credit Alerts)"}</div>
+          <ul class="guided-quick-list">
+            <li><a href="https://apcexperian.com" target="_blank" rel="noopener noreferrer">APC Experian &nearr;</a> <span>+507 261-8161</span></li>
+          </ul>
+        </div>
+
+        <div class="guided-quick-card mobile">
+          <h3>${es ? "Tu Número Celular" : "Your Mobile Number"}</h3>
+          <div class="guided-quick-sub">${es ? "Operadoras en EE.UU. (en tu app)" : "U.S. Carriers (in your carrier app)"}</div>
+          <ul class="guided-quick-list">
+            <li><strong>Verizon:</strong> <span>${es ? "Activar Number Lock" : "Turn ON Number Lock"}</span></li>
+            <li><strong>AT&amp;T:</strong> <span>${es ? "Activar Wireless Account Lock" : "Turn ON Account Lock / Transfer PIN"}</span></li>
+            <li><strong>T-Mobile:</strong> <span>${es ? "Activar Block SIM Changes" : "Turn ON Block SIM Changes"}</span></li>
+          </ul>
+          <div class="guided-quick-sub" style="margin-top:10px;">${es ? "Panamá (chat, app o sucursal con cédula)" : "Panama (app chat or branch with ID)"}</div>
+          <ul class="guided-quick-list">
+            <li><strong>Tigo / +Móvil:</strong> <span>${es ? "Pedir PIN de seguridad / bloqueo de cambio de SIM" : "Ask for Account Security PIN / SIM-change lock"}</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="guided-quick-more">${es
+        ? "¿Quieres más detalles después? Siempre puedes abrir <a href='identity-defense.html'>Guía 5: Bloqueo de Crédito y SIM</a> cuando quieras."
+        : "Want deeper details later? You can always check <a href='identity-defense.html'>Guide 5: Credit Freeze &amp; SIM Defense</a> anytime."}</p>
+    ` : "";
+
     const whatIsHtml = cur.whatIsTitle ? `
       <details class="guided-explainer" id="guidedExplainer">
         <summary>
@@ -787,6 +823,7 @@
         <div class="guided-art-frame">${cur.svg}</div>
 
         ${routerChoiceHtml}
+        ${creditSimCardsHtml}
         ${whatIsHtml}
         ${undoHtml}
         ${footerHtml}

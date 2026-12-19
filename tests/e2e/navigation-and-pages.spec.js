@@ -1498,9 +1498,16 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.locator(".guided-card-title")).toContainText("reconnect your phone, laptop & TV");
     await page.locator("#guidedExplainer summary").click();
     await expect(page.locator("#guidedExplainer")).toContainText("Forget This Network");
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       await page.locator("#guidedNextBtn").click();
     }
+    // Step 8: Self-contained Credit File + Mobile Number quick-reference cards (no jarring jump needed)
+    const quickCards = page.locator("#guidedCreditSimCards");
+    await expect(quickCards).toBeVisible();
+    await expect(quickCards).toContainText("1-888-298-0045");
+    await expect(quickCards).toContainText("APC Experian");
+    await expect(quickCards).toContainText("Tigo / +Móvil");
+    await page.locator("#guidedNextBtn").click();
     await expect(page.locator(".guided-card-title")).toContainText("Take a proud breath");
     await expect(page.locator(".guided-final-summary")).toContainText("of 8 guided steps");
 
