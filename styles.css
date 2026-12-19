@@ -4858,8 +4858,11 @@ h1 {
   cursor: pointer;
 }
 
-.welcome-lang-btn:hover {
+button.welcome-lang-btn:hover,
+button.welcome-lang-btn:focus-visible {
   background: #1e293b;
+  color: #ffffff;
+  border-color: #334155;
 }
 
 .welcome-title {
@@ -4955,9 +4958,12 @@ h1 {
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-.welcome-cta-btn:hover {
+button.welcome-cta-btn:hover,
+button.welcome-cta-btn:focus-visible {
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+  color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.32);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.34);
 }
 
 .welcome-secondary-links {

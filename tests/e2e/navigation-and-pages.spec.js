@@ -1395,10 +1395,14 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEs, "Welcome modal should not overflow horizontally in ES").toBeLessThanOrEqual(1);
 
-    // Toggle back to English and dismiss via primary CTA
+    // Toggle back to English, verify hover stays high-contrast blue (never white-on-white), and dismiss via primary CTA
     await modal.locator("#welcomeLangBtn").click();
     await expect(modal).toContainText("Let’s Get Started");
-    await modal.locator("#welcomeStartBtn").click();
+    const startBtn = modal.locator("#welcomeStartBtn");
+    await startBtn.hover();
+    const hoverBg = await startBtn.evaluate(el => window.getComputedStyle(el).backgroundImage);
+    expect(hoverBg, "Let's Get Started hover state must keep its blue gradient").toContain("linear-gradient");
+    await startBtn.click();
     await expect(modal).toBeHidden();
 
     // 4. Reloading /overview.html or visiting / does NOT re-show the modal
