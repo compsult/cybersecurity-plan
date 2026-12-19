@@ -2,6 +2,7 @@
 (function () {
   const ROUTER_SUB_IDS = ["isp-risks", "buying-router", "configure-router", "configure-isp"];
   const LEVEL_KEY = "cyber_security_level_v1";
+  const WELCOME_SEEN_KEY = "cyber_welcome_seen_v1";
   const LEVEL_RANK = { basic: 1, intermediate: 2, advanced: 3 };
   const LEVEL_META_EN = {
     basic: "Essential, beginner-friendly steps only",
@@ -778,6 +779,56 @@
       keywords: "youtube videos cisa cyber-seniors cyber seniors all things secured watch learn tutoriales canales"
     },
     {
+      href: "configure-router.html#rollbackDrawer",
+      badgeEn: "Safety Net • Router Undo",
+      badgeEs: "Red de Seguridad • Router",
+      titleEn: "Undo, Roll Back, or Factory-Reset Your Router",
+      titleEs: "Deshacer, Revertir o Reiniciar de Fábrica tu Router",
+      descEn: "Swap back to your old ISP box, revert a single Wi-Fi/DNS/MAC setting, or use the 10-second pinhole reset.",
+      descEs: "Vuelve a tu router anterior, revierte un ajuste de Wi-Fi/DNS/MAC o usa el reinicio de fábrica de 10 segundos.",
+      keywords: "undo rollback revert mistake factory reset pinhole locked out router dns mac guest wifi deshacer revertir error reiniciar fabrica"
+    },
+    {
+      href: "configure-isp.html#rollbackDrawer",
+      badgeEn: "Safety Net • ISP Undo",
+      badgeEs: "Red de Seguridad • Proveedor",
+      titleEn: "Undo Bridge / Bypass Mode or Factory-Reset ISP Router",
+      titleEs: "Deshacer Modo Puente / Bypass o Reiniciar Router del Proveedor",
+      descEn: "Return a Tigo, +Móvil, or Starlink router to normal Wi-Fi or restore factory sticker defaults.",
+      descEs: "Devuelve el Wi-Fi normal a tu router Tigo, +Móvil o Starlink o restaura la etiqueta de fábrica.",
+      keywords: "undo rollback bridge mode bypass mode starlink tigo mas movil factory reset pinhole sticker default modo router deshacer modo puente reiniciar"
+    },
+    {
+      href: "passwords.html#rollbackDrawer",
+      badgeEn: "Safety Net • Passwords & 2FA Undo",
+      badgeEs: "Red de Seguridad • Contraseñas y 2FA",
+      titleEn: "Undo a Password, 2FA, or Emergency Label Mistake",
+      titleEs: "Deshacer un Error de Contraseña, 2FA o Etiqueta",
+      descEn: "Use the Two-Window Rule, Password History, backup codes, or safely delete wrong entries, labels, and CSV exports.",
+      descEs: "Usa la Regla de Dos Ventanas, Historial de Contraseñas, códigos de respaldo o borra entradas, etiquetas y CSV erróneos.",
+      keywords: "undo rollback mistake password history 2fa backup codes delete duplicate csv export shred trash vault deshacer historial borrar etiqueta"
+    },
+    {
+      href: "identity-defense.html#rollbackDrawer",
+      badgeEn: "Safety Net • Credit & SIM Undo",
+      badgeEs: "Red de Seguridad • Crédito y SIM",
+      titleEn: "Unfreeze Credit, Unlock SIM PIN, or Undo Email Rule Deletion",
+      titleEs: "Descongelar Crédito, Quitar PIN SIM o Deshacer Reglas de Correo",
+      descEn: "Temporarily thaw a free U.S. credit freeze, turn off APC alerts, unlock a carrier PIN, or recreate email filters.",
+      descEs: "Levanta temporalmente un congelamiento en EE.UU., apaga alertas APC, desbloquea tu PIN celular o recrea filtros.",
+      keywords: "unfreeze thaw lift credit freeze equifax experian transunion apc unlock sim pin puk email filter forwarding rule undo deshacer descongelar"
+    },
+    {
+      href: "hacked.html#rollbackDrawer",
+      badgeEn: "Safety Net • False Alarm / Undo",
+      badgeEs: "Red de Seguridad • Falsa Alarma",
+      titleEn: "False Alarm or Undo Emergency Hacked Steps",
+      titleEs: "¿Falsa Alarma? Qué Se Puede Deshacer en Emergencia",
+      descEn: "Reconnect Wi-Fi safely, unlock a temporarily frozen card, restore quarantined files, and avoid deleting evidence.",
+      descEs: "Reconecta el Wi-Fi, desbloquea una tarjeta congelada, restaura archivos en cuarentena y guarda capturas antes de borrar.",
+      keywords: "false alarm reconnect wifi unlock card freeze sign out devices quarantine restore undo hacked mistake falsa alarma reconectar desbloquear cuarentena"
+    },
+    {
       href: "disclaimer.html",
       badgeEn: "Legal & Privacy",
       badgeEs: "Legal y Privacidad",
@@ -932,6 +983,16 @@
           setSecurityLevel(reqLvl, { pulse: true });
         }
         closeSearchModal(true);
+        const href = link.getAttribute("href") || "";
+        const hashIdx = href.indexOf("#");
+        if (hashIdx !== -1) {
+          const targetId = href.slice(hashIdx + 1);
+          const sameEl = document.getElementById(targetId);
+          if (sameEl && sameEl.tagName === "DETAILS") {
+            sameEl.open = true;
+            setTimeout(() => sameEl.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+          }
+        }
       });
     });
   }
@@ -2240,16 +2301,219 @@
     initTooltips,
     initGlossaryTips,
     initStepLinks,
-    initSimpleWorksheet
+    initSimpleWorksheet,
+    openWelcomeModal
   };
+
+  function openHashTargetDrawer(shouldScroll) {
+    const hash = window.location.hash || "";
+    if (!hash || hash.length < 2) return;
+    let target = null;
+    try {
+      target = document.getElementById(hash.slice(1));
+    } catch (e) {}
+    if (target && target.tagName === "DETAILS") {
+      target.open = true;
+      if (shouldScroll) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+  }
+
+  // Calm First-Visit Welcome Modal (shown once on entry pages: overview & index)
+  let welcomeGlobalBound = false;
+
+  function hasSeenWelcome() {
+    try {
+      return localStorage.getItem(WELCOME_SEEN_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markWelcomeSeen() {
+    try {
+      localStorage.setItem(WELCOME_SEEN_KEY, "1");
+    } catch (e) {}
+  }
+
+  function closeWelcomeModal() {
+    markWelcomeSeen();
+    const bd = document.getElementById("welcomeModalBackdrop");
+    if (bd) bd.hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+
+  function renderWelcomeModalContent() {
+    const modal = document.getElementById("welcomeModal");
+    if (!modal) return;
+    const es = isEs();
+    const flagSvg = window.CyberI18n
+      ? (es ? window.CyberI18n.US_FLAG_SVG : window.CyberI18n.PANAMA_FLAG_SVG)
+      : "";
+    const langLabel = es ? "English" : "Español";
+
+    const items = es
+      ? [
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
+            tone: "blue",
+            title: "Proteger el internet de tu casa",
+            desc: "Cierra la puerta principal para todos los celulares, televisores y computadoras de tu hogar."
+          },
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+            tone: "purple",
+            title: "Proteger tus contraseñas",
+            desc: "Memoriza solo una clave mientras cada sitio web recibe su propia cerradura fuerte y única."
+          },
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+            tone: "green",
+            title: "Proteger tus cuentas en línea más importantes",
+            desc: "Blinda tu correo principal, tu banco y tus cuentas de Apple o Google contra intrusos."
+          },
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+            tone: "amber",
+            title: "Proteger tu crédito y tranquilidad",
+            desc: "Frena préstamos falsos, evita el robo de tu número celular y mantente listo ante apagones."
+          }
+        ]
+      : [
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
+            tone: "blue",
+            title: "Securing your home internet",
+            desc: "Lock the front door for every phone, TV, and computer in your house."
+          },
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+            tone: "purple",
+            title: "Protecting your passwords",
+            desc: "Memorize just one passphrase while every site gets its own strong, unique lock."
+          },
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+            tone: "green",
+            title: "Protecting your most important online accounts",
+            desc: "Guard your primary email, banking, and Apple or Google logins against takeovers."
+          },
+          {
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+            tone: "amber",
+            title: "Protecting your credit & peace of mind",
+            desc: "Block fake loans, stop phone-number theft, and stay calm through outages."
+          }
+        ];
+
+    const listHtml = items.map(it => `
+      <li class="welcome-pillar">
+        <span class="welcome-pillar-icon ${it.tone}">${it.icon}</span>
+        <div class="welcome-pillar-text">
+          <strong>${it.title}</strong>
+          <span>${it.desc}</span>
+        </div>
+      </li>
+    `).join("");
+
+    modal.innerHTML = `
+      <div class="welcome-modal-top">
+        <span class="welcome-pill">${es ? "Bienvenidos &bull; 100% Gratis y Privado" : "Welcome &bull; 100% Free &amp; Private"}</span>
+        <div class="welcome-top-controls">
+          <button type="button" class="welcome-lang-btn" id="welcomeLangBtn" aria-label="${es ? "Switch to English" : "Cambiar a Español"}">${flagSvg}<span>${langLabel}</span></button>
+          <button type="button" class="help-modal-close" id="welcomeCloseX" aria-label="${es ? "Cerrar bienvenida" : "Close welcome"}">&times;</button>
+        </div>
+      </div>
+
+      <h2 id="welcomeModalTitle" class="welcome-title">${es ? "Protegerte en el mundo digital de hoy sí es posible." : "Protecting yourself in today&rsquo;s digital world is possible."}</h2>
+      <p class="welcome-sub">${es
+        ? "No necesitas ser técnico. Avanza un paso sencillo y claro a tu ritmo &mdash; cada cambio se puede deshacer si cometes un error."
+        : "No tech background needed. Take one calm, plain-English step at a time &mdash; every procedure includes clear undo steps if you make a mistake."}</p>
+
+      <ul class="welcome-pillars">${listHtml}</ul>
+
+      <div class="welcome-actions">
+        <button type="button" class="welcome-cta-btn" id="welcomeStartBtn">${es ? "Comenzar Ahora &rarr;" : "Let&rsquo;s Get Started &rarr;"}</button>
+      </div>
+
+      <div class="welcome-secondary-links">
+        <a href="you-can-do-this.html" class="welcome-link" data-welcome-nav="1">${es ? "&#127807; ¿Nervioso? Toma 1 minuto de calma" : "&#127807; Feeling nervous? Take a 1-minute calm reset"}</a>
+        <span class="welcome-link-sep" aria-hidden="true">&bull;</span>
+        <a href="hacked.html" class="welcome-link urgent" data-welcome-nav="1">${es ? "¿Emergencia? Creo que me hackearon" : "Emergency? I think I was hacked"}</a>
+      </div>
+
+      <p class="welcome-privacy">${es
+        ? "Cero cuentas, cero anuncios y cero rastreo &mdash; tu progreso se guarda solo en tu propio navegador."
+        : "Zero accounts, zero ads, zero tracking &mdash; your progress stays privately in your own browser."}</p>
+    `;
+
+    modal.querySelector("#welcomeCloseX")?.addEventListener("click", closeWelcomeModal);
+    modal.querySelector("#welcomeStartBtn")?.addEventListener("click", closeWelcomeModal);
+    modal.querySelectorAll("[data-welcome-nav]").forEach(a => {
+      a.addEventListener("click", () => markWelcomeSeen());
+    });
+    modal.querySelector("#welcomeLangBtn")?.addEventListener("click", () => {
+      if (window.CyberI18n && typeof window.CyberI18n.toggleLang === "function") {
+        window.CyberI18n.toggleLang();
+        renderWelcomeModalContent();
+      }
+    });
+  }
+
+  function openWelcomeModal() {
+    let backdrop = document.getElementById("welcomeModalBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "welcomeModalBackdrop";
+      backdrop.className = "help-modal-backdrop welcome-modal-backdrop";
+      backdrop.hidden = true;
+      backdrop.innerHTML = `<div class="help-modal welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle" tabindex="-1"></div>`;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeWelcomeModal();
+      });
+    }
+
+    if (!welcomeGlobalBound) {
+      welcomeGlobalBound = true;
+      document.addEventListener("keydown", e => {
+        const bd = document.getElementById("welcomeModalBackdrop");
+        if (e.key === "Escape" && bd && !bd.hidden) {
+          e.preventDefault();
+          closeWelcomeModal();
+        }
+      });
+    }
+
+    renderWelcomeModalContent();
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    const modal = backdrop.querySelector("#welcomeModal");
+    if (modal) modal.focus();
+  }
+
+  function maybeShowFirstVisitWelcome() {
+    const activePage = document.body.dataset.page || "";
+    const isEntryPage = activePage === "overview" || activePage === "isp-risks";
+    if (!isEntryPage) return;
+    if (window.location.hash && window.location.hash.length > 1) return;
+    if (hasSeenWelcome()) return;
+    openWelcomeModal();
+  }
 
   renderNav();
   applySecurityLevel(getSecurityLevel());
   initGlossaryTips();
   initStepLinks();
   initLevelUpgradeTriggers();
+  openHashTargetDrawer(true);
+  window.addEventListener("hashchange", () => openHashTargetDrawer(true));
 
   if (window.CyberI18n && window.CyberI18n.isEs()) {
     window.CyberI18n.applyLanguage("es");
   }
+
+  maybeShowFirstVisitWelcome();
 })();

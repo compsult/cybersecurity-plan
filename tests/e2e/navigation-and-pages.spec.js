@@ -32,6 +32,12 @@ async function clickNav(page, navId) {
 }
 
 test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+  });
+
   test("navigates smoothly across all left-sidebar pages with zero errors or horizontal overflow", async ({ page }) => {
     const consoleErrors = [];
     const pageErrors = [];
@@ -1285,5 +1291,127 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator("#hk_case")).toHaveValue("");
     await page.reload();
     await expect(page.locator("#progressText")).toHaveText("0 of 5 complete");
+  });
+
+  test("Rollback / Undo / Delete drawers work across all 8 procedure pages in EN & ES with zero overflow", async ({ page }) => {
+    const pages = [
+      { url: "/buying-router.html", minItems: 3, enHeading: "Undo, Return, or Clear", esHeading: "Deshacer, Devolver o Borrar" },
+      { url: "/configure-router.html", minItems: 4, enHeading: "Undo, Roll Back, or Reset", esHeading: "Deshacer, Revertir o Reiniciar" },
+      { url: "/configure-isp.html", minItems: 4, enHeading: "Reset Your ISP Router", esHeading: "Reiniciar el Router del Proveedor" },
+      { url: "/passwords.html", minItems: 5, enHeading: "Undo, Roll Back, or Delete", esHeading: "Deshacer, Revertir o Borrar" },
+      { url: "/scans.html", minItems: 4, enHeading: "Undo, Restore, or Uninstall", esHeading: "Deshacer, Restaurar o Desinstalar" },
+      { url: "/identity-defense.html", minItems: 5, enHeading: "Undo, Unfreeze, or Reverse", esHeading: "Deshacer, Descongelar o Revertir" },
+      { url: "/hacked.html", minItems: 5, enHeading: "False Alarm or Made a Mistake", esHeading: "Falsa Alarma o Cometiste un Error" },
+      { url: "/preparedness.html", minItems: 3, enHeading: "Undo, Update, or Delete", esHeading: "Deshacer, Actualizar o Borrar" }
+    ];
+
+    for (const p of pages) {
+      await page.goto(p.url);
+      const drawer = page.locator("#rollbackDrawer");
+      await expect(drawer, `${p.url} should include #rollbackDrawer`).toBeVisible();
+      await expect(drawer).not.toHaveAttribute("open", "");
+      await expect(drawer).toContainText(p.enHeading);
+
+      // Expand in English -> check items & zero overflow
+      await drawer.locator("summary").click();
+      await expect(drawer).toHaveAttribute("open", "");
+      const count = await drawer.locator(".rollback-list li").count();
+      expect(count, `${p.url} rollback drawer item count`).toBeGreaterThanOrEqual(p.minItems);
+
+      const overflowEn = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflowEn, `${p.url} should not overflow in EN when rollback drawer is open`).toBeLessThanOrEqual(1);
+
+      // Switch to Spanish -> drawer header & body translate cleanly with zero overflow
+      await page.locator("#langToggleBtn").click();
+      await expect(drawer).toContainText("Red de Seguridad");
+      await expect(drawer).toContainText(p.esHeading);
+      const countEs = await drawer.locator(".rollback-list li").count();
+      expect(countEs, `${p.url} ES rollback drawer item count`).toBeGreaterThanOrEqual(p.minItems);
+
+      const overflowEs = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflowEs, `${p.url} should not overflow in ES when rollback drawer is open`).toBeLessThanOrEqual(1);
+
+      // Switch back to English and confirm original heading restores
+      await page.locator("#langToggleBtn").click();
+      await expect(drawer).toContainText(p.enHeading);
+    }
+
+    // Verify Basic/Intermediate/Advanced level filtering inside configure-router #rollbackDrawer
+    await page.goto("/configure-router.html#rollbackDrawer");
+    const routerDrawer = page.locator("#rollbackDrawer");
+    await expect(routerDrawer, "#rollbackDrawer hash should auto-open drawer").toHaveAttribute("open", "");
+    await expect(routerDrawer.locator('.rollback-list li:not([data-min-level])')).toHaveCount(2);
+    await expect(routerDrawer.locator('.rollback-list li[data-min-level="intermediate"]')).toBeHidden();
+    await expect(routerDrawer.locator('.rollback-list li[data-min-level="advanced"]')).toBeHidden();
+
+    // Spotlight Search finds rollback topics and auto-opens #rollbackDrawer on destination page
+    await page.goto("/overview.html");
+    await page.keyboard.press("/");
+    const searchInput = page.locator("#siteSearchInput");
+    await searchInput.fill("factory reset");
+    const firstResult = page.locator("#searchModal .search-result-item").first();
+    await expect(firstResult).toContainText(/Factory-Reset|Undo/i);
+    await firstResult.click();
+    await expect(page).toHaveURL(/#rollbackDrawer$/);
+    await expect(page.locator("#rollbackDrawer")).toHaveAttribute("open", "");
+  });
+});
+
+test.describe("First-Visit Welcome Modal", () => {
+  test("shows calm 4-pillar Welcome Modal once on first visit in EN & ES, dismisses cleanly, and never blocks emergencies", async ({ page }) => {
+    // 1. Emergency page (/hacked.html) NEVER auto-opens the welcome modal
+    await page.goto("/hacked.html");
+    await expect(page.locator("#welcomeModal")).toHaveCount(0);
+
+    // 2. First visit to /overview.html auto-opens the calm Welcome Modal with all 4 pillars
+    await page.goto("/overview.html");
+    const modal = page.locator("#welcomeModal");
+    await expect(modal).toBeVisible();
+    await expect(modal).toContainText("Protecting yourself in today’s digital world is possible.");
+    await expect(modal.locator(".welcome-pillar")).toHaveCount(4);
+    await expect(modal).toContainText("Securing your home internet");
+    await expect(modal).toContainText("Protecting your passwords");
+    await expect(modal).toContainText("Protecting your most important online accounts");
+    await expect(modal).toContainText("Protecting your credit & peace of mind");
+
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "Welcome modal should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // 3. Built-in Español toggle switches modal live without closing it
+    await modal.locator("#welcomeLangBtn").click();
+    await expect(modal).toBeVisible();
+    await expect(modal).toContainText("Protegerte en el mundo digital de hoy sí es posible.");
+    await expect(modal).toContainText("Proteger el internet de tu casa");
+    await expect(modal).toContainText("Proteger tus contraseñas");
+
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "Welcome modal should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    // Toggle back to English and dismiss via primary CTA
+    await modal.locator("#welcomeLangBtn").click();
+    await expect(modal).toContainText("Let’s Get Started");
+    await modal.locator("#welcomeStartBtn").click();
+    await expect(modal).toBeHidden();
+
+    // 4. Reloading /overview.html or visiting / does NOT re-show the modal
+    await page.reload();
+    await expect(page.locator("#welcomeModal")).toHaveCount(0);
+    await page.goto("/");
+    await expect(page.locator("#welcomeModal")).toHaveCount(0);
+
+    // 5. Clearing seen flag -> visiting / auto-opens modal and Escape closes it cleanly
+    await page.evaluate(() => localStorage.removeItem("cyber_welcome_seen_v1"));
+    await page.goto("/");
+    await expect(page.locator("#welcomeModal")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#welcomeModal")).toBeHidden();
   });
 });

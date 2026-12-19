@@ -2,6 +2,12 @@
 const { test, expect } = require("@playwright/test");
 
 test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+  });
+
   test("ISP Router Risks (index.html) loads cleanly, shows threat scenario, and redirects legacy #keep-isp", async ({ page }) => {
     const consoleErrors = [];
     const pageErrors = [];
