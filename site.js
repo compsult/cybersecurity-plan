@@ -829,6 +829,16 @@
       keywords: "false alarm reconnect wifi unlock card freeze sign out devices quarantine restore undo hacked mistake falsa alarma reconectar desbloquear cuarentena"
     },
     {
+      href: "guided-walkthrough.html",
+      badgeEn: "Guided Mode • Calm & Visual",
+      badgeEs: "Modo Guiado • Tranquilo y Visual",
+      titleEn: "Guide Me Step-by-Step (Friendly Illustrated Walkthrough)",
+      titleEs: "Guíame Paso a Paso (Recorrido Visual Tranquilo)",
+      descEn: "One gentle screen at a time with friendly router & browser drawings, 'What is a router?' explainers, an inline 1-minute breather, and undo steps.",
+      descEs: "Una pantalla tranquila a la vez con dibujos amigables de router y navegador, explicaciones claras, pausa de respiración y cómo deshacer.",
+      keywords: "guide me walkthrough step by step what is a router drawing visual anxiety overwhelmed beginner senior login ip address guiame recorrido tranquilo que es un router ansiedad"
+    },
+    {
       href: "#welcomeModal",
       badgeEn: "Start Here • Welcome",
       badgeEs: "Empieza Aquí • Bienvenida",
@@ -1437,7 +1447,7 @@
   }
 
   function ensureCalmEntry(activePage) {
-    if (activePage === "calm") return;
+    if (activePage === "calm" || activePage === "guided") return;
     const es = isEs();
     const u = ui();
     const actions = document.querySelector(".top-bar .actions");
@@ -1637,7 +1647,6 @@
     const brandTitle = es && u ? u.brandTitle : "Personal Cyber Plan";
     const brandSub = es && u ? u.brandSub : "Calm, plain-English steps for home &amp; accounts";
     const closeLbl = es && u ? u.closeBtn : "Close";
-    const areasTxt = es && u ? u.areasDone(overall.areasDone, overall.areasTotal) : `${overall.areasDone} of ${overall.areasTotal} areas done`;
     const overviewLbl = es && u ? u.overviewLink : "Plan Overview";
     const footerTxt = es && u ? u.sidebarFooter : "Progress saves privately in your browser &mdash; nothing is sent to a server.";
     const legalLbl = es && u ? u.legalLink : "Terms of Service &amp; Disclaimer";
@@ -1654,16 +1663,6 @@
           <div class="sidebar-banner-sub">${brandSub}</div>
         </a>
 
-        <div class="sidebar-progress" aria-label="${es ? "Progreso general del plan" : "Overall cybersecurity plan progress"}">
-          <div class="sidebar-progress-top">
-            <span>${areasTxt}</span>
-            <span class="sidebar-progress-pct">${overall.pct}%</span>
-          </div>
-          <div class="sidebar-progress-bar">
-            <div class="sidebar-progress-fill" style="width:${overall.pct}%"></div>
-          </div>
-        </div>
-
         <button type="button" class="sidebar-search-btn" id="sidebarSearchBtn" aria-haspopup="dialog" aria-controls="searchModal" aria-label="${es ? "Buscar guías" : "Search guides"}">
           <span class="search-btn-left">
             ${MAGNIFIER_SVG}
@@ -1674,6 +1673,11 @@
 
         <a class="sidebar-overview-link nav-link${overviewIsCurrent ? " active" : ""}" href="overview.html"${overviewIsCurrent ? ' aria-current="page"' : ""} data-nav="overview">
           <span>&#129517; ${overviewLbl}</span>
+        </a>
+
+        <a class="sidebar-guided-link nav-link${activePage === "guided" ? " active" : ""}" href="guided-walkthrough.html"${activePage === "guided" ? ' aria-current="page"' : ""} data-nav="guided">
+          <svg class="sidebar-guided-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>${es ? "Guíame Paso a Paso" : "Guide Me Step-by-Step"}</span>
         </a>
 
         <button type="button" class="sidebar-welcome-btn" id="sidebarWelcomeBtn" aria-haspopup="dialog" aria-controls="welcomeModal">
@@ -2459,7 +2463,8 @@
       <ul class="welcome-pillars">${listHtml}</ul>
 
       <div class="welcome-actions">
-        <button type="button" class="welcome-cta-btn" id="welcomeStartBtn">${es ? "Comenzar Ahora &rarr;" : "Let&rsquo;s Get Started &rarr;"}</button>
+        <a href="guided-walkthrough.html" class="welcome-cta-btn" id="welcomeGuideBtn" data-welcome-nav="1">${es ? "Guíame Paso a Paso &rarr;" : "Guide Me Step-by-Step &rarr;"}</a>
+        <button type="button" class="welcome-secondary-btn" id="welcomeStartBtn">${es ? "Explorar las Guías por Mi Cuenta" : "Browse All Guides Myself"}</button>
       </div>
 
       <div class="welcome-secondary-links">

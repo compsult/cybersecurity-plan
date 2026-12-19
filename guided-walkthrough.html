@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Me Step-by-Step — Personal Cybersecurity Plan</title>
+  <meta name="description" content="A calm, anxiety-friendly, one-screen-at-a-time visual walkthrough for securing your home router, passwords, main online accounts, and credit — with friendly drawings, plain-English explainers, and undo steps on every screen." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/guided-walkthrough.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content="Guide Me Step-by-Step — Calm Visual Cybersecurity Walkthrough" />
+  <meta property="og:description" content="One gentle visual step at a time with friendly router & browser drawings, zero-shame 'What is this?' helpers, a built-in 1-minute breather, and clear undo steps on every screen." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/guided-walkthrough.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/calm-start.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guide Me Step-by-Step — Calm Visual Cybersecurity Walkthrough" />
+  <meta name="twitter:description" content="Anxiety-friendly, one-screen-at-a-time guided walkthrough for home Wi-Fi, passwords, 2FA, and credit protection." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/calm-start.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "Guide Me Step-by-Step", "item": "https://cybersecurity-plan-production.up.railway.app/guided-walkthrough.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Calm Step-by-Step Personal Cybersecurity Guided Walkthrough",
+        "description": "A 9-screen, low-stress visual guide designed for beginners and people with tech anxiety to secure their router, reconnect home devices, protect passwords and main accounts, and lock down credit at their own pace.",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Meet your home router", "text": "Learn what a router is and choose whether you are locking down your ISP router or setting up your own." },
+          { "@type": "HowToStep", "position": 2, "name": "Find the factory sticker (or plug in your new router)", "text": "Locate the admin address, username, and password printed on your router's sticker, or connect your own router directly to your wall cable." },
+          { "@type": "HowToStep", "position": 3, "name": "Open your router settings in a browser", "text": "Type your router's local IP address (such as 192.168.0.1) into your browser's top address bar—not Google Search—to open its login page." },
+          { "@type": "HowToStep", "position": 4, "name": "Turn 3 simple router safety switches", "text": "Set a unique Admin password, create a strong Wi-Fi password, and turn off Remote Management and WPS." },
+          { "@type": "HowToStep", "position": 5, "name": "Reconnect your home devices to the new Wi-Fi", "text": "Reconnect your phone, laptop, and TV one at a time using your new Wi-Fi password (use Forget This Network if an older device clings to the old password)." },
+          { "@type": "HowToStep", "position": 6, "name": "Set up a password vault", "text": "Pick a trusted password manager so you only memorize one strong passphrase while every website gets its own unique lock." },
+          { "@type": "HowToStep", "position": 7, "name": "Protect your Big 3 accounts with 2-Step Verification", "text": "Start with your Primary Email, Main Bank, and Apple/Google account using the Two-Window safety rule." },
+          { "@type": "HowToStep", "position": 8, "name": "Protect your credit and phone number", "text": "Freeze U.S. credit reports for free (or turn on Panama APC Experian alerts) and ask your carrier for a Port-Out/SIM PIN." }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="guided">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet guided-sheet">
+    <header class="top-bar guided-top-bar">
+      <div>
+        <div class="eyebrow" id="guidedEyebrow">Calm Guided Mode &bull; One Gentle Step at a Time</div>
+        <h1 id="guidedPageTitle">Guide Me Through Securing My Digital Life</h1>
+        <p class="subtitle" id="guidedPageSub">No rush, no jargon, and no test. Move at your own pace &mdash; you can pause, skip, take a breather, or undo any step whenever you want.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="calm-inline-pill" id="guidedBreatherToggle" aria-expanded="false" aria-controls="guidedBreatherPanel">&#127807; Need a 1-Minute Breather?</button>
+      </div>
+    </header>
+
+    <!-- INLINE ANXIETY-SAFE 4-4-4-4 CALM BREATHER (never leaves the current step) -->
+    <section class="guided-breather" id="guidedBreatherPanel" hidden aria-label="1-minute calm breathing pause">
+      <div class="guided-breather-inner">
+        <div class="guided-breath-orb" id="guidedBreathOrb" aria-live="polite">
+          <span id="guidedBreathLabel">Ready</span>
+        </div>
+        <div class="guided-breather-copy">
+          <h2 id="guidedBreatherHeading">Take a gentle 1-minute pause right here</h2>
+          <p id="guidedBreatherDesc">Your spot is saved. Follow the soft circle for a few slow breaths &mdash; inhale 4 seconds, hold 4, exhale 4, rest 4 &mdash; then continue only when you feel ready.</p>
+          <div class="guided-breather-btns">
+            <button type="button" class="primary" id="guidedBreathStartBtn">Start Calm Breathing</button>
+            <button type="button" id="guidedBreathCloseBtn">I&rsquo;m ready to continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GUIDED CARD RENDERED DYNAMICALLY (EN + ES) -->
+    <section class="guided-stage" id="guidedStage" aria-live="polite"></section>
+  </main>
+
+  <script src="i18n-es.js"></script>
+  <script src="site.js"></script>
+  <script src="guided-walkthrough.js"></script>
+</body>
+</html>

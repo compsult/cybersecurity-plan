@@ -347,7 +347,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
     await clickNav(page, "overview");
     await expect(page.locator('[data-status-for="preparedness"]')).toContainText("Complete (7/7)");
-    await expect(page.locator(".sidebar-progress")).toContainText("1 of 5 areas done");
+    await expect(page.locator(".sidebar-progress")).toHaveCount(0);
   });
 
   test("3-Question Personal Plan Builder generates tailored recommendations, reorders worksheets, and persists", async ({ page }) => {
@@ -1395,14 +1395,14 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEs, "Welcome modal should not overflow horizontally in ES").toBeLessThanOrEqual(1);
 
-    // Toggle back to English, verify hover stays high-contrast blue (never white-on-white), and dismiss via primary CTA
+    // Toggle back to English, verify Guide Me primary button hover stays high-contrast blue, and dismiss via Browse Myself
     await modal.locator("#welcomeLangBtn").click();
-    await expect(modal).toContainText("Let’s Get Started");
-    const startBtn = modal.locator("#welcomeStartBtn");
-    await startBtn.hover();
-    const hoverBg = await startBtn.evaluate(el => window.getComputedStyle(el).backgroundImage);
-    expect(hoverBg, "Let's Get Started hover state must keep its blue gradient").toContain("linear-gradient");
-    await startBtn.click();
+    const guideBtn = modal.locator("#welcomeGuideBtn");
+    await expect(guideBtn).toContainText("Guide Me Step-by-Step");
+    await guideBtn.hover();
+    const hoverBg = await guideBtn.evaluate(el => window.getComputedStyle(el).backgroundImage);
+    expect(hoverBg, "Guide Me Step-by-Step hover state must keep its blue gradient").toContain("linear-gradient");
+    await modal.locator("#welcomeStartBtn").click();
     await expect(modal).toBeHidden();
 
     // 4. Reloading /overview.html or visiting / does NOT re-show the modal
@@ -1441,5 +1441,72 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.locator("#welcomeModal")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("#welcomeModal")).toBeHidden();
+  });
+
+  test("Anxiety-friendly Guide Me Step-by-Step walkthrough covers all 9 screens, router/browser/reconnect SVGs, breather, EN/ES, and persistence", async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+    await page.goto("/guided-walkthrough.html");
+
+    // Screen 1: Friendly router drawing + "Wait — what is a router?" explainer + Undo drawer
+    await expect(page.locator(".guided-card-title")).toContainText("Meet your home router");
+    await expect(page.locator(".guided-svg")).toBeVisible();
+    await page.locator("#guidedExplainer summary").click();
+    await expect(page.locator("#guidedExplainer")).toHaveAttribute("open", "");
+    await expect(page.locator("#guidedExplainer")).toContainText("front door and mailroom");
+    await page.locator("#guidedUndoDrawer summary").click();
+    await expect(page.locator("#guidedUndoDrawer")).toHaveAttribute("open", "");
+
+    // Inline 1-minute calm breather opens and closes without leaving Screen 1
+    await page.locator("#guidedBreatherToggle").click();
+    await expect(page.locator("#guidedBreatherPanel")).toBeVisible();
+    await page.locator("#guidedBreathStartBtn").click();
+    await expect(page.locator("#guidedBreathLabel")).toContainText(/Breathe in/i);
+    await page.locator("#guidedBreathCloseBtn").click();
+    await expect(page.locator("#guidedBreatherPanel")).toBeHidden();
+
+    // Advance Screen 1 -> Screen 2 (Sticker) -> Screen 3 (Browser IP drawing + interactive IP chip)
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("Find the factory sticker");
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("log into your router");
+    await expect(page.locator(".guided-svg")).toContainText("http://192.168.0.1");
+
+    // Tap Huawei Fiber IP chip -> SVG browser address bar updates live to 192.168.100.1
+    await page.locator('.guided-ip-chip[data-ip-val="192.168.100.1"]').click();
+    await expect(page.locator(".guided-svg")).toContainText("http://192.168.100.1");
+
+    // Reload -> remembers Screen 3 and selected IP automatically
+    await page.reload();
+    await expect(page.locator(".guided-card-title")).toContainText("log into your router");
+    await expect(page.locator(".guided-svg")).toContainText("http://192.168.100.1");
+
+    // Switch to Spanish -> translates screen title, SVG browser callout, explainer, and undo cleanly with zero overflow
+    await page.locator("#langToggleBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("entra a tu router");
+    await expect(page.locator(".guided-svg")).toContainText("Barra de direcciones");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "guided-walkthrough should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    // Toggle back to English, verify Step 5 Reconnect Home Devices screen, and step through to Screen 9 (Celebration)
+    await page.locator("#langToggleBtn").click();
+    await page.locator("#guidedNextBtn").click(); // Step 4 (3 switches)
+    await page.locator("#guidedNextBtn").click(); // Step 5 (Reconnect devices!)
+    await expect(page.locator(".guided-card-title")).toContainText("reconnect your phone, laptop & TV");
+    await page.locator("#guidedExplainer summary").click();
+    await expect(page.locator("#guidedExplainer")).toContainText("Forget This Network");
+    for (let i = 0; i < 4; i++) {
+      await page.locator("#guidedNextBtn").click();
+    }
+    await expect(page.locator(".guided-card-title")).toContainText("Take a proud breath");
+    await expect(page.locator(".guided-final-summary")).toContainText("of 8 guided steps");
+
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "guided-walkthrough should not overflow horizontally in EN").toBeLessThanOrEqual(1);
   });
 });
