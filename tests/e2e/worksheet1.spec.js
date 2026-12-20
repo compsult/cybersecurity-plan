@@ -270,8 +270,17 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
 
     // Switch to Spanish -> Starlink legend & Bypass Mode translate cleanly
     await page.locator("#langToggleBtn").click();
+    await page.locator('#langMenu .lang-option[data-lang="es"]').click();
     await expect(guide.locator(".mock-legend")).toContainText("Modo Bypass");
+
+    // Switch to German -> Starlink legend & Bypass-Modus translate cleanly
     await page.locator("#langToggleBtn").click();
+    await page.locator('#langMenu .lang-option[data-lang="de"]').click();
+    await expect(guide.locator(".mock-legend")).toContainText("Bypass-Modus");
+
+    // Return to English
+    await page.locator("#langToggleBtn").click();
+    await page.locator('#langMenu .lang-option[data-lang="en"]').click();
 
     // Switching back to Basic falls back gracefully to Login screen and shows Intermediate cue again
     await page.locator('.level-btn[data-level="basic"]').click();

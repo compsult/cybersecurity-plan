@@ -11,12 +11,31 @@
     advanced: "Full hardening: Firewalla, KeePassXC, MAC allow-list & label OPSEC"
   };
 
+  function getLang() {
+    return (window.CyberI18n && typeof window.CyberI18n.getLang === "function")
+      ? window.CyberI18n.getLang()
+      : "en";
+  }
+
   function isEs() {
-    return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+    return getLang() === "es";
+  }
+
+  function isDe() {
+    return getLang() === "de";
+  }
+
+  function t3(en, es, de) {
+    const l = getLang();
+    if (l === "es") return es;
+    if (l === "de") return de;
+    return en;
   }
 
   function ui() {
-    return (window.CyberI18n && window.CyberI18n.UI_ES) || null;
+    if (!window.CyberI18n) return null;
+    if (typeof window.CyberI18n.getUI === "function") return window.CyberI18n.getUI();
+    return isEs() ? (window.CyberI18n.UI_ES || null) : null;
   }
 
   function getSecurityLevel() {
@@ -79,7 +98,8 @@
       });
       const hint = bar.querySelector("#levelHint");
       if (hint) {
-        const meta = isEs() && ui() ? ui().levelMeta : LEVEL_META_EN;
+        const u = ui();
+        const meta = u && u.levelMeta ? u.levelMeta : LEVEL_META_EN;
         hint.textContent = meta[level] || "";
       }
     }
@@ -149,8 +169,9 @@
   };
 
   function getGlossaryEntry(termKey) {
-    if (isEs() && ui() && ui().glossary && ui().glossary[termKey]) {
-      return ui().glossary[termKey];
+    const u = ui();
+    if (u && u.glossary && u.glossary[termKey]) {
+      return u.glossary[termKey];
     }
     return GLOSSARY_EN[termKey] || null;
   }
@@ -198,9 +219,8 @@
   };
 
   function buildHelpButtonHtml() {
-    const es = isEs();
     const u = ui();
-    const label = es && u && u.helpBtn ? u.helpBtn : "How can this help me?";
+    const label = u && u.helpBtn ? u.helpBtn : "How can this help me?";
     return `<button type="button" class="help-trigger-btn" id="helpModalBtn" aria-haspopup="dialog" aria-controls="helpModal"><span class="help-trigger-icon" aria-hidden="true">?</span><span>${label}</span></button>`;
   }
 
@@ -226,9 +246,8 @@
     }
 
     const modal = backdrop.querySelector("#helpModal");
-    const es = isEs();
     const u = ui();
-    const copy = (es && u && u.helpModal) ? u.helpModal : HELP_MODAL_EN;
+    const copy = (u && u.helpModal) ? u.helpModal : HELP_MODAL_EN;
     const renderItems = list => list.map(([title, desc]) => `
       <li>
         <span class="help-check" aria-hidden="true">&#10003;</span>
@@ -247,7 +266,7 @@
           <div class="eyebrow" style="margin-bottom:3px;">${copy.eyebrow}</div>
           <h2 id="helpModalTitle">${copy.title}</h2>
         </div>
-        <button type="button" class="help-modal-close" id="helpModalCloseX" aria-label="${es ? "Cerrar" : "Close"}">&times;</button>
+        <button type="button" class="help-modal-close" id="helpModalCloseX" aria-label="${t3("Close", "Cerrar", "Schließen")}">&times;</button>
       </div>
       <p class="help-modal-intro">${copy.intro}</p>
       <div class="help-modal-grid">
@@ -442,19 +461,18 @@
     if (!modal) return;
 
     const cleanLvl = LEVEL_RANK[level] ? level : "basic";
-    const es = isEs();
     const u = ui();
     const enSpec = LEVEL_CHECKLISTS_EN[cleanLvl];
-    const esSpec = es && u && u.levelChecklists ? u.levelChecklists[cleanLvl] : null;
-    const eyebrow = esSpec ? esSpec.eyebrow : enSpec.eyebrow;
-    const title = esSpec ? esSpec.title : enSpec.title;
-    const note = esSpec ? esSpec.note : enSpec.note;
+    const locSpec = u && u.levelChecklists ? u.levelChecklists[cleanLvl] : null;
+    const eyebrow = locSpec ? locSpec.eyebrow : enSpec.eyebrow;
+    const title = locSpec ? locSpec.title : enSpec.title;
+    const note = locSpec ? locSpec.note : enSpec.note;
 
     let doneCount = 0;
     const rowsHtml = enSpec.items.map((item, idx) => {
       const isDone = item.done();
       if (isDone) doneCount++;
-      const labelText = (esSpec && esSpec.items && esSpec.items[idx]) ? esSpec.items[idx] : item.text;
+      const labelText = (locSpec && locSpec.items && locSpec.items[idx]) ? locSpec.items[idx] : item.text;
       return `
         <li>
           <a class="lc-item${isDone ? " is-done" : ""}" href="${item.href}" data-lc-level="${cleanLvl}">
@@ -468,14 +486,18 @@
 
     const totalCount = enSpec.items.length;
     const curLevel = getSecurityLevel();
-    const lvlName = es && u ? u.levels[cleanLvl] : (cleanLvl.charAt(0).toUpperCase() + cleanLvl.slice(1));
-    const progressText = es ? `${doneCount} de ${totalCount} listos` : `${doneCount} of ${totalCount} done`;
+    const lvlName = u && u.levels ? u.levels[cleanLvl] : (cleanLvl.charAt(0).toUpperCase() + cleanLvl.slice(1));
+    const progressText = t3(
+      `${doneCount} of ${totalCount} done`,
+      `${doneCount} de ${totalCount} listos`,
+      `${doneCount} von ${totalCount} erledigt`
+    );
     const switchBtnHtml = curLevel !== cleanLvl
-      ? `<button type="button" class="primary lc-switch-btn" id="lcSwitchLevelBtn">${es ? `Cambiar a ${lvlName}` : `Switch to ${lvlName}`}</button>`
+      ? `<button type="button" class="primary lc-switch-btn" id="lcSwitchLevelBtn">${t3(`Switch to ${lvlName}`, `Cambiar a ${lvlName}`, `Zu ${lvlName} wechseln`)}</button>`
       : "";
     const closeLabel = curLevel === cleanLvl
-      ? (es ? "¡Entendido!" : "Got it")
-      : (es ? "Cerrar" : "Close");
+      ? t3("Got it", "¡Entendido!", "Verstanden")
+      : t3("Close", "Cerrar", "Schließen");
 
     modal.dataset.level = cleanLvl;
     modal.innerHTML = `
@@ -484,7 +506,7 @@
           <div class="eyebrow lc-eyebrow">${eyebrow}</div>
           <h2 id="levelChecklistTitle">${title}</h2>
         </div>
-        <button type="button" class="help-modal-close" id="lcCloseX" aria-label="${es ? "Cerrar" : "Close"}">&times;</button>
+        <button type="button" class="help-modal-close" id="lcCloseX" aria-label="${t3("Close", "Cerrar", "Schließen")}">&times;</button>
       </div>
       <div class="lc-subrow">
         <p class="lc-note">${note}</p>
@@ -548,12 +570,12 @@
   const MAGNIFIER_SVG = `<svg class="search-mag-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
 
   const QUICK_TOPICS = [
-    { en: "Tigo / +Móvil / Starlink", es: "Tigo / +Móvil / Starlink", href: "configure-isp.html" },
-    { en: "Wi-Fi password", es: "Contraseña Wi-Fi", href: "configure-router.html#step-3" },
-    { en: "Password manager", es: "Gestor de contraseñas", href: "passwords.html#step-1" },
-    { en: "Credit freeze / APC", es: "Congelar crédito / APC", href: "identity-defense.html#step-1" },
-    { en: "Fake virus pop-up", es: "Aviso falso de virus", href: "hacked.html" },
-    { en: "Email forwarding", es: "Reenvío de correo", href: "identity-defense.html#step-4" }
+    { en: "Tigo / +Móvil / Starlink", es: "Tigo / +Móvil / Starlink", de: "Tigo / +Móvil / Starlink", href: "configure-isp.html" },
+    { en: "Wi-Fi password", es: "Contraseña Wi-Fi", de: "WLAN-Passwort", href: "configure-router.html#step-3" },
+    { en: "Password manager", es: "Gestor de contraseñas", de: "Passwort-Manager", href: "passwords.html#step-1" },
+    { en: "Credit freeze / APC", es: "Congelar crédito / APC", de: "Kreditsperre / APC", href: "identity-defense.html#step-1" },
+    { en: "Fake virus pop-up", es: "Aviso falso de virus", de: "Falsche Virus-Warnung", href: "hacked.html" },
+    { en: "Email forwarding", es: "Reenvío de correo", de: "E-Mail-Weiterleitung", href: "identity-defense.html#step-4" }
   ];
 
   const SEARCH_ITEMS = [
@@ -561,313 +583,406 @@
       href: "hacked.html",
       badgeEn: "Emergency • 5 Steps",
       badgeEs: "Emergencia • 5 Pasos",
+      badgeDe: "Notfall • 5 Schritte",
       titleEn: "I Think I Was Hacked! (Emergency Triage)",
       titleEs: "¡Creo que Me Hackearon! (Lista de Emergencia)",
+      titleDe: "Ich glaube, ich wurde gehackt! (Notfall-Checkliste)",
       descEn: "Calm 5-step checklist if you clicked a scam link, saw an unauthorized bank/Yappy/Zelle charge, or got a fake virus pop-up.",
       descEs: "Lista tranquila en 5 pasos si tocaste un enlace falso, viste un cargo extraño en el banco/Yappy/Zelle o salió un aviso falso de virus.",
-      keywords: "hacked scam phishing virus alert pop-up popup microsoft apple remote access stolen card fraud bank yappy zelle panic emergency estafa hackeado robaron fraude tarjeta"
+      descDe: "Ruhige 5-Schritte-Checkliste, wenn Sie auf einen Betrugslink geklickt, eine fremde Abbuchung gesehen oder eine falsche Virus-Warnung erhalten haben.",
+      keywords: "hacked scam phishing virus alert pop-up popup microsoft apple remote access stolen card fraud bank yappy zelle panic emergency estafa hackeado robaron fraude tarjeta gehackt betrug notfall warnung karte bank hilfe rettung"
     },
     {
       href: "identity-defense.html#step-4",
       badgeEn: "Guide 5 • Step 4",
       badgeEs: "Guía 5 • Paso 4",
+      badgeDe: "Leitfaden 5 • Schritt 4",
       titleEn: "Check Email Auto-Forwarding & Hidden Rules",
       titleEs: "Revisar Reenvío Automático y Reglas de Correo",
+      titleDe: "E-Mail-Weiterleitung & versteckte Regeln prüfen",
       descEn: "Step-by-step instructions for Gmail, Outlook/Hotmail, Yahoo Mail, and Apple iCloud to remove secret attacker forwarding rules.",
       descEs: "Instrucciones paso a paso para Gmail, Outlook/Hotmail, Yahoo Mail y Apple iCloud para borrar reglas ocultas de reenvío.",
-      keywords: "email autoforwarding auto forwarding gmail outlook hotmail yahoo icloud apple recovery filters rules backdoor correo reenvio reglas filtros recuperacion"
+      descDe: "Schritt-für-Schritt-Anleitung für Gmail, Outlook/Hotmail, Yahoo Mail und Apple iCloud, um versteckte Weiterleitungen zu entfernen.",
+      keywords: "email autoforwarding auto forwarding gmail outlook hotmail yahoo icloud apple recovery filters rules backdoor correo reenvio reglas filtros recuperacion weiterleitung regeln filter wiederherstellung postfach"
     },
     {
       href: "identity-defense.html#step-1",
       badgeEn: "Guide 5 • Step 1",
       badgeEs: "Guía 5 • Paso 1",
+      badgeDe: "Leitfaden 5 • Schritt 1",
       titleEn: "Freeze Your Credit (U.S.) & Panama APC Experian Alerts",
       titleEs: "Congelar Crédito (EE.UU.) y Alertas APC Experian (Panamá)",
+      titleDe: "Kreditsperre (USA) & Panama APC Experian Warnungen",
       descEn: "Official 100% free credit freeze links & phone numbers for Equifax, Experian, TransUnion, plus Panama APC Experian alerts.",
       descEs: "Enlaces oficiales 100% gratis para Equifax, Experian y TransUnion, más alertas APC Experian en Panamá.",
-      keywords: "credit freeze equifax experian transunion apc panama identity theft loan ssn bureau congelar credito historial prestamo robo identidad"
+      descDe: "Offizielle kostenlose Links & Telefonnummern für Equifax, Experian, TransUnion sowie APC Experian Warnungen in Panama.",
+      keywords: "credit freeze equifax experian transunion apc panama identity theft loan ssn bureau congelar credito historial prestamo robo identidad kredit sperren kreditsperre schufa identitaetsdiebstahl"
     },
     {
       href: "identity-defense.html#step-2",
       badgeEn: "Guide 5 • Step 2",
       badgeEs: "Guía 5 • Paso 2",
+      badgeDe: "Leitfaden 5 • Schritt 2",
       titleEn: "Lock Your Mobile Number Against SIM-Swapping",
       titleEs: "Proteger tu Celular Contra Robo de SIM (SIM-Swap)",
+      titleDe: "Handynummer gegen SIM-Swapping schützen",
       descEn: "Set a carrier Port-Out / Number Lock PIN on Verizon, AT&T, T-Mobile, Boost Mobile, Tigo, or +Móvil plus a phone SIM PIN.",
       descEs: "Activa un PIN de portabilidad o restricción de cambio de SIM en Tigo, +Móvil, Boost Mobile, Verizon, AT&T o T-Mobile y PIN de chip.",
-      keywords: "sim swap swapping cell phone number hijack port out pin verizon att tmobile boost mobile tigo movil chip celular portabilidad numero"
+      descDe: "Richten Sie eine Rufnummern-Sperre / PIN bei Tigo, +Móvil, Boost Mobile, Verizon, AT&T oder T-Mobile sowie eine SIM-PIN am Handy ein.",
+      keywords: "sim swap swapping cell phone number hijack port out pin verizon att tmobile boost mobile tigo movil chip celular portabilidad numero handynummer mobilfunk sim-pin sperre"
     },
     {
       href: "boost_mobile_number_lock_guide.html",
       badgeEn: "Guide 5 • Boost Mobile",
       badgeEs: "Guía 5 • Boost Mobile",
+      badgeDe: "Leitfaden 5 • Boost Mobile",
       titleEn: "Boost Mobile: Lock Your Mobile Number & SIM PIN",
       titleEs: "Boost Mobile: Bloquea tu Número Celular y PIN de SIM",
+      titleDe: "Boost Mobile: Handynummer & SIM-PIN sperren",
       descEn: "How Boost Mobile's built-in Port-Out protection, 4-digit Account Security PIN, and iPhone/Android SIM PIN work — plus PUK & carrier-switch recovery.",
       descEs: "Cómo funciona la protección de portabilidad de Boost Mobile, el PIN de seguridad de 4 dígitos y el PIN de SIM en iPhone/Android, con recuperación PUK.",
-      keywords: "boost mobile port out transfer pin account security pin sim pin puk 833-502-6678 611 rainbow esim iphone android pixel samsung number lock"
+      descDe: "Wie der Portierungsschutz von Boost Mobile, die 4-stellige Konto-PIN und die iPhone/Android SIM-PIN funktionieren – inklusive PUK-Hilfe.",
+      keywords: "boost mobile port out transfer pin account security pin sim pin puk 833-502-6678 611 rainbow esim iphone android pixel samsung number lock handynummer sperren"
     },
     {
       href: "identity-defense.html#step-3",
       badgeEn: "Guide 5 • Step 3",
       badgeEs: "Guía 5 • Paso 3",
+      badgeDe: "Leitfaden 5 • Schritt 3",
       titleEn: "Move Off SMS Text Codes (Authenticator App & YubiKey)",
       titleEs: "Dejar Atrás Códigos SMS (App Autenticadora y YubiKey)",
+      titleDe: "Weg von SMS-Codes (Authenticator-App & YubiKey)",
       descEn: "Switch your primary email, bank, and Apple/Google logins from text codes to an authenticator app, passkey, or YubiKey.",
       descEs: "Cambia tus cuentas principales de mensajes SMS a una app autenticadora, passkey o llave física YubiKey.",
-      keywords: "sms text 2fa mfa authenticator app google authenticator passkey yubikey hardware security key codigo mensaje verificacion llave fisica"
+      descDe: "Stellen Sie E-Mail, Bank und Apple/Google von SMS-Codes auf eine Authenticator-App, Passkey oder YubiKey um.",
+      keywords: "sms text 2fa mfa authenticator app google authenticator passkey yubikey hardware security key codigo mensaje verificacion llave fisica zweifaktor sicherheitsschluessel"
     },
     {
       href: "configure-isp.html",
       badgeEn: "Router • Visual Guides",
       badgeEs: "Router • Guías Visuales",
+      badgeDe: "Router • Bildanleitungen",
       titleEn: "Tigo, +Móvil & Starlink Router Visual Guides",
       titleEs: "Guías Visuales de Routers: Tigo, +Móvil y Starlink",
+      titleDe: "Bildanleitungen für Tigo-, +Móvil- & Starlink-Router",
       descEn: "Step-by-step screens for Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm, and Starlink Gen 3 / Gen 2 / Mini.",
       descEs: "Pantallas paso a paso para Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm y Starlink Gen 3 / Gen 2 / Mini.",
-      keywords: "tigo movil cable wireless starlink gen 3 gen 2 mini arris huawei zte technicolor sagemcom hitron sercomm 192.168.0.1 192.168.1.1 192.168.100.1 admin ip sticker bypass bridge mode modo puente proveedor"
+      descDe: "Schritt-für-Schritt-Ansichten für Arris, Huawei, ZTE, Technicolor, Sagemcom, Hitron, Sercomm und Starlink Gen 3 / Gen 2 / Mini.",
+      keywords: "tigo movil cable wireless starlink gen 3 gen 2 mini arris huawei zte technicolor sagemcom hitron sercomm 192.168.0.1 192.168.1.1 192.168.100.1 admin ip sticker bypass bridge mode modo puente proveedor anbieter aufkleber wlan"
     },
     {
       href: "configure-isp.html",
       minLevel: "intermediate",
       badgeEn: "Intermediate • Router",
       badgeEs: "Intermedio • Router",
+      badgeDe: "Fortgeschritten • Router",
       titleEn: "Put Your ISP Box Into Bridge Mode / Starlink Bypass Mode",
       titleEs: "Activar Modo Puente (Bridge) o Modo Bypass en Starlink",
+      titleDe: "Anbieter-Box in Bridge-Modus / Starlink Bypass-Modus schalten",
       descEn: "Strip your ISP modem down to a plain pass-through pipe with Wi-Fi off behind your own UniFi or Firewalla router.",
       descEs: "Deja la caja del proveedor en modo puente estricto con Wi-Fi apagado detrás de tu propio router UniFi o Firewalla.",
-      keywords: "bridge mode modo puente pass through passthrough bypass mode starlink coax fiber ont modem tigo movil"
+      descDe: "Reduzieren Sie das Anbieter-Modem auf reine Durchleitung ohne WLAN hinter Ihrem eigenen UniFi- oder Firewalla-Router.",
+      keywords: "bridge mode modo puente pass through passthrough bypass mode starlink coax fiber ont modem tigo movil brueckenmodus durchleitung"
     },
     {
       href: "index.html",
       badgeEn: "Router • Step 1",
       badgeEs: "Router • Paso 1",
+      badgeDe: "Router • Schritt 1",
       titleEn: "Why ISP Routers Carry Hidden Risks (TR-069 Backdoor)",
       titleEs: "Por Qué el Router del Proveedor Tiene Riesgos (TR-069)",
+      titleDe: "Warum Anbieter-Router Risiken bergen (TR-069 Fernzugriff)",
       descEn: "Understand remote ISP management access and choose whether to replace your ISP box or lock it down.",
       descEs: "Entiende el acceso remoto del proveedor y elige si reemplazar la caja del proveedor o asegurarla.",
-      keywords: "isp router risks backdoor tr-069 tr069 remote access tigo movil replace keep riesgos proveedor puerta trasera"
+      descDe: "Verstehen Sie den Fernzugriff des Internetanbieters und wählen Sie zwischen eigenem Router oder Absichern.",
+      keywords: "isp router risks backdoor tr-069 tr069 remote access tigo movil replace keep riesgos proveedor puerta trasera risiken fernzugriff hintertuer anbieter ersetzen"
     },
     {
       href: "buying-router.html",
       badgeEn: "Router • Step 2",
       badgeEs: "Router • Paso 2",
+      badgeDe: "Router • Schritt 2",
       titleEn: "Buying Your Own Secure Router (Ubiquiti UniFi & Firewalla)",
       titleEs: "Comprar tu Propio Router Seguro (Ubiquiti UniFi y Firewalla)",
+      titleDe: "Einen eigenen sicheren Router kaufen (Ubiquiti UniFi & Firewalla)",
       descEn: "Zero-subscription security-validated picks: UniFi Express 7, Dream Router 7, and Firewalla Purple/Gold.",
       descEs: "Equipos confiables sin cuotas mensuales: UniFi Express 7, Dream Router 7 y Firewalla Purple/Gold.",
-      keywords: "buy router ubiquiti unifi express 7 dream router firewalla purple gold ap7 firewall comprar equipo"
+      descDe: "Geprüfte Empfehlungen ohne monatliche Gebühren: UniFi Express 7, Dream Router 7 und Firewalla Purple/Gold.",
+      keywords: "buy router ubiquiti unifi express 7 dream router firewalla purple gold ap7 firewall comprar equipo kaufen eigener"
     },
     {
       href: "configure-router.html#step-3",
       badgeEn: "Router • Setup & Videos",
       badgeEs: "Router • Configuración",
+      badgeDe: "Router • Einrichtung & Videos",
       titleEn: "Set Up Your New Router, Wi-Fi Name & WPA3 Password",
       titleEs: "Configurar tu Router Nuevo, Nombre Wi-Fi y Clave WPA3",
+      titleDe: "Neuen Router, WLAN-Namen & WPA3-Passwort einrichten",
       descEn: "Plug in your new router, set WPA3 security, enable automatic updates, and watch vetted UniFi & Firewalla setup videos.",
       descEs: "Conecta tu router nuevo, activa seguridad WPA3, actualizaciones automáticas y mira guías verificadas de UniFi y Firewalla.",
-      keywords: "wifi wi-fi password ssid wpa3 setup configure unifi crosstalk firewalla automatic updates remote management rj45 ethernet video youtube clave red"
+      descDe: "Schließen Sie Ihren neuen Router an, richten Sie WPA3 und automatische Updates ein und nutzen Sie geprüfte Videos.",
+      keywords: "wifi wi-fi password ssid wpa3 setup configure unifi crosstalk firewalla automatic updates remote management rj45 ethernet video youtube clave red wlan passwort einrichten"
     },
     {
       href: "configure-router.html#lockdownDrawer",
       minLevel: "intermediate",
       badgeEn: "Intermediate • Wi-Fi Lockdown",
       badgeEs: "Intermedio • Blindaje Wi-Fi",
+      badgeDe: "Fortgeschritten • WLAN-Schutz",
       titleEn: "Extra Router Lockdown: Guest/IoT Wi-Fi, Quad9 DNS, UPnP & WPS",
       titleEs: "Blindaje Extra: Wi-Fi Invitados/IoT, DNS Quad9, UPnP y WPS",
+      titleDe: "Extra Router-Schutz: Gäste-/IoT-WLAN, Quad9 DNS, UPnP & WPS",
       descEn: "Isolate smart TVs & cameras, switch DNS to Quad9 (9.9.9.9) or Cloudflare (1.1.1.2), turn off UPnP/WPS, and set alerts.",
       descEs: "Separa televisores y cámaras, cambia DNS a Quad9 (9.9.9.9) o Cloudflare (1.1.1.2), apaga UPnP/WPS y activa alertas.",
-      keywords: "guest wifi iot smart home tv camera dns quad9 9.9.9.9 cloudflare 1.1.1.2 upnp wps mac address whitelist allowlist quarantine invitados camaras"
+      descDe: "Trennen Sie Smart-TVs & Kameras im Gäste-WLAN, nutzen Sie Quad9/Cloudflare DNS und schalten Sie UPnP/WPS aus.",
+      keywords: "guest wifi iot smart home tv camera dns quad9 9.9.9.9 cloudflare 1.1.1.2 upnp wps mac address whitelist allowlist quarantine invitados camaras gaeste wlan kamera"
     },
     {
       href: "passwords.html#step-1",
       badgeEn: "Guide 2 • Step 1",
       badgeEs: "Guía 2 • Paso 1",
+      badgeDe: "Leitfaden 2 • Schritt 1",
       titleEn: "Pick a Trusted Password Manager (Bitwarden, 1Password, Proton Pass)",
       titleEs: "Elegir un Gestor de Contraseñas (Bitwarden, 1Password, Proton Pass)",
+      titleDe: "Geprüften Passwort-Manager wählen (Bitwarden, 1Password, Proton Pass)",
       descEn: "Stop reusing passwords with an independently audited vault—includes vetted beginner setup videos for Bitwarden & 1Password.",
       descEs: "Deja de repetir claves con una bóveda auditada—incluye videos verificados para configurar Bitwarden y 1Password.",
-      keywords: "password manager vault bitwarden 1password proton pass keepassxc offline local autofill lastpass gestor contraseñas boveda"
+      descDe: "Schluss mit doppelten Passwörtern dank geprüftem Tresor – inklusive Einsteiger-Videos für Bitwarden & 1Password.",
+      keywords: "password manager vault bitwarden 1password proton pass keepassxc offline local autofill lastpass gestor contraseñas boveda passwort passwortmanager tresor"
     },
     {
       href: "passwords.html#step-2",
       badgeEn: "Guide 2 • Step 2",
       badgeEs: "Guía 2 • Paso 2",
+      badgeDe: "Leitfaden 2 • Schritt 2",
       titleEn: "Master Passphrase & Offline Backup Labels (Brother P-Touch)",
       titleEs: "Frase Maestra y Etiquetas de Respaldo (Brother P-Touch)",
+      titleDe: "Master-Passphrase & Offline-Notfall-Etiketten (Brother P-Touch)",
       descEn: "Create a 4–5 word passphrase and keep redundant unlabeled offline copies (with optional air-gapped label printer & ribbon tips).",
       descEs: "Crea una frase de 4–5 palabras y guarda copias sin rotular en 2+ sitios seguros (con consejos de etiquetadora y cinta).",
-      keywords: "master password passphrase backup emergency kit label printer brother p-touch ptd220 ribbon memory safe wallet frase maestra respaldo etiquetadora cinta"
+      descDe: "Erstellen Sie eine 4–5-Wörter-Passphrase und bewahren Sie unbeschriftete Offline-Kopien sicher an 2+ Orten auf.",
+      keywords: "master password passphrase backup emergency kit label printer brother p-touch ptd220 ribbon memory safe wallet frase maestra respaldo etiquetadora cinta masterpasswort notfall kopie etikettendrucker"
     },
     {
       href: "passwords.html#step-3",
       badgeEn: "Guide 2 • Step 3",
       badgeEs: "Guía 2 • Paso 3",
+      badgeDe: "Leitfaden 2 • Schritt 3",
       titleEn: "Protect Your Big 3 Accounts + Set Up an Authenticator App (2FA)",
       titleEs: "Asegurar tus 3 Cuentas Clave + App Autenticadora (2FA)",
+      titleDe: "Ihre 3 wichtigsten Konten schützen + Authenticator-App (2FA)",
       descEn: "Upgrade your Primary Email, Bank, and Apple/Google logins first and turn on 2-Step Verification with a 3-minute video guide.",
       descEs: "Cambia primero tu Correo, Banco y cuenta Apple/Google y activa Verificación en 2 Pasos con guía en video de 3 minutos.",
-      keywords: "big 3 email bank apple google 2fa two factor authentication authenticator app qr code verificacion dos pasos"
+      descDe: "Sichern Sie zuerst Haupt-E-Mail, Bank und Apple/Google mit starken Passwörtern und 2-Faktor-Schutz (2FA).",
+      keywords: "big 3 email bank apple google 2fa two factor authentication authenticator app qr code verificacion dos pasos konten zweifaktor anmeldung"
     },
     {
       href: "passwords.html#step-4",
       badgeEn: "Guide 2 • Step 4",
       badgeEs: "Guía 2 • Paso 4",
+      badgeDe: "Leitfaden 2 • Schritt 4",
       titleEn: "Turn Off Chrome, Safari & Edge Built-In Password Saving",
       titleEs: "Apagar el Guardado de Contraseñas del Navegador",
+      titleDe: "Passwort-Speichern in Chrome, Safari & Edge ausschalten",
       descEn: "Disable browser password pop-ups so every new login saves cleanly into your encrypted password manager.",
       descEs: "Desactiva el aviso del navegador para que todas tus claves nuevas entren directo a tu bóveda cifrada.",
-      keywords: "chrome safari edge browser password saving disable turn off navegador guardar contraseñas"
+      descDe: "Schalten Sie die Browser-Abfrage aus, damit alle neuen Zugangsdaten sauber in Ihrem verschlüsselten Tresor landen.",
+      keywords: "chrome safari edge browser password saving disable turn off navegador guardar contraseñas speichern ausschalten"
     },
     {
       href: "scans.html#step-1",
       badgeEn: "Guide 3 • Step 1",
       badgeEs: "Guía 3 • Paso 1",
+      badgeDe: "Leitfaden 3 • Schritt 1",
       titleEn: "Check If Your Email Was in a Data Breach (Have I Been Pwned)",
       titleEs: "Revisar Filtraciones de Correo (Have I Been Pwned)",
+      titleDe: "E-Mail auf Datenlecks prüfen (Have I Been Pwned)",
       descEn: "Free 1-minute check at haveibeenpwned.com with breach alerts and a 4-minute walkthrough video.",
       descEs: "Revisión gratis de 1 minuto en haveibeenpwned.com con alertas y demostración en video de 4 minutos.",
-      keywords: "have i been pwned hibp breach leak email leaked password check filtracion correo filtrado"
+      descDe: "Kostenloser 1-Minuten-Check auf haveibeenpwned.com mit Warnmeldungen und 4-Minuten-Video.",
+      keywords: "have i been pwned hibp breach leak email leaked password check filtracion correo filtrado datenleck pruefen"
     },
     {
       href: "scans.html#step-2",
       badgeEn: "Guide 3 • Step 2",
       badgeEs: "Guía 3 • Paso 2",
+      badgeDe: "Leitfaden 3 • Schritt 2",
       titleEn: "Audit Home Wi-Fi Devices (Fing) & Open Router Ports (ShieldsUP!)",
       titleEs: "Revisar Equipos en tu Wi-Fi (Fing) y Puertos (ShieldsUP!)",
+      titleDe: "WLAN-Geräte prüfen (Fing) & offene Router-Ports (ShieldsUP!)",
       descEn: "Spot unknown devices on your home Wi-Fi and optionally test router ports for Stealth status.",
       descEs: "Detecta equipos desconocidos en tu Wi-Fi y prueba si tu router tiene puertos abiertos.",
-      keywords: "fing unknown devices wifi scan grc shieldsup open ports stealth cgnat dispositivos desconocidos puertos"
+      descDe: "Erkennen Sie unbekannte Geräte in Ihrem WLAN und prüfen Sie optional Ihren Router auf offene Ports.",
+      keywords: "fing unknown devices wifi scan grc shieldsup open ports stealth cgnat dispositivos desconocidos puertos geraete unbekannt wlan pruefen"
     },
     {
       href: "scans.html#step-3",
       badgeEn: "Guide 3 • Step 3",
       badgeEs: "Guía 3 • Paso 3",
+      badgeDe: "Leitfaden 3 • Schritt 3",
       titleEn: "Run a Clean Malware Scan & Check System Updates",
       titleEs: "Hacer un Escaneo Limpio de Malware y Actualizaciones",
+      titleDe: "Sauberen Malware-Scan & System-Updates ausführen",
       descEn: "Use built-in Windows Security (Defender) or Apple updates plus free on-demand Malwarebytes Free or ESET scans.",
       descEs: "Usa Seguridad de Windows (Defender) o actualizaciones de Apple más escaneos gratis con Malwarebytes Free o ESET.",
-      keywords: "malware virus scan antivirus windows defender security malwarebytes eset mac updates escaneo limpieza actualizaciones"
+      descDe: "Nutzen Sie Windows-Sicherheit (Defender) oder Apple-Updates plus kostenlose Zweitmeinung mit Malwarebytes Free oder ESET.",
+      keywords: "malware virus scan antivirus windows defender security malwarebytes eset mac updates escaneo limpieza actualizaciones virenscan virenpruefung"
     },
     {
       href: "scans.html#step-4",
       badgeEn: "Guide 3 • Step 4",
       badgeEs: "Guía 3 • Paso 4",
+      badgeDe: "Leitfaden 3 • Schritt 4",
       titleEn: "Check Suspicious Links & Downloads Safely (VirusTotal)",
       titleEs: "Revisar Enlaces y Archivos Sospechosos (VirusTotal)",
+      titleDe: "Verdächtige Links & Downloads sicher prüfen (VirusTotal)",
       descEn: "Scan unknown URLs or attachments across 70+ engines—and never upload private bank or ID documents.",
       descEs: "Analiza enlaces o adjuntos desconocidos en más de 70 motores—y nunca subas documentos privados o bancarios.",
-      keywords: "virustotal suspicious link attachment download pdf privacy rule enlace sospechoso archivo descarga"
+      descDe: "Prüfen Sie unbekannte Links oder Anhänge mit über 70 Scannern – laden Sie niemals private Dokumente hoch.",
+      keywords: "virustotal suspicious link attachment download pdf privacy rule enlace sospechoso archivo descarga verdaechtig anhang datei"
     },
     {
       href: "preparedness.html#step-1",
       badgeEn: "Guide 4 • Outage Resilience",
       badgeEs: "Guía 4 • Preparación Offline",
+      badgeDe: "Leitfaden 4 • Ausfall-Vorsorge",
       titleEn: "Cyber Outage Preparedness (2nd Bank, Offline Records & 3–7 Day Buffer)",
       titleEs: "Preparación ante Apagones (2.º Banco, Copias Offline y Reserva 3–7 Días)",
+      titleDe: "Vorsorge für Cyber-Ausfälle (2. Bank, Offline-Unterlagen & 3–7 Tage Vorrat)",
       descEn: "Stay calm if a bank, retirement platform, or utility goes offline for days—backup bank, discreet cash, water/food, and scam defense.",
       descEs: "Mantén la calma si un banco o servicio público se cae por días—segundo banco, efectivo discreto, agua/comida y defensa contra estafas.",
-      keywords: "outage preparedness cyber attack bank down cash water food medicine power bank offline statements pdf principal financial urgency trap qr code apagon efectivo agua comida medicamentos respaldo"
+      descDe: "Bleiben Sie ruhig bei Bank- oder Versorgungsausfällen – Zweitbank, diskretes Bargeld, Wasser/Vorräte und Betrugsschutz.",
+      keywords: "outage preparedness cyber attack bank down cash water food medicine power bank offline statements pdf principal financial urgency trap qr code apagon efectivo agua comida medicamentos respaldo ausfall stromausfall bargeld vorsorge notvorrat"
     },
     {
       href: "you-can-do-this.html",
       badgeEn: "Getting Started • Calm Reset",
       badgeEs: "Para Empezar • Pausa Tranquila",
+      badgeDe: "Erste Schritte • Kurze Pause",
       titleEn: "You Can Do This! (1-Minute Breathing & Anti-Anxiety Guide)",
       titleEs: "¡Tú Puedes Hacerlo! (Respiración de 1 Minuto y Apoyo)",
+      titleDe: "Sie schaffen das! (1-Minuten-Atempause & Beruhigung)",
       descEn: "Guided 4-4-4-4 box breathing circle and reassuring truths if cybersecurity feels intimidating or stressful.",
       descEs: "Círculo guiado de respiración cuadrada 4-4-4-4 y verdades tranquilizadoras si la tecnología te genera estrés.",
-      keywords: "calm anxiety overwhelmed nervous stress breathe breathing timer encouragement senior beginner tranquilo estres respiracion ansiedad"
+      descDe: "Geführte 4-4-4-4-Atemübung und beruhigende Tipps, wenn sich Technik oder Cybersicherheit stressig anfühlen.",
+      keywords: "calm anxiety overwhelmed nervous stress breathe breathing timer encouragement senior beginner tranquilo estres respiracion ansiedad ruhe atmen pause nervositaet senioren"
     },
     {
       href: "overview.html#videosHeading",
       badgeEn: "Watch & Learn",
       badgeEs: "Aprende Viendo",
+      badgeDe: "Ansehen & Lernen",
       titleEn: "Trusted YouTube Help Channels (CISA, Cyber-Seniors, All Things Secured)",
       titleEs: "Canales Confiables en YouTube (CISA, Cyber-Seniors, All Things Secured)",
+      titleDe: "Vertrauenswürdige YouTube-Kanäle (CISA, Cyber-Seniors, All Things Secured)",
       descEn: "Plain-English video libraries for seniors and everyday people—external links only with zero tracking cookies.",
       descEs: "Canales educativos claros y sin cookies de rastreo para adultos mayores y personas comunes.",
-      keywords: "youtube videos cisa cyber-seniors cyber seniors all things secured watch learn tutoriales canales"
+      descDe: "Klare Lernvideos für Einsteiger und Senioren (Englisch mit Untertiteln) – reine Links ohne Tracking-Cookies.",
+      keywords: "youtube videos cisa cyber-seniors cyber seniors all things secured watch learn tutoriales canales anleitungen"
     },
     {
       href: "configure-router.html#rollbackDrawer",
       badgeEn: "Safety Net • Router Undo",
       badgeEs: "Red de Seguridad • Router",
+      badgeDe: "Sicherheitsnetz • Router Rückgängig",
       titleEn: "Undo, Roll Back, or Factory-Reset Your Router",
       titleEs: "Deshacer, Revertir o Reiniciar de Fábrica tu Router",
+      titleDe: "Router-Änderungen rückgängig machen oder zurücksetzen",
       descEn: "Swap back to your old ISP box, revert a single Wi-Fi/DNS/MAC setting, or use the 10-second pinhole reset.",
       descEs: "Vuelve a tu router anterior, revierte un ajuste de Wi-Fi/DNS/MAC o usa el reinicio de fábrica de 10 segundos.",
-      keywords: "undo rollback revert mistake factory reset pinhole locked out router dns mac guest wifi deshacer revertir error reiniciar fabrica"
+      descDe: "Alten Anbieter-Router wieder anschließen, einzelne WLAN-/DNS-/MAC-Einstellungen zurücknehmen oder 10-Sekunden-Reset.",
+      keywords: "undo rollback revert mistake factory reset pinhole locked out router dns mac guest wifi deshacer revertir error reiniciar fabrica rueckgaengig zuruecksetzen fehler werkszustand"
     },
     {
       href: "configure-isp.html#rollbackDrawer",
       badgeEn: "Safety Net • ISP Undo",
       badgeEs: "Red de Seguridad • Proveedor",
+      badgeDe: "Sicherheitsnetz • Anbieter-Router",
       titleEn: "Undo Bridge / Bypass Mode or Factory-Reset ISP Router",
       titleEs: "Deshacer Modo Puente / Bypass o Reiniciar Router del Proveedor",
+      titleDe: "Bridge-/Bypass-Modus beenden oder Anbieter-Router zurücksetzen",
       descEn: "Return a Tigo, +Móvil, or Starlink router to normal Wi-Fi or restore factory sticker defaults.",
       descEs: "Devuelve el Wi-Fi normal a tu router Tigo, +Móvil o Starlink o restaura la etiqueta de fábrica.",
-      keywords: "undo rollback bridge mode bypass mode starlink tigo mas movil factory reset pinhole sticker default modo router deshacer modo puente reiniciar"
+      descDe: "Tigo-, +Móvil- oder Starlink-Router zurück ins normale WLAN setzen oder Aufkleber-Werkseinstellungen herstellen.",
+      keywords: "undo rollback bridge mode bypass mode starlink tigo mas movil factory reset pinhole sticker default modo router deshacer modo puente reiniciar rueckgaengig zuruecksetzen"
     },
     {
       href: "passwords.html#rollbackDrawer",
       badgeEn: "Safety Net • Passwords & 2FA Undo",
       badgeEs: "Red de Seguridad • Contraseñas y 2FA",
+      badgeDe: "Sicherheitsnetz • Passwörter & 2FA",
       titleEn: "Undo a Password, 2FA, or Emergency Label Mistake",
       titleEs: "Deshacer un Error de Contraseña, 2FA o Etiqueta",
+      titleDe: "Passwort-, 2FA- oder Etiketten-Fehler rückgängig machen",
       descEn: "Use the Two-Window Rule, Password History, backup codes, or safely delete wrong entries, labels, and CSV exports.",
       descEs: "Usa la Regla de Dos Ventanas, Historial de Contraseñas, códigos de respaldo o borra entradas, etiquetas y CSV erróneos.",
-      keywords: "undo rollback mistake password history 2fa backup codes delete duplicate csv export shred trash vault deshacer historial borrar etiqueta"
+      descDe: "Zwei-Fenster-Regel, Passwort-Verlauf, Wiederherstellungscodes nutzen oder falsche Einträge und CSV-Dateien sicher löschen.",
+      keywords: "undo rollback mistake password history 2fa backup codes delete duplicate csv export shred trash vault deshacer historial borrar etiqueta rueckgaengig loeschen fehler"
     },
     {
       href: "identity-defense.html#rollbackDrawer",
       badgeEn: "Safety Net • Credit & SIM Undo",
       badgeEs: "Red de Seguridad • Crédito y SIM",
+      badgeDe: "Sicherheitsnetz • Kredit & SIM",
       titleEn: "Unfreeze Credit, Unlock SIM PIN, or Undo Email Rule Deletion",
       titleEs: "Descongelar Crédito, Quitar PIN SIM o Deshacer Reglas de Correo",
+      titleDe: "Kreditsperre aufheben, SIM-PIN entfernen oder E-Mail-Regeln wiederherstellen",
       descEn: "Temporarily thaw a free U.S. credit freeze, turn off APC alerts, unlock a carrier PIN, or recreate email filters.",
       descEs: "Levanta temporalmente un congelamiento en EE.UU., apaga alertas APC, desbloquea tu PIN celular o recrea filtros.",
-      keywords: "unfreeze thaw lift credit freeze equifax experian transunion apc unlock sim pin puk email filter forwarding rule undo deshacer descongelar"
+      descDe: "US-Kreditsperre kostenlos pausieren, APC-Warnungen ausschalten, Anbieter-PIN lösen oder E-Mail-Filter neu anlegen.",
+      keywords: "unfreeze thaw lift credit freeze equifax experian transunion apc unlock sim pin puk email filter forwarding rule undo deshacer descongelar entsperren aufheben rueckgaengig"
     },
     {
       href: "hacked.html#rollbackDrawer",
       badgeEn: "Safety Net • False Alarm / Undo",
       badgeEs: "Red de Seguridad • Falsa Alarma",
+      badgeDe: "Sicherheitsnetz • Fehlalarm / Rückgängig",
       titleEn: "False Alarm or Undo Emergency Hacked Steps",
       titleEs: "¿Falsa Alarma? Qué Se Puede Deshacer en Emergencia",
+      titleDe: "Fehlalarm? Welche Notfall-Schritte sich rückgängig machen lassen",
       descEn: "Reconnect Wi-Fi safely, unlock a temporarily frozen card, restore quarantined files, and avoid deleting evidence.",
       descEs: "Reconecta el Wi-Fi, desbloquea una tarjeta congelada, restaura archivos en cuarentena y guarda capturas antes de borrar.",
-      keywords: "false alarm reconnect wifi unlock card freeze sign out devices quarantine restore undo hacked mistake falsa alarma reconectar desbloquear cuarentena"
+      descDe: "WLAN sicher wieder verbinden, temporäre Kartensperre aufheben, Quarantäne-Dateien wiederherstellen und Beweise sichern.",
+      keywords: "false alarm reconnect wifi unlock card freeze sign out devices quarantine restore undo hacked mistake falsa alarma reconectar desbloquear cuarentena fehlalarm rueckgaengig wiederherstellen"
     },
     {
       href: "guided-walkthrough.html",
       badgeEn: "Guided Mode • Calm & Visual",
       badgeEs: "Modo Guiado • Tranquilo y Visual",
+      badgeDe: "Geführter Modus • Ruhig & Visuell",
       titleEn: "Guide Me Step-by-Step (Friendly Illustrated Walkthrough)",
       titleEs: "Guíame Paso a Paso (Recorrido Visual Tranquilo)",
+      titleDe: "Schritt-für-Schritt begleiten (Ruhiger Bild-Rundgang)",
       descEn: "One gentle screen at a time with friendly router & browser drawings, 'What is a router?' explainers, an inline 1-minute breather, and undo steps.",
       descEs: "Una pantalla tranquila a la vez con dibujos amigables de router y navegador, explicaciones claras, pausa de respiración y cómo deshacer.",
-      keywords: "guide me walkthrough step by step what is a router drawing visual anxiety overwhelmed beginner senior login ip address guiame recorrido tranquilo que es un router ansiedad"
+      descDe: "Ein ruhiger Bildschirm nach dem anderen mit freundlichen Zeichnungen, klaren Erklärungen, 1-Minuten-Atempause und Rückgängig-Schritten.",
+      keywords: "guide me walkthrough step by step what is a router drawing visual anxiety overwhelmed beginner senior login ip address guiame recorrido tranquilo que es un router ansiedad schritt fuer schritt begleiten rundgang anfaenger"
     },
     {
       href: "#welcomeModal",
       badgeEn: "Start Here • Welcome",
       badgeEs: "Empieza Aquí • Bienvenida",
+      badgeDe: "Start • Willkommen",
       titleEn: "Welcome Summary (4 Plain-English Pillars)",
       titleEs: "Resumen de Bienvenida (4 Pilares Claros)",
+      titleDe: "Willkommens-Übersicht (4 verständliche Säulen)",
       descEn: "Reopen the calm 4-pillar overview: home internet, passwords, important accounts, and credit protection.",
       descEs: "Vuelve a abrir el resumen tranquilo de 4 pilares: internet de casa, contraseñas, cuentas clave y crédito.",
-      keywords: "welcome start here intro overview summary beginners seniors bienvenidos resumen inicio portada"
+      descDe: "Öffnen Sie erneut die ruhige 4-Säulen-Übersicht: Heim-Internet, Passwörter, wichtige Konten und Kreditschutz.",
+      keywords: "welcome start here intro overview summary beginners seniors bienvenidos resumen inicio portada willkommen uebersicht start"
     },
     {
       href: "disclaimer.html",
       badgeEn: "Legal & Privacy",
       badgeEs: "Legal y Privacidad",
+      badgeDe: "Rechtliches & Datenschutz",
       titleEn: "Terms of Service, Privacy Promise & Disclaimer",
       titleEs: "Términos de Servicio, Privacidad y Aviso Legal",
+      titleDe: "Nutzungsbedingungen, Datenschutz & Haftungsausschluss",
       descEn: "How this free educational guide works, why nothing leaves your browser, and zero affiliate commissions.",
       descEs: "Cómo funciona esta guía gratuita, por qué nada sale de tu navegador y cero comisiones de afiliados.",
-      keywords: "terms of service disclaimer legal privacy localStorage cookies tracking aviso legal terminos privacidad"
+      descDe: "Wie dieser kostenlose Ratgeber funktioniert, warum nichts Ihren Browser verlässt und null Provisionen.",
+      keywords: "terms of service disclaimer legal privacy localStorage cookies tracking aviso legal terminos privacidad nutzungsbedingungen datenschutz haftungsausschluss impressum"
     }
   ];
 
@@ -880,22 +995,25 @@
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ß/g, "ss")
       .trim();
   }
 
   function scoreSearchItem(item, tokens) {
     const titleEn = normSearch(item.titleEn);
     const titleEs = normSearch(item.titleEs);
+    const titleDe = normSearch(item.titleDe);
     const descEn = normSearch(item.descEn);
     const descEs = normSearch(item.descEs);
+    const descDe = normSearch(item.descDe);
     const kw = normSearch(item.keywords);
-    const badge = normSearch(item.badgeEn + " " + item.badgeEs);
-    const all = `${titleEn} ${titleEs} ${descEn} ${descEs} ${kw} ${badge}`;
+    const badge = normSearch(item.badgeEn + " " + item.badgeEs + " " + item.badgeDe);
+    const all = `${titleEn} ${titleEs} ${titleDe} ${descEn} ${descEs} ${descDe} ${kw} ${badge}`;
 
     let score = 0;
     for (const tok of tokens) {
       if (!all.includes(tok)) return 0;
-      if (titleEn.includes(tok) || titleEs.includes(tok)) score += 12;
+      if (titleEn.includes(tok) || titleEs.includes(tok) || titleDe.includes(tok)) score += 12;
       else if (kw.includes(tok)) score += 7;
       else if (badge.includes(tok)) score += 5;
       else score += 3;
@@ -943,17 +1061,17 @@
     const clearBtn = document.getElementById("searchClearBtn");
     if (!body) return;
 
-    const es = isEs();
+    const lang = getLang();
     const raw = (query || "").trim();
     if (clearBtn) clearBtn.hidden = !raw;
     searchActiveIndex = -1;
 
     if (!raw) {
       const chipsHtml = QUICK_TOPICS.map(t => `
-        <a class="search-topic-chip" href="${t.href}">${es ? t.es : t.en} &rarr;</a>
+        <a class="search-topic-chip" href="${t.href}">${t[lang] || t.en} &rarr;</a>
       `).join("");
       body.innerHTML = `
-        <div class="search-section-label">${es ? "Temas rápidos (toca cualquiera)" : "Quick topics (tap any)"}</div>
+        <div class="search-section-label">${t3("Quick topics (tap any)", "Temas rápidos (toca cualquiera)", "Schnellthemen (antippen)")}</div>
         <div class="search-topics-grid">${chipsHtml}</div>
       `;
       body.querySelectorAll(".search-topic-chip").forEach(a => {
@@ -972,21 +1090,27 @@
     if (!ranked.length) {
       body.innerHTML = `
         <div class="search-empty">
-          <strong>${es ? "No encontramos coincidencias exactas" : "No exact matches found"}</strong>
-          <p>${es ? 'Prueba palabras sencillas como <em>Tigo</em>, <em>Starlink</em>, <em>Wi-Fi</em>, <em>correo</em>, <em>estafa</em>, <em>crédito</em> o <em>Bitwarden</em>.' : 'Try everyday words like <em>Wi-Fi</em>, <em>Tigo</em>, <em>Starlink</em>, <em>credit</em>, <em>scam</em>, <em>Gmail</em>, or <em>Bitwarden</em>.'}</p>
+          <strong>${t3("No exact matches found", "No encontramos coincidencias exactas", "Keine genauen Treffer gefunden")}</strong>
+          <p>${t3(
+            'Try everyday words like <em>Wi-Fi</em>, <em>Tigo</em>, <em>Starlink</em>, <em>credit</em>, <em>scam</em>, <em>Gmail</em>, or <em>Bitwarden</em>.',
+            'Prueba palabras sencillas como <em>Tigo</em>, <em>Starlink</em>, <em>Wi-Fi</em>, <em>correo</em>, <em>estafa</em>, <em>crédito</em> o <em>Bitwarden</em>.',
+            'Versuchen Sie einfache Wörter wie <em>WLAN</em>, <em>Tigo</em>, <em>Starlink</em>, <em>Passwort</em>, <em>Betrug</em>, <em>Kredit</em> oder <em>Bitwarden</em>.'
+          )}</p>
         </div>
       `;
       return;
     }
 
-    const resultsLabel = es
-      ? `${ranked.length} ${ranked.length === 1 ? "resultado" : "resultados"}`
-      : `${ranked.length} ${ranked.length === 1 ? "match" : "matches"}`;
+    const resultsLabel = t3(
+      `${ranked.length} ${ranked.length === 1 ? "match" : "matches"}`,
+      `${ranked.length} ${ranked.length === 1 ? "resultado" : "resultados"}`,
+      `${ranked.length} ${ranked.length === 1 ? "Treffer" : "Treffer"}`
+    );
 
     const listHtml = ranked.map(({ item }, idx) => {
-      const badge = es ? item.badgeEs : item.badgeEn;
-      const title = es ? item.titleEs : item.titleEn;
-      const desc = es ? item.descEs : item.descEn;
+      const badge = lang === "es" ? item.badgeEs : lang === "de" ? item.badgeDe : item.badgeEn;
+      const title = lang === "es" ? item.titleEs : lang === "de" ? item.titleDe : item.titleEn;
+      const desc = lang === "es" ? item.descEs : lang === "de" ? item.descDe : item.descEn;
       const lvlAttr = item.minLevel ? ` data-search-min-level="${item.minLevel}"` : "";
       return `
         <li>
@@ -1040,22 +1164,23 @@
     const modal = backdrop.querySelector("#searchModal");
     if (!modal) return;
 
-    const es = isEs();
-    const placeholder = es
-      ? "Busca un tema (ej., Wi-Fi, Tigo, Starlink, estafa, correo...)"
-      : "Search anything (e.g., Wi-Fi, Tigo, Starlink, scam, Gmail...)";
+    const placeholder = t3(
+      "Search anything (e.g., Wi-Fi, Tigo, Starlink, scam, Gmail...)",
+      "Busca un tema (ej., Wi-Fi, Tigo, Starlink, estafa, correo...)",
+      "Thema suchen (z. B. WLAN, Tigo, Starlink, Betrug, Passwort...)"
+    );
 
     modal.innerHTML = `
       <div class="search-input-row">
         <span class="search-input-icon" aria-hidden="true">${MAGNIFIER_SVG}</span>
-        <label id="searchModalLabel" for="siteSearchInput" class="sr-only">${es ? "Buscar en el Plan Personal de Ciberseguridad" : "Search Personal Cybersecurity Plan"}</label>
+        <label id="searchModalLabel" for="siteSearchInput" class="sr-only">${t3("Search Personal Cybersecurity Plan", "Buscar en el Plan Personal de Ciberseguridad", "Persönlichen Cybersicherheitsplan durchsuchen")}</label>
         <input id="siteSearchInput" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="${placeholder}" />
-        <button type="button" class="search-clear-btn" id="searchClearBtn" hidden>${es ? "Borrar" : "Clear"}</button>
-        <button type="button" class="help-modal-close search-close-btn" id="searchCloseBtn" aria-label="${es ? "Cerrar búsqueda" : "Close search"}" title="${es ? "Cerrar (Esc)" : "Close (Esc)"}">&times;</button>
+        <button type="button" class="search-clear-btn" id="searchClearBtn" hidden>${t3("Clear", "Borrar", "Leeren")}</button>
+        <button type="button" class="help-modal-close search-close-btn" id="searchCloseBtn" aria-label="${t3("Close search", "Cerrar búsqueda", "Suche schließen")}" title="${t3("Close (Esc)", "Cerrar (Esc)", "Schließen (Esc)")}">&times;</button>
       </div>
       <div class="search-results-body" id="searchResultsBody"></div>
       <div class="search-modal-foot">
-        <span>${es ? "100% privado — busca localmente en tu navegador." : "100% private — searches locally inside your browser."}</span>
+        <span>${t3("100% private — searches locally inside your browser.", "100% privado — busca localmente en tu navegador.", "100% privat — sucht nur lokal in Ihrem Browser.")}</span>
       </div>
     `;
 
@@ -1106,21 +1231,140 @@
     }
   }
 
-  function buildLangButtonHtml() {
-    const es = isEs();
-    const flag = es
-      ? (window.CyberI18n ? window.CyberI18n.US_FLAG_SVG : "")
-      : (window.CyberI18n ? window.CyberI18n.PANAMA_FLAG_SVG : "");
-    const label = es ? "English" : "Español";
-    const title = es ? "Switch to English" : "Cambiar a español (Panamá)";
-    return `<button type="button" class="lang-toggle-btn" id="langToggleBtn" lang="${es ? "en" : "es-PA"}" title="${title}" aria-label="${title}">${flag}<span>${label}</span></button>`;
+  let langMenuGlobalBound = false;
+
+  function closeAllLangMenus() {
+    document.querySelectorAll(".lang-picker").forEach(picker => {
+      const btn = picker.querySelector('[aria-haspopup="menu"]');
+      const menu = picker.querySelector(".lang-menu");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+    });
+  }
+
+  function buildLangPickerHtml(options) {
+    const opts = options || {};
+    const btnId = opts.btnId || "langToggleBtn";
+    const menuId = opts.menuId || "langMenu";
+    const btnClass = opts.btnClass || "lang-toggle-btn";
+    const curLang = getLang();
+    const langs = (window.CyberI18n && typeof window.CyberI18n.getLanguages === "function")
+      ? window.CyberI18n.getLanguages()
+      : [{ code: "en", htmlLang: "en", label: "English", sub: "", flagSvg: "" }];
+    const active = langs.find(l => l.code === curLang) || langs[0];
+    const ariaLabel = t3(
+      `Language: ${active.label} — choose language`,
+      `Idioma: ${active.label} — elegir idioma`,
+      `Sprache: ${active.label} — Sprache wählen`
+    );
+
+    const itemsHtml = langs.map(l => {
+      const isAct = l.code === curLang;
+      const subHtml = l.sub ? `<span class="lang-option-sub">${l.sub}</span>` : "";
+      return `
+        <button type="button" class="lang-option${isAct ? " active" : ""}" role="menuitemradio" aria-checked="${isAct}" data-lang="${l.code}" lang="${l.htmlLang}">
+          ${l.flagSvg}
+          <span class="lang-option-text"><span>${l.label}</span>${subHtml}</span>
+          <span class="lang-option-check" aria-hidden="true">${isAct ? "&#10003;" : ""}</span>
+        </button>
+      `;
+    }).join("");
+
+    return `
+      <div class="lang-picker" data-lang-picker="${btnId}">
+        <button type="button" class="${btnClass}" id="${btnId}" lang="${active.htmlLang}" title="${ariaLabel}" aria-label="${ariaLabel}" aria-haspopup="menu" aria-expanded="false" aria-controls="${menuId}">
+          ${active.flagSvg}<span>${active.label}</span><span class="lang-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="lang-menu" id="${menuId}" role="menu" aria-label="${t3("Choose language", "Elegir idioma", "Sprache wählen")}" hidden>
+          ${itemsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindLangPicker(container, onSelect) {
+    if (!container) return;
+    const picker = container.querySelector(".lang-picker");
+    if (!picker) return;
+    const btn = picker.querySelector('[aria-haspopup="menu"]');
+    const menu = picker.querySelector(".lang-menu");
+    if (!btn || !menu) return;
+
+    function openMenu(focusFirst) {
+      closeAllLangMenus();
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      if (focusFirst) {
+        const target = menu.querySelector('.lang-option.active') || menu.querySelector('.lang-option');
+        if (target) target.focus();
+      }
+    }
+
+    function closeMenu(returnFocus) {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (returnFocus) btn.focus();
+    }
+
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (menu.hidden) openMenu(false);
+      else closeMenu(false);
+    });
+
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        openMenu(true);
+      } else if (e.key === "Escape") {
+        closeMenu(true);
+      }
+    });
+
+    menu.addEventListener("keydown", e => {
+      const items = Array.from(menu.querySelectorAll(".lang-option"));
+      const curIdx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        const next = items[(curIdx + 1) % items.length];
+        if (next) next.focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = items[(curIdx - 1 + items.length) % items.length];
+        if (prev) prev.focus();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu(true);
+      }
+    });
+
+    menu.querySelectorAll(".lang-option").forEach(opt => {
+      opt.addEventListener("click", e => {
+        e.stopPropagation();
+        const nextLang = opt.dataset.lang;
+        closeMenu(false);
+        if (window.CyberI18n && typeof window.CyberI18n.setLang === "function") {
+          window.CyberI18n.setLang(nextLang);
+        }
+        if (typeof onSelect === "function") onSelect(nextLang);
+      });
+    });
+
+    if (!langMenuGlobalBound) {
+      langMenuGlobalBound = true;
+      document.addEventListener("click", () => closeAllLangMenus());
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeAllLangMenus();
+      });
+    }
   }
 
   function ensureLevelBar(activePage) {
     const main = document.querySelector("main.sheet");
     if (!main) return;
 
-    const es = isEs();
     const u = ui();
     const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked" || activePage === "boost-mobile";
 
@@ -1133,21 +1377,21 @@
     }
 
     bar.className = langOnly ? "level-bar lang-only" : "level-bar";
-    bar.setAttribute("aria-label", es ? "Nivel de seguridad e idioma" : "Choose cybersecurity level and language");
+    bar.setAttribute("aria-label", t3("Choose cybersecurity level and language", "Nivel de seguridad e idioma", "Sicherheitsstufe und Sprache wählen"));
 
     if (langOnly) {
-      bar.innerHTML = `<div class="top-utility-btns">${buildHelpButtonHtml()}${buildLangButtonHtml()}</div>`;
+      bar.innerHTML = `<div class="top-utility-btns">${buildHelpButtonHtml()}${buildLangPickerHtml()}</div>`;
     } else {
-      const lbl = es && u ? u.levelLabel : "Security Level";
-      const lBasic = es && u ? u.levels.basic : "Basic";
-      const lInt = es && u ? u.levels.intermediate : "Intermediate";
-      const lAdv = es && u ? u.levels.advanced : "Advanced";
+      const lbl = u && u.levelLabel ? u.levelLabel : "Security Level";
+      const lBasic = u && u.levels ? u.levels.basic : "Basic";
+      const lInt = u && u.levels ? u.levels.intermediate : "Intermediate";
+      const lAdv = u && u.levels ? u.levels.advanced : "Advanced";
       const curLevel = getSecurityLevel();
-      const meta = es && u ? u.levelMeta : LEVEL_META_EN;
+      const meta = u && u.levelMeta ? u.levelMeta : LEVEL_META_EN;
 
-      const infoBasic = es ? "Haz clic para ver la lista rápida de Básico" : "Click to see Basic quick checklist";
-      const infoInt = es ? "Haz clic para ver la lista rápida de Intermedio" : "Click to see Intermediate quick checklist";
-      const infoAdv = es ? "Haz clic para ver la lista rápida de Avanzado" : "Click to see Advanced quick checklist";
+      const infoBasic = t3("Click to see Basic quick checklist", "Haz clic para ver la lista rápida de Básico", "Klicken für die Kurz-Checkliste: Basis");
+      const infoInt = t3("Click to see Intermediate quick checklist", "Haz clic para ver la lista rápida de Intermedio", "Klicken für die Kurz-Checkliste: Fortgeschritten");
+      const infoAdv = t3("Click to see Advanced quick checklist", "Haz clic para ver la lista rápida de Avanzado", "Klicken für die Kurz-Checkliste: Experte");
 
       bar.innerHTML = `
         <div class="level-bar-left">
@@ -1155,7 +1399,7 @@
             <span class="level-bar-label">${lbl}</span>
             <span class="level-hint" id="levelHint">${meta[curLevel] || ""}</span>
           </div>
-          <div class="level-segmented" role="group" aria-label="${es ? "Nivel de medidas de ciberseguridad" : "Cybersecurity measure level"}">
+          <div class="level-segmented" role="group" aria-label="${t3("Cybersecurity measure level", "Nivel de medidas de ciberseguridad", "Stufe der Sicherheitsmaßnahmen")}">
             <span class="level-slot${curLevel === "basic" ? " active" : ""}" data-slot="basic">
               <button type="button" class="level-btn${curLevel === "basic" ? " active" : ""}" data-level="basic" aria-pressed="${curLevel === "basic"}">${lBasic}</button>
               <button type="button" class="level-info-btn" data-level-info="basic" title="${infoBasic}" aria-label="${infoBasic}" aria-haspopup="dialog" aria-controls="levelChecklistModal" aria-expanded="false">?</button>
@@ -1172,7 +1416,7 @@
         </div>
         <div class="top-utility-btns">
           ${buildHelpButtonHtml()}
-          ${buildLangButtonHtml()}
+          ${buildLangPickerHtml()}
         </div>
       `;
 
@@ -1199,10 +1443,7 @@
       helpBtn.addEventListener("click", openHelpModal);
     }
 
-    const langBtn = bar.querySelector("#langToggleBtn");
-    if (langBtn && window.CyberI18n) {
-      langBtn.addEventListener("click", () => window.CyberI18n.toggleLang());
-    }
+    bindLangPicker(bar);
   }
 
   const PAGES = [
@@ -1335,8 +1576,9 @@
   ];
 
   function stepLabel(pageId, idx, fallback) {
-    if (isEs() && ui() && ui().steps && ui().steps[pageId] && ui().steps[pageId][idx]) {
-      return ui().steps[pageId][idx];
+    const u = ui();
+    if (u && u.steps && u.steps[pageId] && u.steps[pageId][idx]) {
+      return u.steps[pageId][idx];
     }
     return fallback;
   }
@@ -1360,12 +1602,14 @@
   ];
 
   function pageLabel(id, fallback) {
-    if (isEs() && ui() && ui().pages[id]) return ui().pages[id];
+    const u = ui();
+    if (u && u.pages && u.pages[id]) return u.pages[id];
     return fallback;
   }
 
   function groupTitle(id, fallback) {
-    if (isEs() && ui() && ui().groups[id]) return ui().groups[id];
+    const u = ui();
+    if (u && u.groups && u.groups[id]) return u.groups[id];
     return fallback;
   }
 
@@ -1389,7 +1633,6 @@
   }
 
   function ensureMobileChrome() {
-    const es = isEs();
     const u = ui();
     let header = document.getElementById("mobileHeader");
     let backdrop = document.getElementById("navBackdrop");
@@ -1424,9 +1667,9 @@
       window._toggleMobileDrawer = toggleDrawer;
     }
 
-    const brandTxt = es && u ? u.mobileBrand : "Personal Cyber Plan";
-    const menuTxt = es && u ? u.menuBtn : "Menu";
-    const searchAria = es ? "Buscar guías" : "Search guides";
+    const brandTxt = u && u.mobileBrand ? u.mobileBrand : "Personal Cyber Plan";
+    const menuTxt = u && u.menuBtn ? u.menuBtn : "Menu";
+    const searchAria = t3("Search guides", "Buscar guías", "Ratgeber durchsuchen");
     header.innerHTML = `
       <a class="mobile-brand" href="overview.html">
         <span aria-hidden="true">&#128737;</span>
@@ -1466,7 +1709,6 @@
 
   function ensureCalmEntry(activePage) {
     if (activePage === "calm" || activePage === "guided") return;
-    const es = isEs();
     const u = ui();
     const actions = document.querySelector(".top-bar .actions");
     if (actions) {
@@ -1478,8 +1720,8 @@
         pill.setAttribute("data-calm-link", "true");
         actions.insertBefore(pill, actions.firstChild);
       }
-      pill.setAttribute("title", es && u ? u.calmPillTitle : "Feeling nervous? Try 1-minute calming techniques");
-      pill.innerHTML = `<span aria-hidden="true">&#127807;</span> ${es && u ? u.calmPill : "Calm Reset"}`;
+      pill.setAttribute("title", u && u.calmPillTitle ? u.calmPillTitle : "Feeling nervous? Try 1-minute calming techniques");
+      pill.innerHTML = `<span aria-hidden="true">&#127807;</span> ${u && u.calmPill ? u.calmPill : "Calm Reset"}`;
       return;
     }
 
@@ -1497,8 +1739,8 @@
         main.insertBefore(ribbon, main.firstChild);
       }
     }
-    ribbon.setAttribute("aria-label", es ? "Ánimo y técnicas de calma" : "Encouragement and calming techniques");
-    ribbon.innerHTML = es && u
+    ribbon.setAttribute("aria-label", t3("Encouragement and calming techniques", "Ánimo y técnicas de calma", "Ermutigung und Beruhigungstechniken"));
+    ribbon.innerHTML = u && u.calmRibbonHtml
       ? u.calmRibbonHtml
       : `<span><strong>You can do this!</strong> Feeling a little nervous or overwhelmed by tech steps?</span>
          <a class="calm-ribbon-link" href="you-can-do-this.html" data-calm-link="true">Try quick calming techniques &rarr;</a>`;
@@ -1507,7 +1749,6 @@
   function ensureLegalFooter(activePage) {
     const main = document.querySelector("main.sheet");
     if (!main) return;
-    const es = isEs();
     const u = ui();
     let footer = main.querySelector(".site-footer");
     if (!footer) {
@@ -1515,9 +1756,9 @@
       footer.className = "site-footer";
       main.appendChild(footer);
     }
-    footer.setAttribute("aria-label", es ? "Aviso legal y enlaces del sitio" : "Site disclaimer and legal links");
-    const legalTxt = es && u ? u.legalLink : "Terms of Service &amp; Disclaimer";
-    const discTxt = es && u
+    footer.setAttribute("aria-label", t3("Site disclaimer and legal links", "Aviso legal y enlaces del sitio", "Haftungsausschluss und rechtliche Hinweise"));
+    const legalTxt = u && u.legalLink ? u.legalLink : "Terms of Service &amp; Disclaimer";
+    const discTxt = u && u.footerDisclaimer
       ? u.footerDisclaimer
       : `Educational guide only &mdash; provided &ldquo;as is&rdquo; with no warranty. Progress saves privately in your browser.`;
     const linkHtml = activePage === "disclaimer"
@@ -1556,7 +1797,6 @@
     const isRouterSection = activePage === "router" || ROUTER_SUB_IDS.includes(activePage);
     const isIdentitySection = activePage === "identity-defense" || IDENTITY_SUB_IDS.includes(activePage);
     const overviewIsCurrent = activePage === "overview";
-    const es = isEs();
     const u = ui();
 
     ensureMobileChrome();
@@ -1566,6 +1806,9 @@
     const overall = getOverallProgress();
     const openGroups = readOpenGroups();
 
+    const completedLbl = t3("Completed", "Completado", "Abgeschlossen");
+    const stepDoneLbl = t3("Step completed", "Paso completado", "Schritt abgeschlossen");
+
     const groupsHtml = GROUPS.map(group => {
       const items = PAGES.filter(p => p.group === group.id);
       const isGroupOpen = Boolean(openGroups[group.id]);
@@ -1573,7 +1816,7 @@
         const isCurrent = p.id === activePage || (p.id === "router" && isRouterSection) || (p.id === "identity-defense" && isIdentitySection);
         const prog = getWorksheetProgress(p);
         const badge = prog.total > 0 && prog.done >= prog.total
-          ? `<span class="nav-done-badge" title="${es ? "Completado" : "Completed"}" aria-label="${es ? "Completado" : "Completed"}">&#10003;</span>`
+          ? `<span class="nav-done-badge" title="${completedLbl}" aria-label="${completedLbl}">&#10003;</span>`
           : "";
         const extraCls = p.id === "calm" ? " calm-nav" : p.id === "hacked" ? " emergency-nav" : "";
         const lbl = pageLabel(p.id, p.label);
@@ -1585,7 +1828,7 @@
             const isStepActive = activePage === targetPageId && curIdx === idx;
             const sLbl = stepLabel(targetPageId, idx, st.label);
             const mark = done
-              ? `<span class="nav-step-check" aria-label="${es ? "Paso completado" : "Step completed"}">&#10003;</span>`
+              ? `<span class="nav-step-check" aria-label="${stepDoneLbl}">&#10003;</span>`
               : `<span class="nav-step-dot" aria-hidden="true"></span>`;
             const stepLinkHtml = `<a class="nav-steplink${isStepActive ? " active" : ""}${done ? " done" : ""}" href="${hrefBase}#${st.hash}" data-step-page="${targetPageId}" data-step-index="${idx}">${mark}<span>${sLbl}</span></a>`;
 
@@ -1682,15 +1925,15 @@
       `;
     }).join("");
 
-    const brandTitle = es && u ? u.brandTitle : "Personal Cyber Plan";
-    const brandSub = es && u ? u.brandSub : "Calm, plain-English steps for home &amp; accounts";
-    const closeLbl = es && u ? u.closeBtn : "Close";
-    const overviewLbl = es && u ? u.overviewLink : "Plan Overview";
-    const footerTxt = es && u ? u.sidebarFooter : "Progress saves privately in your browser &mdash; nothing is sent to a server.";
-    const legalLbl = es && u ? u.legalLink : "Terms of Service &amp; Disclaimer";
+    const brandTitle = u && u.brandTitle ? u.brandTitle : "Personal Cyber Plan";
+    const brandSub = u && u.brandSub ? u.brandSub : "Calm, plain-English steps for home &amp; accounts";
+    const closeLbl = u && u.closeBtn ? u.closeBtn : "Close";
+    const overviewLbl = u && u.overviewLink ? u.overviewLink : "Plan Overview";
+    const footerTxt = u && u.sidebarFooter ? u.sidebarFooter : "Progress saves privately in your browser &mdash; nothing is sent to a server.";
+    const legalLbl = u && u.legalLink ? u.legalLink : "Terms of Service &amp; Disclaimer";
 
     mount.innerHTML = `
-      <nav class="site-nav" aria-label="${es ? "Secciones del Plan de Ciberseguridad" : "Cybersecurity Plan Sections"}">
+      <nav class="site-nav" aria-label="${t3("Cybersecurity Plan Sections", "Secciones del Plan de Ciberseguridad", "Bereiche des Cybersicherheitsplans")}">
         <div class="sidebar-close-row">
           <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times; ${closeLbl}</button>
         </div>
@@ -1701,10 +1944,10 @@
           <div class="sidebar-banner-sub">${brandSub}</div>
         </a>
 
-        <button type="button" class="sidebar-search-btn" id="sidebarSearchBtn" aria-haspopup="dialog" aria-controls="searchModal" aria-label="${es ? "Buscar guías" : "Search guides"}">
+        <button type="button" class="sidebar-search-btn" id="sidebarSearchBtn" aria-haspopup="dialog" aria-controls="searchModal" aria-label="${t3("Search guides", "Buscar guías", "Ratgeber durchsuchen")}">
           <span class="search-btn-left">
             ${MAGNIFIER_SVG}
-            <span>${es ? "Buscar guías..." : "Search guides..."}</span>
+            <span>${t3("Search guides...", "Buscar guías...", "Ratgeber suchen...")}</span>
           </span>
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </button>
@@ -1715,12 +1958,12 @@
 
         <a class="sidebar-guided-link nav-link${activePage === "guided" ? " active" : ""}" href="guided-walkthrough.html"${activePage === "guided" ? ' aria-current="page"' : ""} data-nav="guided">
           <svg class="sidebar-guided-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-          <span>${es ? "Guíame Paso a Paso" : "Guide Me Step-by-Step"}</span>
+          <span>${t3("Guide Me Step-by-Step", "Guíame Paso a Paso", "Schritt-für-Schritt begleiten")}</span>
         </a>
 
         <button type="button" class="sidebar-welcome-btn" id="sidebarWelcomeBtn" aria-haspopup="dialog" aria-controls="welcomeModal">
           <svg class="sidebar-welcome-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>${es ? "Resumen de Bienvenida" : "Welcome Summary"}</span>
+          <span>${t3("Welcome Summary", "Resumen de Bienvenida", "Willkommens-Übersicht")}</span>
         </button>
 
         ${groupsHtml}
@@ -2003,7 +2246,7 @@
     items.forEach((li, idx) => {
       const titleEl = li.querySelector(".step-title");
       const titleText = titleEl ? titleEl.textContent.trim() : `Step ${idx + 1}`;
-      const numMatch = titleText.match(/(?:Step|Paso)\s+(\d+)/i);
+      const numMatch = titleText.match(/(?:Step|Paso|Schritt)\s+(\d+)/i);
       const displayNum = numMatch ? numMatch[1] : String(idx + 1);
       stepNums.push(displayNum);
       if (!li.id) li.id = `step-${displayNum}`;
@@ -2136,12 +2379,11 @@
     window.addEventListener("hashchange", () => applyHashStep(true));
 
     function render() {
-      const es = isEs();
       const u = ui();
       stepsList.classList.toggle("wizard-active", !showAll);
       modeBtn.textContent = showAll
-        ? (es && u ? u.stepperOneAtATime : "One step at a time")
-        : (es && u ? u.stepperShowAll : "Show all steps");
+        ? (u && u.stepperOneAtATime ? u.stepperOneAtATime : "One step at a time")
+        : (u && u.stepperShowAll ? u.stepperShowAll : "Show all steps");
       nav.hidden = showAll;
 
       items.forEach((li, idx) => {
@@ -2163,14 +2405,14 @@
       });
 
       prevBtn.disabled = currentIdx === 0;
-      prevBtn.textContent = es && u ? u.stepperPrev : "\u2190 Previous Step";
-      indicator.innerHTML = es && u
+      prevBtn.textContent = u && u.stepperPrev ? u.stepperPrev : "\u2190 Previous Step";
+      indicator.innerHTML = u && u.stepperOf
         ? u.stepperOf(currentIdx + 1, items.length)
         : `Step ${currentIdx + 1} of ${items.length}<span class="stepper-kbd-hint">(&larr;/&rarr;)</span>`;
       if (currentIdx < items.length - 1) {
-        nextBtn.textContent = es && u ? u.stepperNext : "Next Step \u2192";
+        nextBtn.textContent = u && u.stepperNext ? u.stepperNext : "Next Step \u2192";
       } else {
-        nextBtn.textContent = es && u ? u.stepperQuickCheck : "Go to Quick Check \u2193";
+        nextBtn.textContent = u && u.stepperQuickCheck ? u.stepperQuickCheck : "Go to Quick Check \u2193";
       }
       syncSidebarStepActive();
     }
@@ -2223,11 +2465,10 @@
 
     function syncCompletionBannerCopy() {
       if (!completionBanner || !nextTarget) return;
-      const es = isEs();
       const u = ui();
-      const title = es && u ? u.completionTitle : "Guide complete &mdash; nicely done!";
-      const sub = es && u ? u.completionSub : "Your progress is saved and your home is meaningfully safer today.";
-      const cta = es && u && u.nextByPage[activePage] ? u.nextByPage[activePage] : nextTarget.label;
+      const title = u && u.completionTitle ? u.completionTitle : "Guide complete &mdash; nicely done!";
+      const sub = u && u.completionSub ? u.completionSub : "Your progress is saved and your home is meaningfully safer today.";
+      const cta = u && u.nextByPage && u.nextByPage[activePage] ? u.nextByPage[activePage] : nextTarget.label;
       completionBanner.innerHTML = `
         <div class="completion-banner-left">
           <span class="completion-icon" aria-hidden="true">&#10003;</span>
@@ -2255,7 +2496,6 @@
     }
 
     function updateUI() {
-      const es = isEs();
       const u = ui();
       let done = 0;
       let total = 0;
@@ -2283,11 +2523,11 @@
       const pct = total ? Math.round((done / total) * 100) : 0;
       if (progressFill) progressFill.style.width = pct + "%";
       if (progressText) {
-        progressText.textContent = es && u ? u.progressComplete(done, total) : `${done} of ${total} complete`;
+        progressText.textContent = u && u.progressComplete ? u.progressComplete(done, total) : `${done} of ${total} complete`;
       }
 
       if (bonusCount) {
-        bonusCount.textContent = es && u ? u.bonusCount(bonusDone, bonusTotal) : `${bonusDone} of ${bonusTotal} bonus`;
+        bonusCount.textContent = u && u.bonusCount ? u.bonusCount(bonusDone, bonusTotal) : `${bonusDone} of ${bonusTotal} bonus`;
         bonusCount.classList.toggle("has-progress", bonusDone > 0);
       }
 
@@ -2414,65 +2654,35 @@
   function renderWelcomeModalContent() {
     const modal = document.getElementById("welcomeModal");
     if (!modal) return;
-    const es = isEs();
-    const flagSvg = window.CyberI18n
-      ? (es ? window.CyberI18n.US_FLAG_SVG : window.CyberI18n.PANAMA_FLAG_SVG)
-      : "";
-    const langLabel = es ? "English" : "Español";
+    const lang = getLang();
 
-    const items = es
+    const ICONS = {
+      wifi: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
+      lock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+      card: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`
+    };
+
+    const items = lang === "es"
       ? [
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
-            tone: "blue",
-            title: "Proteger el internet de tu casa",
-            desc: "Cierra la puerta principal para todos los celulares, televisores y computadoras de tu hogar."
-          },
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-            tone: "purple",
-            title: "Proteger tus contraseñas",
-            desc: "Memoriza solo una clave mientras cada sitio web recibe su propia cerradura fuerte y única."
-          },
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-            tone: "green",
-            title: "Proteger tus cuentas en línea más importantes",
-            desc: "Blinda tu correo principal, tu banco y tus cuentas de Apple o Google contra intrusos."
-          },
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
-            tone: "amber",
-            title: "Proteger tu crédito y tranquilidad",
-            desc: "Frena préstamos falsos, evita el robo de tu número celular y mantente listo ante apagones."
-          }
+          { icon: ICONS.wifi, tone: "blue", title: "Proteger el internet de tu casa", desc: "Cierra la puerta principal para todos los celulares, televisores y computadoras de tu hogar." },
+          { icon: ICONS.lock, tone: "purple", title: "Proteger tus contraseñas", desc: "Memoriza solo una clave mientras cada sitio web recibe su propia cerradura fuerte y única." },
+          { icon: ICONS.shield, tone: "green", title: "Proteger tus cuentas en línea más importantes", desc: "Blinda tu correo principal, tu banco y tus cuentas de Apple o Google contra intrusos." },
+          { icon: ICONS.card, tone: "amber", title: "Proteger tu crédito y tranquilidad", desc: "Frena préstamos falsos, evita el robo de tu número celular y mantente listo ante apagones." }
         ]
-      : [
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
-            tone: "blue",
-            title: "Securing your home internet",
-            desc: "Lock the front door for every phone, TV, and computer in your house."
-          },
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-            tone: "purple",
-            title: "Protecting your passwords",
-            desc: "Memorize just one passphrase while every site gets its own strong, unique lock."
-          },
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-            tone: "green",
-            title: "Protecting your most important online accounts",
-            desc: "Guard your primary email, banking, and Apple or Google logins against takeovers."
-          },
-          {
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
-            tone: "amber",
-            title: "Protecting your credit & peace of mind",
-            desc: "Block fake loans, stop phone-number theft, and stay calm through outages."
-          }
-        ];
+      : lang === "de"
+        ? [
+            { icon: ICONS.wifi, tone: "blue", title: "Ihr Heim-Internet absichern", desc: "Schützen Sie die digitale Haustür für jedes Handy, jeden Fernseher und jeden Computer im Haus." },
+            { icon: ICONS.lock, tone: "purple", title: "Ihre Passwörter schützen", desc: "Merken Sie sich nur ein einziges Master-Passwort – jede Website bekommt ihr eigenes starkes Schloss." },
+            { icon: ICONS.shield, tone: "green", title: "Ihre wichtigsten Online-Konten schützen", desc: "Sichern Sie Ihr Haupt-E-Mail-Konto, Online-Banking sowie Apple- oder Google-Konten vor Übernahmen." },
+            { icon: ICONS.card, tone: "amber", title: "Kredit, Handynummer & Gelassenheit schützen", desc: "Blockieren Sie falsche Kredite, verhindern Sie SIM-Diebstahl und bleiben Sie bei Ausfällen entspannt." }
+          ]
+        : [
+            { icon: ICONS.wifi, tone: "blue", title: "Securing your home internet", desc: "Lock the front door for every phone, TV, and computer in your house." },
+            { icon: ICONS.lock, tone: "purple", title: "Protecting your passwords", desc: "Memorize just one passphrase while every site gets its own strong, unique lock." },
+            { icon: ICONS.shield, tone: "green", title: "Protecting your most important online accounts", desc: "Guard your primary email, banking, and Apple or Google logins against takeovers." },
+            { icon: ICONS.card, tone: "amber", title: "Protecting your credit & peace of mind", desc: "Block fake loans, stop phone-number theft, and stay calm through outages." }
+          ];
 
     const listHtml = items.map(it => `
       <li class="welcome-pillar">
@@ -2486,34 +2696,42 @@
 
     modal.innerHTML = `
       <div class="welcome-modal-top">
-        <span class="welcome-pill">${es ? "Bienvenidos &bull; 100% Gratis y Privado" : "Welcome &bull; 100% Free &amp; Private"}</span>
+        <span class="welcome-pill">${t3("Welcome &bull; 100% Free &amp; Private", "Bienvenidos &bull; 100% Gratis y Privado", "Willkommen &bull; 100% Kostenlos &amp; Privat")}</span>
         <div class="welcome-top-controls">
-          <button type="button" class="welcome-lang-btn" id="welcomeLangBtn" aria-label="${es ? "Switch to English" : "Cambiar a Español"}">${flagSvg}<span>${langLabel}</span></button>
-          <button type="button" class="help-modal-close" id="welcomeCloseX" aria-label="${es ? "Cerrar bienvenida" : "Close welcome"}">&times;</button>
+          ${buildLangPickerHtml({ btnId: "welcomeLangBtn", menuId: "welcomeLangMenu", btnClass: "welcome-lang-btn" })}
+          <button type="button" class="help-modal-close" id="welcomeCloseX" aria-label="${t3("Close welcome", "Cerrar bienvenida", "Willkommen schließen")}">&times;</button>
         </div>
       </div>
 
-      <h2 id="welcomeModalTitle" class="welcome-title">${es ? "Protegerte en el mundo digital de hoy sí es posible." : "Protecting yourself in today&rsquo;s digital world is possible."}</h2>
-      <p class="welcome-sub">${es
-        ? "No necesitas ser técnico. Avanza un paso sencillo y claro a tu ritmo &mdash; cada cambio se puede deshacer si cometes un error."
-        : "No tech background needed. Take one calm, plain-English step at a time &mdash; every procedure includes clear undo steps if you make a mistake."}</p>
+      <h2 id="welcomeModalTitle" class="welcome-title">${t3(
+        "Protecting yourself in today&rsquo;s digital world is possible.",
+        "Protegerte en el mundo digital de hoy sí es posible.",
+        "Sich in der heutigen digitalen Welt zu schützen ist machbar."
+      )}</h2>
+      <p class="welcome-sub">${t3(
+        "No tech background needed. Take one calm, plain-English step at a time &mdash; every procedure includes clear undo steps if you make a mistake.",
+        "No necesitas ser técnico. Avanza un paso sencillo y claro a tu ritmo &mdash; cada cambio se puede deshacer si cometes un error.",
+        "Kein Technikwissen nötig. Gehen Sie in Ruhe Schritt für Schritt vor &mdash; jede Anleitung enthält klare Schritte zum Rückgängigmachen."
+      )}</p>
 
       <ul class="welcome-pillars">${listHtml}</ul>
 
       <div class="welcome-actions">
-        <a href="guided-walkthrough.html" class="welcome-cta-btn" id="welcomeGuideBtn" data-welcome-nav="1">${es ? "Guíame Paso a Paso &rarr;" : "Guide Me Step-by-Step &rarr;"}</a>
-        <button type="button" class="welcome-secondary-btn" id="welcomeStartBtn">${es ? "Explorar las Guías por Mi Cuenta" : "Browse All Guides Myself"}</button>
+        <a href="guided-walkthrough.html" class="welcome-cta-btn" id="welcomeGuideBtn" data-welcome-nav="1">${t3("Guide Me Step-by-Step &rarr;", "Guíame Paso a Paso &rarr;", "Schritt-für-Schritt begleiten &rarr;")}</a>
+        <button type="button" class="welcome-secondary-btn" id="welcomeStartBtn">${t3("Browse All Guides Myself", "Explorar las Guías por Mi Cuenta", "Alle Ratgeber selbst erkunden")}</button>
       </div>
 
       <div class="welcome-secondary-links">
-        <a href="you-can-do-this.html" class="welcome-link" data-welcome-nav="1">${es ? "&#127807; ¿Nervioso? Toma 1 minuto de calma" : "&#127807; Feeling nervous? Take a 1-minute calm reset"}</a>
+        <a href="you-can-do-this.html" class="welcome-link" data-welcome-nav="1">${t3("&#127807; Feeling nervous? Take a 1-minute calm reset", "&#127807; ¿Nervioso? Toma 1 minuto de calma", "&#127807; Nervös? Nehmen Sie sich 1 Minute Atempause")}</a>
         <span class="welcome-link-sep" aria-hidden="true">&bull;</span>
-        <a href="hacked.html" class="welcome-link urgent" data-welcome-nav="1">${es ? "¿Emergencia? Creo que me hackearon" : "Emergency? I think I was hacked"}</a>
+        <a href="hacked.html" class="welcome-link urgent" data-welcome-nav="1">${t3("Emergency? I think I was hacked", "¿Emergencia? Creo que me hackearon", "Notfall? Ich glaube, ich wurde gehackt")}</a>
       </div>
 
-      <p class="welcome-privacy">${es
-        ? "Cero cuentas, cero anuncios y cero rastreo &mdash; tu progreso se guarda solo en tu propio navegador."
-        : "Zero accounts, zero ads, zero tracking &mdash; your progress stays privately in your own browser."}</p>
+      <p class="welcome-privacy">${t3(
+        "Zero accounts, zero ads, zero tracking &mdash; your progress stays privately in your own browser.",
+        "Cero cuentas, cero anuncios y cero rastreo &mdash; tu progreso se guarda solo en tu propio navegador.",
+        "Keine Konten, keine Werbung, kein Tracking &mdash; Ihr Fortschritt bleibt privat in Ihrem eigenen Browser."
+      )}</p>
     `;
 
     modal.querySelector("#welcomeCloseX")?.addEventListener("click", closeWelcomeModal);
@@ -2521,12 +2739,7 @@
     modal.querySelectorAll("[data-welcome-nav]").forEach(a => {
       a.addEventListener("click", () => markWelcomeSeen());
     });
-    modal.querySelector("#welcomeLangBtn")?.addEventListener("click", () => {
-      if (window.CyberI18n && typeof window.CyberI18n.toggleLang === "function") {
-        window.CyberI18n.toggleLang();
-        renderWelcomeModalContent();
-      }
-    });
+    bindLangPicker(modal, () => renderWelcomeModalContent());
   }
 
   function openWelcomeModal() {
@@ -2579,8 +2792,11 @@
   openHashTargetDrawer(true);
   window.addEventListener("hashchange", () => openHashTargetDrawer(true));
 
-  if (window.CyberI18n && window.CyberI18n.isEs()) {
-    window.CyberI18n.applyLanguage("es");
+  if (window.CyberI18n && typeof window.CyberI18n.getLang === "function") {
+    const savedLang = window.CyberI18n.getLang();
+    if (savedLang !== "en") {
+      window.CyberI18n.applyLanguage(savedLang);
+    }
   }
 
   maybeShowFirstVisitWelcome();

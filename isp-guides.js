@@ -1038,10 +1038,10 @@
   };
 
   const SCREEN_TABS = [
-    { id: "login", label: "1. Login & Password", labelEs: "1. Acceso y Contraseña", minLevel: "basic" },
-    { id: "wifi", label: "2. Wi-Fi & WPS Off", labelEs: "2. Wi-Fi y Apagar WPS", minLevel: "basic" },
-    { id: "security", label: "3. UPnP & Remote Off", labelEs: "3. Apagar UPnP y Remoto", minLevel: "basic" },
-    { id: "bridge", label: "4. Bridge Mode", labelEs: "4. Modo Puente (Bridge)", minLevel: "intermediate" }
+    { id: "login", label: "1. Login & Password", labelEs: "1. Acceso y Contraseña", labelDe: "1. Login & Passwort", minLevel: "basic" },
+    { id: "wifi", label: "2. Wi-Fi & WPS Off", labelEs: "2. Wi-Fi y Apagar WPS", labelDe: "2. WLAN & WPS Aus", minLevel: "basic" },
+    { id: "security", label: "3. UPnP & Remote Off", labelEs: "3. Apagar UPnP y Remoto", labelDe: "3. UPnP & Fernzugriff Aus", minLevel: "basic" },
+    { id: "bridge", label: "4. Bridge Mode", labelEs: "4. Modo Puente (Bridge)", labelDe: "4. Bridge-Modus", minLevel: "intermediate" }
   ];
 
   const ES_TEXT_MAP = {
@@ -1167,14 +1167,208 @@
     "If Locked by +Móvil": "Si +Móvil lo Bloquea"
   };
 
-  function isEs() {
-    return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+  const DE_TEXT_MAP = {
+    "HFC Cable & FTTH Fiber gateways": "HFC-Kabel- & FTTH-Glasfaser-Router",
+    "FTTH Fiber ONTs & HFC Cable gateways": "FTTH-Glasfaser-ONTs & HFC-Kabel-Router",
+    "Satellite Wi-Fi routers (Starlink App)": "Satelliten-WLAN-Router (Starlink-App)",
+    "Mi Tigo app chat or Tigo support": "Mi-Tigo-App-Chat oder Tigo-Support",
+    "+Móvil WhatsApp or Cable & Wireless support": "+Móvil WhatsApp oder C&W-Support",
+    "Starlink App (Self-Service — no support chat needed)": "Starlink-App (Selbstbedienung — kein Support nötig)",
+    "Most common • Cable": "Am häufigsten • Kabel",
+    "Most common • Fiber": "Am häufigsten • Glasfaser",
+    "Most common • 2 LAN ports": "Am häufigsten • 2 LAN-Ports",
+    "Adapter or Mini built-in LAN": "Adapter oder Mini-LAN-Port",
+    "Starlink Account Password": "Starlink-Konto-Passwort",
+    "Two-Step Verification (2FA)": "2-Faktor-Bestätigung (2FA)",
+    "Dish & Router Firmware": "Antennen- & Router-Firmware",
+    "Local Admin Web Login": "Lokales Web-Admin-Login",
+    "Primary Wi-Fi Name (SSID)": "Haupt-WLAN-Name (SSID)",
+    "Wi-Fi Security": "WLAN-Sicherheit",
+    "Strong Wi-Fi Password": "Starkes WLAN-Passwort",
+    "Guest Network (Visitors & Smart Devices)": "Gäste-WLAN (Besucher & Smart-Home)",
+    "Guest Network": "Gäste-WLAN",
+    "Custom DNS (Malware Blocking)": "Benutzerdefiniertes DNS (Malware-Schutz)",
+    "Primary / Secondary DNS": "Primärer / Sekundärer DNS",
+    "DNS Servers": "DNS-Server",
+    "WPS & UPnP Exposure": "WPS- & UPnP-Risiko",
+    "Inbound Traffic (CGNAT)": "Eingehender Verkehr (CGNAT)",
+    "CGNAT Protection": "CGNAT-Schutz",
+    "Bypass Mode (Bridge Mode)": "Bypass-Modus (Bridge-Modus)",
+    "Bypass Mode": "Bypass-Modus",
+    "Starlink Built-in Wi-Fi": "Eingebautes Starlink-WLAN",
+    "Starlink Wi-Fi Radio": "Starlink-WLAN-Funk",
+    "Single Cable Rule (Gen 3 LAN)": "Ein-Kabel-Regel (Gen 3 LAN)",
+    "Required Ethernet Connection": "Benötigte Ethernet-Verbindung",
+    "Undo / Recovery Note": "Hinweis zum Rückgängigmachen",
+    "Hardware Note": "Hardware-Hinweis",
+    "Automatic Updates": "Automatische Updates",
+    "ON (Enabled on Starlink Account)": "EIN (Im Starlink-Konto aktiv)",
+    "ON (Isolated from main devices)": "EIN (Von Hauptgeräten getrennt)",
+    "ON (For visitors & smart devices)": "EIN (Für Besucher & Smart-Home)",
+    "ON (Custom DNS Enabled)": "EIN (Schutz-DNS aktiv)",
+    "ON (Self-Service in Starlink App)": "EIN (Direkt in der Starlink-App)",
+    "Not Present (Safe by Default)": "Nicht vorhanden (Standardmäßig sicher)",
+    "OFF (Shuts down automatically)": "AUS (Schaltet automatisch ab)",
+    "OFF (Disabled automatically)": "AUS (Automatisch deaktiviert)",
+    "Unique password (saved in Password Manager)": "Einzigartiges Passwort (im Passwort-Manager)",
+    "Automatic SpaceX Updates (Built-in)": "Automatische SpaceX-Updates (integriert)",
+    "SpaceX OTA updates active automatically": "Automatische SpaceX-Updates aktiv",
+    "Managed via Starlink App (no admin/admin)": "Über Starlink-App verwaltet (kein admin/admin)",
+    "Unsolicited IPv4 inbound blocked by CGNAT": "CGNAT blockiert unerwünschte IPv4-Zugriffe",
+    "Blocks unsolicited inbound IPv4 traffic": "Blockiert unerwünschte IPv4-Zugriffe",
+    "1 cable: Gen 3 LAN port → Your Router WAN": "1 Kabel: Gen 3 LAN-Port → Ihr Router-WAN",
+    "Requires physical factory reset to revert": "Erfordert Werksreset zum Rückgängigmachen",
+    "Power-cycle 6× (Gen 2) or reset button (Mini)": "6× Strom trennen (Gen 2) oder Reset-Taste (Mini)",
+    "Gen 2: Starlink Ethernet Adapter • Mini: Dish LAN port": "Gen 2: Starlink Ethernet-Adapter • Mini: Antennen-LAN",
+    "Gen 2: Router indoors • Mini: Router inside dish": "Gen 2: Router innen • Mini: Router in der Antenne",
+    "DOCSIS 3.1 • Cable": "DOCSIS 3.1 • Kabel",
+    "Wi-Fi 6 • Cable / Fiber": "Wi-Fi 6 • Kabel / Glasfaser",
+    "HFC Cable": "HFC-Kabel",
+    "FTTH Fiber": "FTTH-Glasfaser",
+    "OFF (Disabled)": "AUS (Deaktiviert)",
+    "OFF (Unchecked)": "AUS (Nicht angehakt)",
+    "Unchecked / OFF": "Nicht angehakt / AUS",
+    "OFF (Blocked)": "AUS (Blockiert)",
+    "OFF (All WAN checkboxes unchecked)": "AUS (Alle WAN-Häkchen entfernen)",
+    "OFF (Enables Bridge Mode)": "AUS (Aktiviert Bridge-Modus)",
+    "OFF (Pure Bridge Mode)": "AUS (Reiner Bridge-Modus)",
+    "Apply": "Übernehmen",
+    "Save": "Speichern",
+    "Save Changes": "Änderungen speichern",
+    "Apply & Reboot": "Übernehmen & Neu starten",
+    "Save & Reboot": "Speichern & Neu starten",
+    "Gateway Address": "Router-Adresse",
+    "ONT Gateway Address": "ONT-Adresse",
+    "Router Address": "Router-Adresse",
+    "Default Login": "Werks-Login",
+    "Sticker Credentials": "Aufkleber-Zugangsdaten",
+    "New Admin Password": "Neues Admin-Passwort",
+    "Modify Login Password": "Anmelde-Passwort ändern",
+    "New Login Password": "Neues Anmelde-Passwort",
+    "Apply Changes": "Änderungen übernehmen",
+    "Save Password": "Passwort speichern",
+    "Save Admin Login": "Admin-Login speichern",
+    "Save Login Password": "Passwort speichern",
+    "Confirm Change": "Änderung bestätigen",
+    "Network Name (SSID)": "WLAN-Name (SSID)",
+    "Wi-Fi Network Name (SSID)": "WLAN-Name (SSID)",
+    "Wi-Fi Name (SSID)": "WLAN-Name (SSID)",
+    "SSID Name (2.4G & 5G)": "SSID-Name (2,4G & 5G)",
+    "Security Mode": "Sicherheitsmodus",
+    "Security Encryption": "Verschlüsselung",
+    "Authentication Mode": "Authentifizierung",
+    "Encryption Type": "Verschlüsselungstyp",
+    "Encryption": "Verschlüsselung",
+    "Pre-Shared Key (Wi-Fi Password)": "WLAN-Passwort (Pre-Shared Key)",
+    "Wi-Fi Password": "WLAN-Passwort",
+    "Passphrase": "WLAN-Passwort",
+    "Wi-Fi Passphrase": "WLAN-Passwort",
+    "Firewall Protection": "Firewall-Schutz",
+    "Firewall Level": "Firewall-Stufe",
+    "Remote Management (WAN Access)": "Fernverwaltung (WAN-Zugriff)",
+    "Remote Management / WAN HTTP": "Fernverwaltung / WAN HTTP",
+    "Remote Management / WAN Access": "Fernverwaltung / WAN-Zugriff",
+    "Remote Management / WAN Admin": "Fernverwaltung / WAN Admin",
+    "Remote Management": "Fernverwaltung",
+    "Remote Web Access (WAN)": "Web-Fernzugriff (WAN)",
+    "Save Security Settings": "Sicherheit speichern",
+    "Save Security Rules": "Sicherheitsregeln speichern",
+    "Apply Security Rules": "Regeln übernehmen",
+    "Save Configuration": "Konfiguration speichern",
+    "Apply Settings": "Einstellungen übernehmen",
+    "Save Settings": "Einstellungen speichern",
+    "2.4 GHz & 5 GHz Wireless Radios": "2,4-GHz- & 5-GHz-WLAN-Funk",
+    "2.4 GHz & 5 GHz Wi-Fi Radios": "2,4-GHz- & 5-GHz-WLAN-Funk",
+    "2.4G & 5G Wireless Radios": "2,4G- & 5G-WLAN-Funk",
+    "Built-in Wi-Fi Radios": "Eingebautes WLAN",
+    "Physical Cable Rule": "Ein-Kabel-Regel",
+    "Single Cable Rule": "Ein-Kabel-Regel",
+    "Single Cable to Your Router": "Ein Kabel zu Ihrem Router",
+    "Ethernet Connection": "Ethernet-Kabelverbindung",
+    "Confirm & Reboot": "Bestätigen & Neu starten",
+    "Power Cycle Sequence": "Neustart-Reihenfolge",
+    "If Locked by +Móvil": "Falls von +Móvil gesperrt"
+  };
+
+  function getLang() {
+    return (window.CyberI18n && typeof window.CyberI18n.getLang === "function")
+      ? window.CyberI18n.getLang()
+      : "en";
+  }
+
+  function t3(en, es, de) {
+    const l = getLang();
+    if (l === "es") return es;
+    if (l === "de") return de;
+    return en;
   }
 
   function tx(str) {
-    if (!isEs()) return str;
-    return ES_TEXT_MAP[str] || str;
+    const l = getLang();
+    if (l === "es") return ES_TEXT_MAP[str] || str;
+    if (l === "de") return DE_TEXT_MAP[str] || str;
+    return str;
   }
+
+  const DE_SCREEN_LEGENDS = {
+    login: [
+      "Geben Sie die IP-Adresse oben in Chrome, Safari oder Edge ein, während Sie mit Ihrem Heim-WLAN verbunden sind.",
+      "Melden Sie sich mit Benutzername und Passwort vom Aufkleber unter oder hinter dem Gerät an.",
+      "Öffnen Sie den Bereich für das Admin-Passwort und vergeben Sie ein starkes, einzigartiges Passwort (niemals dasselbe wie für WLAN).",
+      "Speichern / Übernehmen Sie die Änderung und notieren Sie das neue Admin-Passwort in Ihrem Passwort-Manager."
+    ],
+    wifi: [
+      "Benennen Sie das 2,4-GHz- und 5-GHz-WLAN um, damit weder das Router-Modell noch Ihr Familienname sichtbar ist.",
+      "Wählen Sie WPA2-PSK (AES) oder WPA2/WPA3 — vermeiden Sie WEP oder TKIP.",
+      "Vergeben Sie ein starkes WLAN-Passwort mit 14+ Zeichen und speichern Sie die Änderungen.",
+      "Öffnen Sie das WPS-Menü und schalten Sie WPS auf AUS, um PIN-Angriffe zu blockieren."
+    ],
+    security: [
+      "Lassen Sie die eingebaute Firewall auf EIN (Stufe Standard, Mittel oder Hoch).",
+      "Schalten Sie Fernverwaltung / WAN-Zugriff auf AUS, damit niemand von außerhalb auf Ihr Router-Menü zugreifen kann.",
+      "Schalten Sie UPnP auf AUS, damit kein infiziertes Gerät heimlich Ports öffnen kann.",
+      "Speichern Sie und trennen Sie den Router am 1. jeden Monats für 30 Sekunden vom Strom, um Updates zu laden."
+    ],
+    bridge: [
+      "Schalten Sie auf Bridge-Modus um (falls vom Anbieter gesperrt, nutzen Sie die kopierbare Support-Nachricht unten).",
+      "Schalten Sie die 2,4-GHz- und 5-GHz-WLAN-Signale der Anbieter-Box aus, damit nur Ihr eigener Router funkt.",
+      "Lassen Sie GENAU EIN Ethernet-Kabel von LAN-Port 1 des Modems zum WAN-Port Ihres eigenen Routers angeschlossen.",
+      "Speichern, erst die Anbieter-Box neu starten, 2 Minuten warten und dann Ihren eigenen Router einschalten."
+    ]
+  };
+
+  const DE_STARLINK_LEGENDS = {
+    login: [
+      "Starlink nutzt keine lokale admin/admin-Seite — alles läuft über Ihr Starlink-Konto in der App.",
+      "Vergeben Sie ein einzigartiges Passwort für Ihr Starlink-Konto in Ihrem Passwort-Manager.",
+      "Schalten Sie die 2-Faktor-Bestätigung (2FA) in den Sicherheits-Einstellungen Ihres Starlink-Kontos EIN.",
+      "Updates für Antenne und Router installiert SpaceX automatisch — kein manuelles Firmware-Suchen nötig."
+    ],
+    wifi: [
+      "Öffnen Sie die Starlink-App → Einstellungen → WLAN und vergeben Sie einen neuen neutralen Namen (SSID) samt starkem Passwort.",
+      "Lassen Sie WPA2/WPA3 aktiv für moderne Verschlüsselung.",
+      "Schalten Sie das Gäste-Netzwerk EIN und verbinden Sie Besucher sowie Smart-TVs/Kameras getrennt von Ihren privaten Geräten.",
+      "Speichern Sie und verbinden Sie Handy und Computer neu mit dem aktualisierten WLAN."
+    ],
+    security: [
+      "Öffnen Sie die Starlink-App → Einstellungen → Benutzerdefiniertes DNS und tragen Sie Quad9 (9.9.9.9) oder Cloudflare (1.1.1.2) als Malware-Schutz ein.",
+      "Starlink-Router enthalten weder WPS noch UPnP — zwei häufige Schwachstellen entfallen von Haus aus.",
+      "Eingehender IPv4-Datenverkehr ist standardmäßig über CGNAT geschützt.",
+      "Sobald Sie mehr Kontrolle oder eine Firewall möchten, wechseln Sie zu Tab 4 (Bypass-Modus)."
+    ],
+    bridge: [
+      "Schließen Sie 1 Ethernet-Kabel vom LAN-Port Ihres Starlink-Routers (bei Gen 2 über den Starlink Ethernet-Adapter; bei Mini am Antennen-Port) an den WAN-Port Ihres eigenen UniFi- oder Firewalla-Routers an.",
+      "Öffnen Sie die Starlink-App → Einstellungen → Bypass-Modus und schalten Sie ihn EIN.",
+      "Das Starlink-WLAN schaltet sich sofort ab, während Starlink die Antenne weiter mit Strom versorgt.",
+      "Zum Rückgängigmachen: Gen 3 / Mini über die Reset-Taste zurücksetzen, oder bei Gen 2 den Strom 6× kurz hintereinander trennen und wieder anstecken."
+    ]
+  };
+
+  const DE_REALITY_NOTES = {
+    tigo: "Tigo verwaltet seine Geräte aus der Ferne (TR-069). Wenn Tigo den Bridge-Modus sperrt oder Einstellungen zurücksetzt, schreiben Sie dem Mi-Tigo-Chat mit der kopierbaren Nachricht unten.",
+    movil: "+Móvil sperrt das erweiterte Bridge-Menü häufig hinter einem Techniker-Login. Sie können WLAN und WPS trotzdem hier absichern und per +Móvil-WhatsApp um Bridge-Modus an LAN-Port 1 bitten.",
+    starlink: "Starlink Gen 3 erhält automatische SpaceX-Updates und hat weder WPS noch UPnP — damit ist er für die Basis-Stufe sicherer als typische Anbieter-Router. Aktivieren Sie 2FA im Starlink-Konto oder schalten Sie den Bypass-Modus hinter Ihrem eigenen UniFi- oder Firewalla-Router ein."
+  };
 
   const ES_SCREEN_LEGENDS = {
     login: [
@@ -1256,7 +1450,7 @@
     }
 
     function render() {
-      const es = isEs();
+      const lang = getLang();
       const prov = PROVIDERS[activeProvider];
       const model = currentModel();
       const level = (window.CyberSite && window.CyberSite.getSecurityLevel)
@@ -1289,9 +1483,9 @@
       const screenTabs = SCREEN_TABS.map(t => {
         const isAct = t.id === activeScreen;
         const needsUpgrade = t.id === "bridge" && level === "basic";
-        const baseLbl = es ? t.labelEs : t.label;
+        const baseLbl = lang === "es" ? t.labelEs : lang === "de" ? t.labelDe : t.label;
         const displayLbl = needsUpgrade
-          ? `${baseLbl} (${es ? "Intermedio" : "Intermediate"})`
+          ? `${baseLbl} (${t3("Intermediate", "Intermedio", "Fortgeschritten")})`
           : baseLbl;
         return `<button type="button" class="isp-screen-tab${isAct ? " active" : ""}${needsUpgrade ? " is-upgrade-tab" : ""}" data-screen="${t.id}" aria-pressed="${isAct}">${escapeHtml(displayLbl)}</button>`;
       }).join("");
@@ -1313,49 +1507,63 @@
         </div>
       `).join("");
 
-      const legendSource = es ? (screen.legendEs || ES_SCREEN_LEGENDS[activeScreen] || screen.legend) : screen.legend;
+      const legendSource = lang === "es"
+        ? (screen.legendEs || ES_SCREEN_LEGENDS[activeScreen] || screen.legend)
+        : lang === "de"
+          ? ((prov.id === "starlink" ? DE_STARLINK_LEGENDS[activeScreen] : DE_SCREEN_LEGENDS[activeScreen]) || screen.legend)
+          : screen.legend;
       const legendItems = legendSource.map((txt, idx) => `
         <li><span class="legend-num">${idx + 1}</span><span>${escapeHtml(txt)}</span></li>
       `).join("");
 
-      const realityNote = es ? (ES_REALITY_NOTES[prov.id] || model.ispNote) : model.ispNote;
+      const realityNote = lang === "es"
+        ? (ES_REALITY_NOTES[prov.id] || model.ispNote)
+        : lang === "de"
+          ? (DE_REALITY_NOTES[prov.id] || model.ispNote)
+          : model.ispNote;
       const realityHtml = escapeHtml(realityNote).replace(
         /TR-069/g,
         '<span class="jargon-tip" data-term="tr069">TR-069</span>'
       );
-      const ipHelpBtnLabel = es ? "¿Qué es este número?" : "What is this number?";
-      const ipExplainerHtml = es
-        ? `<strong>Cómo abrir <code>http://${escapeHtml(model.ip)}</code>:</strong> Piensa en este número como la extensión interna de tu router en casa &mdash; solo funciona dentro de tu hogar y nunca sale a internet. Estando conectado a tu Wi-Fi, abre <strong>Chrome, Safari o Edge</strong>, toca la barra web de arriba, escribe <code>${escapeHtml(model.ip)}</code> y presiona Enter.`
-        : `<strong>How to open <code>http://${escapeHtml(model.ip)}</code>:</strong> Think of this number like your router's private house extension &mdash; it only works inside your own home and never goes out to the internet. While connected to your home Wi-Fi, open <strong>Chrome, Safari, or Edge</strong>, tap the top web address bar, type <code>${escapeHtml(model.ip)}</code>, and press Enter.`;
+      const ipHelpBtnLabel = t3("What is this number?", "¿Qué es este número?", "Was ist diese Nummer?");
+      const ipExplainerHtml = t3(
+        `<strong>How to open <code>http://${escapeHtml(model.ip)}</code>:</strong> Think of this number like your router's private house extension &mdash; it only works inside your own home and never goes out to the internet. While connected to your home Wi-Fi, open <strong>Chrome, Safari, or Edge</strong>, tap the top web address bar, type <code>${escapeHtml(model.ip)}</code>, and press Enter.`,
+        `<strong>Cómo abrir <code>http://${escapeHtml(model.ip)}</code>:</strong> Piensa en este número como la extensión interna de tu router en casa &mdash; solo funciona dentro de tu hogar y nunca sale a internet. Estando conectado a tu Wi-Fi, abre <strong>Chrome, Safari o Edge</strong>, toca la barra web de arriba, escribe <code>${escapeHtml(model.ip)}</code> y presiona Enter.`,
+        `<strong>So öffnen Sie <code>http://${escapeHtml(model.ip)}</code>:</strong> Stellen Sie sich diese Zahl wie die interne Hausdurchwahl Ihres Routers vor &mdash; sie funktioniert nur innerhalb Ihres Hauses und geht nie ins Internet. Öffnen Sie im Heim-WLAN <strong>Chrome, Safari oder Edge</strong>, tippen Sie oben in die Adresszeile <code>${escapeHtml(model.ip)}</code> ein und drücken Sie Enter.`
+      );
 
       root.innerHTML = `
         <div class="isp-guide-header">
           <div>
-            <h3>${es ? "Guías Visuales de Routers: Tigo, +Móvil y Starlink" : "Visual Router Walkthroughs: Tigo, +M&oacute;vil &amp; Starlink"}</h3>
-            <p class="isp-guide-sub">${es ? "Mira la calcomanía debajo o detrás de tu equipo (o elige Starlink), escoge tu compañía y modelo abajo, y sigue los círculos numerados en cada pantalla." : "Check the sticker on the bottom or back of your ISP box (or pick Starlink), choose your provider and model below, and follow the numbered callouts on each screen."}</p>
+            <h3>${t3("Visual Router Walkthroughs: Tigo, +M&oacute;vil &amp; Starlink", "Guías Visuales de Routers: Tigo, +Móvil y Starlink", "Bildanleitungen für Router: Tigo, +Móvil &amp; Starlink")}</h3>
+            <p class="isp-guide-sub">${t3(
+              "Check the sticker on the bottom or back of your ISP box (or pick Starlink), choose your provider and model below, and follow the numbered callouts on each screen.",
+              "Mira la calcomanía debajo o detrás de tu equipo (o elige Starlink), escoge tu compañía y modelo abajo, y sigue los círculos numerados en cada pantalla.",
+              "Schauen Sie auf den Aufkleber unter oder hinter Ihrer Box (oder wählen Sie Starlink), wählen Sie Anbieter und Modell unten und folgen Sie den nummerierten Kreisen."
+            )}</p>
           </div>
-          <div class="isp-quick-facts" aria-label="${es ? "Datos rápidos del router seleccionado" : "Selected router quick facts"}">
-            <div><span><span class="jargon-tip" data-term="ip">${es ? "IP de Acceso" : "Admin IP"}</span></span><strong>http://${escapeHtml(model.ip)}</strong></div>
-            <div><span>${es ? "Acceso" : "Admin Login"}</span><strong>${escapeHtml(model.loginUser)}</strong></div>
+          <div class="isp-quick-facts" aria-label="${t3("Selected router quick facts", "Datos rápidos del router seleccionado", "Kurzdaten zum gewählten Router")}">
+            <div><span><span class="jargon-tip" data-term="ip">${t3("Admin IP", "IP de Acceso", "Admin-IP")}</span></span><strong>http://${escapeHtml(model.ip)}</strong></div>
+            <div><span>${t3("Admin Login", "Acceso", "Admin-Login")}</span><strong>${escapeHtml(model.loginUser)}</strong></div>
           </div>
         </div>
 
-        <div class="isp-picker-label">${es ? "1. Elige tu Proveedor de Internet" : "1. Choose your Internet Provider"}</div>
-        <div class="isp-provider-row" role="group" aria-label="${es ? "Elegir proveedor de internet" : "Choose ISP provider"}">
+        <div class="isp-picker-label">${t3("1. Choose your Internet Provider", "1. Elige tu Proveedor de Internet", "1. Wählen Sie Ihren Internetanbieter")}</div>
+        <div class="isp-provider-row" role="group" aria-label="${t3("Choose ISP provider", "Elegir proveedor de internet", "Internetanbieter wählen")}">
           ${providerBtns}
         </div>
 
-        <div class="isp-picker-label">${es ? "2. Elige el modelo impreso en la calcomanía de tu router" : "2. Pick the model printed on your router's sticker"}</div>
-        <div class="isp-model-grid" role="group" aria-label="${es ? "Elegir modelo de router" : "Choose router model"}">
+        <div class="isp-picker-label">${t3("2. Pick the model printed on your router's sticker", "2. Elige el modelo impreso en la calcomanía de tu router", "2. Wählen Sie das Modell vom Aufkleber Ihres Routers")}</div>
+        <div class="isp-model-grid" role="group" aria-label="${t3("Choose router model", "Elegir modelo de router", "Router-Modell wählen")}">
           ${modelPills}
         </div>
 
-        <div class="isp-picker-label">${es ? "3. Toca cada pantalla para ver exactamente qué cambiar" : "3. Click a screen to see exactly what to change"}</div>
-        <div class="isp-screen-tabs" role="group" aria-label="${es ? "Elegir pantalla de guía" : "Choose walkthrough screen"}">
+        <div class="isp-picker-label">${t3("3. Click a screen to see exactly what to change", "3. Toca cada pantalla para ver exactamente qué cambiar", "3. Klicken Sie jede Ansicht an, um genau zu sehen, was geändert wird")}</div>
+        <div class="isp-screen-tabs" role="group" aria-label="${t3("Choose walkthrough screen", "Elegir pantalla de guía", "Ansicht wählen")}">
           ${screenTabs}
         </div>
 
-        <div class="mock-browser theme-${escapeHtml(model.theme)}" role="region" aria-label="${es ? "Pantalla ilustrada de administración para" : "Illustrated admin screen for"} ${escapeHtml(model.name)}">
+        <div class="mock-browser theme-${escapeHtml(model.theme)}" role="region" aria-label="${t3("Illustrated admin screen for", "Pantalla ilustrada de administración para", "Beispiel-Ansicht der Admin-Seite für")} ${escapeHtml(model.name)}">
           <div class="mock-chrome">
             <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="mock-url-bar">
@@ -1384,7 +1592,11 @@
           </div>
         </div>
 
-        <p class="mock-variation-note">${es ? "<strong>Tranquilo si se ve un poco distinto:</strong> Los colores o nombres exactos pueden variar según la versión de software de tu proveedor &mdash; solo busca las mismas palabras clave (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Administración Remota</strong>)." : "<strong>Heads-up:</strong> Exact colors or wording on your router may look slightly different depending on your ISP's software version &mdash; just look for the same key words (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Remote Management</strong>)."}</p>
+        <p class="mock-variation-note">${t3(
+          "<strong>Heads-up:</strong> Exact colors or wording on your router may look slightly different depending on your ISP's software version &mdash; just look for the same key words (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Remote Management</strong>).",
+          "<strong>Tranquilo si se ve un poco distinto:</strong> Los colores o nombres exactos pueden variar según la versión de software de tu proveedor &mdash; solo busca las mismas palabras clave (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Administración Remota</strong>).",
+          "<strong>Ganz entspannt, falls es etwas anders aussieht:</strong> Farben oder genaue Begriffe können je nach Software-Version leicht abweichen &mdash; suchen Sie einfach nach denselben Stichwörtern (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Remote Management</strong>)."
+        )}</p>
 
         <ol class="mock-legend">
           ${legendItems}
@@ -1392,15 +1604,15 @@
 
         <div class="isp-reality-box">
           <div class="isp-reality-note">
-            <strong>${escapeHtml(prov.name)} ${es ? "Nota Real:" : "Reality Check:"}</strong> ${realityHtml}
+            <strong>${escapeHtml(prov.name)} ${t3("Reality Check:", "Nota Real:", "Praxis-Hinweis:")}</strong> ${realityHtml}
           </div>
           <div class="isp-script-card">
             <div class="isp-script-top">
-              <span class="isp-script-label">${es ? "Mensaje copiable para" : "Copyable message for"} ${escapeHtml(tx(prov.supportChannel))}</span>
+              <span class="isp-script-label">${t3("Copyable message for", "Mensaje copiable para", "Kopierbare Nachricht für")} ${escapeHtml(tx(prov.supportChannel))}</span>
               <div class="isp-script-actions">
                 <button type="button" class="isp-lang-btn${scriptLang === "es" ? " active" : ""}" data-lang="es">Espa&ntilde;ol</button>
                 <button type="button" class="isp-lang-btn${scriptLang === "en" ? " active" : ""}" data-lang="en">English</button>
-                <button type="button" class="isp-copy-btn" id="ispCopyScriptBtn">${es ? "Copiar mensaje" : "Copy message"}</button>
+                <button type="button" class="isp-copy-btn" id="ispCopyScriptBtn">${t3("Copy message", "Copiar mensaje", "Nachricht kopieren")}</button>
               </div>
             </div>
             <p class="isp-script-text" id="ispScriptText">&ldquo;${escapeHtml(supportScript)}&rdquo;</p>
@@ -1470,10 +1682,10 @@
         copyBtn.addEventListener("click", () => {
           const text = supportScript;
           const finish = () => {
-            copyBtn.textContent = isEs() ? "¡Copiado!" : "Copied!";
+            copyBtn.textContent = t3("Copied!", "¡Copiado!", "Kopiert!");
             copyBtn.classList.add("copied");
             setTimeout(() => {
-              copyBtn.textContent = isEs() ? "Copiar mensaje" : "Copy message";
+              copyBtn.textContent = t3("Copy message", "Copiar mensaje", "Nachricht kopieren");
               copyBtn.classList.remove("copied");
             }, 1800);
           };

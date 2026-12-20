@@ -1,22 +1,13 @@
-// Panamanian Spanish (es-PA) translation engine for Personal Cybersecurity Plan
+// Multi-language translation engine + Panamanian Spanish (es-PA) pack for Personal Cybersecurity Plan
 // Reversible in-place DOM translation preserving all checkbox states, typed notes, and event listeners.
 (function () {
   const LANG_KEY = "cyber_lang_v1";
   const ORIGINAL_HTML = new WeakMap();
   const ORIGINAL_PLACEHOLDER = new WeakMap();
+  const translatedHtmlEls = new Set();
+  const translatedPhEls = new Set();
+  const PACKS = {};
   let originalDocTitle = null;
-
-  function getLang() {
-    try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "es" || saved === "en") return saved;
-    } catch (e) {}
-    return "en";
-  }
-
-  function isEs() {
-    return getLang() === "es";
-  }
 
   // Panama Flag SVG (4 crisp quadrants with blue star & red star — renders sharply on every OS)
   const PANAMA_FLAG_SVG = `<svg class="lang-flag" width="24" height="16" viewBox="0 0 36 24" aria-hidden="true">
@@ -27,7 +18,7 @@
     <polygon points="27,13.6 28.1,16.6 31.2,16.6 28.7,18.4 29.6,21.3 27,19.5 24.4,21.3 25.3,18.4 22.8,16.6 25.9,16.6" fill="#d21034"/>
   </svg>`;
 
-  // Clean US/EN Flag SVG when toggling back to English
+  // Clean US/EN Flag SVG
   const US_FLAG_SVG = `<svg class="lang-flag" width="24" height="16" viewBox="0 0 36 24" aria-hidden="true">
     <rect width="36" height="24" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
     <rect y="0" width="36" height="2.4" fill="#b22234"/>
@@ -40,6 +31,61 @@
     <circle cx="6" cy="6.4" r="0.9" fill="#ffffff"/><circle cx="10" cy="6.4" r="0.9" fill="#ffffff"/>
     <circle cx="4" cy="9.3" r="0.9" fill="#ffffff"/><circle cx="8" cy="9.3" r="0.9" fill="#ffffff"/><circle cx="12" cy="9.3" r="0.9" fill="#ffffff"/>
   </svg>`;
+
+  // Crisp German Flag SVG (Black / Red / Gold horizontal tricolour)
+  const GERMANY_FLAG_SVG = `<svg class="lang-flag" width="24" height="16" viewBox="0 0 36 24" aria-hidden="true">
+    <rect width="36" height="8" y="0" fill="#111827"/>
+    <rect width="36" height="8" y="8" fill="#dd0000"/>
+    <rect width="36" height="8" y="16" fill="#ffce00"/>
+    <rect width="35.2" height="23.2" x="0.4" y="0.4" rx="2.2" fill="none" stroke="rgba(15,23,42,0.18)" stroke-width="0.8"/>
+  </svg>`;
+
+  const LANGUAGES = [
+    { code: "en", htmlLang: "en", label: "English", sub: "", flagSvg: US_FLAG_SVG },
+    { code: "es", htmlLang: "es-PA", label: "Español", sub: "Panamá", flagSvg: PANAMA_FLAG_SVG },
+    { code: "de", htmlLang: "de", label: "Deutsch", sub: "", flagSvg: GERMANY_FLAG_SVG }
+  ];
+
+  function normalizeLang(lang) {
+    if (lang === "es" || lang === "de") return lang;
+    return "en";
+  }
+
+  function getLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === "es" || saved === "de" || saved === "en") return saved;
+    } catch (e) {}
+    return "en";
+  }
+
+  function isEs() {
+    return getLang() === "es";
+  }
+
+  function isDe() {
+    return getLang() === "de";
+  }
+
+  function getUI(lang) {
+    const code = normalizeLang(lang || getLang());
+    return (PACKS[code] && PACKS[code].ui) || null;
+  }
+
+  function getLanguages() {
+    return LANGUAGES.slice();
+  }
+
+  function getFlagSvg(lang) {
+    const code = normalizeLang(lang || getLang());
+    const item = LANGUAGES.find(l => l.code === code);
+    return item ? item.flagSvg : US_FLAG_SVG;
+  }
+
+  function registerPack(code, pack) {
+    if (!code || !pack) return;
+    PACKS[code] = pack;
+  }
 
   const UI_ES = {
     brandTitle: "Plan Personal de Ciberseguridad",
@@ -820,47 +866,59 @@
     }
   };
 
+  registerPack("es", {
+    htmlLang: "es-PA",
+    ui: UI_ES,
+    pages: PAGE_ES
+  });
+
+  function restoreOriginalDom() {
+    if (originalDocTitle !== null) document.title = originalDocTitle;
+    translatedHtmlEls.forEach(el => {
+      if (ORIGINAL_HTML.has(el)) {
+        el.innerHTML = ORIGINAL_HTML.get(el);
+      }
+    });
+    translatedHtmlEls.clear();
+    translatedPhEls.forEach(el => {
+      if (ORIGINAL_PLACEHOLDER.has(el)) {
+        el.setAttribute("placeholder", ORIGINAL_PLACEHOLDER.get(el));
+      }
+    });
+    translatedPhEls.clear();
+  }
+
   function applyStaticTranslations(lang) {
     const activePage = document.body.dataset.page || "";
-    const spec = PAGE_ES[activePage];
-    if (!spec) return;
-
     if (originalDocTitle === null) {
       originalDocTitle = document.title;
     }
 
-    if (lang === "es") {
+    // Always restore original English DOM first so switching ES <-> DE or -> EN is 100% lossless
+    restoreOriginalDom();
+
+    const pack = PACKS[lang];
+    const spec = pack && pack.pages ? pack.pages[activePage] : null;
+    const u = pack && pack.ui ? pack.ui : null;
+
+    if (spec) {
       if (spec.docTitle) document.title = spec.docTitle;
       (spec.html || []).forEach(entry => {
         const el = entry.length === 3
           ? document.querySelectorAll(entry[0])[entry[1]]
           : document.querySelector(entry[0]);
-        const esHtml = entry.length === 3 ? entry[2] : entry[1];
+        const localizedHtml = entry.length === 3 ? entry[2] : entry[1];
         if (!el) return;
         if (!ORIGINAL_HTML.has(el)) ORIGINAL_HTML.set(el, el.innerHTML);
-        el.innerHTML = esHtml;
+        el.innerHTML = localizedHtml;
+        translatedHtmlEls.add(el);
       });
-      (spec.placeholders || []).forEach(([sel, esPh]) => {
+      (spec.placeholders || []).forEach(([sel, localizedPh]) => {
         const el = document.querySelector(sel);
         if (!el) return;
         if (!ORIGINAL_PLACEHOLDER.has(el)) ORIGINAL_PLACEHOLDER.set(el, el.getAttribute("placeholder") || "");
-        el.setAttribute("placeholder", esPh);
-      });
-    } else {
-      if (originalDocTitle !== null) document.title = originalDocTitle;
-      (spec.html || []).forEach(entry => {
-        const el = entry.length === 3
-          ? document.querySelectorAll(entry[0])[entry[1]]
-          : document.querySelector(entry[0]);
-        if (el && ORIGINAL_HTML.has(el)) {
-          el.innerHTML = ORIGINAL_HTML.get(el);
-        }
-      });
-      (spec.placeholders || []).forEach(([sel]) => {
-        const el = document.querySelector(sel);
-        if (el && ORIGINAL_PLACEHOLDER.has(el)) {
-          el.setAttribute("placeholder", ORIGINAL_PLACEHOLDER.get(el));
-        }
+        el.setAttribute("placeholder", localizedPh);
+        translatedPhEls.add(el);
       });
     }
 
@@ -868,18 +926,25 @@
     const resetBtn = document.getElementById("resetBtn");
     if (resetBtn) {
       if (!ORIGINAL_HTML.has(resetBtn)) ORIGINAL_HTML.set(resetBtn, resetBtn.innerHTML);
-      resetBtn.textContent = lang === "es" ? UI_ES.resetBtn : ORIGINAL_HTML.get(resetBtn);
+      if (u && u.resetBtn) {
+        resetBtn.textContent = u.resetBtn;
+        translatedHtmlEls.add(resetBtn);
+      }
     }
     const printBtn = document.querySelector('.top-bar .actions button.primary');
     if (printBtn) {
       if (!ORIGINAL_HTML.has(printBtn)) ORIGINAL_HTML.set(printBtn, printBtn.innerHTML);
-      printBtn.textContent = lang === "es" ? UI_ES.printBtn : ORIGINAL_HTML.get(printBtn);
+      if (u && u.printBtn) {
+        printBtn.textContent = u.printBtn;
+        translatedHtmlEls.add(printBtn);
+      }
     }
   }
 
   function applyLanguage(lang) {
-    const clean = lang === "es" ? "es" : "en";
-    document.documentElement.lang = clean === "es" ? "es-PA" : "en";
+    const clean = normalizeLang(lang);
+    const meta = LANGUAGES.find(l => l.code === clean);
+    document.documentElement.lang = meta ? meta.htmlLang : "en";
     document.documentElement.dataset.lang = clean;
 
     applyStaticTranslations(clean);
@@ -895,12 +960,12 @@
       if (typeof window.CyberSite.initStepLinks === "function") window.CyberSite.initStepLinks();
     }
 
-    // Notify page-specific interactive widgets (Overview quiz, Breathing guide, ISP router walkthroughs)
+    // Notify page-specific interactive widgets (Overview quiz, Breathing guide, ISP router walkthroughs, Guided mode)
     window.dispatchEvent(new CustomEvent("cyber:langchange", { detail: { lang: clean } }));
   }
 
   function setLang(lang) {
-    const clean = lang === "es" ? "es" : "en";
+    const clean = normalizeLang(lang);
     try {
       localStorage.setItem(LANG_KEY, clean);
     } catch (e) {}
@@ -908,7 +973,9 @@
   }
 
   function toggleLang() {
-    setLang(isEs() ? "en" : "es");
+    const order = ["en", "es", "de"];
+    const nextIdx = (order.indexOf(getLang()) + 1) % order.length;
+    setLang(order[nextIdx]);
   }
 
   window.CyberI18n = {
@@ -916,9 +983,15 @@
     setLang,
     toggleLang,
     isEs,
+    isDe,
+    getUI,
+    getLanguages,
+    getFlagSvg,
+    registerPack,
     applyLanguage,
     PANAMA_FLAG_SVG,
     US_FLAG_SVG,
+    GERMANY_FLAG_SVG,
     UI_ES
   };
 })();

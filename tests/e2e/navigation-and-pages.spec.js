@@ -15,6 +15,16 @@ async function openNavGroup(page, groupId) {
   }
 }
 
+async function selectLang(page, code) {
+  await page.locator("#langToggleBtn").click();
+  await page.locator(`#langMenu .lang-option[data-lang="${code}"]`).click();
+}
+
+async function selectWelcomeLang(page, code) {
+  await page.locator("#welcomeLangBtn").click();
+  await page.locator(`#welcomeLangMenu .lang-option[data-lang="${code}"]`).click();
+}
+
 async function clickNav(page, navId) {
   const mobileBtn = page.locator("#mobileMenuBtn");
   if (await mobileBtn.isVisible()) {
@@ -550,22 +560,25 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     expect(overflow, "disclaimer.html should not overflow horizontally").toBeLessThanOrEqual(1);
   });
 
-  test("Top Espanol button switches full site to Panamanian Spanish, persists across pages, and toggles cleanly back to English", async ({ page }) => {
+  test("Compact top language picker switches full site to Panamanian Spanish, persists across pages, and switches cleanly back to English", async ({ page }) => {
     await page.goto("/overview.html");
 
-    // Prominent Basic / Intermediate / Advanced buttons + Panama-flag Espanol button
+    // Prominent Basic / Intermediate / Advanced buttons + compact language picker showing active flag & label
     const langBtn = page.locator("#langToggleBtn");
     await expect(langBtn).toBeVisible();
-    await expect(langBtn).toContainText("Español");
+    await expect(langBtn).toContainText("English");
     await expect(langBtn.locator("svg.lang-flag")).toBeVisible();
 
     const basicBox = await page.locator('.level-btn[data-level="basic"]').boundingBox();
     expect(basicBox && basicBox.height, "Level buttons should be noticeably tall & easy to tap").toBeGreaterThanOrEqual(36);
 
-    // Switch to Panamanian Spanish
+    // Open compact picker -> lists English, Español, Deutsch -> switch to Panamanian Spanish
     await langBtn.click();
+    await expect(page.locator("#langMenu")).toBeVisible();
+    await expect(page.locator("#langMenu .lang-option")).toHaveCount(3);
+    await page.locator('#langMenu .lang-option[data-lang="es"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
-    await expect(langBtn).toContainText("English");
+    await expect(langBtn).toContainText("Español");
     await expect(page.locator('.level-btn[data-level="basic"]')).toHaveText("Básico");
     await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveText("Intermedio");
     await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveText("Avanzado");
@@ -578,16 +591,16 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.getByRole("heading", { name: /Configurar Router del Proveedor/i })).toBeVisible();
     await expect(page.locator("#ispVisualGuide")).toContainText("Guías Visuales de Routers: Tigo, +Móvil y Starlink");
 
-    // Check a step in Spanish, then toggle back to English -> progress stays checked!
+    // Check a step in Spanish, then switch back to English -> progress stays checked!
     await page.locator('input[data-save="b_step1"]').check();
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { name: /Configuring ISP Router/i })).toBeVisible();
     await expect(page.locator('input[data-save="b_step1"]')).toBeChecked();
     await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
 
     // Verify Spanish works cleanly on Disclaimer & You Can Do This pages with zero overflow
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     for (const url of ["/passwords.html", "/scans.html", "/preparedness.html", "/you-can-do-this.html", "/disclaimer.html"]) {
       await page.goto(url);
       await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
@@ -651,7 +664,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     if (await page.locator("#sidebarCloseBtn").isVisible()) {
       await page.locator("#sidebarCloseBtn").click();
     }
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await openDrawerIfMobile();
     await expect(page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="0"]')).toContainText("Elegir gestor de contraseñas");
   });
@@ -681,7 +694,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(backdrop).toBeHidden();
 
     // Switch to Panamanian Spanish -> button and modal translate cleanly
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await expect(helpBtn).toContainText("¿Cómo me ayuda esto?");
     await helpBtn.click();
     await expect(modal.locator("#helpModalTitle")).toHaveText("¿Cómo Me Ayuda Esto?");
@@ -771,7 +784,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(ipExplainer).toContainText("private house extension");
 
     // Switch to Panamanian Spanish -> both IP helper and glossary tooltips translate cleanly
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await expect(page.locator("#mockIpHelpBtn")).toContainText("¿Qué es este número?");
     await expect(page.locator("#mockIpExplainer")).toContainText("extensión interna de tu router");
 
@@ -924,7 +937,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator("#fakePopupWarning")).toContainText("100% fake");
 
     // Translates cleanly to Panamanian Spanish
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await expect(page.locator("#fakePopupWarning")).toContainText("100% estafa");
     await page.goto("/overview.html");
     await expect(page.locator("#videosHeading")).toContainText("¿Prefieres Ver Videos?");
@@ -1037,13 +1050,13 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator("#hk_case")).toHaveValue("Case #98421");
 
     // Switch to Spanish on Emergency guide
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await expect(page.getByRole("heading", { name: /¡Creo que Me Hackearon!/i })).toBeVisible();
 
-    // Navigate to Guide 5: Credit Freeze & SIM-Swap Defense (persists Spanish -> toggle back to English)
+    // Navigate to Guide 5: Credit Freeze & SIM-Swap Defense (persists Spanish -> switch back to English)
     await page.goto("/identity-defense.html");
     await expect(page.getByRole("heading", { name: /Bloqueo de Crédito y Defensa SIM-Swap/i })).toBeVisible();
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "en");
     await expect(page.getByRole("heading", { name: /Guide 5: Credit Freeze & SIM-Swap Defense/i })).toBeVisible();
 
     // Expand all steps -> verify official U.S. bureau links & Panama APC Experian
@@ -1113,7 +1126,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       }
 
       // Switch to Spanish -> translates walkthrough label & title cleanly, notes English/subtitles
-      await page.locator("#langToggleBtn").click();
+      await selectLang(page, "es");
       await expect(page.locator("main.sheet")).toContainText(entry.esSnippet);
       await expect(page.locator("main.sheet")).toContainText("subtítulos");
 
@@ -1124,7 +1137,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       expect(overflow, `${entry.url} should not overflow in Spanish`).toBeLessThanOrEqual(1);
 
       // Restore English for next iteration
-      await page.locator("#langToggleBtn").click();
+      await selectLang(page, "en");
     }
   });
 
@@ -1167,7 +1180,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveClass(/\bactive\b/);
 
     // Switch to Spanish -> open Advanced ? -> translates cleanly with zero overflow
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await page.locator('.level-info-btn[data-level-info="advanced"]').click();
     await expect(modal).toContainText("4 defensas opcionales de máxima privacidad");
     await expect(modal.locator(".lc-item")).toHaveCount(4);
@@ -1231,7 +1244,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('input[data-save="step4"]')).toBeVisible();
 
     // Switch to Spanish -> search translates cleanly & supports accent-insensitive queries ("credito")
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await trigger.click();
     await expect(modal).toContainText("Temas rápidos");
     await input.fill("credito");
@@ -1325,7 +1338,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       expect(overflowEn, `${p.url} should not overflow in EN when rollback drawer is open`).toBeLessThanOrEqual(1);
 
       // Switch to Spanish -> drawer header & body translate cleanly with zero overflow
-      await page.locator("#langToggleBtn").click();
+      await selectLang(page, "es");
       await expect(drawer).toContainText("Red de Seguridad");
       await expect(drawer).toContainText(p.esHeading);
       const countEs = await drawer.locator(".rollback-list li").count();
@@ -1337,7 +1350,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       expect(overflowEs, `${p.url} should not overflow in ES when rollback drawer is open`).toBeLessThanOrEqual(1);
 
       // Switch back to English and confirm original heading restores
-      await page.locator("#langToggleBtn").click();
+      await selectLang(page, "en");
       await expect(drawer).toContainText(p.enHeading);
     }
 
@@ -1384,8 +1397,8 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEn, "Welcome modal should not overflow horizontally in EN").toBeLessThanOrEqual(1);
 
-    // 3. Built-in Español toggle switches modal live without closing it
-    await modal.locator("#welcomeLangBtn").click();
+    // 3. Built-in compact language picker switches modal live to Español without closing it
+    await selectWelcomeLang(page, "es");
     await expect(modal).toBeVisible();
     await expect(modal).toContainText("Protegerte en el mundo digital de hoy sí es posible.");
     await expect(modal).toContainText("Proteger el internet de tu casa");
@@ -1396,8 +1409,19 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEs, "Welcome modal should not overflow horizontally in ES").toBeLessThanOrEqual(1);
 
-    // Toggle back to English, verify Guide Me primary button hover stays high-contrast blue, and dismiss via Browse Myself
-    await modal.locator("#welcomeLangBtn").click();
+    // Switch live to Deutsch inside Welcome Modal -> verifies German welcome copy & zero overflow
+    await selectWelcomeLang(page, "de");
+    await expect(modal).toBeVisible();
+    await expect(modal).toContainText("Sich in der heutigen digitalen Welt zu schützen ist machbar.");
+    await expect(modal).toContainText("Ihr Heim-Internet absichern");
+
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "Welcome modal should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+
+    // Switch back to English, verify Guide Me primary button hover stays high-contrast blue, and dismiss via Browse Myself
+    await selectWelcomeLang(page, "en");
     const guideBtn = modal.locator("#welcomeGuideBtn");
     await expect(guideBtn).toContainText("Guide Me Step-by-Step");
     await guideBtn.hover();
@@ -1484,7 +1508,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.locator(".guided-svg")).toContainText("http://192.168.100.1");
 
     // Switch to Spanish -> translates screen title, SVG browser callout, explainer, and undo cleanly with zero overflow
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await expect(page.locator(".guided-card-title")).toContainText("entra a tu router");
     await expect(page.locator(".guided-svg")).toContainText("Barra de direcciones");
     const overflowEs = await page.evaluate(() =>
@@ -1492,8 +1516,8 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEs, "guided-walkthrough should not overflow horizontally in ES").toBeLessThanOrEqual(1);
 
-    // Toggle back to English, verify Step 5 Reconnect Home Devices screen, and step through to Screen 9 (Celebration)
-    await page.locator("#langToggleBtn").click();
+    // Switch back to English, verify Step 5 Reconnect Home Devices screen, and step through to Screen 9 (Celebration)
+    await selectLang(page, "en");
     await page.locator("#guidedNextBtn").click(); // Step 4 (3 switches)
     await page.locator("#guidedNextBtn").click(); // Step 5 (Reconnect devices!)
     await expect(page.locator(".guided-card-title")).toContainText("reconnect your phone, laptop & TV");
@@ -1587,7 +1611,7 @@ test.describe("First-Visit Welcome Modal", () => {
     expect(overflowEn, "boost_mobile_number_lock_guide.html should not overflow horizontally in EN").toBeLessThanOrEqual(1);
 
     // Switch to Spanish -> translates heading, submenu, and rollback drawer cleanly with zero overflow
-    await page.locator("#langToggleBtn").click();
+    await selectLang(page, "es");
     await expect(page.getByRole("heading", { name: /Boost Mobile: Bloquea tu Número Celular y PIN de SIM/i })).toBeVisible();
     await openNavGroup(page, "external");
     await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toContainText("Guía de Boost Mobile");
@@ -1596,6 +1620,105 @@ test.describe("First-Visit Welcome Modal", () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflowEs, "boost_mobile_number_lock_guide.html should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(failedRequests).toEqual([]);
+  });
+
+  test("Compact 3-language picker switches full site to German (Deutsch) for Panama expats, supports DE search, guided mode, and lossless ES/DE/EN switching", async ({ page }) => {
+    const consoleErrors = [];
+    const pageErrors = [];
+    const failedRequests = [];
+
+    page.on("console", msg => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", err => pageErrors.push(err.message));
+    page.on("requestfailed", req => failedRequests.push(`${req.url()} (${req.failure()?.errorText})`));
+
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+
+    await page.goto("/overview.html");
+
+    // Open compact language picker -> choose Deutsch
+    const langBtn = page.locator("#langToggleBtn");
+    await expect(langBtn).toBeVisible();
+    await langBtn.click();
+    const menu = page.locator("#langMenu");
+    await expect(menu).toBeVisible();
+    await expect(menu.locator(".lang-option")).toHaveCount(3);
+    await menu.locator('.lang-option[data-lang="de"]').click();
+    await expect(menu).toBeHidden();
+
+    // Verify German UI across Overview, level bar, and 3-question quiz
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(langBtn).toContainText("Deutsch");
+    await expect(page.locator('.level-btn[data-level="basic"]')).toHaveText("Basis");
+    await expect(page.locator('.level-btn[data-level="intermediate"]')).toHaveText("Fortgeschritten");
+    await expect(page.locator('.level-btn[data-level="advanced"]')).toHaveText("Experte");
+    await expect(page.getByRole("heading", { name: /Persönlicher Cybersicherheitsplan/i })).toBeVisible();
+    await expect(page.locator("#quizQuestion")).toContainText("Können Sie den Router Ihres Internetanbieters austauschen?");
+
+    // German Spotlight Search works with German keywords ("Kreditsperre")
+    await page.keyboard.press("/");
+    const searchModal = page.locator("#searchModal");
+    await expect(searchModal).toBeVisible();
+    await expect(searchModal).toContainText("Schnellthemen");
+    await page.locator("#siteSearchInput").fill("Kreditsperre");
+    await expect(searchModal.locator(".search-result-item").first()).toContainText("Kreditsperre (USA)");
+    await page.keyboard.press("Escape");
+    await expect(searchModal).toBeHidden();
+
+    // Persists across Configuring ISP Router -> Tigo / +Móvil / Starlink walkthrough translates to German
+    await page.goto("/configure-isp.html");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.getByRole("heading", { name: /Anbieter-Router absichern/i })).toBeVisible();
+    await expect(page.locator("#ispVisualGuide")).toContainText("Bildanleitungen für Router: Tigo, +Móvil & Starlink");
+    await page.locator('input[data-save="b_step1"]').check();
+    await expect(page.locator("#progressText")).toHaveText("1 von 7 erledigt");
+
+    // Lossless switching DE -> ES -> EN preserves checked checkbox & restores clean DOM
+    await selectLang(page, "es");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-PA");
+    await expect(page.getByRole("heading", { name: /Configurar Router del Proveedor/i })).toBeVisible();
+    await expect(page.locator('input[data-save="b_step1"]')).toBeChecked();
+
+    await selectLang(page, "de");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.getByRole("heading", { name: /Anbieter-Router absichern/i })).toBeVisible();
+    await expect(page.locator('input[data-save="b_step1"]')).toBeChecked();
+
+    // Guided walkthrough translates cleanly into German with zero horizontal overflow
+    await page.goto("/guided-walkthrough.html");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.locator(".guided-card-title")).toContainText("Lernen Sie Ihren Router kennen");
+    await expect(page.locator(".guided-svg")).toContainText("Ihr Router (Ihre Haustür)");
+
+    // Sweep remaining pages in German for zero horizontal overflow & zero errors
+    const dePages = [
+      "/index.html",
+      "/buying-router.html",
+      "/configure-router.html",
+      "/passwords.html",
+      "/identity-defense.html",
+      "/boost_mobile_number_lock_guide.html",
+      "/scans.html",
+      "/preparedness.html",
+      "/hacked.html",
+      "/you-can-do-this.html",
+      "/disclaimer.html"
+    ];
+    for (const url of dePages) {
+      await page.goto(url);
+      await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      const overflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `${url} in German should not overflow horizontally`).toBeLessThanOrEqual(1);
+    }
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

@@ -245,30 +245,47 @@
   </main>
 
   <script src="i18n-es.js"></script>
+  <script src="i18n-de.js"></script>
   <script src="site.js"></script>
   <script>
     (function () {
       const PROFILE_KEY = "cyber_personal_profile_v1";
 
-      function isEs() {
-        return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+      function getLang() {
+        return (window.CyberI18n && typeof window.CyberI18n.getLang === "function")
+          ? window.CyberI18n.getLang()
+          : "en";
+      }
+
+      function t3(en, es, de) {
+        const l = getLang();
+        if (l === "es") return es;
+        if (l === "de") return de;
+        return en;
       }
 
       function updateRoadmapStatuses() {
         if (!window.CyberSite) return;
-        const es = isEs();
         window.CyberSite.PAGES.forEach(p => {
           const el = document.querySelector(`[data-status-for="${p.id}"]`);
           if (!el || !p.storageKey) return;
           const prog = window.CyberSite.getWorksheetProgress(p);
           if (prog.done >= prog.total && prog.total > 0) {
-            el.textContent = es ? `Listo (${prog.done}/${prog.total}) \u2713` : `Complete (${prog.done}/${prog.total}) \u2713`;
+            el.textContent = t3(
+              `Complete (${prog.done}/${prog.total}) \u2713`,
+              `Listo (${prog.done}/${prog.total}) \u2713`,
+              `Fertig (${prog.done}/${prog.total}) \u2713`
+            );
             el.classList.add("complete");
           } else if (prog.done > 0) {
-            el.textContent = es ? `${prog.done} de ${prog.total} listos \u2192` : `${prog.done} of ${prog.total} done \u2192`;
+            el.textContent = t3(
+              `${prog.done} of ${prog.total} done \u2192`,
+              `${prog.done} de ${prog.total} listos \u2192`,
+              `${prog.done} von ${prog.total} erledigt \u2192`
+            );
             el.classList.remove("complete");
           } else {
-            el.textContent = es ? "Abrir \u2192" : "Open \u2192";
+            el.textContent = t3("Open \u2192", "Abrir \u2192", "Öffnen \u2192");
             el.classList.remove("complete");
           }
         });
@@ -341,6 +358,39 @@
               { value: "calm", title: "Empezar despacio (me siento nervioso)", desc: "Hacer un respiro guiado de 1 minuto primero y luego un paso chiquito." }
             ]
           }
+        ],
+        de: [
+          {
+            key: "router",
+            title: "Können Sie den Router Ihres Internetanbieters austauschen?",
+            sub: "Wenn ein normales Netzwerkkabel (RJ45) in Ihr Haus kommt, können Sie die Anbieter-Box meist komplett abstecken und zurückgeben.",
+            options: [
+              { value: "replace", title: "Ja, ich kann ihn ersetzen", desc: "Ich habe ein Netzwerkkabel (RJ45) und kann die Anbieter-Box zurückgeben." },
+              { value: "keep-isp", title: "Nein, ich muss ihre Box behalten", desc: "Tigo / +Móvil schreibt sein Modem vor oder ich nutze eine Kombi-Box." },
+              { value: "unsure", title: "Ich bin noch nicht sicher", desc: "Zeigen Sie mir zuerst die Risiken als Entscheidungshilfe." }
+            ]
+          },
+          {
+            key: "vault",
+            title: "Wie möchten Sie Ihre Passwörter verwalten?",
+            sub: "Alle Empfehlungen sind unabhängig geprüft — wählen Sie, womit Sie sich am wohlsten fühlen.",
+            options: [
+              { value: "simple", title: "Mühelose automatische Synchronisierung", desc: "Synchronisiert automatisch zwischen Handy & Computer, leicht für die Familie." },
+              { value: "privacy", title: "Datenschutz zuerst + E-Mail-Aliase", desc: "Open Source mit Alias-Adressen zum Verstecken Ihrer echten E-Mail." },
+              { value: "offline", title: "100% lokale Datei ohne Cloud", desc: "Keine Cloud-Server — ich kümmere mich selbst um meine Backups." }
+            ]
+          },
+          {
+            key: "priority",
+            title: "Was möchten Sie heute als Erstes absichern?",
+            sub: "Wir setzen Ihre oberste Priorität ganz nach oben, damit Sie mit einem ruhigen Erfolg starten.",
+            options: [
+              { value: "router", title: "Mein Heim-WLAN & Router", desc: "Fernzugriff des Anbieters entfernen und das Familien-WLAN schützen." },
+              { value: "passwords", title: "Passwörter & Online-Banking", desc: "E-Mail, Bankkonten und 2-Faktor-Bestätigung absichern." },
+              { value: "preparedness", title: "Vorsorge für Cyber-Ausfälle", desc: "Ruhig auf mehrtägige Bank- oder Versorgungsausfälle vorbereiten." },
+              { value: "calm", title: "Ganz ruhig starten (etwas nervös)", desc: "Zuerst 1 Minute ruhig atmen, dann ein einziges kleines Häkchen." }
+            ]
+          }
         ]
       };
 
@@ -372,18 +422,20 @@
       }
 
       function renderQuestion() {
-        const es = isEs();
-        const QUESTIONS = es ? QUESTIONS_BY_LANG.es : QUESTIONS_BY_LANG.en;
+        const lang = getLang();
+        const QUESTIONS = QUESTIONS_BY_LANG[lang] || QUESTIONS_BY_LANG.en;
         quizFlow.hidden = false;
         planResult.hidden = true;
         const q = QUESTIONS[stepIdx];
-        stepLabel.textContent = es
-          ? `Pregunta ${stepIdx + 1} de ${QUESTIONS.length}`
-          : `Question ${stepIdx + 1} of ${QUESTIONS.length}`;
+        stepLabel.textContent = t3(
+          `Question ${stepIdx + 1} of ${QUESTIONS.length}`,
+          `Pregunta ${stepIdx + 1} de ${QUESTIONS.length}`,
+          `Frage ${stepIdx + 1} von ${QUESTIONS.length}`
+        );
         qTitle.textContent = q.title;
         qSub.textContent = q.sub;
         backBtn.hidden = stepIdx === 0;
-        worksheetsHeading.textContent = es ? "Tus 5 Guías Rápidas" : "Your 5 Quick Guides";
+        worksheetsHeading.textContent = t3("Your 5 Quick Guides", "Tus 5 Guías Rápidas", "Ihre 5 Kurz-Ratgeber");
 
         dotsWrap.innerHTML = QUESTIONS.map((_, i) => {
           const cls = i < stepIdx ? "done" : i === stepIdx ? "active" : "";
@@ -420,7 +472,7 @@
       }
 
       function renderPlan(profile) {
-        const es = isEs();
+        const lang = getLang();
         quizFlow.hidden = true;
         planResult.hidden = false;
 
@@ -428,37 +480,49 @@
         let routerPickText = "";
         if (profile.router === "replace") {
           routerHref = "buying-router.html";
-          routerPickText = es
-            ? "Reemplaza por completo la caja del proveedor con Ubiquiti UniFi (Express 7 o Dream Router 7) o Firewalla, y conecta tu cable RJ45 directo."
-            : "Replace your ISP box completely with Ubiquiti UniFi (Express 7 or Dream Router 7) or Firewalla, then plug your RJ45 cable straight in.";
+          routerPickText = t3(
+            "Replace your ISP box completely with Ubiquiti UniFi (Express 7 or Dream Router 7) or Firewalla, then plug your RJ45 cable straight in.",
+            "Reemplaza por completo la caja del proveedor con Ubiquiti UniFi (Express 7 o Dream Router 7) o Firewalla, y conecta tu cable RJ45 directo.",
+            "Ersetzen Sie die Anbieter-Box komplett durch Ubiquiti UniFi (Express 7 oder Dream Router 7) oder Firewalla und stecken Sie das RJ45-Kabel direkt hinein."
+          );
         } else if (profile.router === "keep-isp") {
           routerHref = "configure-isp.html";
-          routerPickText = es
-            ? "Sigue Configurar Router del Proveedor para asegurar tu equipo de Tigo/+Móvil — o déjalo en Modo Puente estricto detrás de tu propio router."
-            : "Follow Configuring ISP Router to harden the ISP box — or lock it into Strict Pass-Through (Bridge Mode) behind your own router.";
+          routerPickText = t3(
+            "Follow Configuring ISP Router to harden the ISP box — or lock it into Strict Pass-Through (Bridge Mode) behind your own router.",
+            "Sigue Configurar Router del Proveedor para asegurar tu equipo de Tigo/+Móvil — o déjalo en Modo Puente estricto detrás de tu propio router.",
+            "Folgen Sie „Anbieter-Router absichern“, um Ihre Tigo-/+Móvil-Box zu schützen — oder schalten Sie sie in den strengen Bridge-Modus hinter Ihren eigenen Router."
+          );
         } else {
           routerHref = "index.html";
-          routerPickText = es
-            ? "Empieza en Riesgos del Router del Proveedor para revisar el cable de tu casa y elegir entre Reemplazar (mejor) o Asegurar la caja actual."
-            : "Start at ISP Router Risks to check your home wall cable, then choose Replace (best) or Lock Down ISP Box.";
+          routerPickText = t3(
+            "Start at ISP Router Risks to check your home wall cable, then choose Replace (best) or Lock Down ISP Box.",
+            "Empieza en Riesgos del Router del Proveedor para revisar el cable de tu casa y elegir entre Reemplazar (mejor) o Asegurar la caja actual.",
+            "Starten Sie bei „Risiken von Anbieter-Routern“, prüfen Sie Ihr Wandkabel und wählen Sie zwischen Ersetzen (am besten) oder Anbieter-Box absichern."
+          );
         }
 
         let vaultPickText = "";
         if (profile.vault === "offline") {
-          vaultPickText = es
-            ? "KeePassXC (archivo local .kdbx sin nube) junto con respaldos redundantes (disco cifrado / restic) y etiquetas sin rotular con Brother P-Touch."
-            : "KeePassXC (100% local .kdbx file) paired with redundant backups (e.g., encrypted drive / restic) and unlabeled Brother P-Touch labels.";
+          vaultPickText = t3(
+            "KeePassXC (100% local .kdbx file) paired with redundant backups (e.g., encrypted drive / restic) and unlabeled Brother P-Touch labels.",
+            "KeePassXC (archivo local .kdbx sin nube) junto con respaldos redundantes (disco cifrado / restic) y etiquetas sin rotular con Brother P-Touch.",
+            "KeePassXC (100% lokale .kdbx-Datei ohne Cloud) kombiniert mit doppelten Backups (verschlüsseltes Laufwerk / restic) und unbeschrifteten Brother-P-Touch-Etiketten."
+          );
         } else if (profile.vault === "privacy") {
-          vaultPickText = es
-            ? "Proton Pass (privacidad suiza + alias de correo) o Bitwarden (código abierto), más 2FA en tus 3 cuentas principales."
-            : "Proton Pass (Swiss privacy + built-in email aliases) or Bitwarden (open-source), plus 2FA on your Big 3 accounts.";
+          vaultPickText = t3(
+            "Proton Pass (Swiss privacy + built-in email aliases) or Bitwarden (open-source), plus 2FA on your Big 3 accounts.",
+            "Proton Pass (privacidad suiza + alias de correo) o Bitwarden (código abierto), más 2FA en tus 3 cuentas principales.",
+            "Proton Pass (Schweizer Datenschutz + eingebaute E-Mail-Aliase) oder Bitwarden (Open Source) plus 2FA für Ihre 3 wichtigsten Konten."
+          );
         } else {
-          vaultPickText = es
-            ? "1Password (la experiencia más fluida en celular y familia) o Bitwarden (mejor opción gratuita de código abierto), más 2FA en tus 3 cuentas clave."
-            : "1Password (smoothest phone/family experience) or Bitwarden (best free open-source), plus 2FA on your Big 3 accounts.";
+          vaultPickText = t3(
+            "1Password (smoothest phone/family experience) or Bitwarden (best free open-source), plus 2FA on your Big 3 accounts.",
+            "1Password (la experiencia más fluida en celular y familia) o Bitwarden (mejor opción gratuita de código abierto), más 2FA en tus 3 cuentas clave.",
+            "1Password (komfortabelste Lösung für Handy & Familie) oder Bitwarden (beste kostenlose Open-Source-Wahl) plus 2FA für Ihre 3 wichtigsten Konten."
+          );
         }
 
-        const FIRST_STEPS = es ? {
+        const FIRST_STEPS = lang === "es" ? {
           router: {
             title: profile.router === "keep-isp" ? "Asegura el Router de tu Proveedor" : profile.router === "replace" ? "Elige tu Propio Router" : "Revisa los Riesgos del Router",
             desc: "Proteger tu router cuida a la vez cada celular, computadora y televisor en tu casa.",
@@ -485,6 +549,35 @@
             desc: "No tienes que terminar todo hoy. Haz una respiración guiada y luego elige solo una casilla.",
             href: "you-can-do-this.html",
             cta: "Abrir ¡Tú Puedes Hacerlo! \u2192",
+            order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
+          }
+        } : lang === "de" ? {
+          router: {
+            title: profile.router === "keep-isp" ? "Anbieter-Router absichern" : profile.router === "replace" ? "Eigenen Router wählen" : "Router-Risiken prüfen",
+            desc: "Ihren Router abzusichern schützt jedes Handy, jeden Laptop und jeden Fernseher im Haus gleichzeitig.",
+            href: routerHref,
+            cta: "Router-Schritt starten \u2192",
+            order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
+          },
+          passwords: {
+            title: "Passwort-Tresor & 2FA einrichten",
+            desc: "Schützen Sie zuerst E-Mail, Bank und Apple/Google, damit sich kein Datenleck ausbreiten kann.",
+            href: "passwords.html",
+            cta: "Passwort-Manager öffnen \u2192",
+            order: ["passwords", "identity-defense", "router", "scans", "preparedness"]
+          },
+          preparedness: {
+            title: "Offline-Vorsorge für Ausfälle aufbauen",
+            desc: "Richten Sie eine Zweitbank, Offline-Unterlagen und einen ruhigen 3–7-Tage-Vorrat zuhause ein.",
+            href: "preparedness.html",
+            cta: "Ausfall-Vorsorge öffnen \u2192",
+            order: ["preparedness", "passwords", "identity-defense", "router", "scans"]
+          },
+          calm: {
+            title: "Zuerst 1 Minute ruhig durchatmen",
+            desc: "Sie müssen nicht alles heute schaffen. Machen Sie eine kurze Atemübung und wählen Sie dann nur ein Häkchen.",
+            href: "you-can-do-this.html",
+            cta: "„Sie schaffen das!“ öffnen \u2192",
             order: ["router", "passwords", "identity-defense", "scans", "preparedness"]
           }
         } : {
@@ -534,9 +627,11 @@
           const card = roadmapGrid.querySelector(`[data-card-id="${id}"]`);
           if (card) roadmapGrid.appendChild(card);
         });
-        worksheetsHeading.textContent = es
-          ? "Tus 5 Guías Rápidas (Ordenadas por tu Prioridad)"
-          : "Your 5 Quick Guides (Ordered by Your Priority)";
+        worksheetsHeading.textContent = t3(
+          "Your 5 Quick Guides (Ordered by Your Priority)",
+          "Tus 5 Guías Rápidas (Ordenadas por tu Prioridad)",
+          "Ihre 5 Kurz-Ratgeber (Nach Ihrer Priorität sortiert)"
+        );
       }
 
       backBtn.addEventListener("click", () => {

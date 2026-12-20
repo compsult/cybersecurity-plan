@@ -130,6 +130,7 @@
   </main>
 
   <script src="i18n-es.js"></script>
+  <script src="i18n-de.js"></script>
   <script src="site.js"></script>
   <script>
     (function () {
@@ -139,8 +140,17 @@
       const toggleBtn = document.getElementById("breatheToggle");
       const cycleEl = document.getElementById("breatheCycle");
 
-      function isEs() {
-        return Boolean(window.CyberI18n && window.CyberI18n.isEs());
+      function getLang() {
+        return (window.CyberI18n && typeof window.CyberI18n.getLang === "function")
+          ? window.CyberI18n.getLang()
+          : "en";
+      }
+
+      function t3(en, es, de) {
+        const l = getLang();
+        if (l === "es") return es;
+        if (l === "de") return de;
+        return en;
       }
 
       const PHASES_BY_LANG = {
@@ -155,6 +165,12 @@
           { name: "Sostén con calma...", tip: "Mantén los hombros suaves y relajados.", cls: "phase-hold" },
           { name: "Exhala despacio...", tip: "Deja caer cualquier tensión de tus hombros.", cls: "phase-exhale" },
           { name: "Descansa...", tip: "Haz una pausa tranquila antes de la siguiente respiración.", cls: "phase-rest" }
+        ],
+        de: [
+          { name: "Langsam einatmen...", tip: "Atmen Sie sanft durch die Nase ein.", cls: "phase-inhale" },
+          { name: "Sanft halten...", tip: "Lassen Sie Ihre Schultern weich und locker.", cls: "phase-hold" },
+          { name: "Langsam ausatmen...", tip: "Lassen Sie alle Anspannung aus den Schultern fallen.", cls: "phase-exhale" },
+          { name: "Kurz ruhen...", tip: "Halten Sie vor dem nächsten Atemzug ruhig inne.", cls: "phase-rest" }
         ]
       };
 
@@ -171,38 +187,45 @@
       }
 
       function renderStep() {
-        const es = isEs();
-        const p = (es ? PHASES_BY_LANG.es : PHASES_BY_LANG.en)[phaseIdx];
+        const lang = getLang();
+        const p = (PHASES_BY_LANG[lang] || PHASES_BY_LANG.en)[phaseIdx];
         clearPhaseClasses();
         ring.classList.add(p.cls);
         ring.textContent = secLeft + "s";
         phaseEl.textContent = p.name;
         subEl.textContent = p.tip;
-        cycleEl.textContent = es ? `Ronda ${cycle} de ${TOTAL_CYCLES}` : `Round ${cycle} of ${TOTAL_CYCLES}`;
+        cycleEl.textContent = t3(
+          `Round ${cycle} of ${TOTAL_CYCLES}`,
+          `Ronda ${cycle} de ${TOTAL_CYCLES}`,
+          `Runde ${cycle} von ${TOTAL_CYCLES}`
+        );
       }
 
       function renderIdleCopy() {
-        const es = isEs();
         if (running) {
-          toggleBtn.textContent = es ? "Pausar" : "Pause";
+          toggleBtn.textContent = t3("Pause", "Pausar", "Pause");
           renderStep();
           return;
         }
         ring.textContent = completedOnce ? "\u2713" : "4s";
         if (completedOnce) {
-          toggleBtn.textContent = es ? "Hacer otro minuto" : "Do Another Minute";
-          phaseEl.textContent = es ? "¡Muy bien — tómate un momento!" : "Nice work — take a moment!";
-          subEl.textContent = es
-            ? "Nota cómo se sienten tus hombros y tu mente. Cuando quieras, elige solo un paso chiquito abajo."
-            : "Notice how your shoulders and mind feel. Whenever you're ready, pick just one small step below.";
-          cycleEl.textContent = es ? "Respiro de 1 minuto completado" : "1-minute reset complete";
+          toggleBtn.textContent = t3("Do Another Minute", "Hacer otro minuto", "Noch eine Minute");
+          phaseEl.textContent = t3("Nice work — take a moment!", "¡Muy bien — tómate un momento!", "Sehr gut — genießen Sie einen kurzen Moment!");
+          subEl.textContent = t3(
+            "Notice how your shoulders and mind feel. Whenever you're ready, pick just one small step below.",
+            "Nota cómo se sienten tus hombros y tu mente. Cuando quieras, elige solo un paso chiquito abajo.",
+            "Spüren Sie, wie entspannter Schultern und Kopf sind. Wenn Sie bereit sind, wählen Sie unten einfach einen kleinen Schritt."
+          );
+          cycleEl.textContent = t3("1-minute reset complete", "Respiro de 1 minuto completado", "1-Minuten-Atempause abgeschlossen");
         } else {
-          toggleBtn.textContent = es ? "Iniciar 1 minuto de respiración" : "Start 1-Minute Breath";
-          phaseEl.textContent = es ? "Respiro Tranquilo de 1 Minuto (Respiración Cuadrada)" : "1-Minute Calm Breath (Box Breathing)";
-          subEl.textContent = es
-            ? "Inhala despacio 4 segundos, sostén 4, exhala 4 y descansa 4. Solo 3 a 4 rondas calman la mente."
-            : "Slowly breathe in for 4 seconds, hold for 4, breathe out for 4, and rest for 4. Just 3–4 rounds quiet a racing mind.";
-          cycleEl.textContent = es ? "Listo cuando tú quieras" : "Ready when you are";
+          toggleBtn.textContent = t3("Start 1-Minute Breath", "Iniciar 1 minuto de respiración", "1-Minuten-Atmung starten");
+          phaseEl.textContent = t3("1-Minute Calm Breath (Box Breathing)", "Respiro Tranquilo de 1 Minuto (Respiración Cuadrada)", "1-Minuten-Atempause (Box-Atmung)");
+          subEl.textContent = t3(
+            "Slowly breathe in for 4 seconds, hold for 4, breathe out for 4, and rest for 4. Just 3–4 rounds quiet a racing mind.",
+            "Inhala despacio 4 segundos, sostén 4, exhala 4 y descansa 4. Solo 3 a 4 rondas calman la mente.",
+            "4 Sekunden ruhig einatmen, 4 halten, 4 ausatmen und 4 ruhen. Schon 3–4 Runden beruhigen die Gedanken spürbar."
+          );
+          cycleEl.textContent = t3("Ready when you are", "Listo cuando tú quieras", "Bereit, wenn Sie es sind");
         }
       }
 
@@ -223,7 +246,7 @@
         phaseIdx = 0;
         secLeft = 4;
         cycle = 1;
-        toggleBtn.textContent = isEs() ? "Pausar" : "Pause";
+        toggleBtn.textContent = t3("Pause", "Pausar", "Pause");
         renderStep();
 
         timer = setInterval(() => {

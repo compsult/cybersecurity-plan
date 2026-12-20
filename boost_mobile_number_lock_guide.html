@@ -1008,6 +1008,7 @@
   </main>
 
   <script src="i18n-es.js"></script>
+  <script src="i18n-de.js"></script>
   <script src="site.js"></script>
   <script>
     (function () {
@@ -1045,8 +1046,8 @@
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
           const num = "833-502-6678";
-          const es = Boolean(window.CyberI18n && window.CyberI18n.isEs());
-          const copiedTxt = es ? "Copiado \u2713" : "Copied \u2713";
+          const lang = (window.CyberI18n && typeof window.CyberI18n.getLang === "function") ? window.CyberI18n.getLang() : "en";
+          const copiedTxt = lang === "es" ? "Copiado \u2713" : lang === "de" ? "Kopiert \u2713" : "Copied \u2713";
           const orig = copyBtn.dataset.origLabel || copyBtn.textContent;
           copyBtn.dataset.origLabel = orig;
           const finish = ok => {
@@ -1070,8 +1071,7 @@
       const resetBtn = document.getElementById("resetBtn");
 
       function updateChecklistUI() {
-        const es = Boolean(window.CyberI18n && window.CyberI18n.isEs());
-        const u = window.CyberI18n && window.CyberI18n.UI_ES;
+        const u = window.CyberI18n && typeof window.CyberI18n.getUI === "function" ? window.CyberI18n.getUI() : null;
         let done = 0;
         boxes.forEach(cb => {
           if (cb.checked) done++;
@@ -1080,7 +1080,7 @@
         const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
         if (progressFill) progressFill.style.width = pct + "%";
         if (progressText) {
-          progressText.textContent = es && u ? u.progressComplete(done, boxes.length) : `${done} of ${boxes.length} complete`;
+          progressText.textContent = u && u.progressComplete ? u.progressComplete(done, boxes.length) : `${done} of ${boxes.length} complete`;
         }
       }
 
