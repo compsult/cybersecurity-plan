@@ -1526,12 +1526,18 @@ test.describe("First-Visit Welcome Modal", () => {
     for (let i = 0; i < 3; i++) {
       await page.locator("#guidedNextBtn").click();
     }
-    // Step 8: Self-contained Credit File + Mobile Number quick-reference cards (no jarring jump needed)
+    // Step 8: Progressive-disclosure expansion panel starts collapsed to minimize overwhelm, expands on click
+    const creditDrawer = page.locator("#guidedCreditSimDrawer");
     const quickCards = page.locator("#guidedCreditSimCards");
+    await expect(creditDrawer).toBeVisible();
+    await expect(creditDrawer).toContainText("Show me how to lock my credit or number-lock my phone");
+    await expect(quickCards).toBeHidden();
+    await creditDrawer.locator("summary").click();
     await expect(quickCards).toBeVisible();
     await expect(quickCards).toContainText("1-888-298-0045");
     await expect(quickCards).toContainText("APC Experian");
     await expect(quickCards).toContainText("Tigo / +Móvil");
+    await expect(quickCards).toContainText("Boost Mobile");
     await page.locator("#guidedNextBtn").click();
     await expect(page.locator(".guided-card-title")).toContainText("Take a proud breath");
     await expect(page.locator(".guided-final-summary")).toContainText("of 8 guided steps");
@@ -1732,11 +1738,17 @@ test.describe("First-Visit Welcome Modal", () => {
     await page.locator('.guided-dot[data-goto-step="5"]').click();
     await expect(page.locator(".guided-phase-pill")).toContainText("Part 2 of 4");
 
+    const drawer = page.locator("#guidedPmDrawer");
     const compare = page.locator("#guidedPmCompare");
     const detail = page.locator("#guidedPmDetail");
-    await expect(compare).toBeVisible();
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("Compare Bitwarden, 1Password & Proton Pass");
+    // Starts collapsed to fit cleanly on one screen without scrolling overwhelm
+    await expect(compare).toBeHidden();
 
-    // Defaults to Bitwarden with Strengths & Keep in Mind columns
+    // Expand drawer -> defaults to Bitwarden with Strengths & Keep in Mind columns
+    await drawer.locator("summary").click();
+    await expect(compare).toBeVisible();
     await expect(detail).toHaveAttribute("data-active-pm", "bitwarden");
     await expect(detail).toContainText("Strengths (What People Love)");
     await expect(detail).toContainText("Keep in Mind (Trade-offs)");
@@ -1748,13 +1760,18 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(detail).toContainText("128-bit Secret Key");
     await expect(detail).toContainText("Paid subscription only");
 
-    // Clicking Proton Pass inline button pins Proton Pass and persists across reload
+    // Collapse drawer, then click Proton Pass inline button -> auto-opens drawer to Proton Pass & persists
+    await drawer.locator("summary").click();
+    await expect(compare).toBeHidden();
     await page.locator('.guided-pm-inline[data-pm-pick="protonpass"]').click();
+    await expect(compare).toBeVisible();
     await expect(detail).toHaveAttribute("data-active-pm", "protonpass");
     await expect(detail).toContainText("Swiss privacy laws");
     await expect(detail).toContainText("hide-my-email aliases");
 
     await page.reload();
+    await expect(page.locator("#guidedPmCompare")).toBeHidden();
+    await page.locator("#guidedPmDrawer summary").click();
     await expect(page.locator("#guidedPmDetail")).toHaveAttribute("data-active-pm", "protonpass");
 
     // Zero horizontal overflow in EN
@@ -1763,8 +1780,10 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEn, "Part 2 PM compare should not overflow horizontally in EN").toBeLessThanOrEqual(1);
 
-    // Switch to Spanish -> translates comparison panel cleanly with zero overflow
+    // Switch to Spanish -> translates drawer & comparison panel cleanly with zero overflow
     await selectLang(page, "es");
+    await expect(page.locator("#guidedPmDrawer")).toContainText("Comparar Bitwarden, 1Password y Proton Pass");
+    await page.locator("#guidedPmDrawer summary").click();
     await expect(page.locator("#guidedPmDetail")).toContainText("Fortalezas (Lo Mejor)");
     await expect(page.locator("#guidedPmDetail")).toContainText("A Tener en Cuenta");
     const overflowEs = await page.evaluate(() =>
@@ -1772,8 +1791,10 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowEs, "Part 2 PM compare should not overflow horizontally in ES").toBeLessThanOrEqual(1);
 
-    // Switch to German -> translates comparison panel cleanly with zero overflow
+    // Switch to German -> translates drawer & comparison panel cleanly with zero overflow
     await selectLang(page, "de");
+    await expect(page.locator("#guidedPmDrawer")).toContainText("Bitwarden, 1Password & Proton Pass vergleichen");
+    await page.locator("#guidedPmDrawer summary").click();
     await expect(page.locator("#guidedPmDetail")).toContainText("Stärken (Was überzeugt)");
     await expect(page.locator("#guidedPmDetail")).toContainText("Gut zu wissen (Abwägungen)");
     const overflowDe = await page.evaluate(() =>

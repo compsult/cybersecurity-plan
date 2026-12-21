@@ -638,9 +638,9 @@
         phase: t3("Part 4 of 4 • Your Credit &amp; Phone", "Parte 4 de 4 • Tu Crédito y Tu Celular", "Teil 4 von 4 • Ihr Kredit &amp; Handy"),
         title: t3("Block fake loans and phone-number theft", "Bloquea préstamos falsos y el robo de tu número", "Falsche Kredite &amp; Handynummern-Diebstahl blockieren"),
         body: t3(
-          "Everything you need is right below — pick only what applies to you and go at your own pace. In the U.S., <strong>skip paid “Credit Lock” upsells</strong> and choose <strong>“Security Freeze” (100% free, no credit card needed)</strong>.",
-          "Todo lo que necesitas está aquí mismo abajo — elige solo lo que aplica a tu caso y hazlo sin prisa. En EE.UU., <strong>ignora botones pagos de “Credit Lock”</strong> y elige siempre <strong>“Security Freeze” (100% gratis)</strong>.",
-          "Alles Wichtige steht direkt unten — wählen Sie nur das, was auf Sie zutrifft, ganz ohne Eile. Bei US-Auskunfteien <strong>bezahlte „Credit Lock“-Angebote ignorieren</strong> und immer das kostenlose <strong>„Security Freeze“</strong> wählen."
+          "When you’re ready, open the quick guide below — pick only what applies to you and go at your own pace. In the U.S., <strong>skip paid “Credit Lock” upsells</strong> and choose <strong>“Security Freeze” (100% free, no credit card needed)</strong>.",
+          "Cuando te sientas listo, abre la guía rápida abajo — elige solo lo que aplica a tu caso y avanza sin prisa. En EE.UU., <strong>ignora botones pagos de “Credit Lock”</strong> y elige siempre <strong>“Security Freeze” (100% gratis)</strong>.",
+          "Wenn Sie bereit sind, öffnen Sie unten die Kurzanleitung — wählen Sie nur das, was auf Sie zutrifft, ganz ohne Eile. Bei US-Auskunfteien <strong>bezahlte „Credit Lock“-Angebote ignorieren</strong> und immer das kostenlose <strong>„Security Freeze“</strong> wählen."
         ),
         svg: svgCreditSim(),
         hasCreditSimCards: true,
@@ -899,63 +899,85 @@
     const pmCatalog = cur.hasPmCompare ? getPmCatalog() : null;
     const activePmId = pmCatalog && pmCatalog[state.selectedPm] ? state.selectedPm : "bitwarden";
     const pmCompareHtml = cur.hasPmCompare ? `
-      <div class="guided-pm-compare" id="guidedPmCompare" role="region" aria-label="${t3("Compare trusted password managers", "Comparar gestores de contraseñas confiables", "Geprüfte Passwort-Manager vergleichen")}">
-        <div class="guided-pm-header-row">
-          <span class="guided-pm-label">${t3("Hover or tap any vault to compare strengths &amp; trade-offs:", "Pasa el cursor o toca cualquiera para ver sus puntos fuertes y detalles:", "Fahren Sie darüber oder tippen Sie an, um Stärken &amp; Hinweise zu vergleichen:")}</span>
+      <details class="guided-action-drawer" id="guidedPmDrawer">
+        <summary>
+          <span class="guided-action-icon" aria-hidden="true">&#128273;</span>
+          <span class="guided-action-text">
+            <strong>${t3("Compare Bitwarden, 1Password &amp; Proton Pass", "Comparar Bitwarden, 1Password y Proton Pass", "Bitwarden, 1Password &amp; Proton Pass vergleichen")}</strong>
+            <span>${t3("Strengths, trade-offs &amp; pricing — hover or tap any vault", "Fortalezas, detalles y precios — pasa el cursor o toca cualquiera", "Stärken, Hinweise &amp; Preise — drüberfahren oder antippen")}</span>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-action-body">
+          <div class="guided-pm-compare" id="guidedPmCompare" role="region" aria-label="${t3("Compare trusted password managers", "Comparar gestores de contraseñas confiables", "Geprüfte Passwort-Manager vergleichen")}">
+            <div class="guided-pm-tabs" role="tablist" aria-label="${t3("Password managers", "Gestores de contraseñas", "Passwort-Manager")}">
+              ${PM_IDS.map(id => {
+                const pm = pmCatalog[id];
+                const isSel = id === activePmId;
+                return `
+                  <button type="button" class="guided-pm-tab ${pm.tone}${isSel ? " active" : ""}" role="tab" aria-selected="${isSel}" aria-controls="guidedPmDetail" data-pm-tab="${id}">
+                    <strong>${pm.name}</strong>
+                    <span>${pm.pillSub}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="guided-pm-detail" id="guidedPmDetail" role="tabpanel" aria-live="polite" data-active-pm="${activePmId}">
+              ${renderPmDetailHtml(pmCatalog[activePmId])}
+            </div>
+          </div>
         </div>
-        <div class="guided-pm-tabs" role="tablist" aria-label="${t3("Password managers", "Gestores de contraseñas", "Passwort-Manager")}">
-          ${PM_IDS.map(id => {
-            const pm = pmCatalog[id];
-            const isSel = id === activePmId;
-            return `
-              <button type="button" class="guided-pm-tab ${pm.tone}${isSel ? " active" : ""}" role="tab" aria-selected="${isSel}" aria-controls="guidedPmDetail" data-pm-tab="${id}">
-                <strong>${pm.name}</strong>
-                <span>${pm.pillSub}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-        <div class="guided-pm-detail" id="guidedPmDetail" role="tabpanel" aria-live="polite" data-active-pm="${activePmId}">
-          ${renderPmDetailHtml(pmCatalog[activePmId])}
-        </div>
-      </div>
+      </details>
     ` : "";
 
     const creditSimCardsHtml = cur.hasCreditSimCards ? `
-      <div class="guided-quick-cards" id="guidedCreditSimCards">
-        <div class="guided-quick-card credit">
-          <h3>${t3("Your Credit File", "Tu Reporte de Crédito", "Ihre Kreditakte")}</h3>
-          <div class="guided-quick-sub">${t3("U.S. Credit (Free — pick Security Freeze)", "EE.UU. (gratis — elige Security Freeze)", "USA (kostenlos — Security Freeze wählen)")}</div>
-          <ul class="guided-quick-list">
-            <li><a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax &nearr;</a> <span>1-888-298-0045</span></li>
-            <li><a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian &nearr;</a> <span>1-888-397-3742</span></li>
-            <li><a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion &nearr;</a> <span>1-800-916-8800</span></li>
-          </ul>
-          <div class="guided-quick-sub" style="margin-top:10px;">${t3("Panama (Credit Alerts)", "Panamá (Alertas de crédito)", "Panama (Kredit-Warnungen)")}</div>
-          <ul class="guided-quick-list">
-            <li><a href="https://apcexperian.com" target="_blank" rel="noopener noreferrer">APC Experian &nearr;</a> <span>+507 261-8161</span></li>
-          </ul>
-        </div>
+      <details class="guided-action-drawer" id="guidedCreditSimDrawer">
+        <summary>
+          <span class="guided-action-icon" aria-hidden="true">&#128274;</span>
+          <span class="guided-action-text">
+            <strong>${t3("Show me how to lock my credit or number-lock my phone", "Muéstrame cómo congelar mi crédito o bloquear mi número celular", "Zeig mir, wie ich meinen Kredit oder meine Handynummer sperre")}</strong>
+            <span>${t3("Official free freeze links, phone numbers &amp; carrier steps", "Enlaces oficiales gratis, teléfonos y pasos por operadora", "Offizielle kostenlose Links, Telefonnummern &amp; Anbieter-Schritte")}</span>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-action-body">
+          <div class="guided-quick-cards" id="guidedCreditSimCards">
+            <div class="guided-quick-card credit">
+              <h3>${t3("Your Credit File", "Tu Reporte de Crédito", "Ihre Kreditakte")}</h3>
+              <div class="guided-quick-sub">${t3("U.S. Credit (Free — pick Security Freeze)", "EE.UU. (gratis — elige Security Freeze)", "USA (kostenlos — Security Freeze wählen)")}</div>
+              <ul class="guided-quick-list">
+                <li><a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax &nearr;</a> <span>1-888-298-0045</span></li>
+                <li><a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian &nearr;</a> <span>1-888-397-3742</span></li>
+                <li><a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion &nearr;</a> <span>1-800-916-8800</span></li>
+              </ul>
+              <div class="guided-quick-sub" style="margin-top:10px;">${t3("Panama (Credit Alerts)", "Panamá (Alertas de crédito)", "Panama (Kredit-Warnungen)")}</div>
+              <ul class="guided-quick-list">
+                <li><a href="https://apcexperian.com" target="_blank" rel="noopener noreferrer">APC Experian &nearr;</a> <span>+507 261-8161</span></li>
+              </ul>
+            </div>
 
-        <div class="guided-quick-card mobile">
-          <h3>${t3("Your Mobile Number", "Tu Número Celular", "Ihre Handynummer")}</h3>
-          <div class="guided-quick-sub">${t3("U.S. Carriers (in your carrier app)", "Operadoras en EE.UU. (en tu app)", "US-Anbieter (in der Anbieter-App)")}</div>
-          <ul class="guided-quick-list">
-            <li><strong>Verizon:</strong> <span>${t3("Turn ON Number Lock", "Activar Number Lock", "Number Lock auf EIN")}</span></li>
-            <li><strong>AT&amp;T:</strong> <span>${t3("Turn ON Account Lock / Transfer PIN", "Activar Wireless Account Lock", "Account Lock / Transfer PIN aktivieren")}</span></li>
-            <li><strong>T-Mobile:</strong> <span>${t3("Turn ON Block SIM Changes", "Activar Block SIM Changes", "Block SIM Changes aktivieren")}</span></li>
-          </ul>
-          <div class="guided-quick-sub" style="margin-top:10px;">${t3("Panama (app chat or branch with ID)", "Panamá (chat, app o sucursal con cédula)", "Panama (App-Chat oder Filiale mit Ausweis)")}</div>
-          <ul class="guided-quick-list">
-            <li><strong>Tigo / +Móvil:</strong> <span>${t3("Ask for Account Security PIN / SIM-change lock", "Pedir PIN de seguridad / bloqueo de cambio de SIM", "Nach Konto-Sicherheits-PIN / SIM-Wechselsperre fragen")}</span></li>
-          </ul>
+            <div class="guided-quick-card mobile">
+              <h3>${t3("Your Mobile Number", "Tu Número Celular", "Ihre Handynummer")}</h3>
+              <div class="guided-quick-sub">${t3("U.S. Carriers (in your carrier app)", "Operadoras en EE.UU. (en tu app)", "US-Anbieter (in der Anbieter-App)")}</div>
+              <ul class="guided-quick-list">
+                <li><strong>Verizon:</strong> <span>${t3("Turn ON Number Lock", "Activar Number Lock", "Number Lock auf EIN")}</span></li>
+                <li><strong>AT&amp;T:</strong> <span>${t3("Turn ON Account Lock / Transfer PIN", "Activar Wireless Account Lock", "Account Lock / Transfer PIN aktivieren")}</span></li>
+                <li><strong>T-Mobile:</strong> <span>${t3("Turn ON Block SIM Changes", "Activar Block SIM Changes", "Block SIM Changes aktivieren")}</span></li>
+                <li><strong>Boost Mobile:</strong> <a href="boost_mobile_number_lock_guide.html">${t3("Step-by-step Boost guide &rarr;", "Guía paso a paso Boost &rarr;", "Boost-Schritt-für-Schritt-Guide &rarr;")}</a></li>
+              </ul>
+              <div class="guided-quick-sub" style="margin-top:10px;">${t3("Panama (app chat or branch with ID)", "Panamá (chat, app o sucursal con cédula)", "Panama (App-Chat oder Filiale mit Ausweis)")}</div>
+              <ul class="guided-quick-list">
+                <li><strong>Tigo / +Móvil:</strong> <span>${t3("Ask for Account Security PIN / SIM-change lock", "Pedir PIN de seguridad / bloqueo de cambio de SIM", "Nach Konto-Sicherheits-PIN / SIM-Wechselsperre fragen")}</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="guided-quick-more">${t3(
+            "Want deeper details later? You can always check <a href='identity-defense.html'>Guide 5: Credit Freeze &amp; SIM Defense</a> anytime.",
+            "¿Quieres más detalles después? Siempre puedes abrir <a href='identity-defense.html'>Guía 5: Bloqueo de Crédito y SIM</a> cuando quieras.",
+            "Möchten Sie später mehr Details? Öffnen Sie jederzeit <a href='identity-defense.html'>Leitfaden 5: Kreditsperre &amp; SIM-Schutz</a>."
+          )}</p>
         </div>
-      </div>
-      <p class="guided-quick-more">${t3(
-        "Want deeper details later? You can always check <a href='identity-defense.html'>Guide 5: Credit Freeze &amp; SIM Defense</a> anytime.",
-        "¿Quieres más detalles después? Siempre puedes abrir <a href='identity-defense.html'>Guía 5: Bloqueo de Crédito y SIM</a> cuando quieras.",
-        "Möchten Sie später mehr Details? Öffnen Sie jederzeit <a href='identity-defense.html'>Leitfaden 5: Kreditsperre &amp; SIM-Schutz</a>."
-      )}</p>
+      </details>
     ` : "";
 
     const whatIsHtml = cur.whatIsTitle ? `
@@ -1018,11 +1040,11 @@
         <p class="guided-card-body">${cur.body}</p>
 
         ${ipPickerHtml}
-        ${pmCompareHtml}
 
         <div class="guided-art-frame">${cur.svg}</div>
 
         ${routerChoiceHtml}
+        ${pmCompareHtml}
         ${creditSimCardsHtml}
         ${whatIsHtml}
         ${undoHtml}
@@ -1062,6 +1084,7 @@
     });
 
     if (cur.hasPmCompare && pmCatalog) {
+      const pmDrawer = stage.querySelector("#guidedPmDrawer");
       const pmDetail = stage.querySelector("#guidedPmDetail");
       const pmTabs = Array.from(stage.querySelectorAll("[data-pm-tab]"));
       const pmInlineBtns = Array.from(stage.querySelectorAll("[data-pm-pick]"));
@@ -1101,12 +1124,16 @@
 
       pmInlineBtns.forEach(btn => {
         const id = btn.dataset.pmPick;
-        btn.addEventListener("mouseenter", () => showPm(id, false));
-        btn.addEventListener("mouseleave", () => showPm(state.selectedPm, false));
-        btn.addEventListener("focus", () => showPm(id, false));
+        btn.addEventListener("mouseenter", () => {
+          if (pmDrawer && pmDrawer.open) showPm(id, false);
+        });
+        btn.addEventListener("mouseleave", () => {
+          if (pmDrawer && pmDrawer.open) showPm(state.selectedPm, false);
+        });
         btn.addEventListener("click", () => {
+          if (pmDrawer) pmDrawer.open = true;
           showPm(id, true);
-          stage.querySelector("#guidedPmCompare")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          pmDrawer?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       });
     }

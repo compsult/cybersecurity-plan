@@ -5687,6 +5687,102 @@ button.guided-ip-chip.active:hover {
   line-height: 1.45;
 }
 
+/* Prominent progressive-disclosure action drawer on Part 4 (Credit & Phone) */
+.guided-action-drawer {
+  margin: 0 0 12px;
+  border-radius: 14px;
+  border: 1.5px solid #93c5fd;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guided-action-drawer:hover {
+  border-color: #3b82f6;
+}
+
+.guided-action-drawer[open] {
+  border-color: #2563eb;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+}
+
+.guided-action-drawer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  color: #1e3a8a;
+}
+
+.guided-action-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.guided-action-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.guided-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.guided-action-text strong {
+  font-size: 15.5px;
+  line-height: 1.3;
+  color: #1e3a8a;
+}
+
+.guided-action-text span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.guided-action-drawer .chevron {
+  font-size: 16px;
+  color: #1d4ed8;
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.guided-action-drawer[open] .chevron {
+  transform: rotate(90deg);
+}
+
+.guided-action-body {
+  padding: 2px 14px 12px;
+  border-top: 1px solid #dbeafe;
+  background: #ffffff;
+  padding-top: 14px;
+}
+
+.guided-action-body .guided-quick-more {
+  margin-bottom: 2px;
+}
+
+.guided-action-body .guided-pm-compare {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .guided-quick-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
