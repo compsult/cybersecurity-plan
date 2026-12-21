@@ -18,6 +18,8 @@
     return en;
   }
 
+  const PM_IDS = ["bitwarden", "1password", "protonpass"];
+
   function readState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
@@ -25,10 +27,11 @@
         step: Number.isInteger(raw.step) && raw.step >= 0 && raw.step < TOTAL_STEPS ? raw.step : 0,
         routerPath: raw.routerPath === "own" ? "own" : "isp",
         selectedIp: typeof raw.selectedIp === "string" && raw.selectedIp ? raw.selectedIp : "192.168.0.1",
+        selectedPm: PM_IDS.includes(raw.selectedPm) ? raw.selectedPm : "bitwarden",
         done: raw.done && typeof raw.done === "object" ? raw.done : {}
       };
     } catch (e) {
-      return { step: 0, routerPath: "isp", selectedIp: "192.168.0.1", done: {} };
+      return { step: 0, routerPath: "isp", selectedIp: "192.168.0.1", selectedPm: "bitwarden", done: {} };
     }
   }
 
@@ -588,11 +591,12 @@
         phase: t3("Part 2 of 4 • Your Passwords", "Parte 2 de 4 • Tus Contraseñas", "Teil 2 von 4 • Ihre Passwörter"),
         title: t3("Stop memorizing 50 passwords — use one safe vault", "Deja de recordar 50 contraseñas — usa una bóveda", "Schluss mit 50 Passwörtern — nutzen Sie einen sicheren Tresor"),
         body: t3(
-          "Install a trusted vault like <strong>Bitwarden</strong> (free), <strong>1Password</strong>, or <strong>Proton Pass</strong> on your phone and computer browser, and pick <strong>one memorable 4-word Master Passphrase</strong>. <strong>Key tip:</strong> write your unlabeled passphrase down in a safe offline spot <em>before</em> clicking Create Account — and don’t delete your old browser passwords until your new vault feels comfortable for a few days. <a href='passwords.html'>See full password guide →</a>",
-          "Instala un gestor confiable como <strong>Bitwarden</strong> (gratis), <strong>1Password</strong> o <strong>Proton Pass</strong> en tu celular y navegador, y elige <strong>una Frase Maestra de 4 palabras al azar</strong>. <strong>Consejo clave:</strong> anota tu frase sin rotular (en un lugar seguro fuera de internet) <em>antes</em> de tocar Crear Cuenta, y no borres tus claves viejas del navegador hasta usar tu bóveda nueva cómodamente unos días. <a href='passwords.html'>Ver comparativa de gestores →</a>",
-          "Installieren Sie einen geprüften Tresor wie <strong>Bitwarden</strong> (kostenlos), <strong>1Password</strong> oder <strong>Proton Pass</strong> auf Handy und Computer und wählen Sie <strong>eine leicht merkbare 4-Wörter-Passphrase</strong>. <strong>Wichtiger Tipp:</strong> Schreiben Sie Ihre unbeschriftete Passphrase offline sicher auf, <em>bevor</em> Sie das Konto erstellen — und löschen Sie alte Browser-Passwörter erst, wenn der neue Tresor ein paar Tage rund läuft. <a href='passwords.html'>Zum ausführlichen Passwort-Ratgeber →</a>"
+          "Install a trusted vault like <button type='button' class='guided-pm-inline' data-pm-pick='bitwarden'>Bitwarden (free)</button>, <button type='button' class='guided-pm-inline' data-pm-pick='1password'>1Password</button>, or <button type='button' class='guided-pm-inline' data-pm-pick='protonpass'>Proton Pass</button> on your phone and computer browser, and pick <strong>one memorable 4-word Master Passphrase</strong>. <strong>Key tip:</strong> write your unlabeled passphrase down in a safe offline spot <em>before</em> clicking Create Account — and don’t delete your old browser passwords until your new vault feels comfortable for a few days. <a href='passwords.html'>See full password guide →</a>",
+          "Instala un gestor confiable como <button type='button' class='guided-pm-inline' data-pm-pick='bitwarden'>Bitwarden (gratis)</button>, <button type='button' class='guided-pm-inline' data-pm-pick='1password'>1Password</button> o <button type='button' class='guided-pm-inline' data-pm-pick='protonpass'>Proton Pass</button> en tu celular y navegador, y elige <strong>una Frase Maestra de 4 palabras al azar</strong>. <strong>Consejo clave:</strong> anota tu frase sin rotular (en un lugar seguro fuera de internet) <em>antes</em> de tocar Crear Cuenta, y no borres tus claves viejas del navegador hasta usar tu bóveda nueva cómodamente unos días. <a href='passwords.html'>Ver comparativa de gestores →</a>",
+          "Installieren Sie einen geprüften Tresor wie <button type='button' class='guided-pm-inline' data-pm-pick='bitwarden'>Bitwarden (kostenlos)</button>, <button type='button' class='guided-pm-inline' data-pm-pick='1password'>1Password</button> oder <button type='button' class='guided-pm-inline' data-pm-pick='protonpass'>Proton Pass</button> auf Handy und Computer und wählen Sie <strong>eine leicht merkbare 4-Wörter-Passphrase</strong>. <strong>Wichtiger Tipp:</strong> Schreiben Sie Ihre unbeschriftete Passphrase offline sicher auf, <em>bevor</em> Sie das Konto erstellen — und löschen Sie alte Browser-Passwörter erst, wenn der neue Tresor ein paar Tage rund läuft. <a href='passwords.html'>Zum ausführlichen Passwort-Ratgeber →</a>"
         ),
         svg: svgPasswordVault(),
+        hasPmCompare: true,
         whatIsTitle: t3("What is a password manager — is putting everything in one place safe?", "¿Qué es un gestor de contraseñas? ¿Es seguro poner todo en un solo lugar?", "Was ist ein Passwort-Manager — ist alles an einem Ort sicher?"),
         whatIsBody: t3(
           "Think of it like a <strong>heavy bank vault</strong>: keeping unique keys inside one strongly encrypted vault is vastly safer than using the same weak key on 50 websites. Even the password-manager company itself cannot read your vault.",
@@ -761,6 +765,89 @@
     }
   }
 
+  function getPmCatalog() {
+    return {
+      bitwarden: {
+        id: "bitwarden",
+        name: "Bitwarden",
+        pillSub: t3("Free • Open-Source", "Gratis • Código abierto", "Kostenlos • Open Source"),
+        badge: t3("Best Value & Open-Source", "Mejor relación valor / gratis", "Bestes Preis-Leistungs-Verhältnis"),
+        price: t3("Free forever · Premium ~$20/yr", "Gratis siempre · Premium ~$20/año", "Dauerhaft kostenlos · Premium ~20 $/Jahr"),
+        tone: "teal",
+        strengths: [
+          t3("Generous <strong>free plan</strong> with unlimited passwords across all your phones and computers.", "Generoso <strong>plan gratuito</strong> con contraseñas ilimitadas en todos tus celulares y computadoras.", "Großzügiger <strong>kostenloser Tarif</strong> mit unbegrenzten Passwörtern auf all Ihren Geräten."),
+          t3("<strong>100% open-source</strong> and independently audited — even supports self-hosting.", "<strong>100% código abierto</strong> y auditado de forma independiente; incluso permite alojarlo tú mismo.", "<strong>100 % Open Source</strong> und unabhängig geprüft — unterstützt sogar Selbst-Hosting."),
+          t3("Built-in <strong>Emergency Access</strong> (Premium) lets a trusted person unlock your vault if needed.", "<strong>Acceso de Emergencia</strong> (Premium) para que una persona de confianza pueda ayudarte si hace falta.", "Eingebauter <strong>Notfallzugriff</strong> (Premium), damit eine Vertrauensperson im Ernstfall helfen kann.")
+        ],
+        tradeoffs: [
+          t3("Clean and dependable design, though slightly more utilitarian than 1Password.", "Interfaz limpia y confiable, aunque un poco más sobria que la de 1Password.", "Aufgeräumtes, zuverlässiges Design, aber etwas schlichter als bei 1Password."),
+          t3("Built-in 2FA verification codes and 5 GB encrypted storage require the low-cost Premium plan.", "Los códigos 2FA integrados y 5 GB de archivos cifrados requieren el plan económico Premium.", "Eingebaute 2FA-Codes und 5 GB verschlüsselter Speicher erfordern den günstigen Premium-Tarif.")
+        ]
+      },
+      "1password": {
+        id: "1password",
+        name: "1Password",
+        pillSub: t3("Easiest • Family Favorite", "Más fácil • Ideal en familia", "Am einfachsten • Familien-Favorit"),
+        badge: t3("Best Ease of Use & Family Sharing", "Más fácil de usar y compartir", "Beste Bedienbarkeit & Familienfreigabe"),
+        price: t3("~$3–$4/mo billed yearly · 14-day trial", "~$3–$4/mes anual · 14 días de prueba", "~3–4 $/Monat jährlich · 14 Tage Test"),
+        tone: "blue",
+        strengths: [
+          t3("<strong>Smoothest everyday experience</strong> — polished apps, effortless autofill, and easiest for non-tech family.", "<strong>La experiencia más fluida y amigable</strong> — apps pulidas, autocompletado suave y muy fácil para la familia.", "<strong>Angenehmste Bedienung im Alltag</strong> — durchdachte Apps, flüssiges Ausfüllen, ideal für Einsteiger."),
+          t3("Adds a unique <strong>128-bit Secret Key</strong> on top of your Master Password for extra breach protection.", "Suma una <strong>Clave Secreta (Secret Key)</strong> de 128 bits además de tu Frase Maestra para protección extra.", "Kombiniert Ihr Master-Passwort mit einem einzigartigen <strong>128-Bit-Secret-Key</strong> für zusätzlichen Schutz."),
+          t3("Helpful extras like <strong>Travel Mode</strong> (hides sensitive vaults at borders) and a printable <strong>Emergency Kit</strong>.", "Extras útiles como <strong>Modo Viaje</strong> (oculta bóvedas al cruzar fronteras) y <strong>Kit de Emergencia</strong>.", "Praktische Extras wie <strong>Reisemodus</strong> (blendet Tresore an Grenzen aus) und <strong>Notfall-Kit</strong>.")
+        ],
+        tradeoffs: [
+          t3("<strong>Paid subscription only</strong> (no permanent free tier) and closed-source software.", "<strong>Solo por suscripción paga</strong> (sin plan gratuito permanente) y de código cerrado.", "<strong>Nur als bezahltes Abo</strong> (kein dauerhaft kostenloser Tarif) und Closed Source."),
+          t3("You <strong>must back up your Emergency Kit</strong> — losing your Secret Key and all devices locks you out.", "Debes <strong>guardar tu Kit de Emergencia</strong>: perder tu Secret Key y todos tus equipos bloquea el acceso.", "Das <strong>Notfall-Kit muss gesichert werden</strong> — ohne Secret Key und angemeldete Geräte ist kein Zugang möglich.")
+        ]
+      },
+      protonpass: {
+        id: "protonpass",
+        name: "Proton Pass",
+        pillSub: t3("Swiss Privacy • Aliases", "Privacidad Suiza • Alias", "Schweizer Datenschutz • Aliase"),
+        badge: t3("Best Privacy & Email Aliases", "Mejor privacidad y alias de correo", "Bester Datenschutz & E-Mail-Aliase"),
+        price: t3("Solid Free tier · Plus ~$3–$4/mo", "Buen plan gratis · Plus ~$3–$4/mes", "Solider Gratis-Tarif · Plus ~3–4 $/Monat"),
+        tone: "purple",
+        strengths: [
+          t3("<strong>Open-source</strong> apps backed by strict <strong>Swiss privacy laws</strong> and end-to-end encryption.", "Apps de <strong>código abierto</strong> respaldadas por estrictas <strong>leyes suizas de privacidad</strong>.", "<strong>Open-Source</strong>-Apps unter strengem <strong>Schweizer Datenschutzrecht</strong> mit Ende-zu-Ende-Verschlüsselung."),
+          t3("Built-in <strong>hide-my-email aliases</strong> keep your real email hidden from spam and data breaches.", "<strong>Alias de correo integrados</strong> para ocultar tu correo real ante spam y filtraciones.", "Eingebaute <strong>E-Mail-Aliase</strong> schützen Ihre echte Adresse vor Spam und Datenlecks."),
+          t3("Pairs effortlessly if you already use <strong>Proton Mail</strong>, Drive, or VPN.", "Se integra sin esfuerzo si ya usas <strong>Proton Mail</strong>, Drive o VPN.", "Passt nahtlos, wenn Sie bereits <strong>Proton Mail</strong>, Drive oder VPN nutzen.")
+        ],
+        tradeoffs: [
+          t3("Newer than Bitwarden and 1Password, with fewer niche extras (such as Travel Mode).", "Más reciente que Bitwarden y 1Password, con menos funciones de nicho (como Modo Viaje).", "Jünger als Bitwarden und 1Password, mit weniger Spezialfunktionen (z. B. kein Reisemodus)."),
+          t3("Unlimited email aliases and built-in 2FA codes require a paid Plus or Unlimited plan.", "Los alias ilimitados y códigos 2FA integrados requieren un plan pago Plus o Unlimited.", "Unbegrenzte E-Mail-Aliase und eingebaute 2FA-Codes erfordern einen bezahlten Plus- oder Unlimited-Tarif.")
+        ]
+      }
+    };
+  }
+
+  function renderPmDetailHtml(pm) {
+    return `
+      <div class="guided-pm-detail-head">
+        <div class="guided-pm-detail-title">
+          <strong>${pm.name}</strong>
+          <span class="guided-pm-badge ${pm.tone}">${pm.badge}</span>
+        </div>
+        <span class="guided-pm-price">${pm.price}</span>
+      </div>
+      <div class="guided-pm-cols">
+        <div class="guided-pm-col strengths">
+          <div class="guided-pm-col-title"><span aria-hidden="true">&#10003;</span> ${t3("Strengths (What People Love)", "Fortalezas (Lo Mejor)", "Stärken (Was überzeugt)")}</div>
+          <ul>${pm.strengths.map(s => `<li>${s}</li>`).join("")}</ul>
+        </div>
+        <div class="guided-pm-col tradeoffs">
+          <div class="guided-pm-col-title"><span aria-hidden="true">&#9878;</span> ${t3("Keep in Mind (Trade-offs)", "A Tener en Cuenta", "Gut zu wissen (Abwägungen)")}</div>
+          <ul>${pm.tradeoffs.map(s => `<li>${s}</li>`).join("")}</ul>
+        </div>
+      </div>
+      <div class="guided-pm-foot">${t3(
+        "All three are independently audited, zero-knowledge encrypted, and let you export your vault anytime if you ever want to switch.",
+        "Los tres están auditados de forma independiente, usan cifrado de conocimiento cero y te permiten exportar tu bóveda cuando quieras.",
+        "Alle drei sind unabhängig geprüft, Zero-Knowledge-verschlüsselt und erlauben jederzeit den Export Ihres Tresors."
+      )}</div>
+    `;
+  }
+
   // ---------- RENDER CURRENT SCREEN ----------
 
   function render() {
@@ -805,6 +892,31 @@
         <span class="guided-ip-label">${t3("Tap to preview your provider’s typical address:", "Prueba cómo se ve la dirección de tu proveedor:", "Tippen Sie an, um die typische Adresse Ihres Anbieters zu sehen:")}</span>
         <div class="guided-ip-chips">
           ${ipChips.map(c => `<button type="button" class="guided-ip-chip${state.selectedIp === c.ip ? " active" : ""}" data-ip-val="${c.ip}">${c.label}</button>`).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    const pmCatalog = cur.hasPmCompare ? getPmCatalog() : null;
+    const activePmId = pmCatalog && pmCatalog[state.selectedPm] ? state.selectedPm : "bitwarden";
+    const pmCompareHtml = cur.hasPmCompare ? `
+      <div class="guided-pm-compare" id="guidedPmCompare" role="region" aria-label="${t3("Compare trusted password managers", "Comparar gestores de contraseñas confiables", "Geprüfte Passwort-Manager vergleichen")}">
+        <div class="guided-pm-header-row">
+          <span class="guided-pm-label">${t3("Hover or tap any vault to compare strengths &amp; trade-offs:", "Pasa el cursor o toca cualquiera para ver sus puntos fuertes y detalles:", "Fahren Sie darüber oder tippen Sie an, um Stärken &amp; Hinweise zu vergleichen:")}</span>
+        </div>
+        <div class="guided-pm-tabs" role="tablist" aria-label="${t3("Password managers", "Gestores de contraseñas", "Passwort-Manager")}">
+          ${PM_IDS.map(id => {
+            const pm = pmCatalog[id];
+            const isSel = id === activePmId;
+            return `
+              <button type="button" class="guided-pm-tab ${pm.tone}${isSel ? " active" : ""}" role="tab" aria-selected="${isSel}" aria-controls="guidedPmDetail" data-pm-tab="${id}">
+                <strong>${pm.name}</strong>
+                <span>${pm.pillSub}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="guided-pm-detail" id="guidedPmDetail" role="tabpanel" aria-live="polite" data-active-pm="${activePmId}">
+          ${renderPmDetailHtml(pmCatalog[activePmId])}
         </div>
       </div>
     ` : "";
@@ -906,6 +1018,7 @@
         <p class="guided-card-body">${cur.body}</p>
 
         ${ipPickerHtml}
+        ${pmCompareHtml}
 
         <div class="guided-art-frame">${cur.svg}</div>
 
@@ -947,6 +1060,56 @@
         render();
       });
     });
+
+    if (cur.hasPmCompare && pmCatalog) {
+      const pmDetail = stage.querySelector("#guidedPmDetail");
+      const pmTabs = Array.from(stage.querySelectorAll("[data-pm-tab]"));
+      const pmInlineBtns = Array.from(stage.querySelectorAll("[data-pm-pick]"));
+
+      function showPm(id, pin) {
+        if (!pmCatalog[id] || !pmDetail) return;
+        if (pin) {
+          state.selectedPm = id;
+          saveState(state);
+        }
+        pmDetail.dataset.activePm = id;
+        pmDetail.innerHTML = renderPmDetailHtml(pmCatalog[id]);
+        pmTabs.forEach(t => {
+          const isMatch = t.dataset.pmTab === id;
+          t.classList.toggle("active", isMatch);
+          t.setAttribute("aria-selected", String(isMatch));
+        });
+        pmInlineBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.pmPick === id);
+        });
+      }
+
+      // Highlight initial pinned inline button
+      pmInlineBtns.forEach(b => b.classList.toggle("active", b.dataset.pmPick === activePmId));
+
+      pmTabs.forEach(tab => {
+        const id = tab.dataset.pmTab;
+        tab.addEventListener("mouseenter", () => showPm(id, false));
+        tab.addEventListener("focus", () => showPm(id, false));
+        tab.addEventListener("click", () => showPm(id, true));
+      });
+
+      const tabList = stage.querySelector(".guided-pm-tabs");
+      tabList?.addEventListener("mouseleave", () => {
+        showPm(state.selectedPm, false);
+      });
+
+      pmInlineBtns.forEach(btn => {
+        const id = btn.dataset.pmPick;
+        btn.addEventListener("mouseenter", () => showPm(id, false));
+        btn.addEventListener("mouseleave", () => showPm(state.selectedPm, false));
+        btn.addEventListener("focus", () => showPm(id, false));
+        btn.addEventListener("click", () => {
+          showPm(id, true);
+          stage.querySelector("#guidedPmCompare")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
 
     stage.querySelector("#guidedBackBtn")?.addEventListener("click", () => {
       if (state.step > 0) {

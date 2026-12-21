@@ -1724,4 +1724,61 @@ test.describe("First-Visit Welcome Modal", () => {
     expect(pageErrors).toEqual([]);
     expect(failedRequests).toEqual([]);
   });
+
+  test("Guided Walkthrough Part 2 interactively compares Bitwarden, 1Password & Proton Pass on hover and click in EN, ES & DE", async ({ page }) => {
+    await page.goto("/guided-walkthrough.html");
+
+    // Jump straight to Part 2 of 4 • Your Passwords (step index 5)
+    await page.locator('.guided-dot[data-goto-step="5"]').click();
+    await expect(page.locator(".guided-phase-pill")).toContainText("Part 2 of 4");
+
+    const compare = page.locator("#guidedPmCompare");
+    const detail = page.locator("#guidedPmDetail");
+    await expect(compare).toBeVisible();
+
+    // Defaults to Bitwarden with Strengths & Keep in Mind columns
+    await expect(detail).toHaveAttribute("data-active-pm", "bitwarden");
+    await expect(detail).toContainText("Strengths (What People Love)");
+    await expect(detail).toContainText("Keep in Mind (Trade-offs)");
+    await expect(detail).toContainText("100% open-source");
+
+    // Mouseover on 1Password tab previews 1Password's Secret Key & Trade-offs
+    await page.locator('.guided-pm-tab[data-pm-tab="1password"]').hover();
+    await expect(detail).toHaveAttribute("data-active-pm", "1password");
+    await expect(detail).toContainText("128-bit Secret Key");
+    await expect(detail).toContainText("Paid subscription only");
+
+    // Clicking Proton Pass inline button pins Proton Pass and persists across reload
+    await page.locator('.guided-pm-inline[data-pm-pick="protonpass"]').click();
+    await expect(detail).toHaveAttribute("data-active-pm", "protonpass");
+    await expect(detail).toContainText("Swiss privacy laws");
+    await expect(detail).toContainText("hide-my-email aliases");
+
+    await page.reload();
+    await expect(page.locator("#guidedPmDetail")).toHaveAttribute("data-active-pm", "protonpass");
+
+    // Zero horizontal overflow in EN
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "Part 2 PM compare should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // Switch to Spanish -> translates comparison panel cleanly with zero overflow
+    await selectLang(page, "es");
+    await expect(page.locator("#guidedPmDetail")).toContainText("Fortalezas (Lo Mejor)");
+    await expect(page.locator("#guidedPmDetail")).toContainText("A Tener en Cuenta");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "Part 2 PM compare should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    // Switch to German -> translates comparison panel cleanly with zero overflow
+    await selectLang(page, "de");
+    await expect(page.locator("#guidedPmDetail")).toContainText("Stärken (Was überzeugt)");
+    await expect(page.locator("#guidedPmDetail")).toContainText("Gut zu wissen (Abwägungen)");
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "Part 2 PM compare should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+  });
 });
