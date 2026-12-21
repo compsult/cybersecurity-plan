@@ -67,6 +67,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://cybersecurity-plan-production.up.railway.app/yubikey-walkthrough.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://cybersecurity-plan-production.up.railway.app/hacked.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>

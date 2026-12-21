@@ -1,7 +1,7 @@
 // Shared left-sidebar navigation, mobile drawer, merge-safe storage, progress badges, level switcher, i18n, and tooltips
 (function () {
   const ROUTER_SUB_IDS = ["isp-risks", "buying-router", "configure-router", "configure-isp"];
-  const IDENTITY_SUB_IDS = ["boost-mobile"];
+  const IDENTITY_SUB_IDS = ["boost-mobile", "yubikey-guide"];
   const LEVEL_KEY = "cyber_security_level_v1";
   const WELCOME_SEEN_KEY = "cyber_welcome_seen_v1";
   const LEVEL_RANK = { basic: 1, intermediate: 2, advanced: 3 };
@@ -656,6 +656,19 @@
       descEs: "Cambia tus cuentas principales de mensajes SMS a una app autenticadora, passkey o llave física YubiKey.",
       descDe: "Stellen Sie E-Mail, Bank und Apple/Google von SMS-Codes auf eine Authenticator-App, Passkey oder YubiKey um.",
       keywords: "sms text 2fa mfa authenticator app google authenticator passkey yubikey hardware security key codigo mensaje verificacion llave fisica zweifaktor sicherheitsschluessel"
+    },
+    {
+      href: "yubikey-walkthrough.html",
+      badgeEn: "Guide 5 • YubiKey Walkthrough",
+      badgeEs: "Guía 5 • Guía YubiKey",
+      badgeDe: "Leitfaden 5 • YubiKey-Guide",
+      titleEn: "YubiKey Setup Walkthrough (Google, Yahoo & Microsoft)",
+      titleEs: "Guía Paso a Paso de YubiKey (Google, Yahoo y Microsoft)",
+      titleDe: "YubiKey-Einrichtung (Google, Yahoo & Microsoft)",
+      descEn: "Calm, step-by-step visual walkthrough for registering primary & backup Yubico security keys on Google, Yahoo, and Microsoft with Two-Window testing.",
+      descEs: "Recorrido visual paso a paso para registrar llaves físicas YubiKey (diaria y respaldo) en Google, Yahoo y Microsoft con pruebas en Dos Ventanas.",
+      descDe: "Ruhige Schritt-für-Schritt-Anleitung für Haupt- und Ersatz-YubiKeys bei Google, Yahoo und Microsoft inkl. Zwei-Fenster-Test.",
+      keywords: "yubikey yubico hardware security key fido2 passkey google gmail yahoo microsoft outlook onedrive app password account key pin backup two window llave fisica sicherheitsschluessel"
     },
     {
       href: "configure-isp.html",
@@ -1366,7 +1379,7 @@
     if (!main) return;
 
     const u = ui();
-    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked" || activePage === "boost-mobile";
+    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked" || activePage === "boost-mobile" || activePage === "yubikey-guide";
 
     let bar = document.getElementById("levelBar");
     if (!bar) {
@@ -1528,7 +1541,14 @@
             { id: "boost-mobile", label: "Boost Mobile Guide", href: "boost_mobile_number_lock_guide.html" }
           ]
         },
-        { hash: "step-3", saveKey: "step3", label: "Move Off SMS Text Codes" },
+        {
+          hash: "step-3",
+          saveKey: "step3",
+          label: "Move Off SMS Text Codes",
+          children: [
+            { id: "yubikey-guide", label: "YubiKey Setup Walkthrough", href: "yubikey-walkthrough.html" }
+          ]
+        },
         { hash: "step-4", saveKey: "step4", label: "Audit Email Forwarding" }
       ]
     },
@@ -1708,7 +1728,7 @@
   }
 
   function ensureCalmEntry(activePage) {
-    if (activePage === "calm" || activePage === "guided") return;
+    if (activePage === "calm" || activePage === "guided" || activePage === "yubikey-guide") return;
     const u = ui();
     const actions = document.querySelector(".top-bar .actions");
     if (actions) {

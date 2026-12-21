@@ -977,6 +977,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       "/passwords.html",
       "/identity-defense.html",
       "/boost_mobile_number_lock_guide.html",
+      "/yubikey-walkthrough.html",
       "/scans.html",
       "/preparedness.html",
       "/hacked.html",
@@ -1712,6 +1713,7 @@ test.describe("First-Visit Welcome Modal", () => {
       "/passwords.html",
       "/identity-defense.html",
       "/boost_mobile_number_lock_guide.html",
+      "/yubikey-walkthrough.html",
       "/scans.html",
       "/preparedness.html",
       "/hacked.html",
@@ -1802,6 +1804,101 @@ test.describe("First-Visit Welcome Modal", () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflowDe, "Part 2 PM compare should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+  });
+
+  test("YubiKey Setup Walkthrough opens from Move Off SMS submenu and steps cleanly through Google, Yahoo, Microsoft & Two-Window Test in EN, ES & DE", async ({ page }) => {
+    const consoleErrors = [];
+    const pageErrors = [];
+    const failedRequests = [];
+
+    page.on("console", msg => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", err => pageErrors.push(err.message));
+    page.on("requestfailed", req => failedRequests.push(`${req.url()} (${req.failure()?.errorText})`));
+
+    await page.goto("/identity-defense.html#step-3");
+    await openNavGroup(page, "external");
+
+    // Submenu under Move Off SMS Text Codes -> YubiKey Setup Walkthrough
+    const step3Submenu = page.locator('.nav-sub-wrap[data-sub-parent="identity-defense-step-3"]');
+    await expect(step3Submenu).toBeVisible();
+    const ykNavLink = step3Submenu.locator('.nav-step-childlink[data-subnav="yubikey-guide"]');
+    await expect(ykNavLink).toBeVisible();
+    await expect(ykNavLink).toContainText("YubiKey Setup Walkthrough");
+
+    await ykNavLink.click();
+    await expect(page).toHaveURL(/yubikey-walkthrough\.html$/);
+    await expect(page.getByRole("heading", { name: /Set Up Your YubiKeys/i })).toBeVisible();
+
+    // Active states in left sidebar
+    await openNavGroup(page, "external");
+    await expect(page.locator('.nav-link[data-nav="identity-defense"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator('.nav-step-childlink[data-subnav="yubikey-guide"]')).toHaveClass(/\bactive\b/);
+    await expect(page.locator('.nav-step-childlink[data-subnav="yubikey-guide"]')).toHaveAttribute("aria-current", "page");
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
+
+    // Slide 1: Prep drawer starts collapsed, expands cleanly
+    await expect(page.locator(".guided-card-title")).toContainText("Meet your YubiKeys");
+    await expect(page.locator("#ykStepsDrawer .yk-steps-list")).toBeHidden();
+    await page.locator("#ykStepsDrawer summary").click();
+    await expect(page.locator("#ykStepsDrawer .yk-steps-list")).toBeVisible();
+
+    // Slide 2: Google
+    await page.locator("#ykNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("Google");
+    await expect(page.locator("#ykStepsDrawer .yk-steps-list")).toBeHidden();
+    await page.locator("#ykStepsDrawer summary").click();
+    await expect(page.locator("#ykStepsDrawer")).toContainText("Passkeys and security keys");
+    await expect(page.locator("#ykStepsDrawer")).toContainText("Use another device");
+
+    // Slide 3: Yahoo
+    await page.locator("#ykNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("Yahoo");
+    await page.locator("#ykStepsDrawer summary").click();
+    await expect(page.locator("#ykStepsDrawer")).toContainText("Yahoo Account Key");
+    await expect(page.locator("#ykStepsDrawer")).toContainText("Generate app password");
+
+    // Slide 4: Microsoft
+    await page.locator("#ykNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("Microsoft");
+    await page.locator("#ykStepsDrawer summary").click();
+    await expect(page.locator("#ykStepsDrawer")).toContainText("account.live.com/proofs/manage");
+    await expect(page.locator("#ykStepsDrawer")).toContainText("25-character Microsoft Recovery Code");
+
+    // Slide 5: Two-Window verification checklist persists across reload
+    await page.locator("#ykNextBtn").click();
+    await expect(page.locator("#ykVerifyGrid")).toBeVisible();
+    await page.locator('input[data-yk-check="google_k1"]').check();
+    await page.locator('input[data-yk-check="google_k2"]').check();
+    await page.reload();
+    await expect(page.locator('input[data-yk-check="google_k1"]')).toBeChecked();
+    await expect(page.locator('input[data-yk-check="google_k2"]')).toBeChecked();
+
+    // Slide 6: Finish summary reflects verified count
+    await page.locator("#ykNextBtn").click();
+    await expect(page.locator(".guided-final-summary")).toContainText("1 of 3");
+
+    // Translate cleanly to ES & DE with zero horizontal overflow
+    await selectLang(page, "es");
+    await expect(page.getByRole("heading", { name: /Configura tus YubiKeys/i })).toBeVisible();
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "yubikey-walkthrough should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    await selectLang(page, "de");
+    await expect(page.getByRole("heading", { name: /Richten Sie Ihre YubiKeys ein/i })).toBeVisible();
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "yubikey-walkthrough should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(failedRequests).toEqual([]);
   });
 
   test("Basic Step 9 invites users to the 8-screen Intermediate walkthrough with interactive DNS picker, checkup drawer, EN/ES/DE, and track switching", async ({ page }) => {
