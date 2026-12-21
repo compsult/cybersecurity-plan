@@ -1540,7 +1540,8 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(quickCards).toContainText("Boost Mobile");
     await page.locator("#guidedNextBtn").click();
     await expect(page.locator(".guided-card-title")).toContainText("Take a proud breath");
-    await expect(page.locator(".guided-final-summary")).toContainText("of 8 guided steps");
+    await expect(page.locator("#guidedIntermediateDrawer")).toContainText("Feel ready to perform some additional security steps?");
+    await expect(page.locator("#guidedIntermediateInvite")).toBeHidden();
 
     const overflowEn = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -1801,5 +1802,103 @@ test.describe("First-Visit Welcome Modal", () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflowDe, "Part 2 PM compare should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+  });
+
+  test("Basic Step 9 invites users to the 8-screen Intermediate walkthrough with interactive DNS picker, checkup drawer, EN/ES/DE, and track switching", async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+    await page.goto("/guided-walkthrough.html");
+
+    // Jump straight to Basic Step 9 of 9 (Celebration)
+    await page.locator('.guided-dot[data-goto-step="8"]').click();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 9 of 9");
+
+    // Collapsible prompt replaces old completed count and starts collapsed until clicked
+    const interDrawer = page.locator("#guidedIntermediateDrawer");
+    const invite = page.locator("#guidedIntermediateInvite");
+    await expect(interDrawer).toBeVisible();
+    await expect(interDrawer).toContainText("Feel ready to perform some additional security steps?");
+    await expect(invite).toBeHidden();
+
+    // Clicking the prompt drops down the Optional Next Level • Intermediate Walkthrough box
+    await interDrawer.locator("summary").click();
+    await expect(invite).toBeVisible();
+    await expect(invite).toContainText("Optional Next Level • Intermediate Walkthrough");
+
+    // Verify CTA hover keeps its blue-indigo gradient (never turns white)
+    const startBtn = page.locator("#guidedStartIntermediateBtn");
+    await expect(startBtn).toContainText("Start Intermediate Walkthrough");
+    await startBtn.hover();
+    const hoverBg = await startBtn.evaluate(el => getComputedStyle(el).backgroundImage);
+    expect(hoverBg, "Intermediate CTA hover state must preserve gradient").toContain("linear-gradient");
+
+    // Enter Intermediate Walkthrough -> Step 1 of 8 (Guest / Smart-Home Wi-Fi)
+    await startBtn.click();
+    await expect(page.locator("#guidedTrackBar")).toBeVisible();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 1 of 8");
+    await expect(page.locator(".guided-card-title")).toContainText("guests & smart gadgets");
+    await expect(page.locator(".guided-svg")).toContainText("Main Home Wi-Fi");
+
+    // Step 2 of 8: Interactive Safe DNS picker updates SVG live & persists across reload
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 2 of 8");
+    await expect(page.locator(".guided-svg")).toContainText("9.9.9.9");
+    await page.locator('.guided-ip-chip[data-dns-val="cf-sec"]').click();
+    await expect(page.locator(".guided-svg")).toContainText("1.1.1.2");
+
+    await page.reload();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 2 of 8");
+    await expect(page.locator(".guided-svg")).toContainText("1.1.1.2");
+
+    // Advance through Steps 3, 4, 5 -> Step 6 (Home Checkup collapsible drawer)
+    for (let i = 0; i < 4; i++) {
+      await page.locator("#guidedNextBtn").click();
+    }
+    await expect(page.locator(".guided-step-count")).toContainText("Step 6 of 8");
+    const checkupDrawer = page.locator("#guidedInterCheckupDrawer");
+    await expect(checkupDrawer).toBeVisible();
+    await expect(page.locator("#guidedInterCheckupCards")).toBeHidden();
+    await checkupDrawer.locator("summary").click();
+    await expect(page.locator("#guidedInterCheckupCards")).toBeVisible();
+    await expect(page.locator("#guidedInterCheckupCards")).toContainText("Have I Been Pwned");
+    await expect(page.locator("#guidedInterCheckupCards")).toContainText("GRC ShieldsUP!");
+
+    // Step 7 (Outage Buffer) -> Step 8 (Intermediate Celebration)
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 7 of 8");
+    await expect(page.locator(".guided-card-title")).toContainText("offline buffer");
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 8 of 8");
+    await expect(page.locator(".guided-card-title")).toContainText("Outstanding work");
+    await expect(page.locator(".guided-final-summary")).toContainText("of 7 intermediate steps");
+
+    // Verify zero horizontal overflow in EN, ES, and DE
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "Intermediate walkthrough should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    await selectLang(page, "es");
+    await expect(page.locator(".guided-card-title")).toContainText("Excelente trabajo");
+    await page.locator("#guidedReturnBasicBtn").click();
+    await expect(page.locator("#guidedIntermediateDrawer")).toContainText("¿Te sientes listo para realizar algunos pasos adicionales de seguridad?");
+    await page.locator("#guidedIntermediateDrawer summary").click();
+    await expect(page.locator("#guidedStartIntermediateBtn")).toContainText("Continuar Recorrido Intermedio");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "Basic Step 9 invite should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    await selectLang(page, "de");
+    await expect(page.locator("#guidedIntermediateDrawer")).toContainText("Fühlen Sie sich bereit für ein paar zusätzliche Sicherheits-Schritte?");
+    await page.locator("#guidedIntermediateDrawer summary").click();
+    await page.locator("#guidedStartIntermediateBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Schritt 1 von 8");
+    await expect(page.locator(".guided-svg")).toContainText("Haupt-WLAN");
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "Intermediate walkthrough should not overflow horizontally in DE").toBeLessThanOrEqual(1);
   });
 });

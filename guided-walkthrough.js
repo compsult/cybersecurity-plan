@@ -1,9 +1,11 @@
-// Calm, anxiety-friendly 9-screen visual guided walkthrough (English, Panamanian Spanish & German)
-// Saves spot privately in localStorage, includes friendly trilingual SVGs, "What is this?" explainers,
-// inline 4-4-4-4 calm breather, and per-screen Rollback / Undo safety nets.
+// Calm, anxiety-friendly visual guided walkthrough — Basic (9 screens) + Intermediate (8 screens)
+// Trilingual (English, Panamanian Spanish & German). Saves spot privately in localStorage,
+// includes friendly trilingual SVGs, "What is this?" explainers, inline 4-4-4-4 breather,
+// and per-screen Rollback / Undo safety nets.
 (function () {
   const STATE_KEY = "cyber_guided_walkthrough_v1";
-  const TOTAL_STEPS = 9;
+  const TOTAL_BASIC_STEPS = 9;
+  const TOTAL_INTER_STEPS = 8;
 
   function getLang() {
     return (window.CyberI18n && typeof window.CyberI18n.getLang === "function")
@@ -19,19 +21,35 @@
   }
 
   const PM_IDS = ["bitwarden", "1password", "protonpass"];
+  const DNS_IDS = ["quad9", "cf-sec", "cf-family"];
 
   function readState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+      const hashTrack = window.location.hash === "#intermediate" ? "intermediate" : null;
       return {
-        step: Number.isInteger(raw.step) && raw.step >= 0 && raw.step < TOTAL_STEPS ? raw.step : 0,
+        track: hashTrack || (raw.track === "intermediate" ? "intermediate" : "basic"),
+        step: Number.isInteger(raw.step) && raw.step >= 0 && raw.step < TOTAL_BASIC_STEPS ? raw.step : 0,
+        interStep: Number.isInteger(raw.interStep) && raw.interStep >= 0 && raw.interStep < TOTAL_INTER_STEPS ? raw.interStep : 0,
         routerPath: raw.routerPath === "own" ? "own" : "isp",
         selectedIp: typeof raw.selectedIp === "string" && raw.selectedIp ? raw.selectedIp : "192.168.0.1",
         selectedPm: PM_IDS.includes(raw.selectedPm) ? raw.selectedPm : "bitwarden",
-        done: raw.done && typeof raw.done === "object" ? raw.done : {}
+        selectedDns: DNS_IDS.includes(raw.selectedDns) ? raw.selectedDns : "quad9",
+        done: raw.done && typeof raw.done === "object" ? raw.done : {},
+        interDone: raw.interDone && typeof raw.interDone === "object" ? raw.interDone : {}
       };
     } catch (e) {
-      return { step: 0, routerPath: "isp", selectedIp: "192.168.0.1", selectedPm: "bitwarden", done: {} };
+      return {
+        track: "basic",
+        step: 0,
+        interStep: 0,
+        routerPath: "isp",
+        selectedIp: "192.168.0.1",
+        selectedPm: "bitwarden",
+        selectedDns: "quad9",
+        done: {},
+        interDone: {}
+      };
     }
   }
 
@@ -410,6 +428,366 @@
       </svg>`;
   }
 
+  // ---------- INTERMEDIATE TRACK FRIENDLY TRILINGUAL SVGs ----------
+
+  function svgGuestIotWifi() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 286" role="img" aria-label="${t3("Friendly drawing showing Main Home Wi-Fi separated by a safety wall from Guest and Smart-Home Wi-Fi", "Dibujo amigable mostrando tu Wi-Fi Principal separado por un muro protector del Wi-Fi de Invitados y Smart Home", "Freundliche Zeichnung: Haupt-WLAN durch eine Schutzmauer vom Gäste- und Smart-Home-WLAN getrennt")}">
+        <defs>
+          <linearGradient id="gwInterBg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f0fdf4"/>
+            <stop offset="100%" stop-color="#fffbeb"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="286" rx="18" fill="url(#gwInterBg1)"/>
+
+        <!-- Left safe lane: Main Home Wi-Fi -->
+        <rect x="20" y="24" width="242" height="238" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="2.4"/>
+        <rect x="34" y="38" width="214" height="34" rx="10" fill="#dcfce7"/>
+        <text x="141" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">${t3("Main Home Wi-Fi", "Wi-Fi Principal", "Haupt-WLAN")}</text>
+
+        <!-- Laptop & Phone -->
+        <rect x="54" y="96" width="84" height="54" rx="8" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/>
+        <rect x="62" y="104" width="68" height="36" rx="4" fill="#dbeafe"/>
+        <rect x="42" y="150" width="108" height="9" rx="4.5" fill="#475569"/>
+        <rect x="174" y="96" width="42" height="64" rx="8" fill="#f8fafc" stroke="#1e40af" stroke-width="2"/>
+        <rect x="180" y="105" width="30" height="44" rx="4" fill="#dcfce7"/>
+
+        <text x="141" y="188" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${t3("Your Phones & Laptops", "Tus Celulares y Laptops", "Ihre Handys & Laptops")}</text>
+        <rect x="38" y="204" width="206" height="40" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+        <text x="141" y="222" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">${t3("✓ Private & Protected", "✓ Privado y Protegido", "✓ Privat & Geschützt")}</text>
+        <text x="141" y="237" text-anchor="middle" font-size="10.5" fill="#166534">${t3("Banking, email & work", "Banca, correo y trabajo", "Banking, E-Mail & Arbeit")}</text>
+
+        <!-- Right lane: Guest & Smart-Home (IoT) Wi-Fi -->
+        <rect x="378" y="24" width="242" height="238" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.4"/>
+        <rect x="392" y="38" width="214" height="34" rx="10" fill="#fef3c7"/>
+        <text x="499" y="60" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">${t3("Guest / Smart-Home Wi-Fi", "Wi-Fi Invitados / IoT", "Gäste- / IoT-WLAN")}</text>
+
+        <!-- Smart TV, Camera, Plug icons -->
+        <rect x="404" y="96" width="74" height="48" rx="7" fill="#f8fafc" stroke="#b45309" stroke-width="2"/>
+        <rect x="412" y="103" width="58" height="32" rx="3" fill="#fef3c7"/>
+        <rect x="429" y="144" width="24" height="7" rx="3" fill="#b45309"/>
+
+        <circle cx="518" cy="122" r="20" fill="#f8fafc" stroke="#b45309" stroke-width="2"/>
+        <circle cx="518" cy="122" r="9" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+
+        <rect x="554" y="102" width="38" height="42" rx="8" fill="#f8fafc" stroke="#b45309" stroke-width="2"/>
+        <circle cx="573" cy="123" r="6" fill="#f59e0b"/>
+
+        <text x="499" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${t3("TVs, Cameras, Visitors", "TVs, Cámaras, Visitas", "TVs, Kameras, Gäste")}</text>
+        <rect x="396" y="204" width="206" height="40" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+        <text x="499" y="222" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">${t3("Internet only — safe box", "Solo internet — aparte", "Nur Internet — separat")}</text>
+        <text x="499" y="237" text-anchor="middle" font-size="10.5" fill="#78350f">${t3("Client Isolation ON ✓", "Aislamiento ACTIVO ✓", "Client Isolation EIN ✓")}</text>
+
+        <!-- Center separation wall + shield badge (floats cleanly in center channel) -->
+        <line x1="320" y1="30" x2="320" y2="256" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 6"/>
+        <rect x="272" y="114" width="96" height="58" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+        <text x="320" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">${t3("ISOLATED", "AISLADO", "GETRENNT")}</text>
+        <text x="320" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">${t3("No peeking ✓", "Sin acceso ✓", "Kein Zugriff ✓")}</text>
+      </svg>`;
+  }
+
+  function svgMalwareDns(dnsId) {
+    const catalog = {
+      quad9: {
+        name: "Quad9",
+        primary: "9.9.9.9",
+        secondary: "149.112.112.112",
+        note: t3("Nonprofit • Blocks malware", "Sin fines de lucro • Bloquea malware", "Gemeinnützig • Blockt Malware")
+      },
+      "cf-sec": {
+        name: "Cloudflare Security",
+        primary: "1.1.1.2",
+        secondary: "1.0.0.2",
+        note: t3("Fast • Blocks malware & scams", "Rápido • Bloquea phishing", "Schnell • Blockt Phishing")
+      },
+      "cf-family": {
+        name: "Cloudflare Family",
+        primary: "1.1.1.3",
+        secondary: "1.0.0.3",
+        note: t3("Blocks malware + adult sites", "Bloquea malware + adultos", "Malware + Jugendschutz")
+      }
+    };
+    const d = catalog[dnsId] || catalog.quad9;
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 286" role="img" aria-label="${t3(`Typical router DNS screen set to ${d.name} (${d.primary}) blocking phishing websites automatically`, `Pantalla típica de DNS del router usando ${d.name} (${d.primary}) bloqueando sitios falsos automáticamente`, `Typischer Router-DNS-Bildschirm mit ${d.name} (${d.primary}), der Phishing-Seiten automatisch blockiert`)}">
+        <defs>
+          <linearGradient id="gwInterBg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eff6ff"/>
+            <stop offset="100%" stop-color="#f0fdf4"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="286" rx="18" fill="url(#gwInterBg2)"/>
+
+        <!-- Left: Router DNS screen -->
+        <rect x="24" y="22" width="308" height="242" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+        <path d="M 24 38 Q 24 22 40 22 L 316 22 Q 332 22 332 38 L 332 58 L 24 58 Z" fill="#dbeafe"/>
+        <text x="178" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">${t3("ROUTER → INTERNET / DNS", "ROUTER → INTERNET / DNS", "ROUTER → INTERNET / DNS")}</text>
+
+        <text x="42" y="84" font-size="11.5" font-weight="700" fill="#475569">${t3("Primary DNS", "DNS Primario", "Primärer DNS")}</text>
+        <rect x="42" y="92" width="272" height="36" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="58" y="115" font-size="15.5" font-weight="800" font-family="ui-monospace, monospace" fill="#14532d">${d.primary}</text>
+        <text x="298" y="115" text-anchor="end" font-size="12" font-weight="800" fill="#16a34a">✓</text>
+
+        <text x="42" y="152" font-size="11.5" font-weight="700" fill="#475569">${t3("Secondary DNS (Backup)", "DNS Secundario (Respaldo)", "Sekundärer DNS (Reserve)")}</text>
+        <rect x="42" y="160" width="272" height="36" rx="9" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.8"/>
+        <text x="58" y="183" font-size="15" font-weight="800" font-family="ui-monospace, monospace" fill="#1e3a8a">${d.secondary}</text>
+
+        <rect x="42" y="210" width="272" height="38" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+        <text x="178" y="227" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${d.name}</text>
+        <text x="178" y="241" text-anchor="middle" font-size="10.5" fill="#475569">${d.note}</text>
+
+        <!-- Right: How safety DNS filters traffic -->
+        <rect x="356" y="22" width="260" height="242" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <text x="486" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${t3("AUTOMATIC SAFETY FILTER", "FILTRO AUTOMÁTICO", "AUTOMATISCHER FILTER")}</text>
+
+        <!-- Blocked bad link -->
+        <rect x="374" y="66" width="224" height="72" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="400" cy="102" r="14" fill="#dc2626"/>
+        <path d="M 394 96 L 406 108 M 406 96 L 394 108" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <text x="424" y="96" font-size="12.5" font-weight="800" fill="#991b1b">${t3("Fake Scam Link", "Sitio Falso / Estafa", "Fake-Phishing-Link")}</text>
+        <text x="424" y="114" font-size="11" fill="#b91c1c">${t3("Stopped before it loads", "Bloqueado antes de abrir", "Vor dem Laden gestoppt")}</text>
+
+        <!-- Allowed normal sites -->
+        <rect x="374" y="152" width="224" height="72" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <circle cx="400" cy="188" r="14" fill="#16a34a"/>
+        <path d="M 393 188 L 398 193 L 408 182" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="424" y="182" font-size="12.5" font-weight="800" fill="#14532d">${t3("Normal Websites", "Sitios Normales", "Normale Websites")}</text>
+        <text x="424" y="200" font-size="11" fill="#166534">${t3("Fast & private as usual", "Rápido y normal", "Schnell & wie gewohnt")}</text>
+
+        <text x="486" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${t3("Protects every device on your Wi-Fi", "Protege cada equipo en tu Wi-Fi", "Schützt jedes Gerät im WLAN")}</text>
+      </svg>`;
+  }
+
+  function svgUpnpAlerts() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 286" role="img" aria-label="${t3("Drawing showing UPnP and USB sharing switched OFF in router settings, plus a friendly phone alert when a new device joins Wi-Fi", "Dibujo mostrando UPnP y puertos USB en APAGADO en el router, más una alerta en tu celular cuando se conecta un equipo nuevo", "Zeichnung: UPnP und USB-Freigabe im Router auf AUS plus freundliche Handy-Benachrichtigung bei neuen Geräten")}">
+        <rect width="640" height="286" rx="18" fill="#f8fafc"/>
+
+        <!-- Left: Router Advanced switches -->
+        <rect x="24" y="22" width="296" height="242" rx="16" fill="#ffffff" stroke="#1e40af" stroke-width="2.4"/>
+        <path d="M 24 38 Q 24 22 40 22 L 304 22 Q 320 22 320 38 L 320 58 L 24 58 Z" fill="#eff6ff"/>
+        <text x="172" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">${t3("ROUTER → ADVANCED", "ROUTER → AVANZADO", "ROUTER → ERWEITERT")}</text>
+
+        <!-- Switch 1: UPnP OFF -->
+        <rect x="40" y="76" width="264" height="68" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="54" y="101" font-size="13.5" font-weight="800" fill="#0f172a">UPnP</text>
+        <text x="54" y="119" font-size="11" fill="#166534">${t3("Stops apps opening ports", "Impide abrir puertos solos", "Stoppt heimliche Ports")}</text>
+        <rect x="234" y="92" width="56" height="28" rx="14" fill="#cbd5e1"/>
+        <circle cx="248" cy="106" r="10.5" fill="#ffffff"/>
+        <text x="262" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">${t3("OFF ✓", "APAGADO ✓", "AUS ✓")}</text>
+
+        <!-- Switch 2: USB / Media Sharing OFF -->
+        <rect x="40" y="158" width="264" height="68" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+        <text x="54" y="183" font-size="13" font-weight="800" fill="#0f172a">${t3("USB / File Sharing", "Compartir USB", "USB-Freigabe")}</text>
+        <text x="54" y="201" font-size="11" fill="#475569">${t3("Turn off if not used", "Apágalo si no lo usas", "Ausschalten falls ungenutzt")}</text>
+        <rect x="234" y="174" width="56" height="28" rx="14" fill="#cbd5e1"/>
+        <circle cx="248" cy="188" r="10.5" fill="#ffffff"/>
+        <text x="262" y="217" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">${t3("OFF ✓", "APAGADO ✓", "AUS ✓")}</text>
+
+        <text x="172" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">${t3("Fewer hidden doors into your home", "Menos puertas ocultas en tu red", "Weniger versteckte Türen")}</text>
+
+        <!-- Right: Phone notification mockup -->
+        <rect x="348" y="18" width="268" height="250" rx="28" fill="#ffffff" stroke="#16a34a" stroke-width="2.6"/>
+        <rect x="451" y="28" width="62" height="5" rx="2.5" fill="#cbd5e1"/>
+        <rect x="364" y="44" width="236" height="32" rx="9" fill="#f0fdf4"/>
+        <text x="482" y="65" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">${t3("NEW-DEVICE ALERTS: ON ✓", "ALERTAS DE EQUIPOS: ON ✓", "GERÄTE-MELDUNG: EIN ✓")}</text>
+
+        <!-- Notification card -->
+        <rect x="364" y="92" width="236" height="114" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+        <circle cx="388" cy="116" r="11" fill="#2563eb"/>
+        <text x="388" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">!</text>
+        <text x="408" y="114" font-size="12" font-weight="800" fill="#0f172a">${t3("New device joined Wi-Fi", "Nuevo equipo en tu Wi-Fi", "Neues Gerät im WLAN")}</text>
+        <text x="408" y="131" font-size="11" fill="#475569">${t3("“Living Room TV” · Just now", "“TV de la Sala” · Ahora", "„Wohnzimmer-TV“ · Jetzt")}</text>
+        <!-- Two calm action buttons -->
+        <rect x="378" y="152" width="98" height="34" rx="9" fill="#16a34a"/>
+        <text x="427" y="173" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${t3("Allow ✓", "Permitir ✓", "Erlauben ✓")}</text>
+        <rect x="488" y="152" width="98" height="34" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="537" y="173" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">${t3("Pause", "Pausar", "Pausieren")}</text>
+
+        <text x="482" y="236" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">${t3("Instant peace of mind — zero surprises", "Tranquilidad al instante — sin sorpresas", "Sofortige Übersicht — keine Überraschungen")}</text>
+      </svg>`;
+  }
+
+  function svgEmailAudit() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 278" role="img" aria-label="${t3("Friendly 3-item email security checklist: no surprise forwarding rules, your own recovery contact, and old connected apps removed", "Lista amigable de 3 revisiones de correo: sin reglas de reenvío ocultas, tu propio contacto de recuperación y apps viejas eliminadas", "Freundliche 3-Punkte-E-Mail-Checkliste: keine fremde Weiterleitung, eigene Wiederherstellung, alte Apps entfernt")}">
+        <rect width="640" height="278" rx="18" fill="#eff6ff"/>
+        <rect x="44" y="20" width="552" height="238" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.4"/>
+        <path d="M 44 36 Q 44 20 60 20 L 580 20 Q 596 20 596 36 L 596 60 L 44 60 Z" fill="#dbeafe"/>
+        <text x="320" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${t3("PRIMARY EMAIL → SECURITY CHECK (3 MINUTES)", "CORREO PRINCIPAL → REVISIÓN DE SEGURIDAD", "HAUPT-E-MAIL → SICHERHEITS-CHECK")}</text>
+
+        <!-- Row 1 -->
+        <rect x="64" y="76" width="512" height="48" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+        <circle cx="90" cy="100" r="12" fill="#16a34a"/>
+        <text x="90" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">1</text>
+        <text x="114" y="97" font-size="13" font-weight="800" fill="#0f172a">${t3("Auto-Forwarding & Filters", "Reenvío Automático y Filtros", "Weiterleitungen & Filter")}</text>
+        <text x="114" y="114" font-size="11" fill="#475569">${t3("Make sure no stranger is silently getting copies of your email", "Revisa que nadie reciba copias ocultas de tu correo", "Prüfen, dass niemand heimlich E-Mail-Kopien erhält")}</text>
+        <rect x="466" y="88" width="96" height="24" rx="12" fill="#dcfce7"/>
+        <text x="514" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">${t3("None ✓", "Ninguno ✓", "Keine ✓")}</text>
+
+        <!-- Row 2 -->
+        <rect x="64" y="134" width="512" height="48" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+        <circle cx="90" cy="158" r="12" fill="#2563eb"/>
+        <text x="90" y="163" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">2</text>
+        <text x="114" y="155" font-size="13" font-weight="800" fill="#0f172a">${t3("Recovery Phone & Active Devices", "Teléfono de Recuperación y Sesiones", "Wiederherstellung & Geräte")}</text>
+        <text x="114" y="172" font-size="11" fill="#475569">${t3("Confirm your phone/email and sign out old laptops or phones", "Confirma tus datos y cierra sesión en equipos viejos", "Kontaktdaten prüfen und alte Geräte abmelden")}</text>
+        <rect x="466" y="146" width="96" height="24" rx="12" fill="#dbeafe"/>
+        <text x="514" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">${t3("Yours ✓", "Tuyos ✓", "Eigene ✓")}</text>
+
+        <!-- Row 3 -->
+        <rect x="64" y="192" width="512" height="48" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+        <circle cx="90" cy="216" r="12" fill="#d97706"/>
+        <text x="90" y="221" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">3</text>
+        <text x="114" y="213" font-size="13" font-weight="800" fill="#0f172a">${t3("Connected 3rd-Party Apps", "Apps de Terceros Conectadas", "Verknüpfte Dritt-Apps")}</text>
+        <text x="114" y="230" font-size="11" fill="#78350f">${t3("Remove old “Sign in with Google / Apple” apps you forgot about", "Quita apps viejas de “Entrar con Google / Apple” que ya no usas", "Alte „Mit Google/Apple anmelden“-Apps entfernen")}</text>
+        <rect x="466" y="204" width="96" height="24" rx="12" fill="#fef3c7"/>
+        <text x="514" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">${t3("Revoke ✓", "Limpiar ✓", "Entfernen ✓")}</text>
+      </svg>`;
+  }
+
+  function svgOfflineBackup() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 272" role="img" aria-label="${t3("Drawing of a clean unlabeled paper passphrase card stored safely inside a locked home folder", "Dibujo de una tarjeta limpia sin título con tu frase maestra guardada en una carpeta segura en casa", "Zeichnung einer sauberen unbeschrifteten Passphrase-Karte sicher aufbewahrt in einem Heim-Ordner")}">
+        <defs>
+          <linearGradient id="gwInterBg5" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="100%" stop-color="#f0fdf4"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="272" rx="18" fill="url(#gwInterBg5)"/>
+
+        <!-- Left: Unlabeled Clean Card -->
+        <rect x="34" y="34" width="286" height="204" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="2.4"/>
+        <rect x="52" y="50" width="250" height="30" rx="8" fill="#f0fdf4"/>
+        <text x="177" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">${t3("NO TITLE WRITTEN ON CARD ✓", "SIN TÍTULO EN LA TARJETA ✓", "KEIN TITEL AUF DER KARTE ✓")}</text>
+
+        <rect x="52" y="96" width="250" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+        <text x="177" y="123" text-anchor="middle" font-size="14" font-weight="800" font-family="ui-monospace, monospace" fill="#0f172a">mango-river-lantern-74</text>
+
+        <text x="177" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${t3("Crystal-clear characters (0 vs O, 1 vs l)", "Letras clarísimas (0 vs O, 1 vs l)", "Eindeutige Zeichen (0 vs O, 1 vs l)")}</text>
+        <rect x="52" y="182" width="250" height="38" rx="9" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>
+        <text x="177" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">${t3("Tip: Handwrite or offline label printer", "Tip: A mano o etiquetadora sin Wi-Fi", "Tipp: Handschrift oder Offline-Etikett")}</text>
+        <text x="177" y="214" text-anchor="middle" font-size="10" fill="#78350f">${t3("(Skip Wi-Fi printers that cache jobs)", "(Evita impresoras Wi-Fi con memoria)", "(Keine WLAN-Drucker mit Speicher)")}</text>
+
+        <!-- Arrow -->
+        <path d="M 332 136 L 372 136" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 364 126 L 376 136 L 364 146" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right: Safe / Locked Home Folder -->
+        <rect x="392" y="34" width="214" height="204" rx="18" fill="#ffffff" stroke="#1e40af" stroke-width="2.4"/>
+        <rect x="444" y="64" width="110" height="82" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+        <circle cx="499" cy="105" r="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+        <circle cx="499" cy="105" r="6" fill="#1d4ed8"/>
+        <text x="499" y="174" text-anchor="middle" font-size="13" font-weight="800" fill="#0f2f6b">${t3("Home Safe / Locked Spot", "Caja Fuerte / Lugar Seguro", "Heim-Safe / Sicherer Ort")}</text>
+        <text x="499" y="194" text-anchor="middle" font-size="11" fill="#475569">${t3("100% offline — hackers", "100% fuera de internet —", "100% offline — für Hacker")}</text>
+        <text x="499" y="210" text-anchor="middle" font-size="11" fill="#475569">${t3("cannot reach paper!", "¡los hackers no llegan aquí!", "völlig unerreichbar!")}</text>
+      </svg>`;
+  }
+
+  function svgHomeCheckup() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 278" role="img" aria-label="${t3("Friendly home checkup illustration showing recognized Wi-Fi devices, green Stealth router ports, and email breach check", "Ilustración amigable de revisión en casa: equipos conocidos en Wi-Fi, puertos en verde Stealth y revisión de filtraciones de correo", "Freundliche Heimnetz-Check-Grafik: bekannte WLAN-Geräte, grüne Stealth-Ports und E-Mail-Leck-Prüfung")}">
+        <rect width="640" height="278" rx="18" fill="#f0fdf4"/>
+
+        <!-- Left: Devices + ShieldsUP -->
+        <rect x="24" y="22" width="286" height="234" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="2.4"/>
+        <text x="167" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">${t3("1. HOME WI-FI CHECKUP", "1. REVISIÓN DE TU WI-FI", "1. HEIM-WLAN-CHECK")}</text>
+
+        <rect x="42" y="62" width="250" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="54" y="81" font-size="11.5" font-weight="700" fill="#0f172a">${t3("My Phone", "Mi Celular", "Mein Handy")}</text>
+        <text x="278" y="81" text-anchor="end" font-size="11.5" font-weight="800" fill="#16a34a">✓</text>
+
+        <rect x="42" y="98" width="250" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="54" y="117" font-size="11.5" font-weight="700" fill="#0f172a">${t3("Home Laptop", "Laptop de Casa", "Heim-Laptop")}</text>
+        <text x="278" y="117" text-anchor="end" font-size="11.5" font-weight="800" fill="#16a34a">✓</text>
+
+        <!-- Mini green Stealth grid -->
+        <rect x="42" y="142" width="250" height="96" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+        <text x="167" y="162" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">${t3("GRC ShieldsUP! → All Green", "GRC ShieldsUP! → Todo Verde", "GRC ShieldsUP! → Alles Grün")}</text>
+        <g fill="#22c55e">
+          <rect x="66" y="172" width="16" height="16" rx="3"/><rect x="88" y="172" width="16" height="16" rx="3"/><rect x="110" y="172" width="16" height="16" rx="3"/><rect x="132" y="172" width="16" height="16" rx="3"/><rect x="154" y="172" width="16" height="16" rx="3"/><rect x="176" y="172" width="16" height="16" rx="3"/><rect x="198" y="172" width="16" height="16" rx="3"/><rect x="220" y="172" width="16" height="16" rx="3"/><rect x="242" y="172" width="16" height="16" rx="3"/>
+          <rect x="66" y="194" width="16" height="16" rx="3"/><rect x="88" y="194" width="16" height="16" rx="3"/><rect x="110" y="194" width="16" height="16" rx="3"/><rect x="132" y="194" width="16" height="16" rx="3"/><rect x="154" y="194" width="16" height="16" rx="3"/><rect x="176" y="194" width="16" height="16" rx="3"/><rect x="198" y="194" width="16" height="16" rx="3"/><rect x="220" y="194" width="16" height="16" rx="3"/><rect x="242" y="194" width="16" height="16" rx="3"/>
+        </g>
+        <text x="167" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">${t3("“Stealth” = invisible to strangers", "“Stealth” = invisible desde afuera", "„Stealth“ = von außen unsichtbar")}</text>
+
+        <!-- Right: Have I Been Pwned -->
+        <rect x="330" y="22" width="286" height="234" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.4"/>
+        <text x="473" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">${t3("2. EMAIL BREACH CHECK", "2. REVISAR FILTRACIONES", "2. E-MAIL-LECK-CHECK")}</text>
+
+        <rect x="348" y="70" width="250" height="38" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.8"/>
+        <text x="364" y="94" font-size="12.5" font-family="ui-monospace, monospace" fill="#334155">you@email.com</text>
+        <rect x="526" y="76" width="64" height="26" rx="8" fill="#2563eb"/>
+        <text x="558" y="93" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${t3("Check", "Buscar", "Prüfen")}</text>
+
+        <rect x="348" y="126" width="250" height="112" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+        <text x="473" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">haveibeenpwned.com</text>
+        <text x="473" y="174" text-anchor="middle" font-size="11" fill="#334155">${t3("Shows if an old website leaked", "Muestra si algún sitio viejo filtró", "Zeigt, ob eine alte Website")}</text>
+        <text x="473" y="191" text-anchor="middle" font-size="11" fill="#334155">${t3("your email in the past.", "tu correo en el pasado.", "Ihre E-Mail verloren hat.")}</text>
+        <text x="473" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">${t3("✓ 100% free & read-only", "✓ 100% gratis y sin instalar nada", "✓ 100% kostenlos & risikofrei")}</text>
+      </svg>`;
+  }
+
+  function svgOutageBuffer() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 276" role="img" aria-label="${t3("Calm 4-part offline readiness diagram: backup bank and private cash, offline records, 3 to 7 day home buffer, and pausing before clicking outage links", "Diagrama tranquilo de preparación sin internet: banco de respaldo y efectivo privado, documentos impresos, reservas para 3 a 7 días y pausa ante enlaces falsos", "Ruhige 4-Teile-Vorsorge-Grafik: Zweitbank & Bargeld, Offline-Unterlagen, 3-bis-7-Tage-Vorrat und Pause vor Ausfall-Links")}">
+        <rect width="640" height="276" rx="18" fill="#fffbeb"/>
+
+        <!-- Tile 1 -->
+        <rect x="24" y="22" width="286" height="108" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="58" cy="76" r="20" fill="#dbeafe"/>
+        <text x="58" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#1d4ed8">$</text>
+        <text x="90" y="64" font-size="13" font-weight="800" fill="#0f172a">${t3("2 Banks + Modest Cash", "2 Bancos + Efectivo", "2 Banken + Bargeld")}</text>
+        <text x="90" y="83" font-size="11" fill="#475569">${t3("Backup card if one bank is down", "Tarjeta extra si falla un banco", "Zweitkarte bei Bank-Ausfall")}</text>
+        <text x="90" y="99" font-size="10.5" font-weight="700" fill="#1d4ed8">${t3("Keep home cash strictly private", "Mantén el efectivo en secreto", "Bargeld streng privat halten")}</text>
+
+        <!-- Tile 2 -->
+        <rect x="330" y="22" width="286" height="108" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+        <circle cx="364" cy="76" r="20" fill="#dcfce7"/>
+        <text x="364" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">PDF</text>
+        <text x="396" y="64" font-size="13" font-weight="800" fill="#0f172a">${t3("Offline Key Records", "Copias Fuera de Línea", "Offline-Unterlagen")}</text>
+        <text x="396" y="83" font-size="11" fill="#475569">${t3("Recent statements & phone #s", "Estados de cuenta y teléfonos", "Kontoauszüge & Notfallnummern")}</text>
+        <text x="396" y="99" font-size="10.5" font-weight="700" fill="#15803d">${t3("Saved in a safe or backup drive", "En caja fuerte o disco cifrado", "Im Safe oder verschlüsselt")}</text>
+
+        <!-- Tile 3 -->
+        <rect x="24" y="146" width="286" height="108" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+        <circle cx="58" cy="200" r="20" fill="#ccfbf1"/>
+        <text x="58" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">3-7d</text>
+        <text x="90" y="188" font-size="13" font-weight="800" fill="#0f172a">${t3("3–7 Day Home Buffer", "Reserva de 3–7 Días", "3–7 Tage Hausvorrat")}</text>
+        <text x="90" y="207" font-size="11" fill="#475569">${t3("Water, food, meds, power bank", "Agua, comida, medicinas, batería", "Wasser, Vorrat, Powerbank")}</text>
+        <text x="90" y="223" font-size="10.5" font-weight="700" fill="#0f766e">${t3("Helps in storms & outages alike", "Útil en tormentas o apagones", "Hilft bei Sturm & Ausfall")}</text>
+
+        <!-- Tile 4 -->
+        <rect x="330" y="146" width="286" height="108" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+        <circle cx="364" cy="200" r="20" fill="#fef3c7"/>
+        <text x="364" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">10s</text>
+        <text x="396" y="188" font-size="13" font-weight="800" fill="#0f172a">${t3("Beat the Urgency Trap", "Evita Enlaces Urgentes", "Hektik-Falle stoppen")}</text>
+        <text x="396" y="207" font-size="11" fill="#475569">${t3("Ignore fake “account restored”", "Ignora avisos falsos por SMS", "Fake-SMS einfach ignorieren")}</text>
+        <text x="396" y="223" font-size="10.5" font-weight="700" fill="#b45309">${t3("Pause 10s • Type URL yourself", "Pausa 10s • Escribe la web tú", "10s Pause • URL selbst tippen")}</text>
+      </svg>`;
+  }
+
+  function svgInterCelebration() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 240" role="img" aria-label="${t3("Blue and gold double security shield celebrating your Intermediate security progress", "Escudo azul y dorado celebrando tu avance en el nivel Intermedio", "Blau-goldenes Sicherheitsschild als Feier Ihres Fortgeschrittenen-Fortschritts")}">
+        <defs>
+          <linearGradient id="gwBgInterDone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eff6ff"/>
+            <stop offset="100%" stop-color="#fefce8"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="240" rx="18" fill="url(#gwBgInterDone)"/>
+        <circle cx="320" cy="112" r="76" fill="#dbeafe"/>
+        <path d="M 320 44 L 380 68 L 380 116 C 380 152 354 177 320 190 C 286 177 260 152 260 116 L 260 68 Z" fill="#1d4ed8" stroke="#f59e0b" stroke-width="4"/>
+        <path d="M 294 116 L 312 134 L 350 94" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="192" cy="76" r="7" fill="#f59e0b" opacity="0.85"/>
+        <circle cx="450" cy="84" r="6" fill="#22c55e" opacity="0.85"/>
+        <circle cx="222" cy="166" r="5" fill="#60a5fa" opacity="0.85"/>
+        <circle cx="424" cy="164" r="7" fill="#f59e0b" opacity="0.8"/>
+        <text x="320" y="218" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">${t3("Level 2 Shield Active — Calm, Strong & Resilient!", "¡Escudo Nivel 2 Activo — Tranquilo y Resiliente!", "Stufe-2-Schutz aktiv — ruhig, stark & krisenfest!")}</text>
+      </svg>`;
+  }
+
   // ---------- 9 GUIDED SCREENS ----------
 
   function getSteps() {
@@ -672,6 +1050,188 @@
     ];
   }
 
+  // ---------- 8 INTERMEDIATE GUIDED SCREENS ----------
+
+  function getIntermediateSteps() {
+    return [
+      {
+        id: "inter-guest-wifi",
+        phase: t3("Intermediate • Part 1 of 3 • Stronger Home Network", "Intermedio • Parte 1 de 3 • Red Más Fuerte", "Fortgeschritten • Teil 1 von 3 • Stärkeres Heimnetz"),
+        title: t3("Give guests & smart gadgets their own Wi-Fi lane", "Dale a las visitas y equipos inteligentes su propio Wi-Fi", "Geben Sie Gästen & Smart-Geräten ein eigenes WLAN"),
+        body: t3(
+          "Smart TVs, doorbells, plugs, and visitors’ phones don’t need access to your private laptop or phone. Inside your router’s Wi-Fi settings, turn ON a separate <strong>Guest / IoT Wi-Fi</strong> with <strong>Client Isolation</strong> enabled — then move smart gadgets onto it over time (no rush!). <a href='configure-router.html'>See Extra Lockdown details →</a>",
+          "Los televisores inteligentes, cámaras, enchufes y celulares de visitas no necesitan ver tu laptop ni tu celular personal. En los ajustes de Wi-Fi de tu router, activa una red aparte de <strong>Invitados / IoT</strong> con <strong>Aislamiento de Clientes (Client Isolation)</strong> — y mueve tus aparatos poco a poco sin prisa. <a href='configure-router.html'>Ver detalles de bloqueo extra →</a>",
+          "Smart-TVs, Kameras, Steckdosen und Gäste-Handys müssen keinen Zugriff auf Ihren privaten Laptop haben. Aktivieren Sie im Router ein separates <strong>Gäste- / IoT-WLAN</strong> mit eingeschalteter <strong>Client Isolation</strong> — und ziehen Sie Smart-Geräte ganz in Ruhe nach und nach um. <a href='configure-router.html'>Mehr zu Extra-Router-Schutz →</a>"
+        ),
+        svg: svgGuestIotWifi(),
+        whatIsTitle: t3("What is “Client Isolation” (and why separate smart TVs)?", "¿Qué es “Aislamiento de Clientes” y por qué separar los Smart TVs?", "Was ist „Client Isolation“ (und warum Smart-TVs trennen)?"),
+        whatIsBody: t3(
+          "Smart-home gadgets rarely get security updates for as long as phones and computers. <strong>Client Isolation</strong> puts each guest/IoT device in its own private lane: it still reaches Netflix or the internet normally, but it cannot peek at or talk to your banking laptop.",
+          "Los aparatos inteligentes rara vez reciben actualizaciones por tantos años como un celular o laptop. El <strong>Aislamiento de Clientes</strong> le da internet normal a tu TV o cámara (Netflix funciona igual), pero le impide ver o hablar con tu computadora personal.",
+          "Smart-Home-Geräte erhalten selten so lange Sicherheitsupdates wie Handys oder Laptops. <strong>Client Isolation</strong> lässt TVs und Kameras ganz normal ins Internet (z. B. Netflix), verhindert aber jeden Zugriff auf Ihren persönlichen Computer."
+        ),
+        undoText: t3(
+          "<strong>100% reversible:</strong> If a smart speaker or printer needs to be on your main Wi-Fi to cast from your phone, simply reconnect just that one device to your main Wi-Fi — or switch the Guest network OFF anytime.",
+          "<strong>100% reversible:</strong> Si una impresora o bocina necesita estar en tu Wi-Fi principal para enviar música desde tu celular, vuelve a conectar solo ese equipo a tu red principal — o apaga la red de Invitados cuando quieras.",
+          "<strong>100% umkehrbar:</strong> Falls ein Drucker oder Lautsprecher zum Streamen doch im Haupt-WLAN sein muss, verbinden Sie einfach nur dieses eine Gerät wieder dort — oder schalten das Gäste-WLAN jederzeit aus."
+        ),
+        ctaLabel: t3("Got it — Next Step →", "Listo — Siguiente Paso →", "Verstanden — Nächster Schritt →")
+      },
+      {
+        id: "inter-dns",
+        phase: t3("Intermediate • Part 1 of 3 • Stronger Home Network", "Intermedio • Parte 1 de 3 • Red Más Fuerte", "Fortgeschritten • Teil 1 von 3 • Stärkeres Heimnetz"),
+        title: t3("Turn on automatic phishing & malware filtering (Safe DNS)", "Activa un filtro automático contra estafas y malware (DNS Seguro)", "Automatischen Phishing- & Malware-Filter einschalten (Sicheres DNS)"),
+        body: t3(
+          "In your router’s <strong>Internet / DNS</strong> settings, replace your ISP’s default DNS with a free security DNS like <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong>. Every phone, TV, and computer at home immediately gets an invisible safety net that stops known scam websites before they load.",
+          "En los ajustes de <strong>Internet / DNS</strong> de tu router, cambia el DNS del proveedor por un DNS de seguridad gratuito como <strong>Quad9 (<code>9.9.9.9</code>)</strong> o <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong>. Al instante, todos los celulares, TVs y computadoras de tu casa reciben un filtro automático contra páginas falsas.",
+          "Ersetzen Sie in den <strong>Internet- / DNS-Einstellungen</strong> Ihres Routers den Standard-DNS durch einen kostenlosen Sicherheits-DNS wie <strong>Quad9 (<code>9.9.9.9</code>)</strong> oder <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong>. Jedes Gerät im Haus erhält sofort ein unsichtbares Schutznetz gegen bekannte Betrugsseiten."
+        ),
+        svg: svgMalwareDns(state.selectedDns),
+        hasDnsPicker: true,
+        whatIsTitle: t3("What is DNS — will this slow down my internet?", "¿Qué es el DNS? ¿Esto pone lento mi internet?", "Was ist DNS — wird mein Internet dadurch langsamer?"),
+        whatIsBody: t3(
+          "DNS is simply the <strong>internet’s phonebook</strong> — it translates a name like <code>mybank.com</code> into a network address. Quad9 and Cloudflare are actually just as fast (often faster!) than ISP phonebooks, except they refuse to connect to known malware and phishing traps.",
+          "El DNS es simplemente la <strong>guía telefónica de internet</strong>: traduce nombres como <code>mibanco.com</code> en direcciones numéricas. Quad9 y Cloudflare son igual de rápidos (¡o más rápidos!) que tu proveedor, pero bloquean automáticamente sitios conocidos de estafas.",
+          "DNS ist einfach das <strong>Telefonbuch des Internets</strong> — es übersetzt Namen wie <code>meinebank.de</code> in Adressen. Quad9 und Cloudflare sind genauso schnell (oft schneller!) als Anbieter-DNS, blockieren aber bekannte Phishing- und Malware-Fallen."
+        ),
+        undoText: t3(
+          "<strong>Instant 10-second rollback:</strong> If any legitimate site ever refuses to load, open your router’s Internet/DNS settings and switch DNS back to <strong>Automatic (from ISP)</strong> — everything returns immediately.",
+          "<strong>Reversión en 10 segundos:</strong> Si alguna página legítima dejara de abrir, entra a los ajustes de DNS de tu router y vuelve a elegir <strong>Automático (del proveedor)</strong> — todo regresa al instante.",
+          "<strong>Sofortige Rückkehr in 10 Sekunden:</strong> Falls eine seriöse Seite einmal nicht lädt, stellen Sie im Router DNS einfach wieder auf <strong>Automatisch (Anbieter)</strong> zurück."
+        ),
+        ctaLabel: t3("DNS set — Next →", "DNS listo — Siguiente →", "DNS eingestellt — Weiter →")
+      },
+      {
+        id: "inter-upnp-alerts",
+        phase: t3("Intermediate • Part 1 of 3 • Stronger Home Network", "Intermedio • Parte 1 de 3 • Red Más Fuerte", "Fortgeschritten • Teil 1 von 3 • Stärkeres Heimnetz"),
+        title: t3("Close hidden shortcuts (UPnP) & turn on New-Device Alerts", "Cierra atajos ocultos (UPnP) y activa Alertas de Equipos Nuevos", "Versteckte Abkürzungen schließen (UPnP) & Geräte-Meldungen aktivieren"),
+        body: t3(
+          "Two quick switches inside your router app: <strong>(1)</strong> turn <strong>UPnP</strong> and unused <strong>USB File Sharing</strong> OFF so apps cannot quietly punch holes in your firewall, and <strong>(2)</strong> turn ON <strong>New-Device Notifications</strong> so your phone gently lets you know whenever anything joins your Wi-Fi. <em>Using your own router behind an ISP modem?</em> Ask your ISP for <a href='configure-isp.html'>Bridge Mode →</a>",
+          "Dos ajustes rápidos en tu router: <strong>(1)</strong> apaga <strong>UPnP</strong> y cualquier función de <strong>Compartir USB</strong> que no uses para que ninguna app abra puertas en tu firewall, y <strong>(2)</strong> enciende las <strong>Alertas de Equipos Nuevos</strong> para recibir un aviso en tu celular si algo se conecta. <em>¿Usas router propio detrás del módem del proveedor?</em> Revisa <a href='configure-isp.html'>Modo Puente (Bridge Mode) →</a>",
+          "Zwei schnelle Schalter in Ihrer Router-App: <strong>(1)</strong> Schalten Sie <strong>UPnP</strong> und ungenutzte <strong>USB-Dateifreigaben</strong> auf AUS, damit Apps keine heimlichen Firewall-Löcher öffnen, und <strong>(2)</strong> aktivieren Sie <strong>Benachrichtigungen für neue Geräte</strong>. <em>Eigener Router hinter einem Anbieter-Modem?</em> Prüfen Sie <a href='configure-isp.html'>Bridge-Modus →</a>"
+        ),
+        svg: svgUpnpAlerts(),
+        whatIsTitle: t3("What is UPnP — will turning it off break Netflix or Zoom?", "¿Qué es UPnP? ¿Apagarlo afecta Netflix, WhatsApp o Zoom?", "Was ist UPnP — funktionieren Netflix und Zoom weiter?"),
+        whatIsBody: t3(
+          "<strong>Netflix, Zoom, WhatsApp, email, and web browsing do NOT use UPnP</strong> and keep working 100% normally. UPnP is an older shortcut that lets software open incoming firewall doors automatically — only rare multiplayer game consoles ever miss it.",
+          "<strong>Netflix, Zoom, WhatsApp, el correo y la web NO usan UPnP</strong> y siguen funcionando exactamente igual. UPnP es un atajo viejo que deja que programas abran puertos solos — solo algunas consolas de videojuegos muy específicas llegan a pedirlo.",
+          "<strong>Netflix, Zoom, WhatsApp, E-Mail und Web-Browsing nutzen KEIN UPnP</strong> und laufen völlig normal weiter. UPnP erlaubt Programmen, automatisch eingehende Ports zu öffnen — nur selten vermisst es eine Spielkonsole."
+        ),
+        undoText: t3(
+          "<strong>Easy undo:</strong> If a game console or specific home-office app ever asks for UPnP, simply flip UPnP back ON inside your router settings (or turn New-Device Alerts OFF if you prefer fewer notifications).",
+          "<strong>Fácil de deshacer:</strong> Si una consola o app de trabajo llegara a pedir UPnP, puedes volver a encender ese botón en segundos (o apagar las alertas si prefieres menos notificaciones).",
+          "<strong>Leicht rückgängig:</strong> Falls eine Spielkonsole UPnP wirklich benötigt, schalten Sie den Schalter im Router einfach wieder ein (oder deaktivieren Benachrichtigungen jederzeit)."
+        ),
+        ctaLabel: t3("Switches checked — Next →", "Listo — Siguiente →", "Geprüft — Weiter →")
+      },
+      {
+        id: "inter-email-audit",
+        phase: t3("Intermediate • Part 2 of 3 • Cleaner Accounts & Backups", "Intermedio • Parte 2 de 3 • Cuentas y Respaldos", "Fortgeschritten • Teil 2 von 3 • Saubere Konten & Backups"),
+        title: t3("Check hidden email rules & remove forgotten connected apps", "Revisa reglas ocultas de correo y borra apps viejas conectadas", "Versteckte E-Mail-Regeln prüfen & alte verknüpfte Apps entfernen"),
+        body: t3(
+          "Take 3 calm minutes inside your <strong>Primary Email’s</strong> security settings (Gmail, Outlook, iCloud, or Proton): confirm there are <strong>no unfamiliar auto-forwarding rules</strong>, check that your <strong>recovery phone/email</strong> is still yours, sign out old devices, and revoke old <strong>“Sign in with Google / Apple”</strong> apps you no longer recognize. <a href='identity-defense.html'>See full guide →</a>",
+          "Tómate 3 minutos tranquilos en los ajustes de seguridad de tu <strong>Correo Principal</strong> (Gmail, Outlook, iCloud o Proton): revisa que <strong>no existan reglas raras de reenvío automático</strong>, confirma que tu <strong>teléfono y correo de recuperación</strong> sigan siendo tuyos, cierra sesiones viejas y revoca apps antiguas de <strong>“Iniciar sesión con Google / Apple”</strong>. <a href='identity-defense.html'>Ver guía completa →</a>",
+          "Nehmen Sie sich 3 ruhige Minuten in den Sicherheitseinstellungen Ihrer <strong>Haupt-E-Mail</strong> (Gmail, Outlook, iCloud oder Proton): Prüfen Sie, dass <strong>keine fremden Weiterleitungen</strong> aktiv sind, Ihre <strong>Wiederherstellungs-Daten</strong> stimmen, melden Sie alte Geräte ab und entfernen Sie alte <strong>„Mit Google/Apple anmelden“</strong>-Apps. <a href='identity-defense.html'>Zur Anleitung →</a>"
+        ),
+        svg: svgEmailAudit(),
+        whatIsTitle: t3("Why check auto-forwarding rules if I already changed my password?", "¿Por qué revisar el reenvío automático si ya cambié mi contraseña?", "Warum Weiterleitungen prüfen, wenn mein Passwort neu ist?"),
+        whatIsBody: t3(
+          "If an account was ever accessed years ago, intruders sometimes leave behind a quiet forwarding rule that keeps copying password-reset emails to another address even after you change your password. Checking once takes 30 seconds and guarantees your mailbox is truly yours alone.",
+          "Si alguien entró a una cuenta hace años, a veces deja una regla silenciosa que reenvía copias de tus correos de recuperación aunque cambies la contraseña. Revisarlo una vez toma 30 segundos y te da certeza total.",
+          "Falls ein Konto früher einmal kompromittiert war, bleiben manchmal stille Weiterleitungsregeln aktiv, die Reset-Mails weiterkopieren. Ein kurzer 30-Sekunden-Check gibt volle Gewissheit."
+        ),
+        undoText: t3(
+          "<strong>Safe to clean up:</strong> Revoking an old “Sign in with Google / Apple” app never deletes your account or photos. If you later open an app you actually still use, you simply tap Sign In again.",
+          "<strong>Seguro de limpiar:</strong> Revocar una app vieja nunca borra tus cuentas ni fotos. Si luego abres una app que sí usabas, solo vuelves a iniciar sesión normalmente.",
+          "<strong>Risikofrei aufräumen:</strong> Das Entfernen einer alten App-Berechtigung löscht weder Konto noch Daten — bei Bedarf melden Sie sich einfach erneut an."
+        ),
+        ctaLabel: t3("Email checked — Next →", "Correo revisado — Siguiente →", "E-Mail geprüft — Weiter →")
+      },
+      {
+        id: "inter-offline-backup",
+        phase: t3("Intermediate • Part 2 of 3 • Cleaner Accounts & Backups", "Intermedio • Parte 2 de 3 • Cuentas y Respaldos", "Fortgeschritten • Teil 2 von 3 • Saubere Konten & Backups"),
+        title: t3("Make a crystal-clear, unlabeled offline backup of your Master Passphrase", "Guarda un respaldo físico claro y sin rótulo de tu Frase Maestra", "Erstellen Sie ein klares, unbeschriftetes Offline-Backup Ihrer Master-Passphrase"),
+        body: t3(
+          "Your Password Vault is only as stress-free as your emergency spare key. Write your Master Passphrase (and 1Password Secret Key, if used) neatly — or print it on an <strong>offline, non-Wi-Fi label printer</strong> so <code>0</code>/<code>O</code> and <code>1</code>/<code>l</code> can never be confused. <strong>Never write “Master Password” on the paper</strong>, and store it in a locked home spot or safe. <a href='passwords.html'>See backup tips →</a>",
+          "Tu Bóveda de Contraseñas te da paz total cuando tienes una llave de repuesto fuera de internet. Escribe tu Frase Maestra (y tu Secret Key de 1Password, si la usas) muy claro — o imprímela con una <strong>etiquetadora sin Wi-Fi</strong> para evitar confusiones entre <code>0</code>/<code>O</code> y <code>1</code>/<code>l</code>. <strong>Nunca escribas “Contraseña Maestra” en el papel</strong> y guárdalo en un lugar seguro bajo llave. <a href='passwords.html'>Ver consejos de respaldo →</a>",
+          "Ihr Passwort-Tresor bleibt absolut entspannt, wenn Sie einen Offline-Ersatzschlüssel haben. Notieren Sie Ihre Master-Passphrase (und ggf. Ihren 1Password Secret Key) gut lesbar — oder mit einem <strong>Offline-Etikettendrucker ohne WLAN</strong>, damit <code>0</code>/<code>O</code> und <code>1</code>/<code>l</code> eindeutig sind. <strong>Schreiben Sie niemals „Master-Passwort“ darauf</strong> und legen Sie den Zettel sicher verschlossen ab. <a href='passwords.html'>Zu den Backup-Tipps →</a>"
+        ),
+        svg: svgOfflineBackup(),
+        whatIsTitle: t3("Why avoid regular Wi-Fi printers and avoid writing a label?", "¿Por qué evitar impresoras Wi-Fi normales y no ponerle título?", "Warum normale WLAN-Drucker meiden und keinen Titel schreiben?"),
+        whatIsBody: t3(
+          "Modern home Wi-Fi printers often store recent print jobs inside internal memory or cloud apps. Keeping your backup strictly off the network — and leaving the card unlabeled (or leaving one tiny word strictly in your head) — means even if someone accidentally saw the card, it looks meaningless to them.",
+          "Las impresoras Wi-Fi modernas a veces guardan copias de los trabajos impresos en su memoria o en la nube. Mantener tu respaldo fuera de internet — y sin título que delate qué es — asegura que incluso si alguien lo viera por accidente, no sabría para qué sirve.",
+          "Moderne WLAN-Drucker speichern Druckaufträge oft im internen Speicher oder in der Cloud. Ein reines Offline-Backup ohne Beschriftung bedeutet: Selbst wenn jemand den Zettel zufällig sieht, kann er nichts damit anfangen."
+        ),
+        undoText: t3(
+          "<strong>Easy update & cleanup:</strong> If you ever change your Master Passphrase, simply cross-cut shred the old card and write a fresh one. (If you used a ribbon-based offline label printer, pull out and cut up the used ink ribbon before throwing it away.)",
+          "<strong>Fácil de renovar:</strong> Si algún día cambias tu Frase Maestra, simplemente tritura el papel viejo y haz uno nuevo. (Si usaste una etiquetadora con cinta de tinta, corta y desecha la cinta usada.)",
+          "<strong>Leicht aktualisierbar:</strong> Wenn Sie Ihre Master-Passphrase je ändern, schreddern Sie einfach den alten Zettel und schreiben einen neuen (bei Band-Etikettendruckern das benutzte Farbband zerschneiden)."
+        ),
+        ctaLabel: t3("Backup ready — Next →", "Respaldo listo — Siguiente →", "Backup bereit — Weiter →")
+      },
+      {
+        id: "inter-checkup",
+        phase: t3("Intermediate • Part 3 of 3 • Checkup & Outage Readiness", "Intermedio • Parte 3 de 3 • Revisión y Preparación", "Fortgeschritten • Teil 3 von 3 • Heimnetz-Check & Vorsorge"),
+        title: t3("Run a calm 2-minute home checkup (devices, ports & leaks)", "Haz un chequeo tranquilo de 2 minutos (equipos, puertos y filtraciones)", "Machen Sie einen ruhigen 2-Minuten-Check (Geräte, Ports & Datenlecks)"),
+        body: t3(
+          "Twice a year, run three zero-install, read-only checks to confirm everything is quiet: <strong>(1)</strong> peek at connected devices in your router app (or the free <strong>Fing</strong> app), <strong>(2)</strong> check your email on <strong>Have I Been Pwned</strong> for old company leaks, and <strong>(3)</strong> optionally run <strong>GRC ShieldsUP!</strong> to confirm your router ports show all-green <em>Stealth</em>.",
+          "Dos veces al año, haz tres revisiones rápidas y de solo lectura: <strong>(1)</strong> revisa los equipos conectados en tu app del router (o la app gratis <strong>Fing</strong>), <strong>(2)</strong> verifica tu correo en <strong>Have I Been Pwned</strong> por filtraciones viejas, y <strong>(3)</strong> opcionalmente corre <strong>GRC ShieldsUP!</strong> para ver tus puertos en verde <em>Stealth</em>.",
+          "Machen Sie zweimal im Jahr drei risikofreie Lese-Checks: <strong>(1)</strong> Prüfen Sie verbundene Geräte in Ihrer Router-App (oder mit der kostenlosen <strong>Fing</strong>-App), <strong>(2)</strong> prüfen Sie Ihre E-Mail bei <strong>Have I Been Pwned</strong> auf alte Datenlecks, und <strong>(3)</strong> testen Sie optional <strong>GRC ShieldsUP!</strong> auf komplett grüne <em>Stealth</em>-Ports."
+        ),
+        svg: svgHomeCheckup(),
+        hasInterCheckupDrawer: true,
+        whatIsTitle: t3("What if I see an unfamiliar device or CGNAT in ShieldsUP!?", "¿Qué hago si veo un equipo desconocido o CGNAT en ShieldsUP!?", "Was, wenn ich ein unbekanntes Gerät oder CGNAT sehe?"),
+        whatIsBody: t3(
+          "<strong>Unknown device name:</strong> Don’t panic! Smart plugs, TVs, and Apple/Android phones with “Private Wi-Fi Address” often show cryptic names like <code>ESP-4F12</code> or <code>localhost</code>. Pause it in your router app and see what stops working — if it truly isn’t yours, change your Wi-Fi password. <strong>CGNAT note:</strong> Many home ISPs (including Tigo / +Móvil) share one public IP among homes, so ShieldsUP! may test your ISP’s gateway rather than your own box.",
+          "<strong>Nombre desconocido:</strong> ¡No te asustes! Enchufes inteligentes, TVs y celulares con “Dirección Wi-Fi privada” suelen aparecer con nombres raros como <code>ESP-4F12</code>. Páusalo en tu app del router para ver qué deja de funcionar; si no es tuyo, cambia la clave Wi-Fi. <strong>Nota CGNAT:</strong> Muchos proveedores (como Tigo / +Móvil) comparten una IP pública, así que ShieldsUP! puede estar probando el equipo del proveedor.",
+          "<strong>Unbekannter Gerätename:</strong> Keine Panik! Smart-Steckdosen, TVs und Handys mit „Privater WLAN-Adresse“ heißen oft kryptisch wie <code>ESP-4F12</code>. Pausieren Sie es kurz in der Router-App, um zu sehen, was stehen bleibt — falls fremd, WLAN-Passwort ändern. <strong>CGNAT-Hinweis:</strong> Manche Anbieter teilen sich öffentliche IPs, sodass ShieldsUP! eventuell das Anbieter-Gateway prüft."
+        ),
+        undoText: t3(
+          "<strong>100% read-only:</strong> Viewing your device list, checking Have I Been Pwned, and running ShieldsUP! never modify any setting or install anything on your phone or computer.",
+          "<strong>100% de solo lectura:</strong> Ver tus equipos conectados, revisar Have I Been Pwned o correr ShieldsUP! no instala nada ni cambia ningún ajuste en tus equipos.",
+          "<strong>100% schreibgeschützt:</strong> Geräteliste prüfen, Have I Been Pwned und ShieldsUP! installieren nichts und verändern keinerlei Einstellungen."
+        ),
+        ctaLabel: t3("Checkup understood — Next →", "Entendido — Siguiente →", "Verstanden — Weiter →")
+      },
+      {
+        id: "inter-preparedness",
+        phase: t3("Intermediate • Part 3 of 3 • Checkup & Outage Readiness", "Intermedio • Parte 3 de 3 • Revisión y Preparación", "Fortgeschritten • Teil 3 von 3 • Heimnetz-Check & Vorsorge"),
+        title: t3("Keep a calm offline buffer for bank or utility outages", "Ten un respaldo tranquilo para apagones o caídas de bancos", "Ein ruhiger Offline-Puffer für Bank- oder Stromausfälle"),
+        body: t3(
+          "Even when <em>your</em> devices are locked down, banks, retirement portals, or utilities can go offline for days during cyber incidents or storms. Four gentle habits keep life smooth: <strong>(1)</strong> a backup card at a 2nd bank + modest private cash, <strong>(2)</strong> quarterly offline PDF statements & real phone numbers, <strong>(3)</strong> a 3–7 day water/food/power-bank buffer, and <strong>(4)</strong> pausing 10 seconds before clicking any urgent “account restored” text. <a href='preparedness.html'>See full Preparedness Plan →</a>",
+          "Incluso cuando <em>tus</em> equipos están protegidos, un banco o servicio público puede caerse varios días por un incidente o tormenta. Cuatro hábitos sencillos te dan paz: <strong>(1)</strong> tarjeta de respaldo en un 2.º banco + algo de efectivo en privado, <strong>(2)</strong> copias trimestrales en PDF y teléfonos reales fuera de línea, <strong>(3)</strong> reserva de 3–7 días de agua, comida y batería, y <strong>(4)</strong> pausar 10 segundos antes de tocar mensajes urgentes. <a href='preparedness.html'>Ver Plan de Preparación →</a>",
+          "Selbst wenn <em>Ihre</em> Geräte sicher sind, können Banken oder Versorger bei Störungen tagelang offline sein. Vier ruhige Gewohnheiten helfen sofort: <strong>(1)</strong> Zweitkarte bei einer 2. Bank + etwas privates Bargeld, <strong>(2)</strong> vierteljährliche Offline-Kontoauszüge & Telefonnummern, <strong>(3)</strong> 3–7 Tage Wasser/Vorrat/Powerbank und <strong>(4)</strong> 10 Sekunden Pause vor jedem hektischen „Konto wiederhergestellt“-Link. <a href='preparedness.html'>Zum Vorsorge-Plan →</a>"
+        ),
+        svg: svgOutageBuffer(),
+        whatIsTitle: t3("Why is offline readiness part of a cybersecurity plan?", "¿Por qué la preparación sin internet forma parte de la ciberseguridad?", "Warum gehört Offline-Vorsorge zur Cybersicherheit?"),
+        whatIsBody: t3(
+          "Cybersecurity isn’t only stopping hackers — it’s also staying calm and comfortable if a company you rely on gets hacked and takes its website offline for a week. Plus, scammers love sending fake “click here to restore access” messages during outages, so being prepared lets you ignore them calmly.",
+          "La ciberseguridad no es solo frenar ataques: también es vivir tranquilo si un banco o empresa que usas sufre un incidente y apaga su web por unos días. Además, los estafadores aprovechan las caídas para mandar enlaces falsos — estar preparado te permite ignorarlos sin estrés.",
+          "Cybersicherheit bedeutet nicht nur Angriffe abzuwehren, sondern auch ruhig zu bleiben, falls ein Dienstleister nach einem Vorfall tagelang offline ist. Und weil Betrüger bei Ausfällen massenhaft Fake-Links schicken, schützt gute Vorsorge doppelt."
+        ),
+        undoText: t3(
+          "<strong>Completely flexible:</strong> Adjust your supplies anytime, and whenever you save fresh quarterly PDF statements, cross-cut shred old paper copies and empty your computer’s Trash after deleting outdated files.",
+          "<strong>Totalmente flexible:</strong> Ajusta tus reservas cuando quieras, y cada vez que guardes nuevos estados de cuenta trimestrales, tritura los viejos y vacía la Papelera de tu computadora.",
+          "<strong>Völlig flexibel:</strong> Passen Sie Vorräte jederzeit an — und wenn Sie neue Quartals-PDFs speichern, schreddern Sie alte Ausdrucke und leeren Sie den Papierkorb."
+        ),
+        ctaLabel: t3("See My Intermediate Finish →", "Ver mi Resumen Intermedio →", "Zur Fortgeschrittenen-Übersicht →")
+      },
+      {
+        id: "inter-done",
+        phase: t3("Intermediate Complete! • Well Done", "¡Nivel Intermedio Completado! • ¡Excelente!", "Fortgeschritten abgeschlossen! • Großartig"),
+        title: t3("Outstanding work — your extra security shields are in place", "Excelente trabajo — tus escudos extra de seguridad están listos", "Großartige Arbeit — Ihre zusätzlichen Schutzschilde stehen"),
+        body: t3(
+          "You’ve gone well beyond the basics — separating smart gadgets, filtering scam websites at the router, tidying old email permissions, backing up offline, and preparing for outages. Remember: you never have to do everything in one sitting; come back whenever you like.",
+          "Has ido mucho más allá de lo básico: separaste aparatos inteligentes, filtraste sitios de estafa desde el router, limpiaste permisos viejos de correo, hiciste tu respaldo físico y te preparaste para caídas. Recuerda: puedes volver a cualquier paso cuando quieras sin presión.",
+          "Sie sind weit über die Grundlagen hinausgegangen — Smart-Geräte getrennt, Betrugsseiten am Router gefiltert, alte E-Mail-Rechte aufgeräumt, offline gesichert und für Ausfälle vorgesorgt. Sie können jederzeit entspannt zurückkehren."
+        ),
+        svg: svgInterCelebration(),
+        isFinal: true
+      }
+    ];
+  }
+
   // ---------- INLINE 4-4-4-4 CALM BREATHER ----------
 
   let breathTimer = null;
@@ -745,8 +1305,12 @@
       "Schritt-für-Schritt begleiten — Persönlicher Cybersicherheitsplan"
     );
     const map = [
-      ["guidedEyebrow", t3("Calm Guided Mode • One Gentle Step at a Time", "Modo Guiado Tranquilo • Un Paso Suave a la Vez", "Ruhiger Geführter Modus • Ein sanfter Schritt nach dem anderen")],
-      ["guidedPageTitle", t3("Guide Me Through Securing My Digital Life", "Guíame Paso a Paso para Proteger mi Vida Digital", "Begleiten Sie mich Schritt für Schritt zu mehr Sicherheit")],
+      ["guidedEyebrow", state.track === "intermediate"
+        ? t3("Calm Guided Mode • Intermediate Walkthrough (Level 2)", "Modo Guiado Tranquilo • Recorrido Intermedio (Nivel 2)", "Ruhiger Geführter Modus • Fortgeschrittenen-Rundgang (Stufe 2)")
+        : t3("Calm Guided Mode • One Gentle Step at a Time", "Modo Guiado Tranquilo • Un Paso Suave a la Vez", "Ruhiger Geführter Modus • Ein sanfter Schritt nach dem anderen")],
+      ["guidedPageTitle", state.track === "intermediate"
+        ? t3("Guide Me Through Intermediate Security Steps", "Guíame por los Pasos Intermedios de Seguridad", "Begleiten Sie mich durch die Fortgeschrittenen-Schritte")
+        : t3("Guide Me Through Securing My Digital Life", "Guíame Paso a Paso para Proteger mi Vida Digital", "Begleiten Sie mich Schritt für Schritt zu mehr Sicherheit")],
       ["guidedPageSub", t3("No rush, no jargon, and no test. Move at your own pace — you can pause, skip, take a breather, or undo any step whenever you want.", "Sin apuros, sin jerga y sin exámenes. Avanza a tu propio ritmo — puedes pausar, saltar, respirar 1 minuto o deshacer cualquier paso.", "Keine Eile, kein Fachchinesisch, keine Prüfung. Gehen Sie in Ihrem Tempo — Sie können jederzeit pausieren, überspringen, durchatmen oder Schritte rückgängig machen.")],
       ["guidedBreatherToggle", t3("🌿 Need a 1-Minute Breather?", "🌿 ¿Necesitas 1 minuto para respirar?", "🌿 1 Minute Atempause gefällig?")],
       ["guidedBreatherHeading", t3("Take a gentle 1-minute pause right here", "Toma una pausa tranquila de 1 minuto aquí mismo", "Nehmen Sie sich hier eine ruhige Minute Pause")],
@@ -855,14 +1419,24 @@
     const stage = document.getElementById("guidedStage");
     if (!stage) return;
 
-    const steps = getSteps();
-    const idx = Math.max(0, Math.min(state.step, steps.length - 1));
+    const isInter = state.track === "intermediate";
+    const steps = isInter ? getIntermediateSteps() : getSteps();
+    const rawIdx = isInter ? state.interStep : state.step;
+    const idx = Math.max(0, Math.min(rawIdx, steps.length - 1));
     const cur = steps[idx];
+    const doneMap = isInter ? state.interDone : state.done;
 
     const dotsHtml = steps.map((s, i) => {
-      const cls = i === idx ? "active" : (state.done[s.id] ? "done" : "");
+      const cls = i === idx ? "active" : (doneMap[s.id] ? "done" : "");
       return `<button type="button" class="guided-dot ${cls}" data-goto-step="${i}" aria-label="${t3(`Go to step ${i + 1}`, `Ir al paso ${i + 1}`, `Zu Schritt ${i + 1}`)}" ${i === idx ? 'aria-current="step"' : ""}></button>`;
     }).join("");
+
+    const trackBarHtml = isInter ? `
+      <div class="guided-track-bar" id="guidedTrackBar">
+        <span class="guided-track-pill">${t3("Intermediate Track • Level 2", "Nivel Intermedio • Escudos Extra", "Fortgeschritten • Stufe 2")}</span>
+        <button type="button" class="guided-track-switch" id="guidedSwitchToBasicBtn">${t3("← Back to Basic Walkthrough", "← Volver al Recorrido Básico", "← Zurück zum Basis-Rundgang")}</button>
+      </div>
+    ` : "";
 
     const routerChoiceHtml = cur.hasRouterChoice ? `
       <div class="guided-choice-block" role="group" aria-label="${t3("Choose your router situation", "Elige tu tipo de router", "Wählen Sie Ihre Router-Situation")}">
@@ -892,6 +1466,21 @@
         <span class="guided-ip-label">${t3("Tap to preview your provider’s typical address:", "Prueba cómo se ve la dirección de tu proveedor:", "Tippen Sie an, um die typische Adresse Ihres Anbieters zu sehen:")}</span>
         <div class="guided-ip-chips">
           ${ipChips.map(c => `<button type="button" class="guided-ip-chip${state.selectedIp === c.ip ? " active" : ""}" data-ip-val="${c.ip}">${c.label}</button>`).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    const dnsChips = [
+      { id: "quad9", label: t3("Quad9 (9.9.9.9 • Nonprofit)", "Quad9 (9.9.9.9 • Sin fines de lucro)", "Quad9 (9.9.9.9 • Gemeinnützig)") },
+      { id: "cf-sec", label: t3("Cloudflare Security (1.1.1.2)", "Cloudflare Security (1.1.1.2)", "Cloudflare Security (1.1.1.2)") },
+      { id: "cf-family", label: t3("Cloudflare Family (1.1.1.3)", "Cloudflare Familia (1.1.1.3)", "Cloudflare Familie (1.1.1.3)") }
+    ];
+
+    const dnsPickerHtml = cur.hasDnsPicker ? `
+      <div class="guided-ip-picker" role="group" aria-label="${t3("Preview free malware-blocking DNS addresses", "Elige un DNS gratuito con filtro de seguridad", "Kostenlose Sicherheits-DNS-Adressen anzeigen")}">
+        <span class="guided-ip-label">${t3("Tap a free security DNS to preview the exact numbers to type:", "Toca un DNS gratuito para ver los números exactos a escribir:", "Tippen Sie einen kostenlosen Sicherheits-DNS an:")}</span>
+        <div class="guided-ip-chips">
+          ${dnsChips.map(c => `<button type="button" class="guided-ip-chip${state.selectedDns === c.id ? " active" : ""}" data-dns-val="${c.id}">${c.label}</button>`).join("")}
         </div>
       </div>
     ` : "";
@@ -980,6 +1569,44 @@
       </details>
     ` : "";
 
+    const interCheckupDrawerHtml = cur.hasInterCheckupDrawer ? `
+      <details class="guided-action-drawer" id="guidedInterCheckupDrawer">
+        <summary>
+          <span class="guided-action-icon" aria-hidden="true">&#128269;</span>
+          <span class="guided-action-text">
+            <strong>${t3("Open my free, safe checkup links (read-only)", "Abrir mis enlaces seguros y gratuitos de chequeo", "Kostenlose, sichere Check-Links öffnen")}</strong>
+            <span>${t3("Have I Been Pwned, GRC ShieldsUP!, Fing &amp; Malwarebytes Free", "Have I Been Pwned, GRC ShieldsUP!, Fing y Malwarebytes Gratis", "Have I Been Pwned, GRC ShieldsUP!, Fing &amp; Malwarebytes Free")}</span>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-action-body">
+          <div class="guided-quick-cards" id="guidedInterCheckupCards">
+            <div class="guided-quick-card credit">
+              <h3>${t3("Home Network &amp; Ports", "Red de Casa y Puertos", "Heimnetz &amp; Ports")}</h3>
+              <div class="guided-quick-sub">${t3("Free, read-only checks", "Chequeos gratis de solo lectura", "Kostenlose Lese-Checks")}</div>
+              <ul class="guided-quick-list">
+                <li><a href="https://www.grc.com/shieldsup" target="_blank" rel="noopener noreferrer">GRC ShieldsUP! &nearr;</a> <span>${t3("Choose All Service Ports", "Elige All Service Ports", "All Service Ports wählen")}</span></li>
+                <li><strong>${t3("Connected Devices:", "Equipos Conectados:", "Verbundene Geräte:")}</strong> <span>${t3("Router app or Fing app", "App del router o app Fing", "Router-App oder Fing-App")}</span></li>
+              </ul>
+            </div>
+            <div class="guided-quick-card mobile">
+              <h3>${t3("Email &amp; Device Check", "Correo y Computadora", "E-Mail &amp; Gerät")}</h3>
+              <div class="guided-quick-sub">${t3("Trusted free tools", "Herramientas gratis confiables", "Geprüfte kostenlose Tools")}</div>
+              <ul class="guided-quick-list">
+                <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">Have I Been Pwned &nearr;</a> <span>${t3("Check old email leaks", "Revisar filtraciones", "Alte E-Mail-Lecks prüfen")}</span></li>
+                <li><a href="https://www.virustotal.com" target="_blank" rel="noopener noreferrer">VirusTotal &nearr;</a> <span>${t3("Check suspicious links", "Revisar enlaces raros", "Verdächtige Links prüfen")}</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="guided-quick-more">${t3(
+            "Want the full worksheet with Malwarebytes tips? Open <a href='scans.html'>Guide 4: Security Scans</a> anytime.",
+            "¿Quieres la hoja completa con consejos de Malwarebytes? Abre <a href='scans.html'>Guía 4: Escaneos de Seguridad</a> cuando quieras.",
+            "Möchten Sie das komplette Arbeitsblatt mit Malwarebytes-Tipps? Öffnen Sie <a href='scans.html'>Leitfaden 4: Sicherheits-Scans</a>."
+          )}</p>
+        </div>
+      </details>
+    ` : "";
+
     const whatIsHtml = cur.whatIsTitle ? `
       <details class="guided-explainer" id="guidedExplainer">
         <summary>
@@ -1001,19 +1628,52 @@
       </details>
     ` : "";
 
-    const completedCount = Object.keys(state.done).length;
+    const completedCount = Object.keys(doneMap).length;
     const actionStepTotal = steps.length - 1;
+    const hasInterProgress = state.interStep > 0 || Object.keys(state.interDone).length > 0;
+    const intermediateDrawerHtml = (!isInter && cur.isFinal) ? `
+      <details class="guided-inter-drawer" id="guidedIntermediateDrawer">
+        <summary>
+          <span class="guided-inter-drawer-icon" aria-hidden="true">&#10024;</span>
+          <span class="guided-inter-drawer-label">${t3(
+            "Feel ready to perform some additional security steps?",
+            "¿Te sientes listo para realizar algunos pasos adicionales de seguridad?",
+            "Fühlen Sie sich bereit für ein paar zusätzliche Sicherheits-Schritte?"
+          )}</span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-inter-drawer-body">
+          <div class="guided-inter-invite" id="guidedIntermediateInvite">
+            <div class="guided-inter-invite-eyebrow">${t3("Optional Next Level • Intermediate Walkthrough", "Siguiente Nivel Opcional • Recorrido Intermedio", "Optionaler nächster Schritt • Fortgeschritten")}</div>
+            <p class="guided-inter-invite-desc">${t3(
+              "Zero rush — only if you feel up to it today (or come back next week). Our calm 8-screen <strong>Intermediate Walkthrough</strong> walks you through Guest/IoT Wi-Fi, malware-blocking DNS, email &amp; app cleanup, offline backups, home checkups, and outage readiness.",
+              "Sin ningún apuro — solo si te sientes con ánimo hoy (o vuelve la próxima semana). Nuestro tranquilo <strong>Recorrido Intermedio</strong> de 8 pantallas te guía por Wi-Fi para invitados/IoT, DNS seguro, limpieza de correo y apps, respaldo físico, chequeo de tu red y preparación sin internet.",
+              "Ganz ohne Druck — nur, wenn Sie heute Lust dazu haben (oder kommen Sie nächste Woche wieder). Unser ruhiger 8-Schritte-<strong>Fortgeschrittenen-Rundgang</strong> führt durch Gäste-/IoT-WLAN, sicheres DNS, E-Mail- &amp; App-Aufräumen, Offline-Backup, Heimnetz-Check und Ausfall-Vorsorge."
+            )}</p>
+            <button type="button" class="guided-inter-cta-btn" id="guidedStartIntermediateBtn">${hasInterProgress
+              ? t3("Continue Intermediate Walkthrough →", "Continuar Recorrido Intermedio →", "Fortgeschrittenen-Rundgang fortsetzen →")
+              : t3("Start Intermediate Walkthrough →", "Comenzar Recorrido Intermedio →", "Fortgeschrittenen-Rundgang starten →")}</button>
+          </div>
+        </div>
+      </details>
+    ` : "";
+
     const footerHtml = cur.isFinal
       ? `
         <div class="guided-final-summary">
-          <p>${t3(
-            `You completed <strong>${completedCount}</strong> of ${actionStepTotal} guided steps so far. Come back anytime to do another piece whenever you feel up to it.`,
-            `Completaste <strong>${completedCount}</strong> de ${actionStepTotal} pasos guiados en esta sesión. Puedes volver cuando quieras y retomar cualquier paso sin presión.`,
-            `Sie haben bisher <strong>${completedCount}</strong> von ${actionStepTotal} geführten Schritten abgeschlossen. Kommen Sie jederzeit entspannt zurück, um einen weiteren Schritt zu machen.`
-          )}</p>
+          ${isInter
+            ? `<p>${t3(
+                `You completed <strong>${completedCount}</strong> of ${actionStepTotal} intermediate steps so far. Come back anytime to revisit any shield at your own pace.`,
+                `Completaste <strong>${completedCount}</strong> de ${actionStepTotal} pasos intermedios hasta ahora. Puedes volver cuando quieras a repasar cualquier paso sin presión.`,
+                `Sie haben bisher <strong>${completedCount}</strong> von ${actionStepTotal} Fortgeschrittenen-Schritten abgeschlossen. Kommen Sie jederzeit entspannt zurück.`
+              )}</p>`
+            : intermediateDrawerHtml}
           <div class="guided-final-actions">
             <a class="guided-next-btn" href="overview.html">${t3("Go to Plan Overview →", "Ir al Resumen del Plan →", "Zur Plan-Übersicht →")}</a>
-            <button type="button" class="guided-back-btn" id="guidedRestartBtn">${t3("↺ Review Again from Step 1", "↺ Empezar de Nuevo desde el Paso 1", "↺ Ab Schritt 1 erneut ansehen")}</button>
+            <button type="button" class="guided-back-btn" id="guidedRestartBtn">${isInter
+              ? t3("↺ Review Intermediate from Step 1", "↺ Repasar Intermedio desde el Paso 1", "↺ Fortgeschritten ab Schritt 1 ansehen")
+              : t3("↺ Review Again from Step 1", "↺ Empezar de Nuevo desde el Paso 1", "↺ Ab Schritt 1 erneut ansehen")}</button>
+            ${isInter ? `<button type="button" class="guided-back-btn" id="guidedReturnBasicBtn">${t3("← Back to Basic Walkthrough", "← Volver al Recorrido Básico", "← Zurück zum Basis-Rundgang")}</button>` : ""}
           </div>
         </div>
       `
@@ -1028,7 +1688,8 @@
       `;
 
     stage.innerHTML = `
-      <article class="guided-card">
+      <article class="guided-card${isInter ? " is-intermediate" : ""}">
+        ${trackBarHtml}
         <div class="guided-card-top">
           <span class="guided-phase-pill">${cur.phase}</span>
           <span class="guided-step-count">${t3(`Step ${idx + 1} of ${steps.length}`, `Paso ${idx + 1} de ${steps.length}`, `Schritt ${idx + 1} von ${steps.length}`)}</span>
@@ -1040,12 +1701,14 @@
         <p class="guided-card-body">${cur.body}</p>
 
         ${ipPickerHtml}
+        ${dnsPickerHtml}
 
         <div class="guided-art-frame">${cur.svg}</div>
 
         ${routerChoiceHtml}
         ${pmCompareHtml}
         ${creditSimCardsHtml}
+        ${interCheckupDrawerHtml}
         ${whatIsHtml}
         ${undoHtml}
         ${footerHtml}
@@ -1061,7 +1724,8 @@
     // Bind interactive controls
     stage.querySelectorAll("[data-goto-step]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.step = Number(btn.dataset.gotoStep);
+        if (isInter) state.interStep = Number(btn.dataset.gotoStep);
+        else state.step = Number(btn.dataset.gotoStep);
         saveState(state);
         render();
       });
@@ -1082,6 +1746,31 @@
         render();
       });
     });
+
+    stage.querySelectorAll("[data-dns-val]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedDns = btn.dataset.dnsVal;
+        saveState(state);
+        render();
+      });
+    });
+
+    stage.querySelector("#guidedStartIntermediateBtn")?.addEventListener("click", () => {
+      state.track = "intermediate";
+      if (state.interStep >= TOTAL_INTER_STEPS - 1) state.interStep = 0;
+      saveState(state);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const switchToBasic = () => {
+      state.track = "basic";
+      saveState(state);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    stage.querySelector("#guidedSwitchToBasicBtn")?.addEventListener("click", switchToBasic);
+    stage.querySelector("#guidedReturnBasicBtn")?.addEventListener("click", switchToBasic);
 
     if (cur.hasPmCompare && pmCatalog) {
       const pmDrawer = stage.querySelector("#guidedPmDrawer");
@@ -1139,27 +1828,33 @@
     }
 
     stage.querySelector("#guidedBackBtn")?.addEventListener("click", () => {
-      if (state.step > 0) {
-        state.step--;
-        saveState(state);
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (isInter) {
+        if (state.interStep > 0) state.interStep--;
+      } else {
+        if (state.step > 0) state.step--;
       }
+      saveState(state);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     stage.querySelector("#guidedSkipBtn")?.addEventListener("click", () => {
-      if (state.step < steps.length - 1) {
-        state.step++;
-        saveState(state);
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (isInter) {
+        if (state.interStep < steps.length - 1) state.interStep++;
+      } else {
+        if (state.step < steps.length - 1) state.step++;
       }
+      saveState(state);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     stage.querySelector("#guidedNextBtn")?.addEventListener("click", () => {
-      state.done[cur.id] = true;
-      if (state.step < steps.length - 1) {
-        state.step++;
+      doneMap[cur.id] = true;
+      if (isInter) {
+        if (state.interStep < steps.length - 1) state.interStep++;
+      } else {
+        if (state.step < steps.length - 1) state.step++;
       }
       saveState(state);
       render();
@@ -1167,7 +1862,8 @@
     });
 
     stage.querySelector("#guidedRestartBtn")?.addEventListener("click", () => {
-      state.step = 0;
+      if (isInter) state.interStep = 0;
+      else state.step = 0;
       saveState(state);
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
