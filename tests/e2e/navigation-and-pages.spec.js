@@ -1871,7 +1871,9 @@ test.describe("First-Visit Welcome Modal", () => {
     await page.locator("#guidedNextBtn").click();
     await expect(page.locator(".guided-step-count")).toContainText("Step 8 of 8");
     await expect(page.locator(".guided-card-title")).toContainText("Outstanding work");
-    await expect(page.locator(".guided-final-summary")).toContainText("of 7 intermediate steps");
+    await expect(page.locator(".guided-final-summary")).not.toContainText("of 7 intermediate steps");
+    await expect(page.locator("#guidedAdvancedDrawer")).toContainText("Feel ready to perform some advanced security steps?");
+    await expect(page.locator("#guidedAdvancedInvite")).toBeHidden();
 
     // Verify zero horizontal overflow in EN, ES, and DE
     const overflowEn = await page.evaluate(() =>
@@ -1900,5 +1902,101 @@ test.describe("First-Visit Welcome Modal", () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflowDe, "Intermediate walkthrough should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+  });
+
+  test("Intermediate Step 8 invites users to the 6-screen Advanced walkthrough (Firewalla, MAC, YubiKey, KeePassXC, OPSEC) in EN, ES & DE", async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("cyber_welcome_seen_v1", "1");
+        if (!localStorage.getItem("cyber_guided_walkthrough_v1")) {
+          localStorage.setItem("cyber_guided_walkthrough_v1", JSON.stringify({
+            track: "intermediate",
+            interStep: 7,
+            interDone: {}
+          }));
+        }
+      } catch (e) {}
+    });
+    await page.goto("/guided-walkthrough.html");
+
+    await expect(page.locator(".guided-step-count")).toContainText("Step 8 of 8");
+    const advDrawer = page.locator("#guidedAdvancedDrawer");
+    const advInvite = page.locator("#guidedAdvancedInvite");
+    await expect(advDrawer).toBeVisible();
+    await expect(advDrawer).toContainText("Feel ready to perform some advanced security steps?");
+    await expect(advInvite).toBeHidden();
+
+    // Expand drawer -> verify Optional Next Level • Advanced Walkthrough box & CTA hover gradient
+    await advDrawer.locator("summary").click();
+    await expect(advInvite).toBeVisible();
+    await expect(advInvite).toContainText("Optional Next Level • Advanced Walkthrough");
+    const startAdvBtn = page.locator("#guidedStartAdvancedBtn");
+    await expect(startAdvBtn).toContainText("Start Advanced Walkthrough");
+    await startAdvBtn.hover();
+    const hoverBg = await startAdvBtn.evaluate(el => getComputedStyle(el).backgroundImage);
+    expect(hoverBg, "Advanced CTA hover state must preserve gradient").toContain("linear-gradient");
+
+    // Enter Advanced Walkthrough -> Step 1 of 6 (Firewalla)
+    await startAdvBtn.click();
+    await expect(page.locator("#guidedTrackBar")).toBeVisible();
+    await expect(page.locator("#guidedTrackBar")).toContainText("Advanced Track");
+    await expect(page.locator(".guided-step-count")).toContainText("Step 1 of 6");
+    await expect(page.locator(".guided-card-title")).toContainText("Firewalla");
+
+    // Step 2 (MAC Allow-List) -> Step 3 (YubiKey) -> Step 4 (KeePassXC + collapsible drawer)
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("MAC Allow-List");
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("YubiKey");
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 4 of 6");
+    await expect(page.locator(".guided-card-title")).toContainText("KeePassXC");
+    const kpDrawer = page.locator("#guidedAdvKeepassDrawer");
+    await expect(kpDrawer).toBeVisible();
+    await expect(page.locator("#guidedAdvKeepassCards")).toBeHidden();
+    await kpDrawer.locator("summary").click();
+    await expect(page.locator("#guidedAdvKeepassCards")).toBeVisible();
+    await expect(page.locator("#guidedAdvKeepassCards")).toContainText("KeePassium");
+
+    // Reload remembers Step 4 of 6 on Advanced track
+    await page.reload();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 4 of 6");
+    await expect(page.locator(".guided-card-title")).toContainText("KeePassXC");
+
+    // Step 5 (Label OPSEC) -> Step 6 (Advanced Finish)
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-card-title")).toContainText("OPSEC");
+    await page.locator("#guidedNextBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Step 6 of 6");
+    await expect(page.locator(".guided-card-title")).toContainText("Bravo");
+
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "Advanced walkthrough should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // Switch to Spanish & return to Intermediate Step 8 -> verify ES dropdown & Continue CTA
+    await selectLang(page, "es");
+    await expect(page.locator(".guided-card-title")).toContainText("Bravo");
+    await page.locator("#guidedReturnInterBtn").click();
+    await expect(page.locator("#guidedAdvancedDrawer")).toContainText("¿Te sientes listo para realizar algunos pasos avanzados de seguridad?");
+    await page.locator("#guidedAdvancedDrawer summary").click();
+    await expect(page.locator("#guidedStartAdvancedBtn")).toContainText("Continuar Recorrido Avanzado");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "Intermediate Step 8 Advanced prompt should not overflow in ES").toBeLessThanOrEqual(1);
+
+    // Switch to German -> launch Advanced & check zero overflow
+    await selectLang(page, "de");
+    await expect(page.locator("#guidedAdvancedDrawer")).toContainText("Fühlen Sie sich bereit für ein paar fortgeschrittene Experten-Schritte?");
+    await page.locator("#guidedAdvancedDrawer summary").click();
+    await page.locator("#guidedStartAdvancedBtn").click();
+    await expect(page.locator(".guided-step-count")).toContainText("Schritt 1 von 6");
+    await expect(page.locator(".guided-card-title")).toContainText("Firewalla");
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "Advanced walkthrough should not overflow horizontally in DE").toBeLessThanOrEqual(1);
   });
 });

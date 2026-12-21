@@ -1,4 +1,4 @@
-// Calm, anxiety-friendly visual guided walkthrough — Basic (9 screens) + Intermediate (8 screens)
+// Calm, anxiety-friendly visual guided walkthrough — Basic (9 screens) + Intermediate (8 screens) + Advanced (6 screens)
 // Trilingual (English, Panamanian Spanish & German). Saves spot privately in localStorage,
 // includes friendly trilingual SVGs, "What is this?" explainers, inline 4-4-4-4 breather,
 // and per-screen Rollback / Undo safety nets.
@@ -6,6 +6,7 @@
   const STATE_KEY = "cyber_guided_walkthrough_v1";
   const TOTAL_BASIC_STEPS = 9;
   const TOTAL_INTER_STEPS = 8;
+  const TOTAL_ADV_STEPS = 6;
 
   function getLang() {
     return (window.CyberI18n && typeof window.CyberI18n.getLang === "function")
@@ -26,29 +27,36 @@
   function readState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-      const hashTrack = window.location.hash === "#intermediate" ? "intermediate" : null;
+      const hashTrack = window.location.hash === "#advanced"
+        ? "advanced"
+        : (window.location.hash === "#intermediate" ? "intermediate" : null);
+      const savedTrack = (raw.track === "advanced" || raw.track === "intermediate") ? raw.track : "basic";
       return {
-        track: hashTrack || (raw.track === "intermediate" ? "intermediate" : "basic"),
+        track: hashTrack || savedTrack,
         step: Number.isInteger(raw.step) && raw.step >= 0 && raw.step < TOTAL_BASIC_STEPS ? raw.step : 0,
         interStep: Number.isInteger(raw.interStep) && raw.interStep >= 0 && raw.interStep < TOTAL_INTER_STEPS ? raw.interStep : 0,
+        advStep: Number.isInteger(raw.advStep) && raw.advStep >= 0 && raw.advStep < TOTAL_ADV_STEPS ? raw.advStep : 0,
         routerPath: raw.routerPath === "own" ? "own" : "isp",
         selectedIp: typeof raw.selectedIp === "string" && raw.selectedIp ? raw.selectedIp : "192.168.0.1",
         selectedPm: PM_IDS.includes(raw.selectedPm) ? raw.selectedPm : "bitwarden",
         selectedDns: DNS_IDS.includes(raw.selectedDns) ? raw.selectedDns : "quad9",
         done: raw.done && typeof raw.done === "object" ? raw.done : {},
-        interDone: raw.interDone && typeof raw.interDone === "object" ? raw.interDone : {}
+        interDone: raw.interDone && typeof raw.interDone === "object" ? raw.interDone : {},
+        advDone: raw.advDone && typeof raw.advDone === "object" ? raw.advDone : {}
       };
     } catch (e) {
       return {
         track: "basic",
         step: 0,
         interStep: 0,
+        advStep: 0,
         routerPath: "isp",
         selectedIp: "192.168.0.1",
         selectedPm: "bitwarden",
         selectedDns: "quad9",
         done: {},
-        interDone: {}
+        interDone: {},
+        advDone: {}
       };
     }
   }
@@ -1232,6 +1240,394 @@
     ];
   }
 
+  // ---------- ADVANCED TRACK FRIENDLY TRILINGUAL SVGs ----------
+
+  function svgFirewalla() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 278" role="img" aria-label="${t3("Friendly diagram showing a dedicated Firewalla hardware firewall sitting between your ISP modem and Wi-Fi access point", "Diagrama amigable mostrando un firewall dedicado Firewalla entre el módem del proveedor y tu punto de acceso Wi-Fi", "Freundliche Grafik einer dedizierten Firewalla-Firewall zwischen Anbieter-Modem und WLAN-Access-Point")}">
+        <defs>
+          <linearGradient id="gwAdvBg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eef2ff"/>
+            <stop offset="100%" stop-color="#fffbeb"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="278" rx="18" fill="url(#gwAdvBg1)"/>
+
+        <!-- Left: ISP Modem (Bridge Mode) -->
+        <rect x="22" y="66" width="142" height="146" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="36" y="82" width="114" height="28" rx="8" fill="#f1f5f9"/>
+        <text x="93" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">${t3("ISP Modem", "Módem ISP", "Anbieter-Modem")}</text>
+        <rect x="52" y="128" width="82" height="30" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
+        <circle cx="68" cy="143" r="4" fill="#22c55e"/>
+        <circle cx="82" cy="143" r="4" fill="#22c55e"/>
+        <text x="93" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${t3("Bridge Mode", "Modo Puente", "Bridge-Modus")}</text>
+        <text x="93" y="198" text-anchor="middle" font-size="10" fill="#64748b">${t3("(Plain pipe only)", "(Solo puente)", "(Nur Durchleitung)")}</text>
+
+        <!-- Arrow 1 -->
+        <line x1="168" y1="139" x2="200" y2="139" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 192 131 L 202 139 L 192 147" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Center: Firewalla Dedicated Firewall -->
+        <rect x="206" y="28" width="228" height="222" rx="18" fill="#ffffff" stroke="#4f46e5" stroke-width="2.8"/>
+        <rect x="222" y="42" width="196" height="32" rx="9" fill="#eef2ff"/>
+        <text x="320" y="63" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3730a3">Firewalla Purple / Gold</text>
+
+        <!-- Shield badge -->
+        <path d="M 320 84 L 350 96 L 350 119 C 350 137 337 150 320 157 C 303 150 290 137 290 119 L 290 96 Z" fill="#4f46e5"/>
+        <path d="M 307 120 L 316 129 L 334 109" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="222" y="168" width="196" height="66" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+        <text x="320" y="187" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">${t3("✓ Auto-blocks threats", "✓ Bloquea amenazas solo", "✓ Blockt Gefahren auto.")}</text>
+        <text x="320" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">${t3("✓ Quarantines strangers", "✓ Aísla intrusos nuevos", "✓ Quarantäne für Fremde")}</text>
+        <text x="320" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">${t3("$0/mo • Simple phone app", "$0/mes • App sencilla", "0 €/Mo. • Einfache App")}</text>
+
+        <!-- Arrow 2 -->
+        <line x1="438" y1="139" x2="470" y2="139" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 462 131 L 472 139 L 462 147" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right: Wi-Fi Access Point -->
+        <rect x="476" y="66" width="142" height="146" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>
+        <rect x="490" y="82" width="114" height="28" rx="8" fill="#dcfce7"/>
+        <text x="547" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">${t3("Wi-Fi AP", "Antena Wi-Fi", "WLAN-AP")}</text>
+        <path d="M 527 136 Q 547 116 567 136" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 535 147 Q 547 135 559 147" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="547" cy="156" r="5" fill="#16a34a"/>
+        <text x="547" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Firewalla AP7</text>
+        <text x="547" y="198" text-anchor="middle" font-size="10" fill="#475569">${t3("or UniFi AP", "o antena UniFi", "oder UniFi AP")}</text>
+      </svg>`;
+  }
+
+  function svgMacAllowlist() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 286" role="img" aria-label="${t3("Two-step MAC allow-list drawing: first turn OFF Private Wi-Fi Address on home phones, then turn ON MAC Allow-List in your router", "Dibujo en 2 pasos de Lista Blanca MAC: primero apagar Dirección Wi-Fi Privada en tus celulares de casa y luego encender Lista MAC en el router", "2-Schritte-MAC-Filter-Grafik: zuerst Private WLAN-Adresse auf eigenen Handys AUS, dann MAC-Allow-List im Router EIN")}">
+        <rect width="640" height="286" rx="18" fill="#f8fafc"/>
+
+        <!-- Left: Step 1 on Family Phone FIRST -->
+        <rect x="24" y="20" width="278" height="246" rx="22" fill="#ffffff" stroke="#d97706" stroke-width="2.4"/>
+        <rect x="40" y="34" width="246" height="32" rx="9" fill="#fef3c7"/>
+        <text x="163" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">${t3("STEP 1: ON EACH PHONE FIRST", "PASO 1: PRIMERO EN TU CELULAR", "SCHRITT 1: ZUERST AM HANDY")}</text>
+
+        <rect x="40" y="80" width="246" height="82" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+        <text x="54" y="102" font-size="11" font-weight="700" fill="#78350f">${t3("Wi-Fi → HomeWiFi → (i)", "Wi-Fi → MiCasa → (i)", "WLAN → HeimWLAN → (i)")}</text>
+        <text x="54" y="124" font-size="12" font-weight="800" fill="#0f172a">${t3("Private Wi-Fi Address", "Dirección Wi-Fi Privada", "Private WLAN-Adresse")}</text>
+        <text x="54" y="146" font-size="10.5" fill="#92400e">${t3("Turn OFF for Home Wi-Fi only", "Apagar solo en tu casa", "Nur für Heim-WLAN auf AUS")}</text>
+        <rect x="220" y="110" width="52" height="26" rx="13" fill="#cbd5e1"/>
+        <circle cx="233" cy="123" r="9.5" fill="#ffffff"/>
+
+        <rect x="40" y="176" width="246" height="72" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+        <text x="163" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${t3("Why do this first?", "¿Por qué hacerlo primero?", "Warum zuerst?")}</text>
+        <text x="163" y="216" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Stops your phone changing its", "Evita que tu celular cambie su", "Verhindert, dass Ihr Handy")}</text>
+        <text x="163" y="232" text-anchor="middle" font-size="10.5" fill="#475569">${t3("ID & locking itself out!", "ID y se quede sin Wi-Fi.", "sich selbst aussperrt!")}</text>
+
+        <!-- Arrow -->
+        <line x1="308" y1="143" x2="332" y2="143" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 325 135 L 334 143 L 325 151" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right: Step 2 in Router App -->
+        <rect x="338" y="20" width="278" height="246" rx="22" fill="#ffffff" stroke="#4f46e5" stroke-width="2.4"/>
+        <rect x="354" y="34" width="246" height="32" rx="9" fill="#eef2ff"/>
+        <text x="477" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">${t3("STEP 2: ROUTER ALLOW-LIST", "PASO 2: LISTA DEL ROUTER", "SCHRITT 2: ROUTER-LISTE")}</text>
+
+        <rect x="354" y="80" width="246" height="36" rx="9" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="368" y="103" font-size="11.5" font-weight="700" fill="#0f172a">${t3("My Phone", "Mi Celular", "Mein Handy")} <tspan font-family="ui-monospace, monospace" font-size="10" fill="#64748b">A4:5E:60…</tspan></text>
+        <text x="588" y="103" text-anchor="end" font-size="11.5" font-weight="800" fill="#16a34a">✓</text>
+
+        <rect x="354" y="124" width="246" height="36" rx="9" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="368" y="147" font-size="11.5" font-weight="700" fill="#0f172a">${t3("My Laptop", "Mi Laptop", "Mein Laptop")} <tspan font-family="ui-monospace, monospace" font-size="10" fill="#64748b">B8:27:EB…</tspan></text>
+        <text x="588" y="147" text-anchor="end" font-size="11.5" font-weight="800" fill="#16a34a">✓</text>
+
+        <rect x="354" y="168" width="246" height="36" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
+        <text x="368" y="191" font-size="11.5" font-weight="700" fill="#991b1b">${t3("Unknown Device", "Equipo Desconocido", "Fremdes Gerät")}</text>
+        <text x="588" y="191" text-anchor="end" font-size="11" font-weight="800" fill="#dc2626">${t3("Blocked", "Bloqueado", "Blockiert")}</text>
+
+        <text x="477" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${t3("Extra speed bump on top of WPA3", "Capa extra sobre tu clave WPA3", "Zusatz-Schutz über WPA3")}</text>
+      </svg>`;
+  }
+
+  function svgHardwareKeys() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 278" role="img" aria-label="${t3("Friendly drawing of two physical YubiKey hardware security keys: one daily key and one backup key stored in a home safe", "Dibujo amigable de dos llaves físicas YubiKey: una de uso diario y una de respaldo guardada en tu caja fuerte", "Freundliche Zeichnung zweier physischer Sicherheitsschlüssel (YubiKey): ein Alltagsschlüssel und ein Reserveschlüssel im Safe")}">
+        <defs>
+          <linearGradient id="gwAdvBg3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f0fdf4"/>
+            <stop offset="100%" stop-color="#eef2ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="278" rx="18" fill="url(#gwAdvBg3)"/>
+
+        <!-- Left: Daily Hardware Key -->
+        <rect x="24" y="22" width="286" height="234" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="2.4"/>
+        <rect x="42" y="38" width="250" height="30" rx="8" fill="#dcfce7"/>
+        <text x="167" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">${t3("KEY #1: DAILY KEY (USB / NFC)", "LLAVE #1: USO DIARIO", "SCHLÜSSEL #1: ALLTAG")}</text>
+
+        <!-- Friendly YubiKey shape -->
+        <rect x="86" y="92" width="38" height="30" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <rect x="122" y="84" width="126" height="46" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="176" cy="107" r="14" fill="#fbbf24" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="176" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#78350f">y</text>
+        <circle cx="228" cy="107" r="6" fill="#f8fafc"/>
+
+        <text x="167" y="162" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${t3("Tap to sign in — zero codes", "Toca para entrar — sin códigos", "Antippen statt Zahlencodes")}</text>
+        <rect x="42" y="178" width="250" height="58" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="167" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">${t3("✓ Phishing-proof hardware lock", "✓ Inmune a sitios falsos", "✓ Phishing-sichere Hardware")}</text>
+        <text x="167" y="220" text-anchor="middle" font-size="10.5" fill="#166534">${t3("Works on Google, Apple & Vault", "Sirve en Google, Apple y Bóveda", "Für Google, Apple & Tresor")}</text>
+
+        <!-- Right: Spare Backup Key in Safe -->
+        <rect x="330" y="22" width="286" height="234" rx="16" fill="#ffffff" stroke="#4f46e5" stroke-width="2.4"/>
+        <rect x="348" y="38" width="250" height="30" rx="8" fill="#eef2ff"/>
+        <text x="473" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">${t3("KEY #2: SPARE IN HOME SAFE", "LLAVE #2: RESPALDO EN SAFE", "SCHLÜSSEL #2: RESERVE IM SAFE")}</text>
+
+        <!-- Second key slightly tinted blue-silver -->
+        <rect x="392" y="92" width="38" height="30" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <rect x="428" y="84" width="126" height="46" rx="10" fill="#312e81" stroke="#1e1b4b" stroke-width="2"/>
+        <circle cx="482" cy="107" r="14" fill="#93c5fd" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="482" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#1e3a8a">y</text>
+        <circle cx="534" cy="107" r="6" fill="#f8fafc"/>
+
+        <text x="473" y="162" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${t3("Always register TWO keys!", "¡Siempre registra DOS llaves!", "Immer ZWEI Schlüssel koppeln!")}</text>
+        <rect x="348" y="178" width="250" height="58" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+        <text x="473" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${t3("✓ Zero lockout fear", "✓ Cero miedo a quedarte fuera", "✓ Kein Aussperr-Risiko")}</text>
+        <text x="473" y="220" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Lost Key #1? Key #2 unlocks all", "¿Perdiste #1? #2 abre todo", "Nr. 1 weg? Nr. 2 öffnet alles")}</text>
+      </svg>`;
+  }
+
+  function svgKeePassXC() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 278" role="img" aria-label="${t3("Drawing of a 100 percent offline encrypted KeePassXC vault file synced to an encrypted external backup drive", "Dibujo de una bóveda local 100 por ciento fuera de internet KeePassXC copiada en un disco externo de respaldo", "Zeichnung eines 100 Prozent lokalen KeePassXC-Tresors mit Kopie auf einer externen Backup-Festplatte")}">
+        <rect width="640" height="278" rx="18" fill="#f8fafc"/>
+
+        <!-- Left: Local Encrypted .kdbx Vault -->
+        <rect x="24" y="24" width="280" height="230" rx="16" fill="#ffffff" stroke="#15803d" stroke-width="2.4"/>
+        <rect x="40" y="40" width="248" height="32" rx="9" fill="#dcfce7"/>
+        <text x="164" y="61" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">${t3("100% OFFLINE VAULT FILE", "BÓVEDA 100% LOCAL", "100% OFFLINE-TRESOR")}</text>
+
+        <rect x="78" y="88" width="172" height="58" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="164" y="114" text-anchor="middle" font-size="14" font-weight="800" font-family="ui-monospace, monospace" fill="#14532d">vault.kdbx</text>
+        <text x="164" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">KeePassXC • AES-256</text>
+
+        <text x="164" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${t3("Zero cloud servers to breach", "Cero servidores en la nube", "Keine Cloud-Server angreifbar")}</text>
+        <text x="164" y="196" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Open-source • Supports YubiKey", "Código abierto • Soporta YubiKey", "Open Source • YubiKey-fähig")}</text>
+        <text x="164" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">${t3("Great as main or emergency vault", "Ideal como bóveda o respaldo", "Ideal als Haupt- oder Notfall-Tresor")}</text>
+
+        <!-- Arrow -->
+        <line x1="310" y1="139" x2="344" y2="139" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 336 131 L 346 139 L 336 147" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right: Encrypted External Backup -->
+        <rect x="352" y="24" width="264" height="230" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.4"/>
+        <rect x="368" y="40" width="232" height="32" rx="9" fill="#fef3c7"/>
+        <text x="484" y="61" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${t3("GOLDEN RULE: BACK IT UP!", "REGLA DE ORO: ¡RESPÁLDALA!", "GOLDENE REGEL: BACKUP!")}</text>
+
+        <rect x="414" y="88" width="140" height="58" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="444" cy="117" r="10" fill="#2563eb"/>
+        <text x="498" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">${t3("USB / Drive", "Disco USB", "USB-Platte")}</text>
+        <text x="498" y="131" text-anchor="middle" font-size="10" fill="#475569">${t3("2+ Copies ✓", "2+ Copias ✓", "2+ Kopien ✓")}</text>
+
+        <rect x="368" y="164" width="232" height="72" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+        <text x="484" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">${t3("You own the backups", "Tú controlas tus respaldos", "Sie sichern die Datei selbst")}</text>
+        <text x="484" y="204" text-anchor="middle" font-size="10.5" fill="#78350f">${t3("Keep copies on an external drive", "Guarda copia en disco externo", "Kopie auf externer Platte")}</text>
+        <text x="484" y="220" text-anchor="middle" font-size="10.5" fill="#78350f">${t3("so a dead PC never loses logins.", "por si falla tu computadora.", "schützt bei PC-Defekt.")}</text>
+      </svg>`;
+  }
+
+  function svgLabelOpsec() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 272" role="img" aria-label="${t3("Three-step offline label printer OPSEC diagram: print partial passphrase offline, power cycle printer to clear RAM, and destroy the thermal ink ribbon", "Diagrama OPSEC de 3 pasos para etiquetadora sin internet: imprimir frase parcial, apagar y encender para limpiar memoria y destruir la cinta térmica", "3-Schritte-OPSEC-Grafik für Offline-Etikettendrucker: Teil-Passphrase drucken, aus- und einschalten für RAM-Löschung, Farbband vernichten")}">
+        <rect width="640" height="272" rx="18" fill="#fffbeb"/>
+
+        <!-- Step 1 -->
+        <rect x="20" y="26" width="188" height="220" rx="15" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>
+        <circle cx="114" cy="56" r="16" fill="#16a34a"/>
+        <text x="114" y="61" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">1</text>
+        <text x="114" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${t3("Print Partial Label", "Etiqueta Parcial", "Teil-Etikett drucken")}</text>
+        <rect x="34" y="106" width="160" height="36" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="114" y="129" text-anchor="middle" font-size="11" font-weight="800" font-family="ui-monospace, monospace" fill="#14532d">mango-river-[head]</text>
+        <text x="114" y="168" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Air-gapped P-Touch", "Etiquetadora sin Wi-Fi", "Offline-Drucker (o. WLAN)")}</text>
+        <text x="114" y="186" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Keep 1 piece strictly", "Deja 1 parte solo", "1 Teil bleibt nur")}</text>
+        <text x="114" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">${t3("in your head ✓", "en tu memoria ✓", "im Kopf ✓")}</text>
+
+        <!-- Step 2 -->
+        <rect x="226" y="26" width="188" height="220" rx="15" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+        <circle cx="320" cy="56" r="16" fill="#2563eb"/>
+        <text x="320" y="61" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">2</text>
+        <text x="320" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${t3("Clear & Power Cycle", "Limpiar y Reiniciar", "Leeren & Neustarten")}</text>
+        <rect x="240" y="106" width="160" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="320" y="129" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">${t3("OFF → ON (Clears RAM)", "APAGAR → ENCENDER", "AUS → EIN (RAM leer)")}</text>
+        <text x="320" y="168" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Never save to printer", "Nunca guardar en", "Nie im Gerätespeicher")}</text>
+        <text x="320" y="186" text-anchor="middle" font-size="10.5" fill="#475569">${t3("File memory — clear", "memoria de archivos;", "ablegen — Text löschen")}</text>
+        <text x="320" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">${t3("screen & reboot ✓", "borra y reinicia ✓", "& neu starten ✓")}</text>
+
+        <!-- Step 3 -->
+        <rect x="432" y="26" width="188" height="220" rx="15" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+        <circle cx="526" cy="56" r="16" fill="#dc2626"/>
+        <text x="526" y="61" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">3</text>
+        <text x="526" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${t3("Destroy Ink Ribbon", "Destruir la Cinta", "Farbband vernichten")}</text>
+        <rect x="446" y="106" width="160" height="36" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+        <text x="526" y="129" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">${t3("Cut Ribbon Before Trash", "Cortar Cinta Antes", "Band vor Müll zerschneiden")}</text>
+        <text x="526" y="168" text-anchor="middle" font-size="10.5" fill="#475569">${t3("Thermal tape keeps a", "La cinta térmica guarda", "Thermoband behält ein")}</text>
+        <text x="526" y="186" text-anchor="middle" font-size="10.5" fill="#475569">${t3("readable negative of", "un negativo legible de", "lesbares Negativ Ihres")}</text>
+        <text x="526" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">${t3("every word printed!", "¡cada palabra impresa!", "gedruckten Textes!")}</text>
+      </svg>`;
+  }
+
+  function svgAdvCelebration() {
+    return `
+      <svg class="guided-svg" viewBox="0 0 640 240" role="img" aria-label="${t3("Navy, emerald, and gold triple security crest celebrating completion of all three walkthrough levels", "Escudo marino, verde y dorado celebrando haber completado los tres niveles de protección", "Dunkelblau-goldenes Sicherheitsschild als Feier aller drei abgeschlossenen Schutzstufen")}">
+        <defs>
+          <linearGradient id="gwBgAdvDone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eef2ff"/>
+            <stop offset="50%" stop-color="#f0fdf4"/>
+            <stop offset="100%" stop-color="#fefce8"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="240" rx="18" fill="url(#gwBgAdvDone)"/>
+        <circle cx="320" cy="112" r="78" fill="#e0e7ff"/>
+        <path d="M 320 42 L 382 66 L 382 116 C 382 154 355 180 320 192 C 285 180 258 154 258 116 L 258 66 Z" fill="#1e1b4b" stroke="#f59e0b" stroke-width="4.5"/>
+        <path d="M 320 56 L 368 74 L 368 114 C 368 144 347 166 320 176 C 293 166 272 144 272 114 L 272 74 Z" fill="#312e81"/>
+        <path d="M 294 116 L 312 134 L 350 94" fill="none" stroke="#4ade80" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="188" cy="74" r="7" fill="#f59e0b" opacity="0.9"/>
+        <circle cx="452" cy="80" r="7" fill="#22c55e" opacity="0.9"/>
+        <circle cx="216" cy="166" r="6" fill="#6366f1" opacity="0.85"/>
+        <circle cx="426" cy="166" r="7" fill="#f59e0b" opacity="0.85"/>
+        <text x="320" y="220" text-anchor="middle" font-size="15" font-weight="800" fill="#1e1b4b">${t3("All 3 Levels Complete — Calm, Resilient & Hardened!", "¡Los 3 Niveles Completados — Tranquilo y Blindado!", "Alle 3 Stufen geschafft — ruhig, stark & umfassend geschützt!")}</text>
+      </svg>`;
+  }
+
+  // ---------- 6 ADVANCED GUIDED SCREENS ----------
+
+  function getAdvancedSteps() {
+    return [
+      {
+        id: "adv-firewalla",
+        phase: t3("Advanced • Part 1 of 2 • Maximum Network Defense", "Avanzado • Parte 1 de 2 • Máxima Defensa de Red", "Experte • Teil 1 von 2 • Maximaler Netzwerkschutz"),
+        title: t3("Consider a dedicated hardware firewall (Firewalla)", "Considera un firewall físico dedicado (Firewalla)", "Erwägen Sie eine dedizierte Hardware-Firewall (Firewalla)"),
+        body: t3(
+          "If you want maximum home visibility with zero monthly fees, a dedicated security firewall like <strong>Firewalla Purple</strong> or <strong>Firewalla Gold</strong> sits between your ISP modem (in Bridge Mode) and your Wi-Fi access point (such as <em>Firewalla AP7</em>). It has a tiny attack surface, automatically blocks threats, and puts unknown devices in quarantine until you tap Approve. <a href='buying-router.html'>Compare Firewalla &amp; UniFi →</a>",
+          "Si buscas máxima visibilidad en tu red sin cuotas mensuales, un firewall físico dedicado como <strong>Firewalla Purple</strong> o <strong>Firewalla Gold</strong> se coloca entre el módem del proveedor (en Modo Puente) y tu antena Wi-Fi (como <em>Firewalla AP7</em>). Tiene una superficie de ataque mínima, bloquea amenazas automáticamente y pone en cuarentena a equipos desconocidos hasta que los apruebes. <a href='buying-router.html'>Comparar Firewalla y UniFi →</a>",
+          "Für maximale Heimnetz-Sicherheit ohne Monatsgebühren sitzt eine dedizierte Firewall wie <strong>Firewalla Purple</strong> oder <strong>Firewalla Gold</strong> zwischen Anbieter-Modem (Bridge-Modus) und WLAN-Access-Point (z. B. <em>Firewalla AP7</em>). Sie hat eine winzige Angriffsfläche, blockt Bedrohungen automatisch und stellt unbekannte Geräte unter Quarantäne, bis Sie sie freigeben. <a href='buying-router.html'>Firewalla &amp; UniFi vergleichen →</a>"
+        ),
+        svg: svgFirewalla(),
+        whatIsTitle: t3("Do I really need Firewalla if I already locked down my router?", "¿Realmente necesito Firewalla si ya aseguré mi router?", "Brauche ich Firewalla, wenn mein Router schon abgesichert ist?"),
+        whatIsBody: t3(
+          "<strong>No — it’s strictly optional!</strong> A properly configured UniFi router (or hardened ISP box) already protects most homes well. Firewalla is an extra upgrade for people who love seeing live traffic alerts, automatic intrusion blocking, and instant quarantine of unfamiliar gadgets.",
+          "<strong>No — es 100% opcional.</strong> Un router UniFi bien configurado (o el del proveedor bien asegurado) ya protege muy bien a la mayoría de los hogares. Firewalla es un extra ideal si disfrutas alertas en vivo, bloqueo automático de intrusos y cuarentena instantánea.",
+          "<strong>Nein — völlig optional!</strong> Ein sauber konfigurierter UniFi-Router (oder abgesicherter Anbieter-Router) reicht für die meisten Haushalte. Firewalla ist ein starkes Upgrade für alle, die Live-Traffic-Schutz und automatische Geräte-Quarantäne wünschen."
+        ),
+        undoText: t3(
+          "<strong>Instant rollback:</strong> Keeping your previous router on a shelf means if you ever want to switch back, simply unplug Firewalla and reconnect your old router — your original Wi-Fi returns in 2 minutes.",
+          "<strong>Reversión instantánea:</strong> Si guardas tu router anterior cerca, volver atrás toma 2 minutos: solo desenchufa Firewalla y reconecta el cable a tu router anterior.",
+          "<strong>Sofortige Rückkehr:</strong> Bewahren Sie Ihren bisherigen Router auf — falls etwas nicht passt, stecken Sie einfach um und Ihr altes WLAN ist in 2 Minuten wieder da."
+        ),
+        ctaLabel: t3("Got it — Next Step →", "Listo — Siguiente Paso →", "Verstanden — Nächster Schritt →")
+      },
+      {
+        id: "adv-mac-allowlist",
+        phase: t3("Advanced • Part 1 of 2 • Maximum Network Defense", "Avanzado • Parte 1 de 2 • Máxima Defensa de Red", "Experte • Teil 1 von 2 • Maximaler Netzwerkschutz"),
+        title: t3("Restrict Wi-Fi to pre-approved devices (MAC Allow-List)", "Permite solo equipos aprobados en tu Wi-Fi (Lista Blanca MAC)", "WLAN auf freigegebene Geräte beschränken (MAC-Allow-List)"),
+        body: t3(
+          "An optional extra speed bump on top of a strong WPA3 password: tell your router to only allow specific hardware IDs (<strong>MAC addresses</strong>). <strong>Important order:</strong> on each family iPhone/Android, turn <em>Private Wi-Fi Address / Randomized MAC</em> <strong>OFF for your home Wi-Fi only</strong> <em>before</em> turning MAC Allow-Listing ON — otherwise phones rotate their ID and get blocked! <a href='configure-router.html'>See Extra Lockdown details →</a>",
+          "Una capa adicional opcional sobre tu contraseña WPA3: dile a tu router que solo deje entrar los identificadores de hardware (<strong>direcciones MAC</strong>) que aprobaste. <strong>Orden clave:</strong> en cada iPhone o Android de tu casa, apaga <em>Dirección Wi-Fi Privada / MAC Aleatoria</em> <strong>solo para el Wi-Fi de tu casa</strong> <em>antes</em> de activar la lista — de lo contrario tu celular cambiará de ID y se desconectará. <a href='configure-router.html'>Ver detalles en Configurar Router →</a>",
+          "Ein optionaler Zusatzschutz über Ihrem WPA3-Passwort: Erlauben Sie im Router nur vorab freigegebene Hardware-IDs (<strong>MAC-Adressen</strong>). <strong>Wichtige Reihenfolge:</strong> Schalten Sie auf jedem eigenen Handy zuerst <em>Private WLAN-Adresse / Zufällige MAC</em> <strong>nur für Ihr Heim-WLAN auf AUS</strong>, <em>bevor</em> Sie die MAC-Liste aktivieren — sonst sperrt sich das Handy aus! <a href='configure-router.html'>Mehr unter Router einrichten →</a>"
+        ),
+        svg: svgMacAllowlist(),
+        whatIsTitle: t3("Why is MAC Allow-Listing considered Advanced (and not a replacement for WPA3)?", "¿Por qué la Lista MAC es Avanzada y no reemplaza una buena clave?", "Warum ist MAC-Allow-Listing „Experte“ und kein WPA3-Ersatz?"),
+        whatIsBody: t3(
+          "Every new guest phone, smart bulb, or replacement laptop must be manually added to the list before it can join, which adds a bit of maintenance. And because a determined local attacker can spoof a MAC address, treat it as a neat extra speed bump — never a substitute for a strong WPA3 passphrase.",
+          "Cada visita nueva, bombillo inteligente o laptop nueva tendrá que agregarse a mano a la lista, lo que requiere un poco de mantenimiento. Además, un atacante muy técnico podría imitar una MAC, así que úsala como barrera extra y nunca como reemplazo de una buena clave WPA3.",
+          "Jedes neue Gäste-Handy oder neue Gerät muss erst manuell freigegeben werden. Und da ein technisch versierter Angreifer MAC-Adressen fälschen kann, ist es eine sinnvolle Zusatzhürde — niemals Ersatz für ein starkes WPA3-Passwort."
+        ),
+        undoText: t3(
+          "<strong>Easy 1-minute undo:</strong> If adding new devices ever feels annoying (or someone gets blocked), turn <strong>MAC Whitelisting OFF</strong> in your router app, then turn <strong>Private Wi-Fi Address</strong> back <strong>ON</strong> in your phone’s Wi-Fi settings for your home network.",
+          "<strong>Deshacer en 1 minuto:</strong> Si agregar equipos se vuelve molesto o alguien queda bloqueado, apaga la <strong>Lista Blanca MAC</strong> en tu router y vuelve a encender <strong>Dirección Wi-Fi Privada</strong> en tu celular.",
+          "<strong>In 1 Minute rückgängig:</strong> Falls neue Geräte nerven oder jemand blockiert wird, schalten Sie die <strong>MAC-Whitelist</strong> im Router einfach wieder <strong>AUS</strong> und aktivieren Sie die <strong>Private WLAN-Adresse</strong> am Handy wieder."
+        ),
+        ctaLabel: t3("Understood — Next →", "Entendido — Siguiente →", "Verstanden — Weiter →")
+      },
+      {
+        id: "adv-hardware-keys",
+        phase: t3("Advanced • Part 2 of 2 • Keys, Offline Vault & OPSEC", "Avanzado • Parte 2 de 2 • Llaves, Bóveda Local y OPSEC", "Experte • Teil 2 von 2 • Schlüssel, Offline-Tresor & OPSEC"),
+        title: t3("Lock your Big 3 with physical Hardware Security Keys (YubiKey)", "Blinda tus 3 Grandes con Llaves Físicas de Seguridad (YubiKey)", "Sichern Sie Ihre 3 wichtigsten Konten mit physischen Schlüsseln (YubiKey)"),
+        body: t3(
+          "Even 6-digit authenticator codes can occasionally be tricked by a convincing fake login page. Physical <strong>FIDO2 hardware security keys</strong> (like <em>YubiKey</em>) check the real website domain cryptographically — they literally refuse to work on a scam site. <strong>Golden rule:</strong> always buy and register <strong>TWO keys</strong> (one for daily use, one backup stored in your home safe) on Google, Apple, and your Password Vault. <a href='identity-defense.html'>See Identity Defense guide →</a>",
+          "Incluso los códigos de 6 dígitos pueden caer ante una página falsa muy convincente. Las <strong>llaves físicas de seguridad FIDO2</strong> (como <em>YubiKey</em>) verifican la web real criptográficamente — simplemente se niegan a funcionar en un sitio falso. <strong>Regla de oro:</strong> compra y registra siempre <strong>DOS llaves</strong> (una diaria y una de respaldo en tu caja fuerte) en Google, Apple y tu Bóveda. <a href='identity-defense.html'>Ver Defensa de Identidad →</a>",
+          "Selbst 6-stellige App-Codes können auf täuschend echten Phishing-Seiten abgegriffen werden. Physische <strong>FIDO2-Sicherheitsschlüssel</strong> (wie <em>YubiKey</em>) prüfen die echte Domain kryptografisch — sie verweigern auf Betrugsseiten den Dienst. <strong>Goldene Regel:</strong> Immer <strong>ZWEI Schlüssel</strong> registrieren (einen für den Alltag, einen als Reserve im Safe) für Google, Apple und Ihren Tresor. <a href='identity-defense.html'>Zum Identitätsschutz →</a>"
+        ),
+        svg: svgHardwareKeys(),
+        whatIsTitle: t3("What if I lose my daily YubiKey — will I be locked out forever?", "¿Qué pasa si pierdo mi YubiKey diario? ¿Pierdo mis cuentas?", "Was, wenn ich meinen Alltags-YubiKey verliere?"),
+        whatIsBody: t3(
+          "<strong>Not at all!</strong> That’s exactly why you register <strong>two keys</strong> (plus keep your printed recovery codes). If your daily key ever goes missing, you sign in calmly with your Backup Key from your safe, remove the lost key from your account settings, and pair a fresh spare whenever you’re ready.",
+          "<strong>¡Para nada!</strong> Justo por eso registras <strong>dos llaves</strong> (además de tus códigos de respaldo). Si pierdes la llave diaria, entras tranquilo con tu Llave de Respaldo guardada en casa, borras la llave perdida de tu cuenta y agregas una nueva cuando quieras.",
+          "<strong>Überhaupt nicht!</strong> Genau dafür registrieren Sie <strong>zwei Schlüssel</strong> (plus Wiederherstellungscodes). Geht Schlüssel #1 verloren, melden Sie sich mit Schlüssel #2 aus dem Safe an und entfernen den verlorenen Schlüssel in Sekunden."
+        ),
+        undoText: t3(
+          "<strong>Two-Window Safety Rule:</strong> Keep Window A signed in while registering both keys and testing them in a Private window. You can remove a hardware key or fall back to your authenticator app anytime inside your account’s Security settings.",
+          "<strong>Regla de Dos Ventanas:</strong> Mantén abierta tu Ventana A mientras registras ambas llaves y las pruebas en ventana privada. Siempre puedes quitar una llave física o volver a tu app autenticadora desde Seguridad.",
+          "<strong>Zwei-Fenster-Sicherheitsregel:</strong> Lassen Sie Fenster A geöffnet, während Sie beide Schlüssel einrichten und testen. Sie können jeden Schlüssel jederzeit wieder aus den Sicherheitseinstellungen entfernen."
+        ),
+        ctaLabel: t3("Got it — Next →", "Entendido — Siguiente →", "Verstanden — Weiter →")
+      },
+      {
+        id: "adv-keepassxc",
+        phase: t3("Advanced • Part 2 of 2 • Keys, Offline Vault & OPSEC", "Avanzado • Parte 2 de 2 • Llaves, Bóveda Local y OPSEC", "Experte • Teil 2 von 2 • Schlüssel, Offline-Tresor & OPSEC"),
+        title: t3("Optional: Keep a 100% offline local vault (KeePassXC)", "Opcional: Mantén una bóveda 100% local sin nube (KeePassXC)", "Optional: Ein 100 % lokaler Offline-Tresor (KeePassXC)"),
+        body: t3(
+          "Prefer zero cloud servers — or want a rock-solid offline emergency vault alongside your cloud manager? <strong>KeePassXC</strong> (free, open-source) stores every password in a single strongly encrypted <code>.kdbx</code> file right on your computer, and even pairs with a YubiKey. <strong>Important trade-off:</strong> because nothing syncs to a cloud automatically, <em>you own the backups</em> — keep regular copies of your <code>.kdbx</code> file on an external drive! <a href='passwords.html'>See Password Guide →</a>",
+          "¿Prefieres cero servidores en la nube — o quieres una bóveda de recuperación 100% fuera de internet junto a tu gestor diario? <strong>KeePassXC</strong> (gratis y de código abierto) guarda todas tus claves en un archivo cifrado <code>.kdbx</code> en tu propia computadora e incluso funciona con YubiKey. <strong>Detalle clave:</strong> como no sube nada a la nube, <em>tú eres dueño de los respaldos</em> — guarda copias periódicas de tu archivo <code>.kdbx</code> en un disco externo. <a href='passwords.html'>Ver Guía de Contraseñas →</a>",
+          "Möchten Sie ganz ohne Cloud-Server auskommen — oder einen felsenfesten Offline-Notfalltresor neben Ihrem Cloud-Manager führen? <strong>KeePassXC</strong> (kostenlos, Open Source) speichert alles in einer stark verschlüsselten <code>.kdbx</code>-Datei direkt auf Ihrem PC und unterstützt YubiKeys. <strong>Wichtig:</strong> Da nichts automatisch in der Cloud landet, <em>sind Sie selbst für Backups zuständig</em> — sichern Sie die <code>.kdbx</code>-Datei regelmäßig auf einer externen Festplatte! <a href='passwords.html'>Zum Passwort-Ratgeber →</a>"
+        ),
+        svg: svgKeePassXC(),
+        hasAdvKeepassDrawer: true,
+        whatIsTitle: t3("Can I use KeePassXC just as an offline backup while keeping Bitwarden/1Password/Proton Pass?", "¿Puedo usar KeePassXC solo como respaldo offline junto a Bitwarden, 1Password o Proton Pass?", "Kann ich KeePassXC nur als Offline-Backup neben meinem Cloud-Tresor nutzen?"),
+        whatIsBody: t3(
+          "<strong>Yes — that’s actually a favorite pro setup!</strong> Use Bitwarden, 1Password, or Proton Pass for effortless daily autofill on phones and browsers, and once or twice a year export your logins into a local encrypted KeePassXC <code>recovery.kdbx</code> file stored on an external backup drive.",
+          "<strong>¡Sí — de hecho es una de las mejores combinaciones!</strong> Usa Bitwarden, 1Password o Proton Pass en el día a día para autocompletar sin esfuerzo, y una o dos veces al año exporta una copia a un archivo local cifrado <code>recovery.kdbx</code> en KeePassXC guardado en un disco externo.",
+          "<strong>Ja — das ist sogar eine der beliebtesten Profi-Kombinationen!</strong> Nutzen Sie Bitwarden, 1Password oder Proton Pass bequem im Alltag und exportieren Sie 1–2× pro Jahr eine Offline-Kopie in eine verschlüsselte KeePassXC-<code>recovery.kdbx</code>-Datei auf Ihrer externen Festplatte."
+        ),
+        undoText: t3(
+          "<strong>Completely non-destructive:</strong> Installing KeePassXC or creating a local <code>.kdbx</code> recovery file never touches your browser or cloud password manager. You can export to another manager or delete the local file anytime.",
+          "<strong>Sin riesgos:</strong> Instalar KeePassXC o crear un archivo local <code>.kdbx</code> no modifica ni borra tu gestor actual. Puedes exportar tus datos o borrar el archivo local cuando quieras.",
+          "<strong>Völlig risikofrei:</strong> KeePassXC ändert weder Ihren Browser noch Ihren Cloud-Manager. Sie können jederzeit exportieren oder die lokale Datei wieder löschen."
+        ),
+        ctaLabel: t3("Got it — Next →", "Entendido — Siguiente →", "Verstanden — Weiter →")
+      },
+      {
+        id: "adv-label-opsec",
+        phase: t3("Advanced • Part 2 of 2 • Keys, Offline Vault & OPSEC", "Avanzado • Parte 2 de 2 • Llaves, Bóveda Local y OPSEC", "Experte • Teil 2 von 2 • Schlüssel, Offline-Tresor & OPSEC"),
+        title: t3("Offline label-printer OPSEC (partial phrase + destroy the ribbon)", "OPSEC para tu respaldo físico (frase parcial y destruir la cinta)", "Offline-Etikettendrucker-OPSEC (Teil-Passphrase & Farbband vernichten)"),
+        body: t3(
+          "When printing emergency labels on an air-gapped label printer (like a <em>Brother P-Touch PTD220</em> with zero Wi-Fi): <strong>(1)</strong> omit one short piece of your Master Passphrase (keep it strictly in your head) and store redundant unlabeled copies in 2+ safe places, <strong>(2)</strong> never save to File memory — clear the screen and power-cycle the printer OFF/ON to wipe RAM, and <strong>(3)</strong> <strong>destroy the thermal ink ribbon cartridge</strong> before throwing it away (it keeps a readable negative of everything printed!).",
+          "Al imprimir etiquetas de emergencia en una etiquetadora sin Wi-Fi (como una <em>Brother P-Touch PTD220</em>): <strong>(1)</strong> omite una pequeña parte de tu Frase Maestra (guárdala solo en tu mente) y guarda copias sin título en 2+ lugares seguros, <strong>(2)</strong> nunca guardes en memoria de archivo — borra la pantalla y apaga/enciende el aparato para vaciar su memoria temporal, y <strong>(3)</strong> <strong>destruye la cinta térmica de tinta</strong> antes de botarla (conserva un negativo legible de todo lo impreso).",
+          "Wenn Sie Notfall-Etiketten mit einem Offline-Etikettendrucker (z. B. <em>Brother P-Touch PTD220</em> ohne WLAN) drucken: <strong>(1)</strong> Lassen Sie ein kurzes Stück der Master-Passphrase weg (nur im Kopf merken) und lagern Sie unbeschriftete Kopien an 2+ sicheren Orten, <strong>(2)</strong> niemals im Gerätespeicher ablegen — Display leeren und Gerät aus-/einschalten (löscht RAM), und <strong>(3)</strong> <strong>vernichten Sie das Thermotransfer-Farbband</strong> vor dem Entsorgen (es speichert ein lesbares Negativ!)."
+        ),
+        svg: svgLabelOpsec(),
+        whatIsTitle: t3("Why keep one piece in my head and store copies in 2+ locations?", "¿Por qué dejar una parte en la mente y guardar copias en 2+ lugares?", "Warum einen Teil im Kopf behalten und an 2+ Orten lagern?"),
+        whatIsBody: t3(
+          "Two copies (such as your home fireproof safe plus a trusted family member’s safe) protect you against fire or loss, while omitting a single piece (in whatever spot you choose) means even if a thief or stranger ever found one label, it still cannot unlock your vault.",
+          "Dos copias (por ejemplo, tu caja fuerte ignífuga en casa y la de un familiar de confianza) te protegen contra incendios o extravíos, mientras que omitir una pequeña parte hace que, incluso si un extraño encontrara una etiqueta, no pueda abrir tu bóveda.",
+          "Zwei Kopien (z. B. feuerfester Heim-Safe plus Safe einer Vertrauensperson) schützen vor Feuer oder Verlust — und das weggelassene Stück sorgt dafür, dass ein gefundenes Etikett allein Ihren Tresor niemals öffnet."
+        ),
+        undoText: t3(
+          "<strong>Already printed on a Wi-Fi printer or tossed an intact ribbon?</strong> Don’t panic — simply change your Master Passphrase calmly inside your password vault, shred the old paper copy, and make a fresh offline backup.",
+          "<strong>¿Ya habías impreso en una impresora Wi-Fi o botaste una cinta entera?</strong> Sin estrés — simplemente cambia tu Frase Maestra en tu bóveda, tritura el papel viejo y haz un respaldo físico nuevo.",
+          "<strong>Schon per WLAN gedruckt oder ein ganzes Farbband entsorgt?</strong> Kein Grund zur Sorge — ändern Sie Ihre Master-Passphrase einfach in Ruhe im Tresor, schreddern Sie den alten Zettel und erstellen Sie ein frisches Offline-Backup."
+        ),
+        ctaLabel: t3("See My Advanced Finish →", "Ver mi Resumen Avanzado →", "Zur Experten-Übersicht →")
+      },
+      {
+        id: "adv-done",
+        phase: t3("Advanced Complete! • Full 3-Tier Mastery", "¡Nivel Avanzado Completado! • 3 Niveles Listos", "Experte abgeschlossen! • Alle 3 Stufen gemeistert"),
+        title: t3("Bravo — you’ve explored every layer of personal digital defense", "Bravo — has recorrido todas las capas de defensa digital personal", "Bravo — Sie haben alle drei Schutzebenen vollständig erkundet"),
+        body: t3(
+          "From locking down your home Wi-Fi and passwords, to filtering scam sites and auditing email permissions, to hardware keys, offline vaults, and OPSEC — you now have a calm, resilient security posture that puts you ahead of 99% of households. Revisit any track anytime at your own pace.",
+          "Desde proteger tu Wi-Fi y contraseñas, filtrar estafas y limpiar tu correo, hasta llaves físicas, bóvedas offline y OPSEC — hoy cuentas con una defensa tranquila y resiliente superior al 99% de los hogares. Vuelve a cualquier recorrido cuando gustes.",
+          "Vom Absichern Ihres WLANs und Ihrer Passwörter über sicheres DNS und E-Mail-Aufräumen bis zu Hardware-Schlüsseln, Offline-Tresor und OPSEC — Sie verfügen jetzt über einen ruhigen, krisenfesten Schutz auf höchstem Niveau. Kehren Sie jederzeit zu jeder Stufe zurück."
+        ),
+        svg: svgAdvCelebration(),
+        isFinal: true
+      }
+    ];
+  }
+
   // ---------- INLINE 4-4-4-4 CALM BREATHER ----------
 
   let breathTimer = null;
@@ -1305,12 +1701,16 @@
       "Schritt-für-Schritt begleiten — Persönlicher Cybersicherheitsplan"
     );
     const map = [
-      ["guidedEyebrow", state.track === "intermediate"
-        ? t3("Calm Guided Mode • Intermediate Walkthrough (Level 2)", "Modo Guiado Tranquilo • Recorrido Intermedio (Nivel 2)", "Ruhiger Geführter Modus • Fortgeschrittenen-Rundgang (Stufe 2)")
-        : t3("Calm Guided Mode • One Gentle Step at a Time", "Modo Guiado Tranquilo • Un Paso Suave a la Vez", "Ruhiger Geführter Modus • Ein sanfter Schritt nach dem anderen")],
-      ["guidedPageTitle", state.track === "intermediate"
-        ? t3("Guide Me Through Intermediate Security Steps", "Guíame por los Pasos Intermedios de Seguridad", "Begleiten Sie mich durch die Fortgeschrittenen-Schritte")
-        : t3("Guide Me Through Securing My Digital Life", "Guíame Paso a Paso para Proteger mi Vida Digital", "Begleiten Sie mich Schritt für Schritt zu mehr Sicherheit")],
+      ["guidedEyebrow", state.track === "advanced"
+        ? t3("Calm Guided Mode • Advanced Walkthrough (Level 3)", "Modo Guiado Tranquilo • Recorrido Avanzado (Nivel 3)", "Ruhiger Geführter Modus • Experten-Rundgang (Stufe 3)")
+        : state.track === "intermediate"
+          ? t3("Calm Guided Mode • Intermediate Walkthrough (Level 2)", "Modo Guiado Tranquilo • Recorrido Intermedio (Nivel 2)", "Ruhiger Geführter Modus • Fortgeschrittenen-Rundgang (Stufe 2)")
+          : t3("Calm Guided Mode • One Gentle Step at a Time", "Modo Guiado Tranquilo • Un Paso Suave a la Vez", "Ruhiger Geführter Modus • Ein sanfter Schritt nach dem anderen")],
+      ["guidedPageTitle", state.track === "advanced"
+        ? t3("Guide Me Through Advanced Security Steps", "Guíame por los Pasos Avanzados de Seguridad", "Begleiten Sie mich durch die Experten-Schritte")
+        : state.track === "intermediate"
+          ? t3("Guide Me Through Intermediate Security Steps", "Guíame por los Pasos Intermedios de Seguridad", "Begleiten Sie mich durch die Fortgeschrittenen-Schritte")
+          : t3("Guide Me Through Securing My Digital Life", "Guíame Paso a Paso para Proteger mi Vida Digital", "Begleiten Sie mich Schritt für Schritt zu mehr Sicherheit")],
       ["guidedPageSub", t3("No rush, no jargon, and no test. Move at your own pace — you can pause, skip, take a breather, or undo any step whenever you want.", "Sin apuros, sin jerga y sin exámenes. Avanza a tu propio ritmo — puedes pausar, saltar, respirar 1 minuto o deshacer cualquier paso.", "Keine Eile, kein Fachchinesisch, keine Prüfung. Gehen Sie in Ihrem Tempo — Sie können jederzeit pausieren, überspringen, durchatmen oder Schritte rückgängig machen.")],
       ["guidedBreatherToggle", t3("🌿 Need a 1-Minute Breather?", "🌿 ¿Necesitas 1 minuto para respirar?", "🌿 1 Minute Atempause gefällig?")],
       ["guidedBreatherHeading", t3("Take a gentle 1-minute pause right here", "Toma una pausa tranquila de 1 minuto aquí mismo", "Nehmen Sie sich hier eine ruhige Minute Pause")],
@@ -1419,24 +1819,33 @@
     const stage = document.getElementById("guidedStage");
     if (!stage) return;
 
+    const isAdv = state.track === "advanced";
     const isInter = state.track === "intermediate";
-    const steps = isInter ? getIntermediateSteps() : getSteps();
-    const rawIdx = isInter ? state.interStep : state.step;
+    const steps = isAdv ? getAdvancedSteps() : (isInter ? getIntermediateSteps() : getSteps());
+    const rawIdx = isAdv ? state.advStep : (isInter ? state.interStep : state.step);
     const idx = Math.max(0, Math.min(rawIdx, steps.length - 1));
     const cur = steps[idx];
-    const doneMap = isInter ? state.interDone : state.done;
+    const doneMap = isAdv ? state.advDone : (isInter ? state.interDone : state.done);
 
     const dotsHtml = steps.map((s, i) => {
       const cls = i === idx ? "active" : (doneMap[s.id] ? "done" : "");
       return `<button type="button" class="guided-dot ${cls}" data-goto-step="${i}" aria-label="${t3(`Go to step ${i + 1}`, `Ir al paso ${i + 1}`, `Zu Schritt ${i + 1}`)}" ${i === idx ? 'aria-current="step"' : ""}></button>`;
     }).join("");
 
-    const trackBarHtml = isInter ? `
+    const trackBarHtml = isAdv ? `
+      <div class="guided-track-bar is-advanced" id="guidedTrackBar">
+        <span class="guided-track-pill">${t3("Advanced Track • Level 3", "Nivel Avanzado • Máxima Defensa", "Experte • Stufe 3")}</span>
+        <div class="guided-track-actions">
+          <button type="button" class="guided-track-switch" id="guidedSwitchToInterBtn">${t3("← Intermediate", "← Intermedio", "← Fortgeschritten")}</button>
+          <button type="button" class="guided-track-switch" id="guidedSwitchToBasicBtn">${t3("← Basic", "← Básico", "← Basis")}</button>
+        </div>
+      </div>
+    ` : (isInter ? `
       <div class="guided-track-bar" id="guidedTrackBar">
         <span class="guided-track-pill">${t3("Intermediate Track • Level 2", "Nivel Intermedio • Escudos Extra", "Fortgeschritten • Stufe 2")}</span>
         <button type="button" class="guided-track-switch" id="guidedSwitchToBasicBtn">${t3("← Back to Basic Walkthrough", "← Volver al Recorrido Básico", "← Zurück zum Basis-Rundgang")}</button>
       </div>
-    ` : "";
+    ` : "");
 
     const routerChoiceHtml = cur.hasRouterChoice ? `
       <div class="guided-choice-block" role="group" aria-label="${t3("Choose your router situation", "Elige tu tipo de router", "Wählen Sie Ihre Router-Situation")}">
@@ -1628,10 +2037,46 @@
       </details>
     ` : "";
 
-    const completedCount = Object.keys(doneMap).length;
-    const actionStepTotal = steps.length - 1;
     const hasInterProgress = state.interStep > 0 || Object.keys(state.interDone).length > 0;
-    const intermediateDrawerHtml = (!isInter && cur.isFinal) ? `
+    const hasAdvProgress = state.advStep > 0 || Object.keys(state.advDone).length > 0;
+
+    const advKeepassDrawerHtml = cur.hasAdvKeepassDrawer ? `
+      <details class="guided-action-drawer" id="guidedAdvKeepassDrawer">
+        <summary>
+          <span class="guided-action-icon" aria-hidden="true">&#128451;</span>
+          <span class="guided-action-text">
+            <strong>${t3("Compare Cloud Vault vs. 100% Offline KeePassXC (plus mobile apps)", "Comparar Bóveda en la Nube vs. KeePassXC 100% Local (y apps móviles)", "Cloud-Tresor vs. 100 % Offline-KeePassXC vergleichen (inkl. Handy-Apps)")}</strong>
+            <span>${t3("When offline makes sense, plus KeePassium (iPhone) &amp; KeePassDX (Android)", "Cuándo conviene offline, más KeePassium (iPhone) y KeePassDX (Android)", "Wann Offline sinnvoll ist + KeePassium (iPhone) &amp; KeePassDX (Android)")}</span>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-action-body">
+          <div class="guided-quick-cards" id="guidedAdvKeepassCards">
+            <div class="guided-quick-card credit">
+              <h3>${t3("KeePassXC (100% Offline)", "KeePassXC (100% Local)", "KeePassXC (100 % Offline)")}</h3>
+              <div class="guided-quick-sub">${t3("Maximum sovereignty", "Máximo control propio", "Maximale Kontrolle")}</div>
+              <ul class="guided-quick-list">
+                <li><strong>${t3("Desktop:", "Computadora:", "Computer:")}</strong> <span><a href="https://keepassxc.org" target="_blank" rel="noopener noreferrer">KeePassXC.org &nearr;</a></span></li>
+                <li><strong>iPhone / Mac:</strong> <span>KeePassium / Strongbox</span></li>
+                <li><strong>Android:</strong> <span>KeePassDX</span></li>
+                <li><strong>${t3("Backup duty:", "Respaldos:", "Backup-Pflicht:")}</strong> <span>${t3("You copy .kdbx to 2+ drives", "Copias .kdbx en 2+ discos", "Sie sichern .kdbx selbst")}</span></li>
+              </ul>
+            </div>
+            <div class="guided-quick-card mobile">
+              <h3>${t3("Best Hybrid Approach", "Mejor Enfoque Híbrido", "Bester Hybrid-Ansatz")}</h3>
+              <div class="guided-quick-sub">${t3("Easy daily + offline safety net", "Fácil a diario + red offline", "Bequem im Alltag + Offline-Netz")}</div>
+              <ul class="guided-quick-list">
+                <li><strong>${t3("Daily autofill:", "Uso diario:", "Alltag:")}</strong> <span>Bitwarden / 1Password / Proton Pass</span></li>
+                <li><strong>${t3("Offline backup:", "Respaldo local:", "Offline-Kopie:")}</strong> <span>${t3("Export into recovery.kdbx 2×/yr", "Exportar a recovery.kdbx 2×/año", "2×/Jahr nach recovery.kdbx")}</span></li>
+                <li><strong>${t3("External drive:", "Disco externo:", "Externe Platte:")}</strong> <span>${t3("Keep standalone copy safe", "Guardar copia independiente", "Eigenständige Kopie lagern")}</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    ` : "";
+
+    const intermediateDrawerHtml = (!isInter && !isAdv && cur.isFinal) ? `
       <details class="guided-inter-drawer" id="guidedIntermediateDrawer">
         <summary>
           <span class="guided-inter-drawer-icon" aria-hidden="true">&#10024;</span>
@@ -1658,22 +2103,46 @@
       </details>
     ` : "";
 
+    const advancedDrawerHtml = (isInter && cur.isFinal) ? `
+      <details class="guided-inter-drawer is-advanced" id="guidedAdvancedDrawer">
+        <summary>
+          <span class="guided-inter-drawer-icon" aria-hidden="true">&#128737;</span>
+          <span class="guided-inter-drawer-label">${t3(
+            "Feel ready to perform some advanced security steps?",
+            "¿Te sientes listo para realizar algunos pasos avanzados de seguridad?",
+            "Fühlen Sie sich bereit für ein paar fortgeschrittene Experten-Schritte?"
+          )}</span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-inter-drawer-body">
+          <div class="guided-inter-invite is-advanced" id="guidedAdvancedInvite">
+            <div class="guided-inter-invite-eyebrow">${t3("Optional Next Level • Advanced Walkthrough", "Siguiente Nivel Opcional • Recorrido Avanzado", "Optionaler nächster Schritt • Experte")}</div>
+            <p class="guided-inter-invite-desc">${t3(
+              "Strictly optional — only if you want maximum-strength hardening. Our calm 6-screen <strong>Advanced Walkthrough</strong> covers a dedicated Firewalla firewall, MAC address allow-listing, physical hardware security keys (YubiKey), a 100% offline KeePassXC vault, and offline label-printer OPSEC.",
+              "Estrictamente opcional — solo si buscas blindaje al máximo nivel. Nuestro tranquilo <strong>Recorrido Avanzado</strong> de 6 pantallas cubre un firewall dedicado Firewalla, Lista Blanca MAC, llaves físicas de seguridad (YubiKey), bóveda 100% offline KeePassXC y OPSEC de etiquetas físicas.",
+              "Völlig optional — nur, wenn Sie maximalen Schutz wünschen. Unser ruhiger 6-Schritte-<strong>Experten-Rundgang</strong> behandelt eine dedizierte Firewalla-Firewall, MAC-Allow-Listing, physische YubiKeys, den 100 % lokalen KeePassXC-Tresor und Etikettendrucker-OPSEC."
+            )}</p>
+            <button type="button" class="guided-inter-cta-btn is-advanced" id="guidedStartAdvancedBtn">${hasAdvProgress
+              ? t3("Continue Advanced Walkthrough →", "Continuar Recorrido Avanzado →", "Experten-Rundgang fortsetzen →")
+              : t3("Start Advanced Walkthrough →", "Comenzar Recorrido Avanzado →", "Experten-Rundgang starten →")}</button>
+          </div>
+        </div>
+      </details>
+    ` : "";
+
     const footerHtml = cur.isFinal
       ? `
         <div class="guided-final-summary">
-          ${isInter
-            ? `<p>${t3(
-                `You completed <strong>${completedCount}</strong> of ${actionStepTotal} intermediate steps so far. Come back anytime to revisit any shield at your own pace.`,
-                `Completaste <strong>${completedCount}</strong> de ${actionStepTotal} pasos intermedios hasta ahora. Puedes volver cuando quieras a repasar cualquier paso sin presión.`,
-                `Sie haben bisher <strong>${completedCount}</strong> von ${actionStepTotal} Fortgeschrittenen-Schritten abgeschlossen. Kommen Sie jederzeit entspannt zurück.`
-              )}</p>`
-            : intermediateDrawerHtml}
+          ${isAdv ? "" : (isInter ? advancedDrawerHtml : intermediateDrawerHtml)}
           <div class="guided-final-actions">
             <a class="guided-next-btn" href="overview.html">${t3("Go to Plan Overview →", "Ir al Resumen del Plan →", "Zur Plan-Übersicht →")}</a>
-            <button type="button" class="guided-back-btn" id="guidedRestartBtn">${isInter
-              ? t3("↺ Review Intermediate from Step 1", "↺ Repasar Intermedio desde el Paso 1", "↺ Fortgeschritten ab Schritt 1 ansehen")
-              : t3("↺ Review Again from Step 1", "↺ Empezar de Nuevo desde el Paso 1", "↺ Ab Schritt 1 erneut ansehen")}</button>
-            ${isInter ? `<button type="button" class="guided-back-btn" id="guidedReturnBasicBtn">${t3("← Back to Basic Walkthrough", "← Volver al Recorrido Básico", "← Zurück zum Basis-Rundgang")}</button>` : ""}
+            <button type="button" class="guided-back-btn" id="guidedRestartBtn">${isAdv
+              ? t3("↺ Review Advanced from Step 1", "↺ Repasar Avanzado desde el Paso 1", "↺ Experte ab Schritt 1 ansehen")
+              : isInter
+                ? t3("↺ Review Intermediate from Step 1", "↺ Repasar Intermedio desde el Paso 1", "↺ Fortgeschritten ab Schritt 1 ansehen")
+                : t3("↺ Review Again from Step 1", "↺ Empezar de Nuevo desde el Paso 1", "↺ Ab Schritt 1 erneut ansehen")}</button>
+            ${isAdv ? `<button type="button" class="guided-back-btn" id="guidedReturnInterBtn">${t3("← Back to Intermediate", "← Volver a Intermedio", "← Zurück zu Fortgeschritten")}</button>` : ""}
+            ${(isInter || isAdv) ? `<button type="button" class="guided-back-btn" id="guidedReturnBasicBtn">${t3("← Back to Basic Walkthrough", "← Volver al Recorrido Básico", "← Zurück zum Basis-Rundgang")}</button>` : ""}
           </div>
         </div>
       `
@@ -1688,7 +2157,7 @@
       `;
 
     stage.innerHTML = `
-      <article class="guided-card${isInter ? " is-intermediate" : ""}">
+      <article class="guided-card${isAdv ? " is-advanced" : (isInter ? " is-intermediate" : "")}">
         ${trackBarHtml}
         <div class="guided-card-top">
           <span class="guided-phase-pill">${cur.phase}</span>
@@ -1709,6 +2178,7 @@
         ${pmCompareHtml}
         ${creditSimCardsHtml}
         ${interCheckupDrawerHtml}
+        ${advKeepassDrawerHtml}
         ${whatIsHtml}
         ${undoHtml}
         ${footerHtml}
@@ -1724,7 +2194,8 @@
     // Bind interactive controls
     stage.querySelectorAll("[data-goto-step]").forEach(btn => {
       btn.addEventListener("click", () => {
-        if (isInter) state.interStep = Number(btn.dataset.gotoStep);
+        if (isAdv) state.advStep = Number(btn.dataset.gotoStep);
+        else if (isInter) state.interStep = Number(btn.dataset.gotoStep);
         else state.step = Number(btn.dataset.gotoStep);
         saveState(state);
         render();
@@ -1762,6 +2233,23 @@
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    stage.querySelector("#guidedStartAdvancedBtn")?.addEventListener("click", () => {
+      state.track = "advanced";
+      if (state.advStep >= TOTAL_ADV_STEPS - 1) state.advStep = 0;
+      saveState(state);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const switchToInter = () => {
+      state.track = "intermediate";
+      saveState(state);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    stage.querySelector("#guidedSwitchToInterBtn")?.addEventListener("click", switchToInter);
+    stage.querySelector("#guidedReturnInterBtn")?.addEventListener("click", switchToInter);
 
     const switchToBasic = () => {
       state.track = "basic";
@@ -1828,7 +2316,9 @@
     }
 
     stage.querySelector("#guidedBackBtn")?.addEventListener("click", () => {
-      if (isInter) {
+      if (isAdv) {
+        if (state.advStep > 0) state.advStep--;
+      } else if (isInter) {
         if (state.interStep > 0) state.interStep--;
       } else {
         if (state.step > 0) state.step--;
@@ -1839,7 +2329,9 @@
     });
 
     stage.querySelector("#guidedSkipBtn")?.addEventListener("click", () => {
-      if (isInter) {
+      if (isAdv) {
+        if (state.advStep < steps.length - 1) state.advStep++;
+      } else if (isInter) {
         if (state.interStep < steps.length - 1) state.interStep++;
       } else {
         if (state.step < steps.length - 1) state.step++;
@@ -1851,7 +2343,9 @@
 
     stage.querySelector("#guidedNextBtn")?.addEventListener("click", () => {
       doneMap[cur.id] = true;
-      if (isInter) {
+      if (isAdv) {
+        if (state.advStep < steps.length - 1) state.advStep++;
+      } else if (isInter) {
         if (state.interStep < steps.length - 1) state.interStep++;
       } else {
         if (state.step < steps.length - 1) state.step++;
@@ -1862,7 +2356,8 @@
     });
 
     stage.querySelector("#guidedRestartBtn")?.addEventListener("click", () => {
-      if (isInter) state.interStep = 0;
+      if (isAdv) state.advStep = 0;
+      else if (isInter) state.interStep = 0;
       else state.step = 0;
       saveState(state);
       render();
