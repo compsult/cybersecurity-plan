@@ -1104,9 +1104,9 @@
         hasInterBrowserDnsDrawer: true,
         whatIsTitle: t3("What is DNS — will this slow down my internet?", "¿Qué es el DNS? ¿Esto pone lento mi internet?", "Was ist DNS — wird mein Internet dadurch langsamer?"),
         whatIsBody: t3(
-          "DNS is simply the <strong>internet’s phonebook</strong> — it translates a name like <code>mybank.com</code> into a network address. Quad9 and Cloudflare are just as fast (often faster!) than ISP phonebooks, except they block known malware and phishing traps. <strong>Good to know:</strong> plain <code>9.9.9.9</code> on your router filters scam sites on a healthy router, while <strong>Browser Secure DNS (DNS-over-HTTPS)</strong> encrypts lookups inside your browser so even a compromised ISP router or hotel Wi-Fi cannot alter them.",
-          "El DNS es simplemente la <strong>guía telefónica de internet</strong>: traduce nombres como <code>mibanco.com</code> en direcciones numéricas. Quad9 y Cloudflare son igual de rápidos (¡o más rápidos!) que tu proveedor, pero bloquean automáticamente sitios conocidos de estafas. <strong>Bueno saberlo:</strong> poner <code>9.9.9.9</code> en tu router filtra estafas en un router sano, mientras que el <strong>DNS Seguro en tu navegador (DNS-over-HTTPS)</strong> cifra las consultas para que ni siquiera un router comprometido o un Wi-Fi de hotel pueda alterarlas.",
-          "DNS ist einfach das <strong>Telefonbuch des Internets</strong> — es übersetzt Namen wie <code>meinebank.de</code> in Adressen. Quad9 und Cloudflare sind genauso schnell (oft schneller!) als Anbieter-DNS, blockieren aber bekannte Phishing- und Malware-Fallen. <strong>Gut zu wissen:</strong> Normales <code>9.9.9.9</code> am Router filtert Betrugsseiten auf einem sicheren Router, während <strong>Sicheres Browser-DNS (DNS-over-HTTPS)</strong> Abfragen im Browser verschlüsselt, sodass selbst ein kompromittierter Anbieter-Router oder Hotel-WLAN sie nicht fälschen kann."
+          "DNS is simply the <strong>internet’s phonebook</strong> — it translates a name like <code>mybank.com</code> into a network address. Quad9 and Cloudflare are just as fast (often faster!) than ISP phonebooks, except they block known malware and phishing traps. <strong>Good to know:</strong> plain <code>9.9.9.9</code> on your router filters scam sites on a healthy router, while <button type='button' class='guided-pm-inline' id='guidedOpenBrowserDnsBtn'>Browser Secure DNS (DNS-over-HTTPS)</button> encrypts lookups inside your browser so even a compromised ISP router or hotel Wi-Fi cannot alter them.",
+          "El DNS es simplemente la <strong>guía telefónica de internet</strong>: traduce nombres como <code>mibanco.com</code> en direcciones numéricas. Quad9 y Cloudflare son igual de rápidos (¡o más rápidos!) que tu proveedor, pero bloquean automáticamente sitios conocidos de estafas. <strong>Bueno saberlo:</strong> poner <code>9.9.9.9</code> en tu router filtra estafas en un router sano, mientras que el <button type='button' class='guided-pm-inline' id='guidedOpenBrowserDnsBtn'>DNS Seguro en tu navegador (DNS-over-HTTPS)</button> cifra las consultas para que ni siquiera un router comprometido o un Wi-Fi de hotel pueda alterarlas.",
+          "DNS ist einfach das <strong>Telefonbuch des Internets</strong> — es übersetzt Namen wie <code>meinebank.de</code> in Adressen. Quad9 und Cloudflare sind genauso schnell (oft schneller!) als Anbieter-DNS, blockieren aber bekannte Phishing- und Malware-Fallen. <strong>Gut zu wissen:</strong> Normales <code>9.9.9.9</code> am Router filtert Betrugsseiten auf einem sicheren Router, während <button type='button' class='guided-pm-inline' id='guidedOpenBrowserDnsBtn'>Sicheres Browser-DNS (DNS-over-HTTPS)</button> Abfragen im Browser verschlüsselt, sodass selbst ein kompromittierter Anbieter-Router oder Hotel-WLAN sie nicht fälschen kann."
         ),
         undoText: t3(
           "<strong>Instant 10-second rollback:</strong> If any legitimate site ever refuses to load, open your router’s Internet/DNS settings and switch DNS back to <strong>Automatic (from ISP)</strong> — and in your browser, simply switch <strong>Use secure DNS</strong> back to <strong>OS default / Automatic</strong>.",
@@ -2287,6 +2287,14 @@
         saveState(state);
         render();
       });
+    });
+
+    stage.querySelector("#guidedOpenBrowserDnsBtn")?.addEventListener("click", () => {
+      const d = stage.querySelector("#guidedInterBrowserDnsDrawer");
+      if (d) {
+        d.open = true;
+        d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
 
     stage.querySelector("#guidedStartIntermediateBtn")?.addEventListener("click", () => {

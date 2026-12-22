@@ -2094,6 +2094,18 @@ button.primary:hover,
   color: #92400e;
 }
 
+.scenario-box a,
+.scenario-box a strong {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.scenario-box a:hover,
+.scenario-box a:hover strong {
+  color: #1e3a8a;
+}
+
 /* Path Switcher (Option A vs Option B) */
 .path-switcher {
   display: grid;
@@ -5935,6 +5947,7 @@ button.guided-ip-chip.active:hover {
 }
 
 .browser-shield-callout {
+  scroll-margin-top: 84px;
   margin: 16px 0 14px;
   padding: 15px 18px;
   border-radius: 14px;
