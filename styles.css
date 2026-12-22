@@ -6073,6 +6073,129 @@ button.dns-shortcut-chip.copied:hover {
   color: #991b1b;
 }
 
+/* Collapsible Bank Insurance vs Fraud Protection Drawer (preparedness.html) */
+.bank-prot-drawer {
+  margin: 18px 0 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid #93c5fd;
+  background: #f8fbff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.06);
+  overflow: hidden;
+}
+
+.bank-prot-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+}
+
+.bank-prot-summary::-webkit-details-marker {
+  display: none;
+}
+
+.bank-prot-summary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bank-prot-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1d4ed8;
+}
+
+.bank-prot-heading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f2f6b;
+}
+
+.bank-prot-summary .chevron {
+  color: #1d4ed8;
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.bank-prot-drawer[open] .bank-prot-summary .chevron {
+  transform: rotate(90deg);
+}
+
+.bank-prot-body {
+  padding: 14px 18px 16px;
+  background: #ffffff;
+  border-top: 1px solid #dbeafe;
+}
+
+.bank-prot-lead {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+  font-size: 14px;
+  line-height: 1.52;
+  margin-bottom: 13px;
+}
+
+.bank-prot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 11px;
+}
+
+.bank-prot-card {
+  padding: 12px 13px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.bank-prot-card h4 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bp-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.bank-prot-card ul {
+  margin: 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.bank-prot-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+  font-style: italic;
+}
+
 .guided-quick-card h3 {
   margin: 0 0 8px;
   font-size: 15.5px;
@@ -6923,6 +7046,9 @@ button.guided-track-switch:focus-visible {
   }
   .isp-guide-card {
     padding: 16px 14px;
+  }
+  .bank-prot-grid {
+    grid-template-columns: 1fr;
   }
   .mock-row {
     align-items: flex-start;
