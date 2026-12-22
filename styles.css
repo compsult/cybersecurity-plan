@@ -4950,7 +4950,7 @@ h1 {
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
-  margin: -2px 0 10px;
+  margin: -2px 0 8px;
   padding: 8px 11px;
   border-radius: 10px;
   border: 1px solid #dbeafe;
@@ -5000,6 +5000,35 @@ button.sidebar-welcome-btn:focus-visible {
 
 .sidebar-guided-icon {
   color: #16a34a;
+  flex-shrink: 0;
+}
+
+.sidebar-bank-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-bank-link:hover,
+.sidebar-bank-link.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+.sidebar-bank-icon {
+  color: #d97706;
   flex-shrink: 0;
 }
 
@@ -6075,6 +6104,7 @@ button.dns-shortcut-chip.copied:hover {
 
 /* Collapsible Bank Insurance vs Fraud Protection Drawer (preparedness.html) */
 .bank-prot-drawer {
+  scroll-margin-top: 84px;
   margin: 18px 0 14px;
   border-radius: var(--radius);
   border: 1.5px solid #93c5fd;
@@ -6194,6 +6224,436 @@ button.dns-shortcut-chip.copied:hover {
   font-size: 12.5px;
   color: #64748b;
   font-style: italic;
+}
+
+.bank-prot-note a {
+  color: #1d4ed8;
+  font-weight: 700;
+  font-style: normal;
+  text-decoration: none;
+}
+
+.bank-prot-note a:hover {
+  text-decoration: underline;
+}
+
+/* Dedicated Bank Insurance vs. Fraud Protection Page (bank-protection.html) */
+.top-bar.bp-top-bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.bp-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.bp-top-row h1 {
+  margin-bottom: 0;
+}
+
+.bp-subtitle-full {
+  width: 100%;
+  max-width: none;
+}
+
+.bp-svg-frame {
+  margin: 0 0 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.bp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.risk-card.bp-caveat-card {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.risk-card.bp-caveat-card .badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.compare.bp-compare-grid {
+  align-items: start;
+}
+
+.bp-compare-drawer {
+  padding: 0;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
+}
+
+.bp-compare-drawer:hover {
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+}
+
+.bp-compare-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+
+.bp-compare-summary::-webkit-details-marker {
+  display: none;
+}
+
+.bp-compare-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bp-compare-head .badge {
+  margin-bottom: 0;
+}
+
+.bp-compare-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+
+.bp-compare-summary .chevron {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background 0.15s ease;
+}
+
+.bp-compare-drawer.low .bp-compare-summary .chevron {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+.bp-compare-drawer.bp-caveat-card .bp-compare-summary .chevron {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+
+.bp-compare-drawer[open] .bp-compare-summary .chevron {
+  transform: rotate(90deg);
+}
+
+.bp-compare-body {
+  padding: 0 16px 14px;
+}
+
+.bp-compare-body p {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.bp-caveat-subhead {
+  margin: 12px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #78350f;
+}
+
+.bp-caveat-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+/* Country Dropdown Picker & Large-Print Rules Card */
+.bp-country-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1.5px solid #bfdbfe;
+}
+
+.bp-country-bar-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.bp-country-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.bp-country-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+button.bp-country-btn:hover,
+button.bp-country-btn:focus-visible {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+  outline: none;
+}
+
+.bp-flag {
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.bp-country-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  min-width: 265px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bp-country-menu[hidden] {
+  display: none;
+}
+
+.bp-country-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease;
+}
+
+button.bp-country-option:hover,
+button.bp-country-option:focus-visible {
+  background: #f1f5f9;
+  color: #0f172a;
+  outline: none;
+}
+
+button.bp-country-option.active,
+button.bp-country-option.active:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.bp-country-opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.bp-country-opt-text > span:first-child {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bp-country-opt-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.bp-country-opt-check {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1d4ed8;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.bp-country-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.bp-country-panel {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.bp-country-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid #f1f5f9;
+}
+
+.bp-country-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.bp-country-panel-title .bp-flag {
+  width: 32px;
+  height: 21px;
+}
+
+.bp-country-panel-title h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.bp-tag-lg {
+  font-size: 13px;
+  padding: 4px 12px;
+}
+
+.bp-rules-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bp-rule-item {
+  padding: 14px 17px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-left: 4.5px solid #94a3b8;
+  background: #f8fafc;
+}
+
+.bp-rule-item.safe {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+}
+
+.bp-rule-item.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+}
+
+.bp-rule-item.info {
+  background: #f8fbff;
+  border-color: #bfdbfe;
+  border-left-color: #2563eb;
+}
+
+.bp-rule-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.bp-rule-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+.bp-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bp-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 17px;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.bp-action-card:hover,
+.bp-action-card:focus-visible {
+  border-color: #3b82f6;
+  background: #f8fbff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+.bp-action-card strong {
+  font-size: 15px;
+  color: #0f2f6b;
+  line-height: 1.35;
+}
+
+.bp-action-card span {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
 }
 
 .guided-quick-card h3 {
@@ -7047,8 +7507,28 @@ button.guided-track-switch:focus-visible {
   .isp-guide-card {
     padding: 16px 14px;
   }
-  .bank-prot-grid {
+  .bank-prot-grid,
+  .bp-actions-grid {
     grid-template-columns: 1fr;
+  }
+  .bp-country-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bp-country-picker {
+    width: 100%;
+  }
+  .bp-country-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .bp-country-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+  .bp-country-panel {
+    padding: 16px 15px;
   }
   .mock-row {
     align-items: flex-start;

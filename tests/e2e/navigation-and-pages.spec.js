@@ -2113,4 +2113,117 @@ test.describe("First-Visit Welcome Modal", () => {
     );
     expect(overflowDe, "Advanced walkthrough should not overflow horizontally in DE").toBeLessThanOrEqual(1);
   });
+
+  test("Bank Insurance vs. Fraud Protection has top-level sidebar link, friendly SVGs, Spotlight entry, and trilingual coverage (EN/ES/DE)", async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+    await page.goto("/overview.html");
+
+    // Top-level left sidebar link is visible without expanding any accordion
+    const mobileBtn = page.locator("#mobileMenuBtn");
+    if (await mobileBtn.isVisible()) {
+      await mobileBtn.click();
+    }
+    const bankNav = page.locator('.sidebar-bank-link.nav-link[data-nav="bank-protection"]');
+    await expect(bankNav).toBeVisible();
+    await expect(bankNav).toContainText("Bank Insurance & Fraud");
+    await bankNav.click();
+
+    await expect(page).toHaveURL(/bank-protection\.html$/);
+    await expect(page.getByRole("heading", { level: 1, name: /Bank Insurance vs\. Fraud Protection/i })).toBeVisible();
+    await expect(page.locator('.sidebar-bank-link[data-nav="bank-protection"]')).toHaveClass(/\bactive\b/);
+
+    // Both custom friendly SVG graphics render cleanly
+    const svgs = page.locator(".bp-svg");
+    await expect(svgs).toHaveCount(2);
+    await expect(svgs.nth(0)).toContainText("UMBRELLA #1: DEPOSIT INSURANCE");
+    await expect(svgs.nth(0)).toContainText("UMBRELLA #2: FRAUD RULES");
+    await expect(svgs.nth(1)).toContainText("TRAP 1 • CANADA");
+    await expect(svgs.nth(1)).toContainText("TRAP 2 • U.S. CLOCK");
+
+    // Both comparison cards start collapsed as drawers to save real estate and expand on click
+    const failsDrawer = page.locator("#bpBankFailsDrawer");
+    const drainedDrawer = page.locator("#bpAccountDrainedDrawer");
+    await expect(failsDrawer.locator(".bp-compare-body")).toBeHidden();
+    await expect(drainedDrawer.locator(".bp-compare-body")).toBeHidden();
+    await drainedDrawer.locator("summary").click();
+    await expect(drainedDrawer.locator(".bp-compare-body")).toBeVisible();
+    await expect(drainedDrawer.locator(".bp-compare-body")).toContainText("your bank reimburses you instead");
+    await drainedDrawer.locator("summary").click();
+    await expect(drainedDrawer.locator(".bp-compare-body")).toBeHidden();
+
+    // Country-by-country dropdown defaults to United States in large print (>= 15.5px)
+    const countryBtn = page.locator("#bpCountryToggleBtn");
+    const countryMenu = page.locator("#bpCountryMenu");
+    await expect(countryBtn).toContainText("United States");
+    await expect(page.locator('[data-country-panel="us"]')).toBeVisible();
+    await expect(page.locator('[data-country-panel="us"]')).toContainText("12 CFR § 1005.6");
+    await expect(page.locator('[data-country-panel="ca"]')).toHaveCount(0);
+
+    const ruleFontSize = await page.locator(".bp-rule-body").first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    expect(ruleFontSize, "Country rule text should be large & easy to read (>= 15.5px)").toBeGreaterThanOrEqual(15.5);
+
+    // Switch to Canada via dropdown -> shows CDIC & Online Security Guarantees
+    await countryBtn.click();
+    await expect(countryMenu).toBeVisible();
+    await countryMenu.locator('.bp-country-option[data-country="ca"]').click();
+    await expect(countryBtn).toContainText("Canada");
+    await expect(page.locator('[data-country-panel="ca"]')).toBeVisible();
+    await expect(page.locator('[data-country-panel="ca"]')).toContainText("Online Security Guarantee");
+    await expect(page.locator('[data-country-panel="us"]')).toHaveCount(0);
+
+    // Switch to Panama -> shows no government deposit insurance note
+    await countryBtn.click();
+    await countryMenu.locator('.bp-country-option[data-country="pa"]').click();
+    await expect(countryBtn).toContainText("Panama");
+    await expect(page.locator('[data-country-panel="pa"]')).toBeVisible();
+    await expect(page.locator('[data-country-panel="pa"]')).toContainText("Panama");
+
+    // Switch to All 3 Countries -> shows all 3 stacked panels and persists across reload
+    await countryBtn.click();
+    await countryMenu.locator('.bp-country-option[data-country="all"]').click();
+    await expect(page.locator(".bp-country-panel")).toHaveCount(3);
+    await page.reload();
+    await expect(page.locator(".bp-country-panel")).toHaveCount(3);
+    await expect(page.locator(".bp-action-card")).toHaveCount(4);
+
+    // Zero horizontal overflow in EN
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "bank-protection.html should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // Spanish check
+    await selectLang(page, "es");
+    await expect(page.getByRole("heading", { level: 1, name: /Seguro Bancario vs\. Protección contra Fraude/i })).toBeVisible();
+    await expect(svgs.nth(0)).toContainText("PARAGUAS #1: SEGURO DE DEPÓSITOS");
+    await expect(svgs.nth(1)).toContainText("TRAMPA 1 • CANADÁ");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "bank-protection.html should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    // German check
+    await selectLang(page, "de");
+    await expect(page.getByRole("heading", { level: 1, name: /Bankversicherung vs\. Betrugsschutz/i })).toBeVisible();
+    await expect(svgs.nth(0)).toContainText("SCHIRM #1: EINLAGENSICHERUNG");
+    await expect(svgs.nth(1)).toContainText("FALLE 1 • KANADA");
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "bank-protection.html should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+
+    // Spotlight Search finds bank-protection.html
+    await selectLang(page, "en");
+    const viewportWidth = page.viewportSize()?.width || 1280;
+    const searchTrigger = viewportWidth > 860
+      ? page.locator("#sidebarSearchBtn")
+      : page.locator("#mobileSearchBtn");
+    await searchTrigger.click();
+    await page.locator("#siteSearchInput").fill("FDIC");
+    const firstResult = page.locator('#searchModal a.search-result-item[href="bank-protection.html"]').first();
+    await expect(firstResult).toBeVisible();
+    await expect(firstResult).toContainText("Bank Insurance vs. Fraud Protection");
+  });
 });

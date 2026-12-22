@@ -868,6 +868,19 @@
       keywords: "outage preparedness cyber attack bank down cash water food medicine power bank offline statements pdf principal financial urgency trap qr code apagon efectivo agua comida medicamentos respaldo ausfall stromausfall bargeld vorsorge notvorrat"
     },
     {
+      href: "bank-protection.html",
+      badgeEn: "Awareness • Bank Protections",
+      badgeEs: "Conciencia • Seguro Bancario",
+      badgeDe: "Wissen • Bankschutz",
+      titleEn: "Bank Insurance vs. Fraud Protection (U.S. FDIC / Reg E, Canada CDIC & Panama)",
+      titleEs: "Seguro Bancario vs. Protección contra Fraude (EE.UU. FDIC/Reg E, Canadá CDIC y Panamá)",
+      titleDe: "Bankversicherung vs. Betrugsschutz (USA FDIC/Reg E, Kanada CDIC & Panama)",
+      descEn: "FDIC & CDIC cover bank insolvency (even from a cyberattack); U.S. Regulation E & Canadian Bank Security Guarantees govern individual account theft.",
+      descEs: "FDIC y CDIC cubren quiebra del banco (incluso por ciberataque); Regulación E (EE.UU.) y las Garantías Bancarias (Canadá) rigen el robo individual.",
+      descDe: "FDIC & CDIC schützen bei Bankinsolvenz (auch durch Cyberangriff); US Regulation E & kanadische Sicherheitsgarantien regeln Kontodiebstahl.",
+      keywords: "bank insurance deposit insurance fdic cdic regulation e reg e 1005.6 fraud reimbursement void mfa password reuse canada usa panama insolvency seguro bancario depositos fraude einlagensicherung"
+    },
+    {
       href: "you-can-do-this.html",
       badgeEn: "Getting Started • Calm Reset",
       badgeEs: "Para Empezar • Pausa Tranquila",
@@ -1379,7 +1392,7 @@
     if (!main) return;
 
     const u = ui();
-    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked" || activePage === "boost-mobile" || activePage === "yubikey-guide";
+    const langOnly = activePage === "calm" || activePage === "disclaimer" || activePage === "hacked" || activePage === "boost-mobile" || activePage === "yubikey-guide" || activePage === "bank-protection";
 
     let bar = document.getElementById("levelBar");
     if (!bar) {
@@ -1728,7 +1741,7 @@
   }
 
   function ensureCalmEntry(activePage) {
-    if (activePage === "calm" || activePage === "guided" || activePage === "yubikey-guide") return;
+    if (activePage === "calm" || activePage === "guided" || activePage === "yubikey-guide" || activePage === "bank-protection") return;
     const u = ui();
     const actions = document.querySelector(".top-bar .actions");
     if (actions) {
@@ -1986,6 +1999,11 @@
           <span>${t3("Welcome Summary", "Resumen de Bienvenida", "Willkommens-Übersicht")}</span>
         </button>
 
+        <a class="sidebar-bank-link nav-link${activePage === "bank-protection" ? " active" : ""}" href="bank-protection.html"${activePage === "bank-protection" ? ' aria-current="page"' : ""} data-nav="bank-protection">
+          <svg class="sidebar-bank-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+          <span>${t3("Bank Insurance & Fraud", "Seguro Bancario y Fraude", "Bankschutz & Betrug")}</span>
+        </a>
+
         ${groupsHtml}
 
         <div class="sidebar-footer">
@@ -2040,6 +2058,22 @@
     if (closeBtn && window._toggleMobileDrawer) {
       closeBtn.addEventListener("click", () => window._toggleMobileDrawer(false));
     }
+
+    mount.querySelectorAll(".nav-step-childlink").forEach(a => {
+      a.addEventListener("click", () => {
+        if (window._toggleMobileDrawer) window._toggleMobileDrawer(false);
+        const href = a.getAttribute("href") || "";
+        const hashIdx = href.indexOf("#");
+        if (hashIdx >= 0) {
+          const targetId = href.slice(hashIdx + 1);
+          const target = document.getElementById(targetId);
+          if (target && target.tagName === "DETAILS") {
+            target.open = true;
+            setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+          }
+        }
+      });
+    });
 
     const sidebarSearchBtn = mount.querySelector("#sidebarSearchBtn");
     if (sidebarSearchBtn) {
