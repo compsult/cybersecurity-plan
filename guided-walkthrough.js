@@ -905,6 +905,11 @@
               "Mientras estás conectado al <strong>Wi-Fi de tu casa</strong> (revisa que tu celular muestre el ícono de Wi-Fi y no datos 5G/LTE), abre Chrome, Safari o Edge y escribe la dirección IP en la <strong>barra superior</strong> (como muestra el dibujo). Luego inicia sesión con el usuario y clave de tu calcomanía. <em>Dato tranquilo: si el navegador dice “No es seguro” o “La conexión no es privada” en <code>192.168.x.x</code>, es 100% normal dentro de tu casa — toca <strong>Avanzado → Continuar</strong>.</em>",
               "Während Sie mit Ihrem <strong>Heim-WLAN</strong> verbunden sind (prüfen Sie, dass das WLAN-Symbol sichtbar ist, nicht 5G/LTE), öffnen Sie Chrome, Safari oder Edge und tippen die IP-Adresse in die <strong>oberste Adresszeile</strong> ein (siehe Zeichnung). Melden Sie sich mit den Aufkleber-Daten an. <em>Beruhigender Hinweis: Zeigt der Browser bei <code>192.168.x.x</code> „Nicht sicher“ oder „Verbindung nicht privat“, ist das im eigenen Haus völlig normal — klicken Sie auf <strong>Erweitert → Weiter</strong>.</em>"
             ),
+            warnNote: t3(
+              "<strong>&#9888;&#65039; Important rule:</strong> That exception is <em>only</em> for your router’s private <code>192.168.x.x</code> address. If you ever see <strong>“Your connection is not private”</strong> on a real website (like your bank or email), <strong>STOP and close the tab immediately — never click Proceed.</strong>",
+              "<strong>&#9888;&#65039; Regla importante:</strong> Esa excepción es <em>solo</em> para la dirección interna <code>192.168.x.x</code> de tu router. Si alguna vez ves <strong>“La conexión no es privada”</strong> en un sitio real (como tu banco o correo), <strong>DETENTE y cierra la pestaña al instante — nunca toques Continuar.</strong>",
+              "<strong>&#9888;&#65039; Wichtige Regel:</strong> Diese Ausnahme gilt <em>nur</em> für die private Router-Adresse <code>192.168.x.x</code>. Erscheint <strong>„Ihre Verbindung ist nicht privat“</strong> jemals auf einer echten Website (z. B. Bank oder E-Mail), <strong>SOFORT STOPPEN und den Tab schließen — niemals auf Weiter klicken.</strong>"
+            ),
             svg: svgBrowserIp(state.selectedIp),
             hasIpPicker: true,
             whatIsTitle: t3("What is a number like 192.168.0.1?", "¿Qué es un número como 192.168.0.1?", "Was ist eine Zahl wie 192.168.0.1?"),
@@ -1048,9 +1053,9 @@
         phase: t3("All Done! • At Your Own Pace", "¡Completado! • A tu Propio Ritmo", "Geschafft! • In Ihrem eigenen Tempo"),
         title: t3("Take a proud breath — you took real steps today", "Respira hondo — diste pasos reales para protegerte", "Atmen Sie stolz durch — Sie haben heute echte Schritte gemacht"),
         body: t3(
-          "Even if you only completed 1 or 2 steps today and saved the rest for another week, you are already far safer than before. <strong>Two effortless habits from here:</strong> (1) leave automatic updates ON for your phone and computer, and (2) remember real companies like Microsoft or Apple <strong>never</strong> flash a loud virus pop-up telling you to call a phone number.",
-          "Incluso si hoy solo completaste 1 o 2 pantallas y dejaste el resto para otra semana, ya estás mucho más protegido que antes. <strong>Dos hábitos sin esfuerzo desde hoy:</strong> (1) deja encendidas las actualizaciones automáticas en tu celular y computadora, y (2) recuerda que empresas reales como Microsoft o Apple <strong>nunca</strong> muestran avisos escandalosos pidiéndote llamar a un número por un “virus”.",
-          "Selbst wenn Sie heute nur 1 oder 2 Schritte gemacht und den Rest für später aufgehoben haben, sind Sie schon spürbar sicherer als zuvor. <strong>Zwei mühelose Gewohnheiten ab heute:</strong> (1) Automatische Updates auf Handy und Computer eingeschaltet lassen und (2) echte Firmen wie Microsoft oder Apple zeigen <strong>niemals</strong> laute Virus-Pop-ups mit einer Telefonnummer."
+          "Even if you only completed 1 or 2 steps today and saved the rest for another week, you are already far safer than before. <strong>Three effortless habits from here:</strong> (1) leave automatic updates ON for your phone and computer, (2) remember real companies like Microsoft or Apple <strong>never</strong> flash a loud virus pop-up telling you to call a phone number, and (3) if a real website (bank, email, or store) ever shows <strong>“Your connection is not private,”</strong> treat it as a serious warning — close the tab and never click Proceed.",
+          "Incluso si hoy solo completaste 1 o 2 pantallas y dejaste el resto para otra semana, ya estás mucho más protegido que antes. <strong>Tres hábitos sin esfuerzo desde hoy:</strong> (1) deja encendidas las actualizaciones automáticas en tu celular y computadora, (2) recuerda que empresas reales como Microsoft o Apple <strong>nunca</strong> muestran avisos escandalosos pidiéndote llamar por un “virus”, y (3) si una página real (banco, correo o tienda) muestra <strong>“La conexión no es privada”</strong>, tómalo como una alerta seria: cierra la pestaña y nunca toques Continuar.",
+          "Selbst wenn Sie heute nur 1 oder 2 Schritte gemacht und den Rest für später aufgehoben haben, sind Sie schon spürbar sicherer als zuvor. <strong>Drei mühelose Gewohnheiten ab heute:</strong> (1) Automatische Updates eingeschaltet lassen, (2) echte Firmen wie Microsoft oder Apple zeigen <strong>niemals</strong> laute Virus-Pop-ups mit Telefonnummer, und (3) zeigt eine echte Website (Bank, E-Mail, Shop) je <strong>„Ihre Verbindung ist nicht privat“</strong>, nehmen Sie das sehr ernst — Tab sofort schließen und niemals auf Weiter klicken."
         ),
         svg: svgCelebration(),
         isFinal: true
@@ -1096,6 +1101,7 @@
         ),
         svg: svgMalwareDns(state.selectedDns),
         hasDnsPicker: true,
+        hasInterBrowserDnsDrawer: true,
         whatIsTitle: t3("What is DNS — will this slow down my internet?", "¿Qué es el DNS? ¿Esto pone lento mi internet?", "Was ist DNS — wird mein Internet dadurch langsamer?"),
         whatIsBody: t3(
           "DNS is simply the <strong>internet’s phonebook</strong> — it translates a name like <code>mybank.com</code> into a network address. Quad9 and Cloudflare are actually just as fast (often faster!) than ISP phonebooks, except they refuse to connect to known malware and phishing traps.",
@@ -1103,9 +1109,9 @@
           "DNS ist einfach das <strong>Telefonbuch des Internets</strong> — es übersetzt Namen wie <code>meinebank.de</code> in Adressen. Quad9 und Cloudflare sind genauso schnell (oft schneller!) als Anbieter-DNS, blockieren aber bekannte Phishing- und Malware-Fallen."
         ),
         undoText: t3(
-          "<strong>Instant 10-second rollback:</strong> If any legitimate site ever refuses to load, open your router’s Internet/DNS settings and switch DNS back to <strong>Automatic (from ISP)</strong> — everything returns immediately.",
-          "<strong>Reversión en 10 segundos:</strong> Si alguna página legítima dejara de abrir, entra a los ajustes de DNS de tu router y vuelve a elegir <strong>Automático (del proveedor)</strong> — todo regresa al instante.",
-          "<strong>Sofortige Rückkehr in 10 Sekunden:</strong> Falls eine seriöse Seite einmal nicht lädt, stellen Sie im Router DNS einfach wieder auf <strong>Automatisch (Anbieter)</strong> zurück."
+          "<strong>Instant 10-second rollback:</strong> If any legitimate site ever refuses to load, open your router’s Internet/DNS settings and switch DNS back to <strong>Automatic (from ISP)</strong> — and in your browser, simply switch <strong>Use secure DNS</strong> back to <strong>OS default / Automatic</strong>.",
+          "<strong>Reversión en 10 segundos:</strong> Si alguna página legítima dejara de abrir, vuelve el DNS de tu router a <strong>Automático (del proveedor)</strong> — y en tu navegador regresa <strong>Usar DNS seguro</strong> a <strong>Automático</strong>.",
+          "<strong>Sofortige Rückkehr in 10 Sekunden:</strong> Falls eine seriöse Seite einmal nicht lädt, stellen Sie im Router DNS wieder auf <strong>Automatisch (Anbieter)</strong> zurück — und im Browser <strong>Sicheres DNS</strong> einfach auf <strong>Automatisch</strong>."
         ),
         ctaLabel: t3("DNS set — Next →", "DNS listo — Siguiente →", "DNS eingestellt — Weiter →")
       },
@@ -1827,6 +1833,15 @@
     const cur = steps[idx];
     const doneMap = isAdv ? state.advDone : (isInter ? state.interDone : state.done);
 
+    // Real-estate optimization: show full page title & subtitle ONLY on Basic Screen 1
+    const showFullHeader = !isInter && !isAdv && idx === 0;
+    const topBarEl = document.querySelector(".guided-top-bar");
+    const titleEl = document.getElementById("guidedPageTitle");
+    const subEl = document.getElementById("guidedPageSub");
+    if (topBarEl) topBarEl.classList.toggle("is-compact", !showFullHeader);
+    if (titleEl) titleEl.hidden = !showFullHeader;
+    if (subEl) subEl.hidden = !showFullHeader;
+
     const dotsHtml = steps.map((s, i) => {
       const cls = i === idx ? "active" : (doneMap[s.id] ? "done" : "");
       return `<button type="button" class="guided-dot ${cls}" data-goto-step="${i}" aria-label="${t3(`Go to step ${i + 1}`, `Ir al paso ${i + 1}`, `Zu Schritt ${i + 1}`)}" ${i === idx ? 'aria-current="step"' : ""}></button>`;
@@ -2016,6 +2031,42 @@
       </details>
     ` : "";
 
+    const interBrowserDnsDrawerHtml = cur.hasInterBrowserDnsDrawer ? `
+      <details class="guided-action-drawer" id="guidedInterBrowserDnsDrawer">
+        <summary>
+          <span class="guided-action-icon" aria-hidden="true">&#127760;</span>
+          <span class="guided-action-text">
+            <strong>${t3("Turn ON Browser Secure DNS (DNS-over-HTTPS) &amp; HTTPS-Only Mode (30 seconds)", "Activa DNS Seguro (DNS-over-HTTPS) y Solo HTTPS en tu navegador (30 segundos)", "Sicheres Browser-DNS (DNS-over-HTTPS) &amp; Nur-HTTPS einschalten (30 Sek.)")}</strong>
+            <span>${t3("Works even on locked ISP routers &amp; travel Wi-Fi — plus the “Connection is not private” rule", "Funciona incluso en routers bloqueados o Wi-Fi de hoteles — más la regla de “Conexión no privada”", "Schützt auch bei gesperrten Routern &amp; Hotel-WLAN — plus die „Verbindung nicht privat“-Regel")}</span>
+          </span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-action-body">
+          <div class="guided-quick-cards" id="guidedInterBrowserDnsCards">
+            <div class="guided-quick-card mobile">
+              <h3>${t3("Browser Secure DNS + HTTPS-Only", "DNS Seguro + Solo HTTPS en tu Navegador", "Browser-DNS + Nur-HTTPS-Modus")}</h3>
+              <div class="guided-quick-sub">${t3("Encrypts lookups so even a hijacked router cannot tamper", "Cifra tus consultas incluso si tu router fuera alterado", "Verschlüsselt Abfragen selbst bei unsicherem WLAN")}</div>
+              <ul class="guided-quick-list">
+                <li><strong>Chrome / Edge:</strong> <span>${t3("Settings → Privacy &amp; Security → Security → Use secure DNS (Quad9/Cloudflare) + Always use secure connections ON", "Configuración → Privacidad y seguridad → Seguridad → Usar DNS seguro (Quad9/Cloudflare) + Usar siempre conexiones seguras ON", "Einstellungen → Datenschutz &amp; Sicherheit → Sicherheit → Sicheres DNS (Quad9/Cloudflare) + Immer sichere Verbindungen EIN")}</span></li>
+                <li><strong>Brave:</strong> <span>${t3("Settings → Security → Use secure DNS (Quad9/Cloudflare) + Shields → Upgrade connections to HTTPS: Strict", "Ajustes → Seguridad → Usar DNS seguro (Quad9/Cloudflare) + Escudos → Actualizar a HTTPS: Estricto", "Einstellungen → Sicherheit → Sicheres DNS (Quad9/Cloudflare) + Shields → HTTPS-Upgrade: Streng")}</span></li>
+                <li><strong>Firefox:</strong> <span>${t3("Settings → Privacy &amp; Security → DNS over HTTPS (Increased / Max) + HTTPS-Only Mode ON", "Ajustes → Privacidad y seguridad → DNS sobre HTTPS (Aumentada / Máxima) + Modo solo HTTPS ON", "Einstellungen → Datenschutz &amp; Sicherheit → DNS über HTTPS (Erhöht / Max) + Nur-HTTPS-Modus EIN")}</span></li>
+              </ul>
+            </div>
+
+            <div class="guided-quick-card warn">
+              <h3>${t3("Serious Warning: “Your connection is not private”", "Alerta Seria: “La conexión no es privada”", "Ernste Warnung: „Ihre Verbindung ist nicht privat“")}</h3>
+              <div class="guided-quick-sub">${t3("Never ignore this red screen on a real website", "Nunca ignores esta pantalla roja en un sitio real", "Diese rote Warnung auf echten Websites nie ignorieren")}</div>
+              <ul class="guided-quick-list">
+                <li><strong>${t3("STOP immediately:", "DETENTE al instante:", "SOFORT STOPPEN:")}</strong> <span>${t3("If your bank, email, or any public website shows “Your connection is not private” or a certificate error, close the tab — NEVER click Advanced → Proceed.", "Si tu banco, correo o cualquier página real muestra “La conexión no es privada” o error de certificado, cierra la pestaña — NUNCA toques Avanzado → Continuar.", "Zeigt Bank, E-Mail oder eine echte Website „Ihre Verbindung ist nicht privat“ oder einen Zertifikatsfehler, Tab sofort schließen — NIEMALS Erweitert → Weiter klicken.")}</span></li>
+                <li><strong>${t3("What it can mean:", "Qué puede significar:", "Was es bedeuten kann:")}</strong> <span>${t3("A hijacked router, hostile hotel/café Wi-Fi, or spoofed website may be trying to intercept your login. Switch to cellular (5G/LTE) or a trusted network first.", "Un router comprometido, un Wi-Fi público hostil o un sitio falso podría estar interceptando tu sesión. Cambia a datos móviles (5G/LTE) o a una red confiable.", "Ein kompromittierter Router, unsicheres öffentliches WLAN oder eine gefälschte Seite könnte versuchen, Ihre Anmeldung abzufangen. Wechseln Sie auf Mobilfunk (5G/LTE).")}</span></li>
+                <li><strong>${t3("Only exception:", "Única excepción:", "Einzige Ausnahme:")}</strong> <span>${t3("Typing your own home router’s private 192.168.x.x address while on your home Wi-Fi.", "Entrar a la dirección privada 192.168.x.x de tu propio router desde el Wi-Fi de tu casa.", "Die private 192.168.x.x-Adresse Ihres eigenen Routers im Heim-WLAN.")}</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    ` : "";
+
     const whatIsHtml = cur.whatIsTitle ? `
       <details class="guided-explainer" id="guidedExplainer">
         <summary>
@@ -2168,6 +2219,7 @@
 
         <h2 class="guided-card-title">${cur.title}</h2>
         <p class="guided-card-body">${cur.body}</p>
+        ${cur.warnNote ? `<div class="guided-warn-box" id="guidedWarnBox" role="note">${cur.warnNote}</div>` : ""}
 
         ${ipPickerHtml}
         ${dnsPickerHtml}
@@ -2178,6 +2230,7 @@
         ${pmCompareHtml}
         ${creditSimCardsHtml}
         ${interCheckupDrawerHtml}
+        ${interBrowserDnsDrawerHtml}
         ${advKeepassDrawerHtml}
         ${whatIsHtml}
         ${undoHtml}

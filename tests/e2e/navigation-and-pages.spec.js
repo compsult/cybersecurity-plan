@@ -1475,7 +1475,9 @@ test.describe("First-Visit Welcome Modal", () => {
     });
     await page.goto("/guided-walkthrough.html");
 
-    // Screen 1: Friendly router drawing + "Wait — what is a router?" explainer + Undo drawer
+    // Screen 1: Friendly router drawing + full intro header visible + "Wait — what is a router?" explainer + Undo drawer
+    await expect(page.locator("#guidedPageTitle")).toBeVisible();
+    await expect(page.locator("#guidedPageSub")).toBeVisible();
     await expect(page.locator(".guided-card-title")).toContainText("Meet your home router");
     await expect(page.locator(".guided-svg")).toBeVisible();
     await page.locator("#guidedExplainer summary").click();
@@ -1496,7 +1498,11 @@ test.describe("First-Visit Welcome Modal", () => {
     await page.locator("#guidedNextBtn").click();
     await expect(page.locator(".guided-card-title")).toContainText("Find the factory sticker");
     await page.locator("#guidedNextBtn").click();
+    await expect(page.locator("#guidedPageTitle")).toBeHidden();
+    await expect(page.locator("#guidedPageSub")).toBeHidden();
     await expect(page.locator(".guided-card-title")).toContainText("log into your router");
+    await expect(page.locator("#guidedWarnBox")).toBeVisible();
+    await expect(page.locator("#guidedWarnBox")).toContainText("Your connection is not private");
     await expect(page.locator(".guided-svg")).toContainText("http://192.168.0.1");
 
     // Tap Huawei Fiber IP chip -> SVG browser address bar updates live to 192.168.100.1
@@ -1541,6 +1547,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(quickCards).toContainText("Boost Mobile");
     await page.locator("#guidedNextBtn").click();
     await expect(page.locator(".guided-card-title")).toContainText("Take a proud breath");
+    await expect(page.locator(".guided-card-body")).toContainText("Your connection is not private");
     await expect(page.locator("#guidedIntermediateDrawer")).toContainText("Feel ready to perform some additional security steps?");
     await expect(page.locator("#guidedIntermediateInvite")).toBeHidden();
 
@@ -1943,6 +1950,16 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.locator(".guided-svg")).toContainText("9.9.9.9");
     await page.locator('.guided-ip-chip[data-dns-val="cf-sec"]').click();
     await expect(page.locator(".guided-svg")).toContainText("1.1.1.2");
+
+    // Collapsible Browser Secure DNS + "Your connection is not private" warning drawer
+    const browserDnsDrawer = page.locator("#guidedInterBrowserDnsDrawer");
+    await expect(browserDnsDrawer).toBeVisible();
+    await expect(browserDnsDrawer).toContainText("DNS-over-HTTPS");
+    await expect(page.locator("#guidedInterBrowserDnsCards")).toBeHidden();
+    await browserDnsDrawer.locator("summary").click();
+    await expect(page.locator("#guidedInterBrowserDnsCards")).toBeVisible();
+    await expect(page.locator("#guidedInterBrowserDnsCards")).toContainText("Use secure DNS");
+    await expect(page.locator("#guidedInterBrowserDnsCards")).toContainText("Your connection is not private");
 
     await page.reload();
     await expect(page.locator(".guided-step-count")).toContainText("Step 2 of 8");

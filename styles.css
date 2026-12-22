@@ -5175,6 +5175,42 @@ button.welcome-secondary-btn:focus-visible {
   min-width: 260px;
 }
 
+.guided-top-bar.is-compact {
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+
+.guided-top-bar.is-compact .eyebrow {
+  margin-bottom: 0;
+}
+
+.guided-top-bar [hidden] {
+  display: none;
+}
+
+.guided-warn-box {
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #fef9c3;
+  border: 1.8px solid #f59e0b;
+  border-left: 5px solid #d97706;
+  color: #78350f;
+  font-size: 14.5px;
+  line-height: 1.55;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.1);
+}
+
+.guided-warn-box strong {
+  color: #713f12;
+}
+
+.guided-warn-box code {
+  background: rgba(255, 255, 255, 0.72);
+  color: #78350f;
+}
+
 .guided-breather {
   margin: 0 0 18px;
   padding: 18px 20px;
@@ -5872,6 +5908,65 @@ button.guided-ip-chip.active:hover {
 .guided-quick-card.mobile {
   border-top: 3.5px solid #1d4ed8;
   background: #f8fbff;
+}
+
+.guided-quick-card.warn {
+  border-top: 3.5px solid #dc2626;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.guided-quick-card.warn h3 {
+  color: #991b1b;
+}
+
+.guided-quick-card.warn .guided-quick-sub {
+  color: #b91c1c;
+}
+
+#guidedInterBrowserDnsCards .guided-quick-list li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.browser-shield-callout {
+  margin: 16px 0 14px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: 1.5px solid #93c5fd;
+  background: #f8fbff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.06);
+}
+
+.browser-shield-head {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f2f6b;
+  margin-bottom: 8px;
+}
+
+.browser-shield-callout p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.browser-shield-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.browser-shield-warn {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d !important;
+}
+
+.browser-shield-warn strong {
+  color: #991b1b;
 }
 
 .guided-quick-card h3 {

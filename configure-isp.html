@@ -164,6 +164,12 @@
       </ul>
     </div>
 
+    <div class="browser-shield-callout" id="ispBrowserShieldBox">
+      <div class="browser-shield-head">&#128737; Essential Browser Shield (Especially Important on ISP Routers)</div>
+      <p><strong>1. Turn ON Secure DNS (DNS-over-HTTPS) &amp; HTTPS-Only Mode:</strong> Many ISP boxes lock DNS settings or can be altered remotely. In <strong>Chrome / Edge</strong> (<em>Settings &rarr; Privacy &amp; Security &rarr; Security</em>), <strong>Brave</strong> (<em>Security + Shields &rarr; HTTPS Strict</em>), or <strong>Firefox</strong> (<em>Privacy &amp; Security</em>), turn ON <strong>Use secure DNS</strong> (pick <strong>Quad9</strong> or <strong>Cloudflare</strong>) and <strong>Always use secure connections / HTTPS-Only</strong>. This encrypts lookups inside your browser even on ISP or hotel Wi-Fi.</p>
+      <p class="browser-shield-warn"><strong>2. Serious Warning &mdash; &ldquo;Your connection is not private&rdquo;:</strong> While seeing &ldquo;Not Secure&rdquo; on your router's own <code>192.168.x.x</code> address at home is normal, seeing <strong>&ldquo;Your connection is not private&rdquo;</strong> on a <strong>real website</strong> (your bank, email, or store) is a <strong>serious red flag</strong> that your router or Wi-Fi may be intercepting your traffic. <strong>STOP and close the tab immediately &mdash; never click Advanced &rarr; Proceed.</strong></p>
+    </div>
+
     <details class="rollback-drawer" id="rollbackDrawer">
       <summary class="rollback-summary">
         <span class="rollback-summary-left">
@@ -177,6 +183,7 @@
           <li><strong>Forgot your new Admin/Wi-Fi password or lost Wi-Fi after changing settings:</strong> Press and hold the recessed <strong>Reset</strong> pinhole on the back of the ISP box with a paperclip for <strong>10&ndash;15 seconds</strong> until the lights blink. After 2&ndash;3 minutes, it returns to the factory Wi-Fi name and Admin password printed on its sticker.</li>
           <li><strong>Undo Bridge / Bypass Mode (return the ISP box to normal Wi-Fi):</strong> On <strong>Starlink</strong>, open the Starlink app to toggle <strong>Bypass Mode OFF</strong> (or factory-reset the Starlink router: power-cycle 6 times on Gen 2, or hold the recessed Reset button on Gen 3 / Mini). On <strong>Tigo or +M&oacute;vil</strong>, message Mi Tigo chat or +M&oacute;vil WhatsApp support to switch it back to normal Router Mode (<em>Modo Router</em>) if a pinhole reset doesn't re-enable Wi-Fi.</li>
           <li><strong>Undo a single switch (WPS, UPnP, or Remote Management):</strong> Log back into the router admin page (e.g., <code>192.168.0.1</code>, <code>192.168.1.1</code>, or <code>192.168.100.1</code>) and toggle the setting back.</li>
+          <li><strong>Undo Browser Secure DNS / HTTPS-Only:</strong> Open your browser's <em>Security</em> settings and switch <strong>Use secure DNS</strong> back to <strong>OS default / Automatic</strong> (or turn HTTPS-Only Mode OFF) in 10 seconds if a legacy site ever fails to load.</li>
           <li><strong>Delete the monthly reminder:</strong> Simply delete the 1st-of-the-month calendar reminder anytime if you later replace the ISP box with your own router.</li>
         </ul>
       </div>
