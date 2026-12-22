@@ -333,7 +333,7 @@
         [".risk-card.low .badge", "Riesgo Muy Bajo"],
         [".risk-card.low h2", "Tu Propio Router (Sin Caja del Proveedor)"],
         [".risk-card.low p", "Devolver el router del proveedor elimina esa puerta trasera por completo. Tu propio router maneja tu Wi-Fi, se actualiza automáticamente y bloquea cualquier control externo."],
-        [".scenario-box", "<strong>¿Qué pasa si hackean a Tigo o +Móvil?</strong> Como sus sistemas de soporte mantienen acceso remoto a cada router alquilado, los atacantes que entren a Tigo o +Móvil también podrían tomar control de tu router en casa sin que te des cuenta. Desde ahí podrían redirigirte a páginas falsas de tu banco o correo, ver qué sitios visita tu familia o intentar entrar a los celulares y computadoras conectados a tu Wi-Fi."],
+        [".scenario-box", "<strong>¿Qué pasa si hackean a Tigo o +Móvil?</strong> Como sus sistemas de soporte mantienen acceso remoto a cada router alquilado, los atacantes que entren a Tigo o +Móvil también podrían tomar control de tu router en casa sin que te des cuenta. Desde ahí podrían intentar redirigirte a páginas falsas de tu banco o correo, ver qué sitios visita tu familia o sondear los celulares y computadoras en tu Wi-Fi. <em>Dato tranquilo:</em> el cifrado HTTPS igual les impide leer sesiones activas de tu banco o correo directamente — y reemplazar el router (o activar <strong>DNS Seguro + Solo HTTPS</strong> en tu navegador con un gestor de contraseñas) cierra también el riesgo de redirección."],
         [".section-title", 1, "Elige tu Camino"],
         ['[data-choice="replace"] .path-pill', "Mejor Opción &bull; Riesgo Muy Bajo"],
         ['[data-choice="replace"] h3', "Puedo Reemplazar el Router del Proveedor"],

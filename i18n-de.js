@@ -249,7 +249,7 @@
         [".risk-card.low .badge", "Sehr geringes Risiko"],
         [".risk-card.low h2", "Ihr eigener Router (ohne Anbieter-Box)"],
         [".risk-card.low p", "Die Rückgabe des Anbieter-Routers entfernt diese Fernzugriffs-Hintertür vollständig. Ihr eigener Router verwaltet Ihr WLAN, installiert Updates automatisch und blockiert fremde Zugriffe."],
-        [".scenario-box", "<strong>Was passiert, wenn Tigo oder +Móvil gehackt werden?</strong> Da deren Support-Systeme Fernzugriff auf jeden gemieteten Router behalten, könnten Angreifer bei einem Einbruch beim Anbieter auch heimlich Kontrolle über Ihren Heim-Router übernehmen. Von dort aus könnten sie Sie auf gefälschte Bank- oder E-Mail-Seiten umleiten, Ihren Datenverkehr beobachten oder Geräte in Ihrem WLAN angreifen."],
+        [".scenario-box", "<strong>Was passiert, wenn Tigo oder +Móvil gehackt werden?</strong> Da deren Support-Systeme Fernzugriff auf jeden gemieteten Router behalten, könnten Angreifer bei einem Einbruch beim Anbieter auch heimlich Kontrolle über Ihren Heim-Router übernehmen. Von dort aus könnten sie versuchen, Sie auf gefälschte Bank- oder E-Mail-Seiten umzuleiten, Ihren Datenverkehr zu beobachten oder Geräte in Ihrem WLAN abzutasten. <em>Beruhigende Wahrheit:</em> HTTPS-Verschlüsselung verhindert weiterhin das direkte Mitlesen aktiver Bank- oder E-Mail-Sitzungen — und ein eigener Router (oder <strong>Sicheres Browser-DNS + Nur-HTTPS</strong> mit Passwort-Manager) blockiert auch das Umleitungsrisiko."],
         [".section-title", 1, "Wählen Sie Ihren Weg"],
         ['[data-choice="replace"] .path-pill', "Beste Wahl &bull; Sehr geringes Risiko"],
         ['[data-choice="replace"] h3', "Ich kann den Anbieter-Router ersetzen"],
