@@ -1804,23 +1804,17 @@
     `;
   }
 
-  const NAV_OPEN_KEY = "cyber_nav_open_groups_v1";
+  // Keep all left-sidebar section groups collapsed on every new page load / reload;
+  // only remember expanded groups in memory for in-page re-renders (e.g., language switch).
+  let openGroupsState = {};
+  try { sessionStorage.removeItem("cyber_nav_open_groups_v1"); } catch (e) {}
 
   function readOpenGroups() {
-    try {
-      const raw = sessionStorage.getItem(NAV_OPEN_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") return parsed;
-      }
-    } catch (e) {}
-    return {};
+    return openGroupsState;
   }
 
   function writeOpenGroups(map) {
-    try {
-      sessionStorage.setItem(NAV_OPEN_KEY, JSON.stringify(map));
-    } catch (e) {}
+    openGroupsState = map && typeof map === "object" ? map : {};
   }
 
   function renderNav() {

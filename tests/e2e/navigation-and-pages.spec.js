@@ -302,17 +302,17 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page).toHaveURL(/buying-router\.html$/);
     await expect(page.getByRole("heading", { name: /Buying Your Own Router/i })).toBeVisible();
 
-    await openMenuIfMobile();
+    await openNavGroup(page, "internal");
     await page.locator('.nav-sublink[data-subnav="configure-router"]').click();
     await expect(page).toHaveURL(/configure-router\.html$/);
     await expect(page.getByRole("heading", { name: /Configuring Your Router/i })).toBeVisible();
 
-    await openMenuIfMobile();
+    await openNavGroup(page, "internal");
     await page.locator('.nav-sublink[data-subnav="configure-isp"]').click();
     await expect(page).toHaveURL(/configure-isp\.html$/);
     await expect(page.getByRole("heading", { name: /Configuring ISP Router/i })).toBeVisible();
 
-    await openMenuIfMobile();
+    await openNavGroup(page, "internal");
     await page.locator('.nav-sublink[data-subnav="isp-risks"]').click();
     await expect(page).toHaveURL(/index\.html$/);
     await expect(page.getByRole("heading", { name: /ISP Router Risks/i })).toBeVisible();
@@ -529,6 +529,17 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await subToggle.click();
     await expect(routerSubWrap.locator(".nav-sublist")).toBeVisible();
 
+    // Reloading the page resets all 5 left-menu groups back to collapsed
+    await page.reload();
+    if (isMobile) {
+      await mobileBtn.click();
+      await expect(navWrap).toHaveClass(/\bopen\b/);
+    }
+    for (let i = 0; i < 5; i++) {
+      await expect(allGroups.nth(i)).toHaveClass(/\bcollapsed\b/);
+      await expect(allGroups.nth(i).locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "false");
+    }
+
     if (isMobile) {
       await page.locator("#sidebarCloseBtn").click();
       await expect(navWrap).not.toHaveClass(/\bopen\b/);
@@ -638,9 +649,10 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('input[data-save="step3"]')).toBeVisible();
     await expect(page.locator('input[data-save="step1"]')).toBeHidden();
 
-    // Check Step 3 -> green checkmark appears on its sidebar step sub-link
+    // Check Step 3 -> green checkmark appears on its sidebar step sub-link (groups start collapsed on each new load)
     await page.locator('input[data-save="step3"]').check();
     await openDrawerIfMobile();
+    await openNavGroup(page, "external");
     const step3Nav = page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="2"]');
     await expect(step3Nav).toHaveClass(/\bactive\b/);
     await expect(step3Nav).toHaveClass(/\bdone\b/);
