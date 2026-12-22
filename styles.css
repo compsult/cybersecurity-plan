@@ -5175,18 +5175,22 @@ button.welcome-secondary-btn:focus-visible {
   min-width: 260px;
 }
 
-.guided-top-bar.is-compact {
-  align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-}
-
-.guided-top-bar.is-compact .eyebrow {
-  margin-bottom: 0;
-}
-
-.guided-top-bar [hidden] {
+.guided-top-bar[hidden] {
   display: none;
+}
+
+.guided-card-top-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+
+.guided-breather-pill {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  line-height: 1.25;
 }
 
 .guided-warn-box {

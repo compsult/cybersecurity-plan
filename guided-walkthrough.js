@@ -1718,7 +1718,6 @@
           ? t3("Guide Me Through Intermediate Security Steps", "Guíame por los Pasos Intermedios de Seguridad", "Begleiten Sie mich durch die Fortgeschrittenen-Schritte")
           : t3("Guide Me Through Securing My Digital Life", "Guíame Paso a Paso para Proteger mi Vida Digital", "Begleiten Sie mich Schritt für Schritt zu mehr Sicherheit")],
       ["guidedPageSub", t3("No rush, no jargon, and no test. Move at your own pace — you can pause, skip, take a breather, or undo any step whenever you want.", "Sin apuros, sin jerga y sin exámenes. Avanza a tu propio ritmo — puedes pausar, saltar, respirar 1 minuto o deshacer cualquier paso.", "Keine Eile, kein Fachchinesisch, keine Prüfung. Gehen Sie in Ihrem Tempo — Sie können jederzeit pausieren, überspringen, durchatmen oder Schritte rückgängig machen.")],
-      ["guidedBreatherToggle", t3("🌿 Need a 1-Minute Breather?", "🌿 ¿Necesitas 1 minuto para respirar?", "🌿 1 Minute Atempause gefällig?")],
       ["guidedBreatherHeading", t3("Take a gentle 1-minute pause right here", "Toma una pausa tranquila de 1 minuto aquí mismo", "Nehmen Sie sich hier eine ruhige Minute Pause")],
       ["guidedBreatherDesc", t3("Your spot is saved. Follow the soft circle for a few slow breaths — inhale 4 seconds, hold 4, exhale 4, rest 4 — then continue only when you feel ready.", "Tu lugar está guardado. Sigue el círculo suave por unas respiraciones lentas — inhala 4 segundos, sostén 4, exhala 4, descansa 4 — y sigue solo cuando te sientas listo.", "Ihre Stelle ist gespeichert. Folgen Sie dem sanften Kreis für einige ruhige Atemzüge — 4 Sekunden ein, 4 halten, 4 aus, 4 ruhen — und machen Sie erst weiter, wenn Sie bereit sind.")],
       ["guidedBreathCloseBtn", t3("I’m ready to continue", "Ya estoy listo para seguir", "Ich bin bereit weiterzumachen")]
@@ -1833,14 +1832,12 @@
     const cur = steps[idx];
     const doneMap = isAdv ? state.advDone : (isInter ? state.interDone : state.done);
 
-    // Real-estate optimization: show full page title & subtitle ONLY on Basic Screen 1
+    // Real-estate optimization: show top welcome header ONLY on Basic Screen 1;
+    // omit it completely on Basic Steps 2–9 and all Intermediate/Advanced screens
     const showFullHeader = !isInter && !isAdv && idx === 0;
     const topBarEl = document.querySelector(".guided-top-bar");
-    const titleEl = document.getElementById("guidedPageTitle");
-    const subEl = document.getElementById("guidedPageSub");
-    if (topBarEl) topBarEl.classList.toggle("is-compact", !showFullHeader);
-    if (titleEl) titleEl.hidden = !showFullHeader;
-    if (subEl) subEl.hidden = !showFullHeader;
+    if (topBarEl) topBarEl.hidden = !showFullHeader;
+    const breatherOpen = Boolean(breatherPanel && !breatherPanel.hidden);
 
     const dotsHtml = steps.map((s, i) => {
       const cls = i === idx ? "active" : (doneMap[s.id] ? "done" : "");
@@ -2212,7 +2209,10 @@
         ${trackBarHtml}
         <div class="guided-card-top">
           <span class="guided-phase-pill">${cur.phase}</span>
-          <span class="guided-step-count">${t3(`Step ${idx + 1} of ${steps.length}`, `Paso ${idx + 1} de ${steps.length}`, `Schritt ${idx + 1} von ${steps.length}`)}</span>
+          <div class="guided-card-top-right">
+            <button type="button" class="calm-inline-pill guided-breather-pill" id="guidedBreatherToggle" aria-expanded="${breatherOpen ? "true" : "false"}" aria-controls="guidedBreatherPanel">${t3("&#127807; Need a 1-Minute Breather?", "&#127807; ¿1 minuto para respirar?", "&#127807; 1 Minute Atempause?")}</button>
+            <span class="guided-step-count">${t3(`Step ${idx + 1} of ${steps.length}`, `Paso ${idx + 1} de ${steps.length}`, `Schritt ${idx + 1} von ${steps.length}`)}</span>
+          </div>
         </div>
 
         <div class="guided-dots-row" aria-label="${t3("Step progress", "Progreso de pasos", "Schritt-Fortschritt")}">${dotsHtml}</div>
@@ -2245,6 +2245,16 @@
     `;
 
     // Bind interactive controls
+    stage.querySelector("#guidedBreatherToggle")?.addEventListener("click", () => {
+      if (!breatherPanel) return;
+      const isHidden = breatherPanel.hidden;
+      breatherPanel.hidden = !isHidden;
+      const btn = document.getElementById("guidedBreatherToggle");
+      btn?.setAttribute("aria-expanded", String(isHidden));
+      if (!isHidden) stopBreather();
+      else breatherPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
     stage.querySelectorAll("[data-goto-step]").forEach(btn => {
       btn.addEventListener("click", () => {
         if (isAdv) state.advStep = Number(btn.dataset.gotoStep);
@@ -2418,18 +2428,10 @@
     });
   }
 
-  // Bind inline breather toggle
-  const breatherBtn = document.getElementById("guidedBreatherToggle");
+  // Bind inline breather panel controls
   const breatherPanel = document.getElementById("guidedBreatherPanel");
   const startBtn = document.getElementById("guidedBreathStartBtn");
   const closeBtn = document.getElementById("guidedBreathCloseBtn");
-
-  breatherBtn?.addEventListener("click", () => {
-    const isHidden = breatherPanel.hidden;
-    breatherPanel.hidden = !isHidden;
-    breatherBtn.setAttribute("aria-expanded", String(isHidden));
-    if (!isHidden) stopBreather();
-  });
 
   startBtn?.addEventListener("click", () => {
     if (breathRunning) stopBreather();
@@ -2438,8 +2440,8 @@
 
   closeBtn?.addEventListener("click", () => {
     stopBreather();
-    breatherPanel.hidden = true;
-    breatherBtn?.setAttribute("aria-expanded", "false");
+    if (breatherPanel) breatherPanel.hidden = true;
+    document.getElementById("guidedBreatherToggle")?.setAttribute("aria-expanded", "false");
   });
 
   window.addEventListener("cyber:langchange", () => render());
