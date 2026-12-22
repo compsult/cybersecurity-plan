@@ -2588,7 +2588,7 @@ button.primary:hover,
   border-bottom-color: #f0f7ff;
 }
 
-.tooltip-card strong {
+.tooltip-card > strong {
   display: block;
   font-size: 16px;
   color: #1e40af;
@@ -2598,10 +2598,26 @@ button.primary:hover,
 .tooltip-card ul {
   margin: 0;
   padding-left: 18px;
+  list-style: disc;
+  display: block;
 }
 
 .tooltip-card li {
+  display: list-item;
   margin-bottom: 6px;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #0f172a;
+}
+
+.tooltip-card li strong {
+  color: #0f2f6b;
+}
+
+.tooltip-card li code {
+  font-size: 12.5px;
 }
 
 .tooltip-card li:last-child {
@@ -5940,10 +5956,79 @@ button.guided-ip-chip.active:hover {
   color: #b91c1c;
 }
 
-#guidedInterBrowserDnsCards .guided-quick-list li {
+#guidedInterBrowserDnsCards .guided-quick-list > li {
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 5px;
+}
+
+.dns-shortcut-row {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px dashed #93c5fd;
+}
+
+.dns-shortcut-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 7px;
+}
+
+.dns-shortcut-label em {
+  font-weight: 500;
+  color: #475569;
+}
+
+.dns-shortcut-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dns-shortcut-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.dns-shortcut-chip.compact {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.dns-shortcut-chip code {
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f2f6b;
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+button.dns-shortcut-chip:hover,
+button.dns-shortcut-chip:focus-visible {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  color: #0f2f6b;
+}
+
+button.dns-shortcut-chip.copied,
+button.dns-shortcut-chip.copied:hover {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
 }
 
 .browser-shield-callout {
@@ -5963,14 +6048,16 @@ button.guided-ip-chip.active:hover {
   margin-bottom: 8px;
 }
 
-.browser-shield-callout p {
+.browser-shield-callout p,
+.browser-shield-callout .browser-shield-p {
   margin: 0 0 10px;
   font-size: 14.5px;
   line-height: 1.55;
   color: #334155;
 }
 
-.browser-shield-callout p:last-child {
+.browser-shield-callout p:last-child,
+.browser-shield-callout .browser-shield-p:last-child {
   margin-bottom: 0;
 }
 
@@ -6012,7 +6099,7 @@ button.guided-ip-chip.active:hover {
   color: #334155;
 }
 
-.guided-quick-list li {
+.guided-quick-list > li {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -6022,7 +6109,7 @@ button.guided-ip-chip.active:hover {
   border-bottom: 1px dashed #e2e8f0;
 }
 
-.guided-quick-list li:last-child {
+.guided-quick-list > li:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }

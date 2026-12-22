@@ -2618,6 +2618,52 @@
     loadState();
   }
 
+  // Delegated 1-click copy for browser settings shortcut pills (chrome://, edge://, brave://, about:)
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-copy-shortcut]");
+    if (!btn) return;
+    const val = btn.getAttribute("data-copy-shortcut");
+    if (!val) return;
+    const origHtml = btn.dataset.origHtml || btn.innerHTML;
+    btn.dataset.origHtml = origHtml;
+    const markCopied = () => {
+      btn.classList.add("copied");
+      btn.textContent = t3("✓ Copied! Paste in top bar", "✓ ¡Copiado! Pega arriba", "✓ Kopiert! Oben einfügen");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = btn.dataset.origHtml || origHtml;
+      }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(markCopied).catch(() => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = val;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          markCopied();
+        } catch (err) {}
+      });
+    } else {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        markCopied();
+      } catch (err) {}
+    }
+  });
+
   window.CyberSite = {
     PAGES,
     getWorksheetProgress,
