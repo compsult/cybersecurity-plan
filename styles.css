@@ -4152,6 +4152,39 @@ button.primary:hover,
 }
 
 /* Numbered Plain-English Legend */
+.isp-pwd-advisory {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  border-left: 4px solid #d97706;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #451a03;
+}
+
+.isp-pwd-advisory strong {
+  color: #78350f;
+}
+
+.isp-pwd-advisory code {
+  background: rgba(255, 255, 255, 0.78);
+  color: #78350f;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.isp-pwd-icon {
+  font-size: 16px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
 .mock-variation-note {
   margin: 10px 2px 0;
   font-size: 14.5px;

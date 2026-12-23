@@ -1370,6 +1370,69 @@
     starlink: "Starlink Gen 3 erhält automatische SpaceX-Updates und hat weder WPS noch UPnP — damit ist er für die Basis-Stufe sicherer als typische Anbieter-Router. Aktivieren Sie 2FA im Starlink-Konto oder schalten Sie den Bypass-Modus hinter Ihrem eigenen UniFi- oder Firewalla-Router ein."
   };
 
+  const PASSWORD_ADVISORIES = {
+    "tigo-arris": {
+      en: "<strong>Arris TG2482A / TG3442 Password Rules:</strong> 8–32 characters (upper + lower + number + symbol). Some ISP builds reject <code>#</code>, <code>$</code>, or <code>!</code> and silently truncate very long passwords — safest pick: <strong>14–16 characters</strong> using letters, numbers, and <code>@</code>, <code>-</code>, or <code>_</code>.",
+      es: "<strong>Reglas de Contraseña Arris TG2482A / TG3442:</strong> 8–32 caracteres (mayúscula + minúscula + número + símbolo). Algunas versiones rechazan <code>#</code>, <code>$</code> o <code>!</code> y recortan claves muy largas — opción más segura: <strong>14–16 caracteres</strong> con letras, números y <code>@</code>, <code>-</code> o <code>_</code>.",
+      de: "<strong>Arris TG2482A / TG3442 Passwort-Regeln:</strong> 8–32 Zeichen (Groß-/Kleinbuchstaben + Zahl + Symbol). Manche Versionen lehnen <code>#</code>, <code>$</code> oder <code>!</code> ab oder kürzen sehr lange Passwörter — sicherste Wahl: <strong>14–16 Zeichen</strong> mit Buchstaben, Zahlen und <code>@</code>, <code>-</code> oder <code>_</code>."
+    },
+    "movil-arris": {
+      en: "<strong>Arris TG2482A Password Rules:</strong> 8–32 characters (upper + lower + number + symbol). Some ISP builds reject <code>#</code>, <code>$</code>, or <code>!</code> and silently truncate very long passwords — safest pick: <strong>14–16 characters</strong> using letters, numbers, and <code>@</code>, <code>-</code>, or <code>_</code>.",
+      es: "<strong>Reglas de Contraseña Arris TG2482A:</strong> 8–32 caracteres (mayúscula + minúscula + número + símbolo). Algunas versiones rechazan <code>#</code>, <code>$</code> o <code>!</code> y recortan claves muy largas — opción más segura: <strong>14–16 caracteres</strong> con letras, números y <code>@</code>, <code>-</code> o <code>_</code>.",
+      de: "<strong>Arris TG2482A Passwort-Regeln:</strong> 8–32 Zeichen (Groß-/Kleinbuchstaben + Zahl + Symbol). Manche Versionen lehnen <code>#</code>, <code>$</code> oder <code>!</code> ab oder kürzen sehr lange Passwörter — sicherste Wahl: <strong>14–16 Zeichen</strong> mit Buchstaben, Zahlen und <code>@</code>, <code>-</code> oder <code>_</code>."
+    },
+    "tigo-technicolor": {
+      en: "<strong>Technicolor CGA4233 Password Rules:</strong> 8–32 characters (some ISP builds cap at 16–32 and reject quotes <code>'</code> <code>&quot;</code>, <code>\\</code>, <code>;</code>, or spaces). Safest pick: <strong>14–16 characters</strong> with letters, numbers, and <code>-</code>, <code>_</code>, <code>@</code>, or <code>!</code>.",
+      es: "<strong>Reglas de Contraseña Technicolor CGA4233:</strong> 8–32 caracteres (algunas versiones limitan a 16–32 y rechazan comillas <code>'</code> <code>&quot;</code>, <code>\\</code>, <code>;</code> o espacios). Opción más segura: <strong>14–16 caracteres</strong> con letras, números y <code>-</code>, <code>_</code>, <code>@</code> o <code>!</code>.",
+      de: "<strong>Technicolor CGA4233 Passwort-Regeln:</strong> 8–32 Zeichen (manche Builds begrenzen auf 16–32 und lehnen <code>'</code> <code>&quot;</code>, <code>\\</code>, <code>;</code> oder Leerzeichen ab). Sicherste Wahl: <strong>14–16 Zeichen</strong> mit Buchstaben, Zahlen und <code>-</code>, <code>_</code>, <code>@</code> oder <code>!</code>."
+    },
+    "tigo-sagemcom": {
+      en: "<strong>Sagemcom F@st 3896 Password Rules:</strong> Often managed through the <strong>Mi Tigo app</strong> instead of a local web login. Where local changes are allowed, stick to <strong>14–16 characters</strong> with letters, numbers, and <code>-</code>, <code>_</code>, or <code>@</code> (avoid quotes, <code>\\</code>, and spaces).",
+      es: "<strong>Reglas de Contraseña Sagemcom F@st 3896:</strong> Suele administrarse desde la <strong>app Mi Tigo</strong> en vez de web local. Donde se permite cambio local, usa <strong>14–16 caracteres</strong> con letras, números y <code>-</code>, <code>_</code> o <code>@</code> (sin comillas, <code>\\</code> ni espacios).",
+      de: "<strong>Sagemcom F@st 3896 Passwort-Regeln:</strong> Oft über die <strong>Mi-Tigo-App</strong> statt lokal verwaltet. Wo lokale Änderungen möglich sind, nutzen Sie <strong>14–16 Zeichen</strong> mit Buchstaben, Zahlen und <code>-</code>, <code>_</code> oder <code>@</code> (ohne Anführungszeichen, <code>\\</code> oder Leerzeichen)."
+    },
+    "tigo-hitron": {
+      en: "<strong>Hitron CGNV / CODA Gotcha:</strong> On many firmware builds, <code>cusadmin</code> has <strong>no separate admin password</strong> — it automatically mirrors your <strong>Wi-Fi password</strong> (8–63 chars), or locks admin password edits to the ISP portal. Use a strong 14–20 char password and check whether updating Wi-Fi also updates <code>cusadmin</code>.",
+      es: "<strong>Ojo con Hitron CGNV / CODA:</strong> En muchas versiones, <code>cusadmin</code> <strong>no tiene contraseña aparte</strong> — copia automáticamente tu <strong>contraseña de Wi-Fi</strong> (8–63 caracteres), o bloquea el cambio al portal del proveedor. Usa una clave fuerte de 14–20 caracteres y verifica si al cambiar Wi-Fi también cambia <code>cusadmin</code>.",
+      de: "<strong>Wichtiger Hitron-Hinweis (CGNV / CODA):</strong> Bei vielen Versionen hat <code>cusadmin</code> <strong>kein eigenes Admin-Passwort</strong> — es übernimmt automatisch Ihr <strong>WLAN-Passwort</strong> (8–63 Zeichen) oder sperrt Änderungen. Nutzen Sie 14–20 starke Zeichen und prüfen Sie, ob das WLAN-Passwort auch für <code>cusadmin</code> gilt."
+    },
+    "movil-hitron-sagemcom": {
+      en: "<strong>Hitron / Sagemcom Password Gotcha:</strong> On many Hitron builds, <code>cusadmin</code> mirrors your <strong>Wi-Fi password</strong> (8–63 chars) instead of having a separate admin password. On Sagemcom units, stick to <strong>14–16 characters</strong> with letters, numbers, and <code>-</code>, <code>_</code>, or <code>@</code> (no quotes or spaces).",
+      es: "<strong>Ojo con Hitron / Sagemcom:</strong> En muchos Hitron, <code>cusadmin</code> copia tu <strong>contraseña de Wi-Fi</strong> (8–63 caracteres) en vez de tener clave aparte. En Sagemcom, usa <strong>14–16 caracteres</strong> con letras, números y <code>-</code>, <code>_</code> o <code>@</code> (sin comillas ni espacios).",
+      de: "<strong>Hitron- / Sagemcom-Hinweis:</strong> Bei vielen Hitron-Boxen entspricht <code>cusadmin</code> Ihrem <strong>WLAN-Passwort</strong> (8–63 Zeichen). Bei Sagemcom nutzen Sie <strong>14–16 Zeichen</strong> mit Buchstaben, Zahlen und <code>-</code>, <code>_</code> oder <code>@</code> (ohne Anführungszeichen oder Leerzeichen)."
+    },
+    "tigo-huawei": {
+      en: "<strong>Huawei HG8245W5 / EG8145V5 Password Rules:</strong> <strong>8–15 characters</strong> (some builds allow up to 32) and must mix at least <strong>2–3 character types</strong> (upper, lower, numbers, symbols). Avoid spaces and <code>?</code> — safest pick: <strong>14–15 characters</strong> with <code>-</code>, <code>_</code>, <code>@</code>, or <code>!</code>.",
+      es: "<strong>Reglas de Contraseña Huawei HG8245W5 / EG8145V5:</strong> <strong>8–15 caracteres</strong> (algunas versiones aceptan hasta 32) y exige mezclar <strong>2–3 tipos</strong> (mayúsculas, minúsculas, números, símbolos). Evita espacios y <code>?</code> — opción más segura: <strong>14–15 caracteres</strong> con <code>-</code>, <code>_</code>, <code>@</code> o <code>!</code>.",
+      de: "<strong>Huawei HG8245W5 / EG8145V5 Passwort-Regeln:</strong> <strong>8–15 Zeichen</strong> (manche Builds bis 32) mit mindestens <strong>2–3 Zeichentypen</strong> (Groß-, Kleinbuchstaben, Zahlen, Symbole). Leerzeichen und <code>?</code> meiden — sicherste Wahl: <strong>14–15 Zeichen</strong> mit <code>-</code>, <code>_</code>, <code>@</code> oder <code>!</code>."
+    },
+    "movil-huawei": {
+      en: "<strong>Huawei HG8245W5 / EG8145V5 Password Rules:</strong> <strong>8–15 characters</strong> (some builds allow up to 32) and must mix at least <strong>2–3 character types</strong> (upper, lower, numbers, symbols). Avoid spaces and <code>?</code> — safest pick: <strong>14–15 characters</strong> with <code>-</code>, <code>_</code>, <code>@</code>, or <code>!</code>.",
+      es: "<strong>Reglas de Contraseña Huawei HG8245W5 / EG8145V5:</strong> <strong>8–15 caracteres</strong> (algunas versiones aceptan hasta 32) y exige mezclar <strong>2–3 tipos</strong> (mayúsculas, minúsculas, números, símbolos). Evita espacios y <code>?</code> — opción más segura: <strong>14–15 caracteres</strong> con <code>-</code>, <code>_</code>, <code>@</code> o <code>!</code>.",
+      de: "<strong>Huawei HG8245W5 / EG8145V5 Passwort-Regeln:</strong> <strong>8–15 Zeichen</strong> (manche Builds bis 32) mit mindestens <strong>2–3 Zeichentypen</strong> (Groß-, Kleinbuchstaben, Zahlen, Symbole). Leerzeichen und <code>?</code> meiden — sicherste Wahl: <strong>14–15 Zeichen</strong> mit <code>-</code>, <code>_</code>, <code>@</code> oder <code>!</code>."
+    },
+    "movil-zte": {
+      en: "<strong>ZTE ZXHN F670L / F680 Password Rules:</strong> <strong>8–32 characters</strong> (newer firmware enforces 10–12+ chars with upper + lower + number + symbol and rejects passwords without a symbol). Safest pick: <strong>14–16 characters</strong> with letters, numbers, and <code>!</code>, <code>@</code>, <code>-</code>, or <code>_</code>.",
+      es: "<strong>Reglas de Contraseña ZTE ZXHN F670L / F680:</strong> <strong>8–32 caracteres</strong> (versiones recientes exigen 10–12+ con mayúscula + minúscula + número + símbolo y rechazan claves sin símbolo). Opción más segura: <strong>14–16 caracteres</strong> con letras, números y <code>!</code>, <code>@</code>, <code>-</code> o <code>_</code>.",
+      de: "<strong>ZTE ZXHN F670L / F680 Passwort-Regeln:</strong> <strong>8–32 Zeichen</strong> (neuere Firmware verlangt 10–12+ Zeichen mit Groß-, Kleinbuchstaben, Zahl und Symbol). Sicherste Wahl: <strong>14–16 Zeichen</strong> mit Buchstaben, Zahlen und <code>!</code>, <code>@</code>, <code>-</code> oder <code>_</code>."
+    },
+    "movil-sercomm": {
+      en: "<strong>Sercomm Fiber Gateway Password Rules &amp; Gotcha:</strong> Use <strong>14–16 characters</strong> with uppercase + lowercase + number + <strong>1–2 simple symbols</strong> (<code>!</code>, <code>@</code>, <code>-</code>, <code>_</code>) so its meter doesn’t show “Weak” and it stays under firmware length limits. <strong>Two-step warning:</strong> After clicking <strong>Save</strong> inside the password box, also click <strong>Apply</strong> on the main screen — otherwise it reverts to the original password!",
+      es: "<strong>Reglas y Aviso Sercomm Fibra:</strong> Usa <strong>14–16 caracteres</strong> con mayúsculas + minúsculas + números + <strong>1–2 símbolos simples</strong> (<code>!</code>, <code>@</code>, <code>-</code>, <code>_</code>) para que no marque “Débil” y no supere el límite del equipo. <strong>Ojo (2 pasos):</strong> Después de tocar <strong>Guardar</strong> en el cuadro de contraseña, toca también <strong>Aplicar</strong> en la pantalla siguiente — si no, vuelve a la clave original.",
+      de: "<strong>Sercomm Glasfaser Passwort-Regeln &amp; Hinweis:</strong> Nutzen Sie <strong>14–16 Zeichen</strong> mit Groß-/Kleinbuchstaben, Zahl und <strong>1–2 einfachen Symbolen</strong> (<code>!</code>, <code>@</code>, <code>-</code>, <code>_</code>), damit die Anzeige nicht „Schwach“ meldet und das Zeichenlimit eingehalten wird. <strong>2-Schritt-Hinweis:</strong> Nach <strong>Speichern</strong> im Passwortfeld auch auf der Hauptseite <strong>Übernehmen / Apply</strong> klicken — sonst springt es auf das alte Passwort zurück!"
+    },
+    "starlink-gen3": {
+      en: "<strong>Starlink Gen 3 Password Rules:</strong> There is <strong>no local web admin password</strong> — everything is controlled by your <strong>Starlink app &amp; account</strong> (use a <strong>16–20+ char</strong> password-manager password + <strong>2FA</strong>). Your Starlink Wi-Fi password must be <strong>8–32 characters</strong> (do not exceed 32).",
+      es: "<strong>Reglas de Contraseña Starlink Gen 3:</strong> <strong>No hay contraseña web local de administrador</strong> — todo se controla desde tu <strong>cuenta y app Starlink</strong> (usa una clave de <strong>16–20+ caracteres</strong> en tu bóveda + <strong>2FA</strong>). Tu contraseña de Wi-Fi Starlink acepta <strong>8–32 caracteres</strong> (no pases de 32).",
+      de: "<strong>Starlink Gen 3 Passwort-Regeln:</strong> Es gibt <strong>kein lokales Web-Admin-Passwort</strong> — alles läuft über Ihr <strong>Starlink-Konto &amp; die App</strong> (nutzen Sie <strong>16–20+ Zeichen</strong> im Passwort-Manager + <strong>2FA</strong>). Das Starlink-WLAN-Passwort darf <strong>8–32 Zeichen</strong> lang sein (nicht über 32)."
+    },
+    "starlink-gen2-mini": {
+      en: "<strong>Starlink Gen 2 / Mini Password Rules:</strong> There is <strong>no local web admin password</strong> — protect your <strong>Starlink account</strong> with a <strong>16–20+ char</strong> vault password + <strong>2FA</strong>. Your Starlink Wi-Fi password must be <strong>8–32 characters</strong> (do not exceed 32).",
+      es: "<strong>Reglas de Contraseña Starlink Gen 2 / Mini:</strong> <strong>No hay contraseña web local de administrador</strong> — protege tu <strong>cuenta Starlink</strong> con una clave de <strong>16–20+ caracteres</strong> en tu bóveda + <strong>2FA</strong>. Tu contraseña de Wi-Fi Starlink acepta <strong>8–32 caracteres</strong> (no pases de 32).",
+      de: "<strong>Starlink Gen 2 / Mini Passwort-Regeln:</strong> Es gibt <strong>kein lokales Web-Admin-Passwort</strong> — schützen Sie Ihr <strong>Starlink-Konto</strong> mit <strong>16–20+ Zeichen</strong> + <strong>2FA</strong>. Das Starlink-WLAN-Passwort darf <strong>8–32 Zeichen</strong> lang sein (nicht über 32)."
+    }
+  };
+
   const ES_SCREEN_LEGENDS = {
     login: [
       "Escribe la dirección IP de arriba en Chrome, Safari o Edge mientras estés conectado a tu red en casa.",
@@ -1516,6 +1579,12 @@
         <li><span class="legend-num">${idx + 1}</span><span>${escapeHtml(txt)}</span></li>
       `).join("");
 
+      const pwdAdvObj = PASSWORD_ADVISORIES[model.id];
+      const pwdAdvText = pwdAdvObj ? (pwdAdvObj[lang] || pwdAdvObj.en) : "";
+      const pwdAdvisoryHtml = (pwdAdvText && (activeScreen === "login" || activeScreen === "wifi"))
+        ? `<div class="isp-pwd-advisory" id="ispPwdAdvisory" role="note"><span class="isp-pwd-icon" aria-hidden="true">&#128273;</span><div>${pwdAdvText}</div></div>`
+        : "";
+
       const realityNote = lang === "es"
         ? (ES_REALITY_NOTES[prov.id] || model.ispNote)
         : lang === "de"
@@ -1591,6 +1660,8 @@
             ${mockRows}
           </div>
         </div>
+
+        ${pwdAdvisoryHtml}
 
         <p class="mock-variation-note">${t3(
           "<strong>Heads-up:</strong> Exact colors or wording on your router may look slightly different depending on your ISP's software version &mdash; just look for the same key words (<strong>Wi-Fi / Wireless</strong>, <strong>WPS</strong>, <strong>UPnP</strong>, <strong>Remote Management</strong>).",
