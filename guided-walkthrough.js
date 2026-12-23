@@ -224,24 +224,57 @@
     const row3Badge = ownPath
       ? t3("ON ✓", "ENCENDIDO ✓", "EIN ✓")
       : t3("OFF ✓", "APAGADO ✓", "AUS ✓");
+    const row3TipTitle = ownPath
+      ? t3("Why Turn ON Automatic Security Updates?", "¿Por Qué Encender Actualizaciones Automáticas?", "Warum Automatische Updates einschalten?")
+      : t3("Why Turn OFF Remote Management &amp; WPS?", "¿Por Qué Apagar Acceso Remoto y WPS?", "Warum Fernverwaltung &amp; WPS ausschalten?");
+    const row3TipBody = ownPath
+      ? `<ul><li><strong>${t3("Automatic patches:", "Parches automáticos:", "Automatische Patches:")}</strong> ${t3("Installs security fixes automatically overnight so newly discovered router flaws are closed without you doing anything.", "Instala parches de seguridad de forma automática para cerrar fallas nuevas sin que tengas que hacerlo a mano.", "Installiert Sicherheits-Fixes automatisch über Nacht, sodass neue Schwachstellen ohne Ihr Zutun geschlossen werden.")}</li><li><strong>${t3("Remote Management OFF:", "Acceso Remoto APAGADO:", "Fernverwaltung AUS:")}</strong> ${t3("Keep outside internet admin login OFF so nobody outside your home can even reach your login screen.", "Mantén apagado el acceso externo para que nadie fuera de tu casa pueda llegar a la pantalla de inicio.", "Lassen Sie den Admin-Zugriff von außen AUS, damit niemand aus dem Internet Ihre Anmeldeseite erreicht.")}</li></ul>`
+      : `<ul><li><strong>${t3("Remote Management OFF:", "Acceso Remoto APAGADO:", "Fernverwaltung AUS:")}</strong> ${t3("Locks the outside internet admin door so strangers can’t probe your router’s login page from abroad.", "Cierra la puerta de administración desde internet para que desconocidos no intenten entrar desde fuera.", "Schließt die Admin-Tür zum Internet, damit Fremde Ihre Router-Anmeldung nicht von außen testen können.")}</li><li><strong>${t3("WPS OFF:", "WPS APAGADO:", "WPS AUS:")}</strong> ${t3("Disables an older push-button shortcut with a weak 8-digit PIN — won’t affect your normal Wi-Fi at all.", "Desactiva un atajo antiguo con botón y PIN débil de 8 dígitos — no afecta tu Wi-Fi normal.", "Deaktiviert eine alte Schnellverbindungstaste mit schwacher 8-stelliger PIN — beeinträchtigt normales WLAN nicht.")}</li></ul>`;
+
     return `
-      <svg class="guided-svg" viewBox="0 0 640 280" role="img" aria-label="${t3("Simple panel showing 3 calm router safety switches", "Panel sencillo mostrando 3 interruptores de seguridad del router", "Einfache Übersicht mit 3 wichtigen Sicherheits-Schaltern im Router")}">
-        <rect width="640" height="280" rx="18" fill="#f8fafc"/>
-        <rect x="64" y="26" width="512" height="228" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-        <text x="90" y="58" font-size="14" font-weight="800" fill="#0f2f6b">${t3("Just 3 Simple Switches (Nothing Else Needed)", "Solo 3 Ajustes Importantes (Nada Más)", "Nur 3 einfache Schalter (Mehr braucht es nicht)")}</text>
-        <rect x="88" y="76" width="464" height="48" rx="11" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.6"/>
-        <text x="108" y="105" font-size="13.5" font-weight="700" fill="#0f172a">${t3("1. New unique Admin Password", "1. Contraseña de Administrador nueva", "1. Neues einzigartiges Admin-Passwort")}</text>
-        <rect x="430" y="87" width="106" height="26" rx="13" fill="#16a34a"/>
-        <text x="483" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${t3("UPDATED ✓", "LISTO ✓", "GEÄNDERT ✓")}</text>
-        <rect x="88" y="134" width="464" height="48" rx="11" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.6"/>
-        <text x="108" y="163" font-size="13.5" font-weight="700" fill="#0f172a">${t3("2. Strong Wi-Fi Password (WPA2 / WPA3)", "2. Wi-Fi fuerte (WPA2 / WPA3)", "2. Starkes WLAN-Passwort (WPA2 / WPA3)")}</text>
-        <rect x="430" y="145" width="106" height="26" rx="13" fill="#16a34a"/>
-        <text x="483" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${t3("LOCKED ✓", "SEGURO ✓", "SICHER ✓")}</text>
-        <rect x="88" y="192" width="464" height="48" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.6"/>
-        <text x="108" y="221" font-size="13.5" font-weight="700" fill="#0f172a">3. ${row3Label}</text>
-        <rect x="430" y="203" width="106" height="26" rx="13" fill="#1d4ed8"/>
-        <text x="483" y="220" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${row3Badge}</text>
-      </svg>`;
+      <div class="guided-switches-panel" role="region" aria-label="${t3("3 simple router safety switches with hover tips", "3 interruptores sencillos de seguridad del router con consejos al pasar el cursor", "3 einfache Router-Sicherheitsschalter mit Tipps beim Überfahren")}">
+        <div class="guided-switches-card">
+          <div class="guided-switches-head">
+            <span class="guided-switches-title">${t3("Just 3 Simple Switches (Nothing Else Needed)", "Solo 3 Ajustes Importantes (Nada Más)", "Nur 3 einfache Schalter (Mehr braucht es nicht)")}</span>
+            <span class="guided-switches-hint">${t3("Hover or tap any row for tips", "Pasa el cursor o toca una fila", "Für Tipps über Zeile fahren/tippen")}</span>
+          </div>
+
+          <div class="router-tip guided-switch-row safe" tabindex="0" role="button" aria-expanded="false">
+            <span class="guided-switch-label">${t3("1. New unique Admin Password", "1. Contraseña de Administrador nueva", "1. Neues einzigartiges Admin-Passwort")}<span class="info-dot" aria-hidden="true">i</span></span>
+            <span class="guided-switch-pill green">${t3("UPDATED ✓", "LISTO ✓", "GEÄNDERT ✓")}</span>
+            <span class="tooltip-card" role="tooltip">
+              <strong>${t3("What Makes a Strong Router Admin Password?", "¿Cómo Debe Ser la Contraseña de Administrador?", "Was macht ein starkes Admin-Passwort aus?")}</strong>
+              <ul>
+                <li><strong>${t3("16–20 random characters:", "16–20 caracteres al azar:", "16–20 zufällige Zeichen:")}</strong> ${t3("Generate one in your password manager (Bitwarden, 1Password, Proton Pass) — or use <strong>4 random words + numbers</strong> (e.g., <code>mango-river-lantern-74</code>).", "Genera una en tu gestor de contraseñas (Bitwarden, 1Password, Proton Pass) — o usa <strong>4 palabras al azar + números</strong> (ej., <code>mango-rio-farol-74</code>).", "Im Passwort-Manager erzeugen — oder <strong>4 zufällige Wörter + Zahlen</strong> (z. B. <code>mango-fluss-laterne-74</code>).")}</li>
+                <li><strong>${t3("Router-safe characters:", "Caracteres compatibles:", "Router-kompatible Zeichen:")}</strong> ${t3("Older ISP routers sometimes cap passwords at 16–32 chars or reject spaces and <code>&lt; &gt; &quot; ' &amp; \\ $</code>. Stick to letters, numbers, and <code>- _ ! @ #</code>.", "Algunos routers viejos limitan a 16–32 caracteres o rechazan espacios y <code>&lt; &gt; &quot; ' &amp; \\ $</code>. Usa letras, números y <code>- _ ! @ #</code>.", "Ältere Router begrenzen oft auf 16–32 Zeichen oder lehnen Leerzeichen und <code>&lt; &gt; &quot; ' &amp; \\ $</code> ab. Nutzen Sie Buchstaben, Zahlen und <code>- _ ! @ #</code>.")}</li>
+                <li><strong>${t3("Never reuse Wi-Fi:", "Nunca repitas el Wi-Fi:", "Niemals wie das WLAN:")}</strong> ${t3("Keep it separate from your Wi-Fi, email, and bank passwords — and save it before clicking Apply.", "Mantenla distinta a tu Wi-Fi, correo y banco — y guárdala antes de tocar Aplicar.", "Trennen Sie es vom WLAN-, E-Mail- und Bank-Passwort — und sichern Sie es vor dem Speichern.")}</li>
+              </ul>
+            </span>
+          </div>
+
+          <div class="router-tip guided-switch-row safe" tabindex="0" role="button" aria-expanded="false">
+            <span class="guided-switch-label">${t3("2. Strong Wi-Fi Password (WPA2 / WPA3)", "2. Wi-Fi fuerte (WPA2 / WPA3)", "2. Starkes WLAN-Passwort (WPA2 / WPA3)")}<span class="info-dot" aria-hidden="true">i</span></span>
+            <span class="guided-switch-pill green">${t3("LOCKED ✓", "SEGURO ✓", "SICHER ✓")}</span>
+            <span class="tooltip-card" role="tooltip">
+              <strong>${t3("What Makes a Strong Wi-Fi Password?", "¿Cómo Debe Ser una Buena Clave de Wi-Fi?", "Was macht ein starkes WLAN-Passwort aus?")}</strong>
+              <ul>
+                <li><strong>${t3("Easy to type, hard to guess:", "Fácil de escribir, imposible de adivinar:", "Leicht zu tippen, schwer zu erraten:")}</strong> ${t3("Pick <strong>4 random words + a number</strong> (e.g., <code>sunny-mango-bridge-42</code>, 16+ characters) so typing it once on a TV remote isn’t painful.", "Elige <strong>4 palabras al azar + un número</strong> (ej., <code>sol-mango-puente-42</code>, 16+ caracteres) para poder escribirla fácil en un TV o celular.", "Wählen Sie <strong>4 zufällige Wörter + eine Zahl</strong> (z. B. <code>sonne-mango-bruecke-42</code>, 16+ Zeichen) — gut am Fernseher tippbar.")}</li>
+                <li><strong>${t3("Security mode:", "Modo de seguridad:", "Sicherheitsmodus:")}</strong> ${t3("Pick <strong>WPA3</strong> or <strong>WPA2/WPA3</strong> (never WEP or Open).", "Elige <strong>WPA3</strong> o <strong>WPA2/WPA3</strong> (nunca WEP ni Abierto).", "Wählen Sie <strong>WPA3</strong> oder <strong>WPA2/WPA3</strong> (niemals WEP oder Offen).")}</li>
+                <li><strong>${t3("Change Wi-Fi LAST:", "Cambia el Wi-Fi AL FINAL:", "WLAN ZULETZT ändern:")}</strong> ${t3("Saving drops your connection briefly — we reconnect devices on the next screen.", "Al guardar se desconecta un momento — reconectamos tus equipos en el siguiente paso.", "Beim Speichern trennt sich die Verbindung kurz — im nächsten Schritt verbinden wir alles neu.")}</li>
+              </ul>
+            </span>
+          </div>
+
+          <div class="router-tip guided-switch-row info" tabindex="0" role="button" aria-expanded="false">
+            <span class="guided-switch-label">3. ${row3Label}<span class="info-dot" aria-hidden="true">i</span></span>
+            <span class="guided-switch-pill blue">${row3Badge}</span>
+            <span class="tooltip-card" role="tooltip">
+              <strong>${row3TipTitle}</strong>
+              ${row3TipBody}
+            </span>
+          </div>
+        </div>
+      </div>`;
   }
 
   function svgReconnectDevices() {
@@ -929,18 +962,46 @@
         id: "router-switches",
         phase: t3("Part 1 of 4 • Your Home Internet", "Parte 1 de 4 • Internet de tu Casa", "Teil 1 von 4 • Ihr Heim-Internet"),
         title: t3("Flip just 3 simple safety switches", "Activa solo 3 cambios sencillos en tu router", "Nur 3 einfache Sicherheits-Schalter umlegen"),
-        body: own
-          ? t3(
-              "Inside your new router’s app, confirm 3 calm settings: (1) a unique <strong>Admin password</strong>, (2) <strong>WPA2/WPA3</strong> Wi-Fi security, and (3) <strong>Automatic Updates</strong> ON (with Remote Management OFF). <em>Calm heads-up: right after saving a new Wi-Fi password, your devices will disconnect briefly — the next screen walks you right through reconnecting.</em> <a href='configure-router.html'>See full router guide →</a>",
-              "En la app de tu router nuevo, verifica 3 cosas tranquilas: (1) tienes una <strong>clave de administrador única</strong>, (2) tu Wi-Fi usa seguridad <strong>WPA2/WPA3</strong>, y (3) las <strong>Actualizaciones Automáticas</strong> están ENCENDIDAS (y Administración Remota APAGADA). <em>Aviso tranquilo: al guardar tu clave Wi-Fi nueva, tus equipos se desconectarán un momento — en la siguiente pantalla los reconectamos.</em> <a href='configure-router.html'>Ver guía detallada del router →</a>",
-              "Prüfen Sie in der App Ihres neuen Routers 3 einfache Punkte: (1) eigenes <strong>Admin-Passwort</strong>, (2) <strong>WPA2/WPA3</strong> WLAN-Verschlüsselung und (3) <strong>Automatische Updates</strong> auf EIN (Fernverwaltung AUS). <em>Hinweis: Nach dem Speichern eines neuen WLAN-Passworts trennen sich Ihre Geräte kurz — der nächste Schritt zeigt das Neuverbinden.</em> <a href='configure-router.html'>Zur ausführlichen Router-Anleitung →</a>"
-            )
-          : t3(
-              "Ignore every complicated menu — do these 3 switches <strong>in this calm order</strong> (clicking <strong>Save / Apply</strong> after each): <strong>(1)</strong> replace the factory Admin password, <strong>(2)</strong> turn OFF Remote Management &amp; WPS, and <strong>(3)</strong> change your <strong>Wi-Fi password LAST</strong> (because changing Wi-Fi drops your connection briefly — the next screen walks you right through reconnecting). <a href='configure-isp.html'>See exact Tigo, +Móvil &amp; Starlink screens →</a>",
-              "Ignora todos los menús complicados — haz estos 3 cambios <strong>en este orden</strong> (tocando <strong>Guardar / Aplicar</strong> en cada uno): <strong>(1)</strong> cambia la clave de administrador de fábrica, <strong>(2)</strong> apaga Administración Remota y WPS, y <strong>(3)</strong> cambia tu <strong>contraseña de Wi-Fi AL FINAL</strong> (porque cambiar el Wi-Fi desconecta tus equipos un momento; en la siguiente pantalla los reconectamos). <a href='configure-isp.html'>Ver pantallas exactas de Tigo, +Móvil y Starlink →</a>",
-              "Ignorieren Sie alle komplizierten Menüs — ändern Sie diese 3 Punkte <strong>in dieser Reihenfolge</strong> (nach jedem <strong>Speichern / Übernehmen</strong>): <strong>(1)</strong> Werks-Admin-Passwort ändern, <strong>(2)</strong> Fernverwaltung &amp; WPS auf AUS, und <strong>(3)</strong> das <strong>WLAN-Passwort ZULETZT</strong> ändern (danach trennen sich die Geräte kurz — der nächste Schritt zeigt das Neuverbinden). <a href='configure-isp.html'>Genaue Tigo-, +Móvil- &amp; Starlink-Ansichten →</a>"
-            ),
+        body: (() => {
+          const adminPwdTip = `<span class="router-tip" tabindex="0" role="button" aria-expanded="false">${t3("Admin password", "contraseña de administrador", "Admin-Passwort")}<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>${t3("What Makes a Strong Router Admin Password?", "¿Cómo Debe Ser la Contraseña de Administrador?", "Was macht ein starkes Admin-Passwort aus?")}</strong><ul><li><strong>${t3("Length &amp; randomness:", "Largo y aleatorio:", "Länge &amp; Zufall:")}</strong> ${t3("Use <strong>16–20 random characters</strong> from your password manager — or a <strong>4-word passphrase + numbers</strong> (e.g., <code>mango-river-lantern-74</code>).", "Usa <strong>16–20 caracteres al azar</strong> de tu gestor de contraseñas — o una <strong>frase de 4 palabras + números</strong> (ej., <code>mango-rio-farol-74</code>).", "Nutzen Sie <strong>16–20 zufällige Zeichen</strong> aus Ihrem Passwort-Manager — oder eine <strong>4-Wörter-Passphrase + Zahlen</strong> (z. B. <code>mango-fluss-laterne-74</code>).")}</li><li><strong>${t3("Router-safe characters:", "Caracteres compatibles:", "Router-kompatible Zeichen:")}</strong> ${t3("Older ISP routers sometimes reject spaces or symbols like <code>&lt; &gt; &quot; ' &amp; \\ $</code> and cap length at 16–32 chars. Stick to letters, numbers, and simple symbols (<code>- _ ! @ #</code>).", "Algunos routers viejos rechazan espacios o símbolos como <code>&lt; &gt; &quot; ' &amp; \\ $</code> y limitan a 16–32 caracteres. Usa letras, números y símbolos simples (<code>- _ ! @ #</code>).", "Ältere Router lehnen manchmal Leerzeichen oder Sonderzeichen wie <code>&lt; &gt; &quot; ' &amp; \\ $</code> ab (max. 16–32 Zeichen). Bleiben Sie bei Buchstaben, Zahlen und <code>- _ ! @ #</code>.")}</li><li><strong>${t3("Never reuse Wi-Fi:", "Nunca repitas el Wi-Fi:", "Niemals wie das WLAN:")}</strong> ${t3("Keep it completely different from your Wi-Fi, email, and bank passwords — and save it in your vault before clicking Apply.", "Déjala totalmente distinta a tu Wi-Fi, correo y banco — y guárdala en tu bóveda antes de tocar Aplicar.", "Völlig anders als WLAN-, E-Mail- oder Bank-Passwort — und vor dem Speichern im Tresor sichern.")}</li></ul></span></span>`;
+          return own
+            ? t3(
+                `Inside your new router’s app, confirm 3 calm settings: (1) a unique ${adminPwdTip}, (2) <strong>WPA2/WPA3</strong> Wi-Fi security, and (3) <strong>Automatic Updates</strong> ON (with Remote Management OFF). <em>Calm heads-up: right after saving a new Wi-Fi password, your devices will disconnect briefly — the next screen walks you right through reconnecting.</em> <a href='configure-router.html'>See full router guide →</a>`,
+                `En la app de tu router nuevo, verifica 3 cosas tranquilas: (1) tienes una ${adminPwdTip} única, (2) tu Wi-Fi usa seguridad <strong>WPA2/WPA3</strong>, y (3) las <strong>Actualizaciones Automáticas</strong> están ENCENDIDAS (y Administración Remota APAGADA). <em>Aviso tranquilo: al guardar tu clave Wi-Fi nueva, tus equipos se desconectarán un momento — en la siguiente pantalla los reconectamos.</em> <a href='configure-router.html'>Ver guía detallada del router →</a>`,
+                `Prüfen Sie in der App Ihres neuen Routers 3 einfache Punkte: (1) eigenes ${adminPwdTip}, (2) <strong>WPA2/WPA3</strong> WLAN-Verschlüsselung und (3) <strong>Automatische Updates</strong> auf EIN (Fernverwaltung AUS). <em>Hinweis: Nach dem Speichern eines neuen WLAN-Passworts trennen sich Ihre Geräte kurz — der nächste Schritt zeigt das Neuverbinden.</em> <a href='configure-router.html'>Zur ausführlichen Router-Anleitung →</a>`
+              )
+            : t3(
+                `Ignore every complicated menu — do these 3 switches <strong>in this calm order</strong> (clicking <strong>Save / Apply</strong> after each): <strong>(1)</strong> replace the factory ${adminPwdTip}, <strong>(2)</strong> turn OFF Remote Management &amp; WPS, and <strong>(3)</strong> change your <strong>Wi-Fi password LAST</strong> (because changing Wi-Fi drops your connection briefly — the next screen walks you right through reconnecting). <a href='configure-isp.html'>See exact Tigo, +Móvil &amp; Starlink screens →</a>`,
+                `Ignora todos los menús complicados — haz estos 3 cambios <strong>en este orden</strong> (tocando <strong>Guardar / Aplicar</strong> en cada uno): <strong>(1)</strong> cambia la ${adminPwdTip} de fábrica, <strong>(2)</strong> apaga Administración Remota y WPS, y <strong>(3)</strong> cambia tu <strong>contraseña de Wi-Fi AL FINAL</strong> (porque cambiar el Wi-Fi desconecta tus equipos un momento; en la siguiente pantalla los reconectamos). <a href='configure-isp.html'>Ver pantallas exactas de Tigo, +Móvil y Starlink →</a>`,
+                `Ignorieren Sie alle komplizierten Menüs — ändern Sie diese 3 Punkte <strong>in dieser Reihenfolge</strong> (nach jedem <strong>Speichern / Übernehmen</strong>): <strong>(1)</strong> Werks-${adminPwdTip} ändern, <strong>(2)</strong> Fernverwaltung &amp; WPS auf AUS, und <strong>(3)</strong> das <strong>WLAN-Passwort ZULETZT</strong> ändern (danach trennen sich die Geräte kurz — der nächste Schritt zeigt das Neuverbinden). <a href='configure-isp.html'>Genaue Tigo-, +Móvil- &amp; Starlink-Ansichten →</a>`
+              );
+        })(),
         svg: svgRouterSwitches(own),
+        adminPwdTitle: t3(
+          "What kind of password should replace the default Admin Password?",
+          "¿Qué tipo de contraseña segura debe reemplazar la de Administrador?",
+          "Welche Art von Passwort sollte das Werks-Admin-Passwort ersetzen?"
+        ),
+        adminPwdBody: t3(
+          `<ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Best choice (16–20 random characters):</strong> Let your password manager (Bitwarden, 1Password, or Proton Pass) generate a random 16–20 character password — or if you don’t have a vault yet, pick <strong>4 random words + numbers</strong> (e.g., <code>mango-river-lantern-74</code>).</li>
+            <li><strong>Router-safe characters:</strong> Some ISP routers cap passwords at 16–32 characters or reject spaces and symbols like <code>&lt; &gt; &quot; ' &amp; \\ $</code>. Stick to <strong>letters, numbers, and simple symbols</strong> (<code>- _ ! @ #</code>) — or 16–20 letters + numbers if your router rejects symbols.</li>
+            <li><strong>Never reuse your Wi-Fi password:</strong> Guests and smart TVs get your Wi-Fi password; only <em>you</em> should ever have the Admin Password.</li>
+            <li><strong>Save it before clicking Apply:</strong> Store it in your password manager (or on a private paper note in a safe drawer until your vault is set up).</li>
+          </ul>`,
+          `<ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Mejor opción (16–20 caracteres al azar):</strong> Deja que tu gestor de contraseñas (Bitwarden, 1Password o Proton Pass) genere una clave aleatoria de 16–20 caracteres — o si aún no tienes bóveda, usa <strong>4 palabras al azar + números</strong> (ej., <code>mango-rio-farol-74</code>).</li>
+            <li><strong>Caracteres compatibles con routers:</strong> Algunos routers de proveedor limitan el largo a 16–32 caracteres o rechazan espacios y símbolos como <code>&lt; &gt; &quot; ' &amp; \\ $</code>. Usa <strong>letras, números y símbolos simples</strong> (<code>- _ ! @ #</code>) — o solo 16–20 letras y números si el router los rechaza.</li>
+            <li><strong>Nunca repitas tu clave de Wi-Fi:</strong> Las visitas y televisores usan tu Wi-Fi; solo <em>tú</em> debes tener la Contraseña de Administrador.</li>
+            <li><strong>Guárdala antes de tocar Aplicar:</strong> Guárdala en tu gestor de contraseñas (o en una nota privada en una gaveta segura hasta configurar tu bóveda).</li>
+          </ul>`,
+          `<ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Beste Wahl (16–20 zufällige Zeichen):</strong> Lassen Sie Ihren Passwort-Manager (Bitwarden, 1Password oder Proton Pass) ein 16–20 Zeichen langes Zufallspasswort erzeugen — oder nutzen Sie vorerst <strong>4 zufällige Wörter + Zahlen</strong> (z. B. <code>mango-fluss-laterne-74</code>).</li>
+            <li><strong>Router-kompatible Zeichen:</strong> Manche Anbieter-Router begrenzen die Länge auf 16–32 Zeichen oder lehnen Leerzeichen und Zeichen wie <code>&lt; &gt; &quot; ' &amp; \\ $</code> ab. Nutzen Sie <strong>Buchstaben, Zahlen und einfache Zeichen</strong> (<code>- _ ! @ #</code>) — oder 16–20 Buchstaben + Zahlen.</li>
+            <li><strong>Niemals dasselbe wie Ihr WLAN-Passwort:</strong> Gäste und Fernseher kennen Ihr WLAN; nur <em>Sie</em> sollten das Admin-Passwort haben.</li>
+            <li><strong>Vor „Übernehmen“ sichern:</strong> Speichern Sie es zuerst im Passwort-Manager (oder auf einem sicheren Zettel in einer Schublade, bis Ihr Tresor eingerichtet ist).</li>
+          </ul>`
+        ),
         whatIsTitle: t3("What do WPS and Remote Management mean?", "¿Qué significan WPS y Administración Remota?", "Was bedeuten WPS und Fernverwaltung?"),
         whatIsBody: t3(
           "<strong>Remote Management</strong> lets someone log into your router from outside your home over the internet (turning it OFF locks that outside door). <strong>WPS</strong> is an older push-button shortcut with a weak PIN — turning it OFF won’t hurt your normal Wi-Fi.",
@@ -2077,6 +2138,17 @@
       </details>
     ` : "";
 
+    const adminPwdHtml = cur.adminPwdTitle ? `
+      <details class="guided-explainer" id="guidedAdminPwdDrawer">
+        <summary>
+          <span class="guided-explainer-q">?</span>
+          <span>${cur.adminPwdTitle}</span>
+          <span class="chevron" aria-hidden="true">&#9656;</span>
+        </summary>
+        <div class="guided-explainer-body">${cur.adminPwdBody}</div>
+      </details>
+    ` : "";
+
     const whatIsHtml = cur.whatIsTitle ? `
       <details class="guided-explainer" id="guidedExplainer">
         <summary>
@@ -2231,7 +2303,7 @@
         <div class="guided-dots-row" aria-label="${t3("Step progress", "Progreso de pasos", "Schritt-Fortschritt")}">${dotsHtml}</div>
 
         <h2 class="guided-card-title">${cur.title}</h2>
-        <p class="guided-card-body">${cur.body}</p>
+        <div class="guided-card-body">${cur.body}</div>
         ${cur.warnNote ? `<div class="guided-warn-box" id="guidedWarnBox" role="note">${cur.warnNote}</div>` : ""}
 
         ${ipPickerHtml}
@@ -2245,6 +2317,7 @@
         ${interCheckupDrawerHtml}
         ${interBrowserDnsDrawerHtml}
         ${advKeepassDrawerHtml}
+        ${adminPwdHtml}
         ${whatIsHtml}
         ${undoHtml}
         ${footerHtml}

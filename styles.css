@@ -5453,6 +5453,123 @@ button.guided-dot.active:hover {
   height: auto;
 }
 
+/* Interactive 3-Switch Visual Panel on Guided Walkthrough Step 4 */
+.guided-art-frame:has(.guided-switches-panel) {
+  overflow: visible;
+}
+
+.guided-switches-panel {
+  padding: 20px 26px;
+  border-radius: 15px;
+  background: #f8fafc;
+}
+
+.guided-switches-card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guided-switches-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 4px;
+}
+
+.guided-switches-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f2f6b;
+}
+
+.guided-switches-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.router-tip.guided-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 15px;
+  border-radius: 12px;
+  border-bottom: none;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: help;
+  transition: box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.router-tip.guided-switch-row.safe {
+  background: #f0fdf4;
+  border: 1.6px solid #bbf7d0;
+}
+
+.router-tip.guided-switch-row.safe:hover,
+.router-tip.guided-switch-row.safe:focus-visible,
+.router-tip.guided-switch-row.safe.open {
+  background: #dcfce7;
+  border-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.14);
+}
+
+.router-tip.guided-switch-row.info {
+  background: #eff6ff;
+  border: 1.6px solid #bfdbfe;
+}
+
+.router-tip.guided-switch-row.info:hover,
+.router-tip.guided-switch-row.info:focus-visible,
+.router-tip.guided-switch-row.info.open {
+  background: #dbeafe;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
+
+.guided-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.guided-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.guided-switch-pill.green {
+  background: #16a34a;
+}
+
+.guided-switch-pill.blue {
+  background: #1d4ed8;
+}
+
 .guided-choice-block {
   margin: 0 0 16px;
 }
@@ -7452,6 +7569,22 @@ button.guided-track-switch:focus-visible {
   }
   .guided-card-title {
     font-size: 21px;
+  }
+  .guided-switches-panel {
+    padding: 12px;
+  }
+  .guided-switches-card {
+    padding: 13px 12px;
+  }
+  .router-tip.guided-switch-row {
+    padding: 10px 11px;
+    font-size: 13.5px;
+    gap: 8px;
+  }
+  .guided-switch-pill {
+    min-width: 86px;
+    padding: 5px 10px;
+    font-size: 11px;
   }
   .guided-choice-grid,
   .guided-quick-cards,
