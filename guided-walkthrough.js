@@ -235,8 +235,24 @@
       <div class="guided-switches-panel" role="region" aria-label="${t3("3 simple router safety switches with hover tips", "3 interruptores sencillos de seguridad del router con consejos al pasar el cursor", "3 einfache Router-Sicherheitsschalter mit Tipps beim Überfahren")}">
         <div class="guided-switches-card">
           <div class="guided-switches-head">
-            <span class="guided-switches-title">${t3("Just 3 Simple Switches (Nothing Else Needed)", "Solo 3 Ajustes Importantes (Nada Más)", "Nur 3 einfache Schalter (Mehr braucht es nicht)")}</span>
-            <span class="guided-switches-hint">${t3("Hover or tap any row for tips", "Pasa el cursor o toca una fila", "Für Tipps über Zeile fahren/tippen")}</span>
+            <div>
+              <span class="guided-switches-title">${t3("Just 3 Simple Switches (Nothing Else Needed)", "Solo 3 Ajustes Importantes (Nada Más)", "Nur 3 einfache Schalter (Mehr braucht es nicht)")}</span>
+              <span class="guided-switches-hint">${t3("Hover or tap any row for tips", "Pasa el cursor o toca una fila", "Für Tipps über Zeile fahren/tippen")}</span>
+            </div>
+            <button type="button" class="gotchas-pill-btn" id="guidedGotchasBtn" aria-expanded="false" aria-controls="guidedGotchasBox">
+              <span aria-hidden="true">&#128161;</span> ${t3("Common Gotchas", "Detalles a Cuidar", "Typische Stolperfallen")} <span class="gotchas-caret" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
+
+          <div class="gotchas-panel" id="guidedGotchasBox" role="region" aria-label="${t3("Common router gotchas", "Detalles comunes de routers", "Typische Router-Stolperfallen")}" hidden>
+            <div class="gotchas-panel-title">${t3("5 Quick Router Quirks (None of These Are Your Fault!)", "5 Detalles Comunes en Routers (¡Ninguno Es Tu Culpa!)", "5 typische Router-Eigenheiten (Keines davon ist Ihre Schuld!)")}</div>
+            <ul class="gotchas-list">
+              <li><strong>${t3("Hidden second “Apply” button (Save → Apply):", "Segundo botón “Aplicar” (Guardar → Aplicar):", "Zweiter „Übernehmen“-Knopf (Speichern → Übernehmen):")}</strong> ${t3("Clicking <strong>Save</strong> inside a password box sometimes returns you to a main screen where you must also click <strong>Apply</strong> — otherwise the router quietly reverts to the old password.", "Tocar <strong>Guardar</strong> dentro del cuadro de contraseña a veces te devuelve a una pantalla donde también debes tocar <strong>Aplicar</strong> — si no, el router regresa silenciosamente a la clave vieja.", "Nach einem Klick auf <strong>Speichern</strong> im Passwortfeld landen manche Router auf einer Übersichtsseite, auf der Sie zusätzlich <strong>Übernehmen / Apply</strong> klicken müssen — sonst springt das alte Passwort zurück.")}</li>
+              <li><strong>${t3("Don’t touch WAN Setup / PPPoE passwords:", "No toques claves en WAN Setup / PPPoE:", "Keine Passwörter in WAN Setup / PPPoE ändern:")}</strong> ${t3("If you see a Username &amp; Password under <strong>WAN Setup</strong> (like <code>PPPoE+Vlan20</code>), leave it alone — that’s your ISP internet line login, <em>not</em> your router Admin login.", "Si ves Usuario y Contraseña dentro de <strong>WAN Setup</strong> (como <code>PPPoE+Vlan20</code>), no lo cambies — es tu conexión con el proveedor, <em>no</em> tu clave de Admin.", "Benutzername &amp; Passwort unter <strong>WAN Setup</strong> (z. B. <code>PPPoE+Vlan20</code>) unbedingt unverändert lassen — das ist Ihr Internetanschluss, <em>nicht</em> das Admin-Login.")}</li>
+              <li><strong>${t3("Length &amp; “Weak” meter quirks:", "Largo y medidores de “Débil”:", "Länge &amp; „Schwach“-Warnungen:")}</strong> ${t3("Aim for <strong>14–16 characters</strong> with uppercase, lowercase, a number, and <strong>1–2 simple symbols</strong> (<code>! @ - _</code>) so strict meters turn green without hitting silent 15/16-char ISP caps.", "Usa <strong>14–16 caracteres</strong> con mayúsculas, minúsculas, números y <strong>1–2 símbolos simples</strong> (<code>! @ - _</code>) para pasar medidores estrictos sin sufrir recortes silenciosos.", "Nutzen Sie <strong>14–16 Zeichen</strong> mit Groß-/Kleinbuchstaben, Zahl und <strong>1–2 einfachen Symbolen</strong> (<code>! @ - _</code>), um „Schwach“-Warnungen und stille 15/16-Zeichen-Limits zu umgehen.")}</li>
+              <li><strong>${t3("Password manager says “No login found” on 192.168.x.x:", "Tu gestor dice “No se encontró inicio de sesión” en 192.168.x.x:", "Passwort-Manager meldet „Kein Login gefunden“ bei 192.168.x.x:")}</strong> ${t3("Make sure the saved URL starts with <code>http://</code> (not <code>https://</code>), toggle the browser extension off and back on once to refresh its cache, or simply copy &amp; paste.", "Verifica que la dirección guardada empiece con <code>http://</code> (no <code>https://</code>), apaga y vuelve a encender la extensión del navegador una vez, o simplemente copia y pega.", "Prüfen Sie, dass die URL mit <code>http://</code> beginnt (nicht <code>https://</code>), schalten Sie die Browser-Erweiterung einmal kurz aus und wieder ein, oder kopieren Sie das Passwort einfach.")}</li>
+              <li><strong>${t3("Wi-Fi disconnects right after saving:", "El Wi-Fi se desconecta al guardar:", "WLAN trennt sich sofort nach dem Speichern:")}</strong> ${t3("Completely normal when you change your Wi-Fi password — it means your new lock worked! (We reconnect devices on the next screen.)", "Totalmente normal al cambiar la clave Wi-Fi — ¡significa que tu candado nuevo funcionó! (Reconectamos en el siguiente paso.)", "Völlig normal nach dem Ändern des WLAN-Passworts — Ihr neues Schloss greift! (Im nächsten Schritt verbinden wir alles neu.)")}</li>
+            </ul>
           </div>
 
           <div class="router-tip guided-switch-row safe" tabindex="0" role="button" aria-expanded="false">
@@ -2373,6 +2389,16 @@
         saveState(state);
         render();
       });
+    });
+
+    stage.querySelector("#guidedGotchasBtn")?.addEventListener("click", () => {
+      const btn = stage.querySelector("#guidedGotchasBtn");
+      const box = stage.querySelector("#guidedGotchasBox");
+      if (!btn || !box) return;
+      const willOpen = box.hidden;
+      box.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
+      btn.classList.toggle("open", willOpen);
     });
 
     stage.querySelector("#guidedOpenBrowserDnsBtn")?.addEventListener("click", () => {

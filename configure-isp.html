@@ -96,6 +96,22 @@
       <strong>Honest note:</strong> Locking down your ISP router lowers your risk, but <strong>does not remove your ISP's remote support backdoor</strong>. Whenever you're able to switch to your own router, visit <a href="buying-router.html" style="color:#92400e; font-weight:700;">Buying Your Own Router</a>.
     </div>
 
+    <details class="isp-gotchas-drawer" id="ispGotchasDrawer">
+      <summary class="isp-gotchas-summary">
+        <span><span aria-hidden="true">&#128161;</span> <strong>Common Router Gotchas</strong> (Save &rarr; Apply, WAN Setup, Password Length &amp; More)</span>
+        <span class="chevron" aria-hidden="true">&#9656;</span>
+      </summary>
+      <div class="gotchas-panel isp-gotchas-body">
+        <ul class="gotchas-list">
+          <li><strong>Hidden second &ldquo;Apply&rdquo; button (Save &rarr; Apply):</strong> Clicking <strong>Save</strong> inside a password box sometimes returns you to a main screen where you must also click <strong>Apply</strong> &mdash; otherwise the router quietly reverts to the old password.</li>
+          <li><strong>Don't touch WAN Setup / PPPoE passwords:</strong> If you see a Username &amp; Password under <strong>WAN Setup</strong> (such as <code>PPPoE+Vlan20</code>), leave it alone &mdash; that's your ISP internet line login, <em>not</em> your router Admin login.</li>
+          <li><strong>Length &amp; &ldquo;Weak&rdquo; meter quirks:</strong> Aim for <strong>14&ndash;16 characters</strong> with uppercase, lowercase, a number, and <strong>1&ndash;2 simple symbols</strong> (<code>! @ - _</code>) so strict meters turn green without hitting silent 15/16-char ISP caps.</li>
+          <li><strong>Password manager says &ldquo;No login found&rdquo; on 192.168.x.x:</strong> Make sure the saved URL starts with <code>http://</code> (not <code>https://</code>), toggle the browser extension off and back on once to refresh its cache, or simply copy &amp; paste.</li>
+          <li><strong>Wi-Fi disconnects right after saving:</strong> Completely normal when you change your Wi-Fi password &mdash; it means your new lock worked! Reconnect your phone and computer using the new password.</li>
+        </ul>
+      </div>
+    </details>
+
     <div class="section-title">4-Step Lockdown (If Using the ISP Router Directly)</div>
     <ul class="steps">
       <li>

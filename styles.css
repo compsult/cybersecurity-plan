@@ -5498,7 +5498,7 @@ button.guided-dot.active:hover {
 }
 
 .guided-switches-card {
-  max-width: 560px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 18px 20px;
   border-radius: 16px;
@@ -5511,11 +5511,17 @@ button.guided-dot.active:hover {
 
 .guided-switches-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 8px 12px;
   margin-bottom: 4px;
+}
+
+.guided-switches-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .guided-switches-title {
@@ -5528,6 +5534,123 @@ button.guided-dot.active:hover {
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
+}
+
+.gotchas-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+button.gotchas-pill-btn:hover,
+button.gotchas-pill-btn:focus-visible,
+button.gotchas-pill-btn.open {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+.gotchas-caret {
+  display: inline-block;
+  font-size: 11px;
+  transition: transform 0.16s ease;
+}
+
+.gotchas-pill-btn.open .gotchas-caret {
+  transform: rotate(180deg);
+}
+
+.gotchas-panel {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #451a03;
+}
+
+.gotchas-panel[hidden] {
+  display: none;
+}
+
+.gotchas-panel-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #78350f;
+  margin-bottom: 8px;
+}
+
+.gotchas-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #451a03;
+}
+
+.gotchas-list code {
+  background: rgba(255, 255, 255, 0.8);
+  color: #78350f;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.isp-gotchas-drawer {
+  margin: 0 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid #fcd34d;
+  background: #fffbeb;
+  overflow: hidden;
+}
+
+.isp-gotchas-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #92400e;
+  cursor: pointer;
+}
+
+.isp-gotchas-summary::-webkit-details-marker {
+  display: none;
+}
+
+.isp-gotchas-summary:hover {
+  background: #fef3c7;
+}
+
+.isp-gotchas-summary .chevron {
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.isp-gotchas-drawer[open] .isp-gotchas-summary .chevron {
+  transform: rotate(90deg);
+}
+
+.isp-gotchas-body {
+  border: none;
+  border-top: 1px solid #fde68a;
+  border-radius: 0;
+  background: #ffffff;
 }
 
 .router-tip.guided-switch-row {
