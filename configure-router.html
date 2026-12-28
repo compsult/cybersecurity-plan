@@ -52,6 +52,7 @@
   <div class="site-nav-wrap" id="siteNav"></div>
 
   <main class="sheet">
+    <div id="levelBar" class="level-bar"></div>
     <header class="top-bar">
       <div>
         <div class="eyebrow">Secure Your Router &bull; Step 3 of 3</div>
@@ -70,11 +71,11 @@
     </div>
 
     <figure class="diagram-card">
-      <img src="images/router-direct.jpg" alt="Diagram showing the wall Ethernet cable plugged straight into your own secure router, which sends Wi-Fi to your laptop and phone, while the old ISP router sits in a return box." width="1000" height="562" />
+      <img src="images/router-direct.jpg" alt="Diagram showing the wall Ethernet cable plugged straight into your own secure router, which sends Wi-Fi to your laptop and phone, while the old ISP router sits in a return box." width="1000" height="562" decoding="async" />
       <figcaption><strong>How it connects:</strong> Wall internet cable (RJ45) &rarr; straight into <strong>your own router</strong> &rarr; Wi-Fi to your devices. The old ISP router goes back in the return box.</figcaption>
     </figure>
 
-    <div class="section-title">Setup Steps</div>
+    <h2 class="section-title">Setup Steps</h2>
     <ul class="steps">
       <li>
         <label class="step">
@@ -231,7 +232,7 @@
       </div>
     </details>
 
-    <div class="section-title">Quick Check &amp; My Notes</div>
+    <h2 class="section-title">Quick Check &amp; My Notes</h2>
     <section class="bottom-grid">
       <div class="box">
         <h3>How You Know It Worked</h3>
@@ -273,8 +274,6 @@
     </nav>
   </main>
 
-  <script src="i18n-es.js"></script>
-  <script src="i18n-de.js"></script>
   <script src="site.js"></script>
   <script>
     window.CyberSite.initSimpleWorksheet("cyber_worksheet_router_v1", { merge: true });

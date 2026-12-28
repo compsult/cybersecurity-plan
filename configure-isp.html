@@ -75,6 +75,7 @@
   <div class="site-nav-wrap" id="siteNav"></div>
 
   <main class="sheet">
+    <div id="levelBar" class="level-bar"></div>
     <header class="top-bar">
       <div>
         <div class="eyebrow">Secure Your Router &bull; Backup Plan</div>
@@ -112,7 +113,7 @@
       </div>
     </details>
 
-    <div class="section-title">4-Step Lockdown (If Using the ISP Router Directly)</div>
+    <h2 class="section-title">4-Step Lockdown (If Using the ISP Router Directly)</h2>
     <ul class="steps">
       <li>
         <label class="step">
@@ -155,7 +156,7 @@
       </li>
     </ul>
 
-    <div class="section-title">Tigo, +M&oacute;vil &amp; Starlink Router Walkthroughs</div>
+    <h2 class="section-title">Tigo, +M&oacute;vil &amp; Starlink Router Walkthroughs</h2>
     <section class="isp-guide-card" id="ispVisualGuide" aria-label="Tigo, Mas Movil, and Starlink router visual walkthroughs"></section>
 
     <div class="upgrade-prompt-card" data-max-level="basic" id="bridgeUpgradePrompt">
@@ -167,7 +168,7 @@
       <h3>Stronger Option (Intermediate): Lock the ISP Box Into Strict Pass-Through (Bridge Mode)</h3>
       <p>If you must keep the ISP box but can place your own <strong>Ubiquiti UniFi</strong> or <strong>Firewalla</strong> router behind it, strip the ISP box down to the bare minimum:</p>
       <figure class="diagram-card">
-        <img src="images/router-passthrough.jpg" alt="Diagram showing an ISP modem with Wi-Fi turned off connected by one single blue Ethernet cable to your own secure router, which broadcasts Wi-Fi to your laptop and phone." width="1000" height="562" />
+        <img src="images/router-passthrough.jpg" alt="Diagram showing an ISP modem with Wi-Fi turned off connected by one single blue Ethernet cable to your own secure router, which broadcasts Wi-Fi to your laptop and phone." width="1000" height="562" loading="lazy" decoding="async" />
         <figcaption><strong>Pass-Through setup:</strong> ISP box (Wi-Fi OFF) &rarr; <strong>1 Ethernet cable only</strong> &rarr; your own router &rarr; Wi-Fi to your home devices.</figcaption>
       </figure>
       <ul class="passthrough-list">
@@ -220,7 +221,7 @@
       </div>
     </details>
 
-    <div class="section-title">Quick Check &amp; My Notes</div>
+    <h2 class="section-title">Quick Check &amp; My Notes</h2>
     <section class="bottom-grid">
       <div class="box">
         <h3>How You Know It Worked</h3>
@@ -262,8 +263,6 @@
     </nav>
   </main>
 
-  <script src="i18n-es.js"></script>
-  <script src="i18n-de.js"></script>
   <script src="site.js"></script>
   <script>
     window.CyberSite.initSimpleWorksheet("cyber_worksheet_router_v1", { merge: true });

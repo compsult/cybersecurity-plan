@@ -51,8 +51,8 @@ body {
   z-index: 60;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 10px;
+  padding: 8px 14px;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
 }
@@ -61,6 +61,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 40px;
   font-size: 15px;
   font-weight: 800;
   color: var(--text);
@@ -77,10 +78,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 36px;
+  width: 42px;
+  height: 40px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: #f8fafc;
   color: #334155;
@@ -99,8 +100,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
-  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: #f8fafc;
   color: var(--text);
@@ -991,6 +993,7 @@ body {
   justify-content: space-between;
   gap: 8px 14px;
   flex-wrap: wrap;
+  min-height: 67px;
   margin: -24px -44px 22px;
   padding: 9px 24px;
   border-radius: 0;
@@ -1006,6 +1009,7 @@ body {
 
 .level-bar.lang-only {
   justify-content: flex-end;
+  min-height: 55px;
   padding: 8px 24px;
   margin: -24px -44px 18px;
 }
@@ -3517,6 +3521,7 @@ button.primary:hover,
 
 /* Apple-Style 3-Question Personal Plan Builder */
 .quiz-card {
+  min-height: 295px;
   margin-bottom: 22px;
   padding: 24px 26px;
   border-radius: 18px;
@@ -7550,8 +7555,9 @@ button.guided-track-switch:focus-visible {
   .level-bar.lang-only {
     position: static;
     top: auto;
-    margin: 0 0 18px;
-    padding: 12px 14px;
+    min-height: 0;
+    margin: 0 0 14px;
+    padding: 10px 12px;
     border-radius: 14px;
     border: 1px solid var(--border-strong);
     backdrop-filter: none;
@@ -7561,6 +7567,7 @@ button.guided-track-switch:focus-visible {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
+    gap: 5px;
   }
   .level-hint {
     display: inline;
@@ -7588,16 +7595,36 @@ button.guided-track-switch:focus-visible {
   .sidebar-close-row {
     display: flex;
   }
+  .sidebar-close-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .nav-group-toggle {
+    min-height: 42px;
+    padding: 10px 8px;
+  }
   .sheet {
     max-width: 100%;
-    padding: 20px 18px 44px;
+    padding: 12px 16px 40px;
   }
 }
 
 @media (max-width: 640px) {
   .level-bar {
-    padding: 12px 12px;
-    gap: 10px;
+    padding: 9px 10px;
+    gap: 7px;
+    margin: 0 0 12px;
+  }
+  .level-bar.lang-only {
+    padding: 8px 10px;
+    margin: 0 0 12px;
+  }
+  .level-hint {
+    display: none;
+  }
+  .level-bar-label {
+    font-size: 11px;
   }
   .level-segmented {
     width: 100%;
@@ -7613,9 +7640,9 @@ button.guided-track-switch:focus-visible {
   .level-btn {
     flex: 1;
     min-width: 0;
-    min-height: 38px;
+    min-height: 40px;
     justify-content: center;
-    padding: 9px 2px 9px 5px;
+    padding: 8px 2px 8px 5px;
     font-size: 12px;
     gap: 4px;
   }
@@ -7624,10 +7651,10 @@ button.guided-track-switch:focus-visible {
     height: 6px;
   }
   .level-info-btn {
-    width: 18px;
-    height: 18px;
-    margin-right: 4px;
-    font-size: 10.5px;
+    width: 24px;
+    height: 24px;
+    margin-right: 3px;
+    font-size: 12px;
   }
   .top-utility-btns {
     width: 100%;
@@ -7637,12 +7664,14 @@ button.guided-track-switch:focus-visible {
   }
   .help-trigger-btn {
     justify-content: center;
-    padding: 10px 10px;
+    min-height: 40px;
+    padding: 8px 10px;
     font-size: 13.5px;
   }
   .lang-toggle-btn {
     justify-content: center;
-    padding: 10px 12px;
+    min-height: 40px;
+    padding: 8px 12px;
   }
   .help-modal {
     padding: 18px 16px;
