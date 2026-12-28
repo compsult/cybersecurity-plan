@@ -81,7 +81,6 @@
         "Ausfall-Betrug erkennen"
       ]
     },
-    levelLabel: "Sicherheitsstufe",
     levels: {
       basic: "Basis",
       intermediate: "Fortgeschritten",

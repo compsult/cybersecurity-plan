@@ -1640,7 +1640,6 @@
     if (langOnly) {
       bar.innerHTML = `<div class="top-utility-btns">${buildHelpButtonHtml()}${buildLangPickerHtml()}</div>`;
     } else {
-      const lbl = u && u.levelLabel ? u.levelLabel : "Security Level";
       const lBasic = u && u.levels ? u.levels.basic : "Basic";
       const lInt = u && u.levels ? u.levels.intermediate : "Intermediate";
       const lAdv = u && u.levels ? u.levels.advanced : "Advanced";
@@ -1653,10 +1652,7 @@
 
       bar.innerHTML = `
         <div class="level-bar-left">
-          <div class="level-bar-top-row">
-            <span class="level-bar-label">${lbl}</span>
-            <span class="level-hint" id="levelHint">${meta[curLevel] || ""}</span>
-          </div>
+          <span class="level-hint" id="levelHint">${meta[curLevel] || ""}</span>
           <div class="level-segmented" role="group" aria-label="${t3("Cybersecurity measure level", "Nivel de medidas de ciberseguridad", "Stufe der Sicherheitsmaßnahmen")}">
             <span class="level-slot${curLevel === "basic" ? " active" : ""}" data-slot="basic">
               <button type="button" class="level-btn${curLevel === "basic" ? " active" : ""}" data-level="basic" aria-pressed="${curLevel === "basic"}">${lBasic}</button>

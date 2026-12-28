@@ -81,7 +81,6 @@
         "Ignorar estafas de apagones"
       ]
     },
-    levelLabel: "Nivel de Seguridad",
     levels: {
       basic: "Básico",
       intermediate: "Intermedio",

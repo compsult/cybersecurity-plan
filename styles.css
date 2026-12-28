@@ -1022,21 +1022,6 @@ body {
   flex-wrap: wrap;
 }
 
-.level-bar-top-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.level-bar-label {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #1e3a5f;
-}
-
 .level-segmented {
   display: inline-flex;
   padding: 4px;
@@ -4453,10 +4438,6 @@ h1 {
   font-size: 13px;
 }
 
-.level-bar-label {
-  font-size: 13.5px;
-}
-
 .level-btn {
   font-size: 16.5px;
 }
@@ -7622,9 +7603,6 @@ button.guided-track-switch:focus-visible {
   }
   .level-hint {
     display: none;
-  }
-  .level-bar-label {
-    font-size: 11px;
   }
   .level-segmented {
     width: 100%;
