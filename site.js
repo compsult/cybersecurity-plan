@@ -568,6 +568,17 @@
   }
 
   const MAGNIFIER_SVG = `<svg class="search-mag-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+  const BRAND_BADGE_SVG = `<svg class="brand-badge-svg" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <path d="M18 3.2 C15.2 5.4 11.4 6.6 6.8 7.2 V17.4 C6.8 24.6 11.4 30.2 18 32.8 C24.6 30.2 29.2 24.6 29.2 17.4 V7.2 C24.6 6.6 20.8 5.4 18 3.2 Z" fill="rgba(15,47,107,0.45)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M18 4.4 C15.4 6.4 11.9 7.5 8 8.1 V17.3 C8 23.8 12.1 28.9 18 31.3 Z" fill="rgba(255,255,255,0.22)"/>
+    <path d="M18 6.4 C15.8 8 12.8 9 9.6 9.5 V17.2 C9.6 22.8 13.1 27.3 18 29.4 C22.9 27.3 26.4 22.8 26.4 17.2 V9.5 C23.2 9 20.2 8 18 6.4 Z" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M13.2 18.2 L16.6 21.6 L23.2 14.6" stroke="#86efac" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+  const MOBILE_BADGE_SVG = `<svg class="mobile-badge-svg" width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <path d="M18 3.2 C15.2 5.4 11.4 6.6 6.8 7.2 V17.4 C6.8 24.6 11.4 30.2 18 32.8 C24.6 30.2 29.2 24.6 29.2 17.4 V7.2 C24.6 6.6 20.8 5.4 18 3.2 Z" fill="#1d4ed8" stroke="#0f2f6b" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M18 4.4 C15.4 6.4 11.9 7.5 8 8.1 V17.3 C8 23.8 12.1 28.9 18 31.3 Z" fill="rgba(255,255,255,0.16)"/>
+    <path d="M13.2 18.2 L16.6 21.6 L23.2 14.6" stroke="#86efac" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
 
   const QUICK_TOPICS = [
     { en: "Tigo / +Móvil / Starlink", es: "Tigo / +Móvil / Starlink", de: "Tigo / +Móvil / Starlink", href: "configure-isp.html" },
@@ -1473,7 +1484,7 @@
   }
 
   const PAGES = [
-    { id: "overview", label: "Plan Overview", href: "overview.html", storageKey: null, total: 0 },
+    { id: "overview", label: "Plan Overview", href: "overview.html", storageKey: null, total: 0, group: "start" },
     { id: "calm", label: "You Can Do This!", href: "you-can-do-this.html", storageKey: null, total: 0, group: "start" },
     {
       id: "hacked",
@@ -1496,7 +1507,7 @@
       href: "index.html",
       storageKey: "cyber_worksheet_router_v1",
       total: 7,
-      group: "internal",
+      group: "guides",
       children: [
         { id: "isp-risks", label: "ISP Router Risks", href: "index.html" },
         { id: "buying-router", label: "Buying Your Own Router", href: "buying-router.html" },
@@ -1529,7 +1540,7 @@
       href: "passwords.html",
       storageKey: "cyber_worksheet_passwords_v1",
       total: 7,
-      group: "external",
+      group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Pick a Password Manager" },
         { hash: "step-2", saveKey: "step2", label: "Master Passphrase & Backups" },
@@ -1543,7 +1554,7 @@
       href: "identity-defense.html",
       storageKey: "cyber_worksheet_identity_v1",
       total: 7,
-      group: "external",
+      group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Freeze Credit / APC Alerts" },
         {
@@ -1571,7 +1582,7 @@
       href: "scans.html",
       storageKey: "cyber_worksheet_scans_v1",
       total: 7,
-      group: "checkup",
+      group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Scan Email for Breaches" },
         { hash: "step-2", saveKey: "step2", label: "Scan Home Wi-Fi & Router" },
@@ -1585,7 +1596,7 @@
       href: "preparedness.html",
       storageKey: "cyber_worksheet_preparedness_v1",
       total: 7,
-      group: "checkup",
+      group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Financial Redundancy" },
         { hash: "step-2", saveKey: "step2", label: "Save Offline Records" },
@@ -1594,12 +1605,20 @@
       ]
     },
     {
+      id: "bank-protection",
+      label: "Bank Insurance & Fraud",
+      href: "bank-protection.html",
+      storageKey: null,
+      total: 0,
+      group: "guides"
+    },
+    {
       id: "video-help",
       label: "YouTube Help",
       href: "overview.html#videosHeading",
       storageKey: null,
       total: 0,
-      group: "videos",
+      group: "resources",
       externalLinks: [
         { id: "vid-cisa", label: "CISA — Secure Our World", href: "https://www.youtube.com/@CISAgov" },
         { id: "vid-cyberseniors", label: "Cyber-Seniors", href: "https://www.youtube.com/@cyberseniorscorner" },
@@ -1627,11 +1646,9 @@
   }
 
   const GROUPS = [
-    { id: "start", title: "Getting Started" },
-    { id: "internal", title: "Internal (Home Network)" },
-    { id: "external", title: "External (Accounts)" },
-    { id: "checkup", title: "Checkup & Resilience" },
-    { id: "videos", title: "Watch & Learn" }
+    { id: "start", title: "Start Here" },
+    { id: "guides", title: "Protection Guides" },
+    { id: "resources", title: "Resources" }
   ];
 
   function pageLabel(id, fallback) {
@@ -1705,7 +1722,7 @@
     const searchAria = t3("Search guides", "Buscar guías", "Ratgeber durchsuchen");
     header.innerHTML = `
       <a class="mobile-brand" href="overview.html">
-        <span aria-hidden="true">&#128737;</span>
+        ${MOBILE_BADGE_SVG}
         <span>${brandTxt}</span>
       </a>
       <div class="mobile-header-actions">
@@ -1804,7 +1821,7 @@
     `;
   }
 
-  // Keep all left-sidebar section groups collapsed on every new page load / reload;
+  // Keep all 3 left-sidebar section groups collapsed on every new page load / reload;
   // only remember expanded groups in memory for in-page re-renders (e.g., language switch).
   let openGroupsState = {};
   try { sessionStorage.removeItem("cyber_nav_open_groups_v1"); } catch (e) {}
@@ -1845,7 +1862,7 @@
         const badge = prog.total > 0 && prog.done >= prog.total
           ? `<span class="nav-done-badge" title="${completedLbl}" aria-label="${completedLbl}">&#10003;</span>`
           : "";
-        const extraCls = p.id === "calm" ? " calm-nav" : p.id === "hacked" ? " emergency-nav" : "";
+        const extraCls = p.id === "calm" ? " calm-nav" : p.id === "hacked" ? " emergency-nav" : p.id === "bank-protection" ? " sidebar-bank-link" : "";
         const lbl = pageLabel(p.id, p.label);
 
         function buildStepLinksHtml(targetPageId, hrefBase, storageKey, steps, isNested) {
@@ -1901,10 +1918,10 @@
           }).join("");
 
           return `
-            <div class="nav-sub-wrap" data-sub-parent="${p.id}">
+            <div class="nav-sub-wrap${isCurrent ? "" : " collapsed"}" data-sub-parent="${p.id}">
               <div class="nav-parent-row">
                 <a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}" data-nav="${p.id}"><span>${lbl}</span>${badge}</a>
-                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${lbl} submenu">&#9662;</button>
+                <button type="button" class="nav-sub-toggle" aria-expanded="${isCurrent}" aria-label="Toggle ${lbl} submenu">&#9662;</button>
               </div>
               <div class="nav-sublist">${subLinksHtml}</div>
             </div>
@@ -1913,10 +1930,10 @@
 
         if (p.steps && p.steps.length) {
           return `
-            <div class="nav-sub-wrap" data-sub-parent="${p.id}">
+            <div class="nav-sub-wrap${isCurrent ? "" : " collapsed"}" data-sub-parent="${p.id}">
               <div class="nav-parent-row">
                 <a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${lbl}</span>${badge}</a>
-                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${lbl} steps">&#9662;</button>
+                <button type="button" class="nav-sub-toggle" aria-expanded="${isCurrent}" aria-label="Toggle ${lbl} steps">&#9662;</button>
               </div>
               ${buildStepLinksHtml(p.id, p.href, p.storageKey, p.steps, false)}
             </div>
@@ -1928,10 +1945,10 @@
             `<a class="nav-extlink" href="${item.href}" target="_blank" rel="noopener noreferrer" data-extnav="${item.id}"><span>${item.label}</span><span class="nav-ext-arrow" aria-hidden="true">&#8599;</span></a>`
           ).join("");
           return `
-            <div class="nav-sub-wrap" data-sub-parent="${p.id}">
+            <div class="nav-sub-wrap collapsed" data-sub-parent="${p.id}">
               <div class="nav-parent-row">
                 <a class="nav-link${extraCls}" href="${p.href}" data-nav="${p.id}"><span>${lbl}</span></a>
-                <button type="button" class="nav-sub-toggle" aria-expanded="true" aria-label="Toggle ${lbl} submenu">&#9662;</button>
+                <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-label="Toggle ${lbl} submenu">&#9662;</button>
               </div>
               <div class="nav-steplist">${extHtml}</div>
             </div>
@@ -1941,13 +1958,17 @@
         return `<a class="nav-link${extraCls}${isCurrent ? " active" : ""}" href="${p.href}"${isCurrent ? ' aria-current="page"' : ""} data-nav="${p.id}"><span>${lbl}</span>${badge}</a>`;
       }).join("");
 
+      const extraResourcesHtml = group.id === "resources"
+        ? `<button type="button" class="nav-link sidebar-welcome-btn" id="sidebarWelcomeBtn" aria-haspopup="dialog" aria-controls="welcomeModal"><span>${t3("Welcome Summary", "Resumen de Bienvenida", "Willkommens-Übersicht")}</span></button>`
+        : "";
+
       return `
         <div class="nav-group${isGroupOpen ? "" : " collapsed"}" data-group-id="${group.id}">
           <button type="button" class="nav-group-toggle" aria-expanded="${isGroupOpen}">
             <span>${groupTitle(group.id, group.title)}</span>
             <span class="nav-group-caret" aria-hidden="true">&#9662;</span>
           </button>
-          <div class="nav-group-items">${linksHtml}</div>
+          <div class="nav-group-items">${linksHtml}${extraResourcesHtml}</div>
         </div>
       `;
     }).join("");
@@ -1955,7 +1976,6 @@
     const brandTitle = u && u.brandTitle ? u.brandTitle : "Personal Cyber Plan";
     const brandSub = u && u.brandSub ? u.brandSub : "Calm, plain-English steps for home &amp; accounts";
     const closeLbl = u && u.closeBtn ? u.closeBtn : "Close";
-    const overviewLbl = u && u.overviewLink ? u.overviewLink : "Plan Overview";
     const footerTxt = u && u.sidebarFooter ? u.sidebarFooter : "Progress saves privately in your browser &mdash; nothing is sent to a server.";
     const legalLbl = u && u.legalLink ? u.legalLink : "Terms of Service &amp; Disclaimer";
 
@@ -1966,7 +1986,7 @@
         </div>
 
         <a class="sidebar-banner" href="overview.html">
-          <div class="sidebar-banner-icon" aria-hidden="true">&#128737;</div>
+          <div class="sidebar-banner-icon" aria-hidden="true">${BRAND_BADGE_SVG}</div>
           <div class="sidebar-banner-title">${brandTitle}</div>
           <div class="sidebar-banner-sub">${brandSub}</div>
         </a>
@@ -1979,23 +1999,9 @@
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </button>
 
-        <a class="sidebar-overview-link nav-link${overviewIsCurrent ? " active" : ""}" href="overview.html"${overviewIsCurrent ? ' aria-current="page"' : ""} data-nav="overview">
-          <span>&#129517; ${overviewLbl}</span>
-        </a>
-
         <a class="sidebar-guided-link nav-link${activePage === "guided" ? " active" : ""}" href="guided-walkthrough.html"${activePage === "guided" ? ' aria-current="page"' : ""} data-nav="guided">
           <svg class="sidebar-guided-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           <span>${t3("Guide Me Step-by-Step", "Guíame Paso a Paso", "Schritt-für-Schritt begleiten")}</span>
-        </a>
-
-        <button type="button" class="sidebar-welcome-btn" id="sidebarWelcomeBtn" aria-haspopup="dialog" aria-controls="welcomeModal">
-          <svg class="sidebar-welcome-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>${t3("Welcome Summary", "Resumen de Bienvenida", "Willkommens-Übersicht")}</span>
-        </button>
-
-        <a class="sidebar-bank-link nav-link${activePage === "bank-protection" ? " active" : ""}" href="bank-protection.html"${activePage === "bank-protection" ? ' aria-current="page"' : ""} data-nav="bank-protection">
-          <svg class="sidebar-bank-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
-          <span>${t3("Bank Insurance & Fraud", "Seguro Bancario y Fraude", "Bankschutz & Betrug")}</span>
         </a>
 
         ${groupsHtml}

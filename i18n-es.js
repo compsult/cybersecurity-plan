@@ -99,11 +99,9 @@
     legalLink: "Términos de Servicio y Aviso Legal",
     footerDisclaimer: 'Guía educativa solamente — se ofrece "tal cual" sin garantía. Tu progreso se guarda en privado en tu navegador.',
     groups: {
-      start: "Para Empezar",
-      internal: "Interno (Red de tu Casa)",
-      external: "Externo (Cuentas en Línea)",
-      checkup: "Revisión y Resiliencia",
-      videos: "Aprende Viendo"
+      start: "Empieza Aquí",
+      guides: "Guías de Protección",
+      resources: "Recursos"
     },
     pages: {
       overview: "Resumen del Plan",

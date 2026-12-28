@@ -181,24 +181,25 @@ body {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
-  font-size: 14.5px;
-  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 2px solid #3b82f6;
+  background: #eff6ff;
+  color: #0f2f6b;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.14);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
 .sidebar-search-btn:hover,
 .sidebar-search-btn:focus-visible {
-  border-color: #60a5fa;
-  background: #f8fbff;
-  color: #0f2f6b;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.1);
+  border-color: #1d4ed8;
+  background: #dbeafe;
+  color: #0b2454;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+  transform: translateY(-1px);
   outline: none;
 }
 
@@ -211,11 +212,11 @@ body {
 
 .search-mag-icon {
   flex-shrink: 0;
-  color: #64748b;
+  color: #1d4ed8;
 }
 
 .sidebar-search-btn:hover .search-mag-icon {
-  color: #2563eb;
+  color: #1e40af;
 }
 
 .search-kbd {
@@ -226,13 +227,14 @@ body {
   height: 22px;
   padding: 0 5px;
   border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
-  color: #64748b;
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  color: #1d4ed8;
   font-family: inherit;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
+  box-shadow: 0 1px 0 #bfdbfe;
 }
 
 /* Apple Spotlight-Style Centered Search Modal */
@@ -460,7 +462,7 @@ body {
 .site-nav {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .sidebar-close-row {
@@ -500,12 +502,18 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.18);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(15, 23, 42, 0.16));
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.36);
   margin-bottom: 10px;
-  font-size: 18px;
+}
+
+.brand-badge-svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.35));
 }
 
 .sidebar-banner-title {
@@ -554,7 +562,7 @@ body {
 /* Collapsible Sidebar Sections */
 .nav-group {
   border-top: 1px solid #f1f5f9;
-  padding-top: 10px;
+  padding-top: 8px;
 }
 
 .nav-group-toggle {
@@ -562,7 +570,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 6px 6px;
+  padding: 2px 6px 5px;
   border: none;
   background: transparent;
   color: #64748b;
@@ -594,7 +602,7 @@ body {
 .nav-group-items {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   margin-top: 2px;
 }
 
@@ -603,7 +611,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 6.5px 10px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -625,33 +633,37 @@ body {
 }
 
 .nav-link.calm-nav {
-  color: #047857;
+  color: #334155;
 }
 
 .nav-link.calm-nav:hover {
-  background: #ecfdf5;
-  color: #065f46;
+  background: #f1f5f9;
+  color: var(--text);
 }
 
 .nav-link.calm-nav.active {
-  background: #ecfdf5;
-  border-color: #6ee7b7;
-  color: #065f46;
+  background: var(--accent-soft);
+  border-color: #bfdbfe;
+  color: #1d4ed8;
 }
 
 .nav-link.emergency-nav {
-  color: #b45309;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+  font-weight: 700;
 }
 
 .nav-link.emergency-nav:hover {
-  background: #fffbeb;
-  color: #92400e;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
 }
 
 .nav-link.emergency-nav.active {
-  background: #fffbeb;
-  border-color: #fcd34d;
-  color: #92400e;
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
 }
 
 .emergency-banner {
@@ -4976,35 +4988,21 @@ h1 {
   font-weight: 600;
 }
 
-/* Calm First-Visit Welcome Modal */
+/* Calm First-Visit Welcome Modal Trigger (quiet flat item inside Resources) */
 .sidebar-welcome-btn {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  margin: -2px 0 8px;
-  padding: 8px 11px;
-  border-radius: 10px;
-  border: 1px solid #dbeafe;
-  background: #f8fbff;
-  color: #1e40af;
-  font-size: 13.5px;
-  font-weight: 650;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  font-family: inherit;
 }
 
 button.sidebar-welcome-btn:hover,
 button.sidebar-welcome-btn:focus-visible {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #1d4ed8;
-}
-
-.sidebar-welcome-icon {
-  color: #2563eb;
-  flex-shrink: 0;
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: transparent;
 }
 
 .sidebar-guided-link {
@@ -5012,16 +5010,16 @@ button.sidebar-welcome-btn:focus-visible {
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
-  margin: 0 0 8px;
-  padding: 9px 11px;
+  margin: 0 0 2px;
+  padding: 9px 12px;
   border-radius: 10px;
-  border: 1px solid #86efac;
+  border: 1.5px solid #86efac;
   background: #f0fdf4;
   color: #166534;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-guided-link:hover,
@@ -5036,33 +5034,9 @@ button.sidebar-welcome-btn:focus-visible {
   flex-shrink: 0;
 }
 
+/* Bank Insurance & Fraud now sits cleanly with the other Protection Guides */
 .sidebar-bank-link {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  margin: 0 0 10px;
-  padding: 9px 11px;
-  border-radius: 10px;
-  border: 1px solid #fcd34d;
-  background: #fffbeb;
-  color: #92400e;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.sidebar-bank-link:hover,
-.sidebar-bank-link.active {
-  background: #fef3c7;
-  border-color: #f59e0b;
-  color: #78350f;
-}
-
-.sidebar-bank-icon {
-  color: #d97706;
-  flex-shrink: 0;
+  color: #334155;
 }
 
 .welcome-modal-backdrop {

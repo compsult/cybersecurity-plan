@@ -16,10 +16,8 @@
     footerDisclaimer: "Nur als informativer Ratgeber — bereitgestellt „wie besehen“ ohne Gewähr. Ihr Fortschritt bleibt privat in Ihrem Browser.",
     groups: {
       start: "Erste Schritte",
-      internal: "Intern (Heimnetzwerk)",
-      external: "Extern (Online-Konten)",
-      checkup: "Checkup & Vorsorge",
-      videos: "Ansehen & Lernen"
+      guides: "Schutz-Ratgeber",
+      resources: "Ressourcen"
     },
     pages: {
       overview: "Plan-Übersicht",

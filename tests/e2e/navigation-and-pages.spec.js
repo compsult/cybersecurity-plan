@@ -163,10 +163,10 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await expect(circles.nth(i)).toHaveClass(/\bcompleted\b/);
     }
     await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
-    await openNavGroup(page, "external");
+    await openNavGroup(page, "guides");
     await expect(page.locator('.nav-link[data-nav="passwords"] .nav-done-badge')).toBeVisible();
 
-    await page.locator('.nav-link[data-nav="overview"]').click();
+    await clickNav(page, "overview");
     await expect(page.locator('[data-status-for="passwords"]')).toContainText("Complete (7/7)");
   });
 
@@ -288,7 +288,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     };
 
     await openMenuIfMobile();
-    await openNavGroup(page, "internal");
+    await openNavGroup(page, "guides");
     const subLabels = await page.locator(".nav-sublink").allInnerTexts();
     expect(subLabels).toEqual([
       "ISP Router Risks",
@@ -302,17 +302,17 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page).toHaveURL(/buying-router\.html$/);
     await expect(page.getByRole("heading", { name: /Buying Your Own Router/i })).toBeVisible();
 
-    await openNavGroup(page, "internal");
+    await openNavGroup(page, "guides");
     await page.locator('.nav-sublink[data-subnav="configure-router"]').click();
     await expect(page).toHaveURL(/configure-router\.html$/);
     await expect(page.getByRole("heading", { name: /Configuring Your Router/i })).toBeVisible();
 
-    await openNavGroup(page, "internal");
+    await openNavGroup(page, "guides");
     await page.locator('.nav-sublink[data-subnav="configure-isp"]').click();
     await expect(page).toHaveURL(/configure-isp\.html$/);
     await expect(page.getByRole("heading", { name: /Configuring ISP Router/i })).toBeVisible();
 
-    await openNavGroup(page, "internal");
+    await openNavGroup(page, "guides");
     await page.locator('.nav-sublink[data-subnav="isp-risks"]').click();
     await expect(page).toHaveURL(/index\.html$/);
     await expect(page.getByRole("heading", { name: /ISP Router Risks/i })).toBeVisible();
@@ -497,45 +497,52 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await expect(navWrap).toHaveClass(/\bopen\b/);
     }
 
-    // On initial load, all 5 left-menu section headers start collapsed!
+    // On initial load, all 3 top-level left-menu section headers start collapsed!
     const allGroups = page.locator(".nav-group");
-    await expect(allGroups).toHaveCount(5);
-    for (let i = 0; i < 5; i++) {
+    await expect(allGroups).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
       await expect(allGroups.nth(i)).toHaveClass(/\bcollapsed\b/);
       await expect(allGroups.nth(i).locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "false");
     }
 
-    // Expand & re-collapse a sidebar section group
-    const externalGroup = page.locator('.nav-group[data-group-id="external"]');
-    const externalToggle = externalGroup.locator(".nav-group-toggle");
-    const externalFirstLink = externalGroup.locator('.nav-link[data-nav="passwords"]');
-    await expect(externalFirstLink).toBeHidden();
-    await externalToggle.click();
-    await expect(externalGroup).not.toHaveClass(/\bcollapsed\b/);
-    await expect(externalToggle).toHaveAttribute("aria-expanded", "true");
-    await expect(externalFirstLink).toBeVisible();
-    await externalToggle.click();
-    await expect(externalGroup).toHaveClass(/\bcollapsed\b/);
-    await expect(externalFirstLink).toBeHidden();
+    // Expand & re-collapse the Protection Guides section group
+    const guidesGroup = page.locator('.nav-group[data-group-id="guides"]');
+    const guidesToggle = guidesGroup.locator(".nav-group-toggle");
+    const guidesFirstLink = guidesGroup.locator('.nav-link[data-nav="passwords"]');
+    await expect(guidesFirstLink).toBeHidden();
+    await guidesToggle.click();
+    await expect(guidesGroup).not.toHaveClass(/\bcollapsed\b/);
+    await expect(guidesToggle).toHaveAttribute("aria-expanded", "true");
+    await expect(guidesFirstLink).toBeVisible();
+    await guidesToggle.click();
+    await expect(guidesGroup).toHaveClass(/\bcollapsed\b/);
+    await expect(guidesToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(guidesFirstLink).toBeHidden();
 
-    // Expand Internal group, then collapse & re-expand Secure Your Router submenu
-    await openNavGroup(page, "internal");
+    // Expand Protection Guides -> on "/", the active guide (Secure Your Router) auto-expands its submenu while inactive guides stay collapsed
+    await openNavGroup(page, "guides");
     const routerSubWrap = page.locator('.nav-sub-wrap[data-sub-parent="router"]');
     const subToggle = routerSubWrap.locator(".nav-sub-toggle");
+    await expect(routerSubWrap).not.toHaveClass(/\bcollapsed\b/);
     await expect(routerSubWrap.locator(".nav-sublist")).toBeVisible();
     await subToggle.click();
     await expect(routerSubWrap).toHaveClass(/\bcollapsed\b/);
     await expect(routerSubWrap.locator(".nav-sublist")).toBeHidden();
     await subToggle.click();
+    await expect(routerSubWrap).not.toHaveClass(/\bcollapsed\b/);
     await expect(routerSubWrap.locator(".nav-sublist")).toBeVisible();
 
-    // Reloading the page resets all 5 left-menu groups back to collapsed
+    const pwSubWrap = page.locator('.nav-sub-wrap[data-sub-parent="passwords"]');
+    await expect(pwSubWrap).toHaveClass(/\bcollapsed\b/);
+    await expect(pwSubWrap.locator(".nav-steplist")).toBeHidden();
+
+    // Reloading the page resets all 3 left-menu groups back to collapsed
     await page.reload();
     if (isMobile) {
       await mobileBtn.click();
       await expect(navWrap).toHaveClass(/\bopen\b/);
     }
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       await expect(allGroups.nth(i)).toHaveClass(/\bcollapsed\b/);
       await expect(allGroups.nth(i).locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "false");
     }
@@ -636,23 +643,23 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     };
 
     await openDrawerIfMobile();
-    await openNavGroup(page, "external");
-    await openNavGroup(page, "checkup");
+    await openNavGroup(page, "guides");
     // Password Managers, Security Scans, and Outage Preparedness each list 4 step sub-links
     await expect(page.locator('.nav-steplink[data-step-page="passwords"]')).toHaveCount(4);
     await expect(page.locator('.nav-steplink[data-step-page="scans"]')).toHaveCount(4);
     await expect(page.locator('.nav-steplink[data-step-page="preparedness"]')).toHaveCount(4);
 
-    // Click Step 3 under Password Managers from Overview -> deep-links straight to Step 3 in the stepper
+    // Expand Password Managers submenu on Overview, then click Step 3 -> deep-links straight to Step 3 in the stepper
+    await page.locator('.nav-sub-wrap[data-sub-parent="passwords"] .nav-sub-toggle').click();
     await page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="2"]').click();
     await expect(page).toHaveURL(/passwords\.html#step-3$/);
     await expect(page.locator('input[data-save="step3"]')).toBeVisible();
     await expect(page.locator('input[data-save="step1"]')).toBeHidden();
 
-    // Check Step 3 -> green checkmark appears on its sidebar step sub-link (groups start collapsed on each new load)
+    // Check Step 3 -> green checkmark appears on its sidebar step sub-link (active guide's steps auto-expand)
     await page.locator('input[data-save="step3"]').check();
     await openDrawerIfMobile();
-    await openNavGroup(page, "external");
+    await openNavGroup(page, "guides");
     const step3Nav = page.locator('.nav-steplink[data-step-page="passwords"][data-step-index="2"]');
     await expect(step3Nav).toHaveClass(/\bactive\b/);
     await expect(step3Nav).toHaveClass(/\bdone\b/);
@@ -668,7 +675,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('input[data-save="step4"]')).toBeVisible();
     await expect(page.locator('input[data-save="step2"]')).toBeHidden();
     await openDrawerIfMobile();
-    await openNavGroup(page, "internal");
+    await openNavGroup(page, "guides");
     await expect(page.locator('.nav-steplink[data-step-page="configure-router"]')).toHaveCount(3);
     await expect(page.locator('.nav-steplink[data-step-page="configure-router"][data-step-index="2"]')).toBeVisible();
 
@@ -915,9 +922,10 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     // Zero embedded iframes (strict zero-tracking-cookies promise)
     await expect(page.locator("iframe")).toHaveCount(0);
 
-    // Left sidebar shows YouTube Help top-level item with 3 safe external YouTube sub-links
-    await openNavGroup(page, "videos");
+    // Left sidebar shows YouTube Help in Resources with 3 safe external YouTube sub-links
+    await openNavGroup(page, "resources");
     await expect(page.locator('.nav-link[data-nav="video-help"]')).toContainText("YouTube Help");
+    await page.locator('.nav-sub-wrap[data-sub-parent="video-help"] .nav-sub-toggle').click();
     const sidebarVids = page.locator(".nav-extlink");
     await expect(sidebarVids).toHaveCount(3);
     for (let i = 0; i < 3; i++) {
@@ -1456,12 +1464,9 @@ test.describe("First-Visit Welcome Modal", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("#welcomeModal")).toBeHidden();
 
-    // 6. Sidebar "Welcome Summary" button reopens modal from any inner page (desktop & mobile) + translates in ES
+    // 6. Sidebar "Welcome Summary" button (in Resources) reopens modal from any inner page (desktop & mobile) + translates in ES
     await page.goto("/configure-router.html");
-    const mobileMenu = page.locator("#mobileMenuBtn");
-    if (await mobileMenu.isVisible()) {
-      await mobileMenu.click();
-    }
+    await openNavGroup(page, "resources");
     const welcomeBtn = page.locator("#sidebarWelcomeBtn");
     await expect(welcomeBtn).toBeVisible();
     await expect(welcomeBtn).toContainText("Welcome Summary");
@@ -1585,8 +1590,8 @@ test.describe("First-Visit Welcome Modal", () => {
     // Step 2 includes a direct link to the Boost Mobile guide
     await expect(page.locator('.steps a[href="boost_mobile_number_lock_guide.html"]')).toBeVisible();
 
-    // Open External group -> submenu under Set Carrier Port-Out / SIM PIN contains Boost Mobile Guide
-    await openNavGroup(page, "external");
+    // Protection Guides -> submenu under Set Carrier Port-Out / SIM PIN contains Boost Mobile Guide
+    await openNavGroup(page, "guides");
     const step2Submenu = page.locator('.nav-sub-wrap[data-sub-parent="identity-defense-step-2"]');
     await expect(step2Submenu).toBeVisible();
     const boostNavLink = step2Submenu.locator('.nav-step-childlink[data-subnav="boost-mobile"]');
@@ -1599,7 +1604,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.getByRole("heading", { name: /Boost Mobile: Lock Your Mobile Number & SIM PIN/i })).toBeVisible();
 
     // Active states in left sidebar
-    await openNavGroup(page, "external");
+    await openNavGroup(page, "guides");
     await expect(page.locator('.nav-link[data-nav="identity-defense"]')).toHaveClass(/\bactive\b/);
     await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toHaveClass(/\bactive\b/);
     await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toHaveAttribute("aria-current", "page");
@@ -1640,7 +1645,7 @@ test.describe("First-Visit Welcome Modal", () => {
     // Switch to Spanish -> translates heading, submenu, and rollback drawer cleanly with zero overflow
     await selectLang(page, "es");
     await expect(page.getByRole("heading", { name: /Boost Mobile: Bloquea tu Número Celular y PIN de SIM/i })).toBeVisible();
-    await openNavGroup(page, "external");
+    await openNavGroup(page, "guides");
     await expect(page.locator('.nav-step-childlink[data-subnav="boost-mobile"]')).toContainText("Guía de Boost Mobile");
 
     const overflowEs = await page.evaluate(() =>
@@ -1837,7 +1842,7 @@ test.describe("First-Visit Welcome Modal", () => {
     page.on("requestfailed", req => failedRequests.push(`${req.url()} (${req.failure()?.errorText})`));
 
     await page.goto("/identity-defense.html#step-3");
-    await openNavGroup(page, "external");
+    await openNavGroup(page, "guides");
 
     // Submenu under Move Off SMS Text Codes -> YubiKey Setup Walkthrough
     const step3Submenu = page.locator('.nav-sub-wrap[data-sub-parent="identity-defense-step-3"]');
@@ -1851,7 +1856,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.getByRole("heading", { name: /Set Up Your YubiKeys/i })).toBeVisible();
 
     // Active states in left sidebar
-    await openNavGroup(page, "external");
+    await openNavGroup(page, "guides");
     await expect(page.locator('.nav-link[data-nav="identity-defense"]')).toHaveClass(/\bactive\b/);
     await expect(page.locator('.nav-step-childlink[data-subnav="yubikey-guide"]')).toHaveClass(/\bactive\b/);
     await expect(page.locator('.nav-step-childlink[data-subnav="yubikey-guide"]')).toHaveAttribute("aria-current", "page");
@@ -2132,11 +2137,8 @@ test.describe("First-Visit Welcome Modal", () => {
     });
     await page.goto("/overview.html");
 
-    // Top-level left sidebar link is visible without expanding any accordion
-    const mobileBtn = page.locator("#mobileMenuBtn");
-    if (await mobileBtn.isVisible()) {
-      await mobileBtn.click();
-    }
+    // Protection Guides section contains Bank Insurance & Fraud link
+    await openNavGroup(page, "guides");
     const bankNav = page.locator('.sidebar-bank-link.nav-link[data-nav="bank-protection"]');
     await expect(bankNav).toBeVisible();
     await expect(bankNav).toContainText("Bank Insurance & Fraud");
@@ -2144,7 +2146,11 @@ test.describe("First-Visit Welcome Modal", () => {
 
     await expect(page).toHaveURL(/bank-protection\.html$/);
     await expect(page.getByRole("heading", { level: 1, name: /Bank Insurance vs\. Fraud Protection/i })).toBeVisible();
+    await openNavGroup(page, "guides");
     await expect(page.locator('.sidebar-bank-link[data-nav="bank-protection"]')).toHaveClass(/\bactive\b/);
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
 
     // Both custom friendly SVG graphics render cleanly
     const svgs = page.locator(".bp-svg");
