@@ -983,6 +983,19 @@
       keywords: "guest wifi iot smart home tv camera dns quad9 9.9.9.9 cloudflare 1.1.1.2 upnp wps mac address whitelist allowlist quarantine invitados camaras gaeste wlan kamera"
     },
     {
+      href: "passwords.html#passwordBreachReassurance",
+      badgeEn: "Guide 2 • Password Safety",
+      badgeEs: "Guía 2 • Seguridad de Claves",
+      badgeDe: "Leitfaden 2 • Passwort-Sicherheit",
+      titleEn: "Are Password Managers Safe After a Breach? (Zero-Knowledge & Video)",
+      titleEs: "¿Son Seguros los Gestores de Contraseñas Tras una Filtración? (Video)",
+      titleDe: "Sind Passwort-Manager nach einem Vorfall sicher? (Video & Erklärung)",
+      descEn: "Why you shouldn't delete your password manager after breach headlines — zero-knowledge encryption, strong 4–6 word master passphrases, and Cyber Alex's 7-min explainer.",
+      descEs: "Por qué no debes borrar tu gestor tras noticias de filtraciones — cifrado de conocimiento cero, frases maestras de 4–6 palabras y video de 7 min de Cyber Alex.",
+      descDe: "Warum Sie Ihren Passwort-Manager trotz Schlagzeilen behalten sollten — Zero-Knowledge-Verschlüsselung, starke 4–6-Wörter-Passphrasen und 7-Min.-Video.",
+      keywords: "password safety hacked breach delete password manager zero knowledge encryption brute force credential stuffing cyber alex youtube video 6 words seguridad contraseñas hackeado filtracion borrar passwort sicherheit gehackt datenleck"
+    },
+    {
       href: "passwords.html#step-1",
       badgeEn: "Guide 2 • Step 1",
       badgeEs: "Guía 2 • Paso 1",
@@ -1003,9 +1016,9 @@
       titleEn: "Master Passphrase & Offline Backup Labels (Brother P-Touch)",
       titleEs: "Frase Maestra y Etiquetas de Respaldo (Brother P-Touch)",
       titleDe: "Master-Passphrase & Offline-Notfall-Etiketten (Brother P-Touch)",
-      descEn: "Create a 4–5 word passphrase and keep redundant unlabeled offline copies (with optional air-gapped label printer & ribbon tips).",
-      descEs: "Crea una frase de 4–5 palabras y guarda copias sin rotular en 2+ sitios seguros (con consejos de etiquetadora y cinta).",
-      descDe: "Erstellen Sie eine 4–5-Wörter-Passphrase und bewahren Sie unbeschriftete Offline-Kopien sicher an 2+ Orten auf.",
+      descEn: "Create a 4–6 word passphrase and keep redundant unlabeled offline copies (with optional air-gapped label printer & ribbon tips).",
+      descEs: "Crea una frase de 4–6 palabras y guarda copias sin rotular en 2+ sitios seguros (con consejos de etiquetadora y cinta).",
+      descDe: "Erstellen Sie eine 4–6-Wörter-Passphrase und bewahren Sie unbeschriftete Offline-Kopien sicher an 2+ Orten auf.",
       keywords: "master password passphrase backup emergency kit label printer brother p-touch ptd220 ribbon memory safe wallet frase maestra respaldo etiquetadora cinta masterpasswort notfall kopie etikettendrucker"
     },
     {

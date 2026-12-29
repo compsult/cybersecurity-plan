@@ -1120,8 +1120,9 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
   test("vetted step-matched YouTube walkthrough pills render cleanly in EN & ES with zero iframes and zero overflow", async ({ page }) => {
     const pagesWithVideos = [
+      { url: "/overview.html", expectedIds: ["SjgbEhu3Ppg"], esSnippet: "3 Gestores de Contraseñas Hackeados" },
       { url: "/configure-router.html#step-3", expectedIds: ["TiW2EPzWEm8", "nU9KgZn3YPY", "lBZ0PoHWHzs"], esSnippet: "Configuración Inicial de UniFi" },
-      { url: "/passwords.html#step-1", expectedIds: ["OkYKb0Sx-XA", "seMl5imFNCQ"], esSnippet: "Configurar Bitwarden Desde Cero" },
+      { url: "/passwords.html#step-1", expectedIds: ["SjgbEhu3Ppg", "OkYKb0Sx-XA", "seMl5imFNCQ"], esSnippet: "Configurar Bitwarden Desde Cero" },
       { url: "/passwords.html#step-3", expectedIds: ["_ArHUwI9uC4"], esSnippet: "Cómo Configurar Google Authenticator" },
       { url: "/identity-defense.html#step-1", expectedIds: ["FA6pXv_fgEU"], esSnippet: "Congela tu Crédito Gratis" },
       { url: "/identity-defense.html#step-2", expectedIds: ["3YEvMPe-h98"], esSnippet: "SIM Swapping" },
