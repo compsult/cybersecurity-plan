@@ -983,6 +983,19 @@
       keywords: "guest wifi iot smart home tv camera dns quad9 9.9.9.9 cloudflare 1.1.1.2 upnp wps mac address whitelist allowlist quarantine invitados camaras gaeste wlan kamera"
     },
     {
+      href: "dns-hijacking.html",
+      badgeEn: "1-Page Visual • DNS Security",
+      badgeEs: "Visual 1 Página • Seguridad DNS",
+      badgeDe: "1-Seiten-Grafik • DNS-Sicherheit",
+      titleEn: 'Why "amazon.com" Doesn\'t Exist — DNS Hijacking Explained',
+      titleEs: 'Por Qué "amazon.com" No Existe — Secuestro DNS Explicado',
+      titleDe: 'Warum "amazon.com" nicht existiert — DNS-Hijacking erklärt',
+      descEn: "1-page printable infographic showing how domain names are lookup keys for IP addresses, how hacking an ISP swaps your DNS translator, and 4 ways to stop it.",
+      descEs: "Infografía imprimible de 1 página: los dominios son claves de búsqueda para direcciones IP, cómo un hackeo al ISP secuestra el DNS y 4 formas de frenarlo.",
+      descDe: "Druckbare 1-Seiten-Infografik: Domainnamen sind nur Nachschlageschlüssel für IP-Adressen, wie ein ISP-Hack DNS-Hijacking ermöglicht und 4 Schutzmaßnahmen.",
+      keywords: "dns hijacking amazon.com ip address lookup key translator isp hacked doh dns over https quad9 cloudflare certificate warning infographic secuestro dns direccion ip traductor proveedor hijacking uebersetzer"
+    },
+    {
       href: "passwords.html#passwordBreachReassurance",
       badgeEn: "Guide 2 • Password Safety",
       badgeEs: "Guía 2 • Seguridad de Claves",
@@ -1841,6 +1854,14 @@
       storageKey: null,
       total: 0,
       group: "guides"
+    },
+    {
+      id: "dns-hijacking",
+      label: "DNS Hijacking (1-Page Visual)",
+      href: "dns-hijacking.html",
+      storageKey: null,
+      total: 0,
+      group: "resources"
     },
     {
       id: "video-help",

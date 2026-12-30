@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why "amazon.com" Doesn't Exist — DNS Hijacking Explained (1-Page Visual)</title>
+  <meta name="description" content="Plain-English 1-page visual infographic explaining why domain names like amazon.com are lookup keys for IP addresses, how hacking an ISP enables DNS hijacking, and 4 ways to stop it." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/dns-hijacking.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content='Why "amazon.com" Doesn&rsquo;t Exist — DNS Hijacking Explained' />
+  <meta property="og:description" content="1-page visual guide: domain names are lookup keys for IP addresses, how an ISP hack swaps your DNS translator, and 4 calm steps to protect yourself." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/dns-hijacking.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-direct.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content='Why "amazon.com" Doesn&rsquo;t Exist — DNS Hijacking Explained' />
+  <meta name="twitter:description" content="Visual 1-page infographic showing normal DNS lookup vs. ISP DNS hijacking and 4 layers of defense." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-direct.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "ISP Router Risks", "item": "https://cybersecurity-plan-production.up.railway.app/" },
+          { "@type": "ListItem", "position": 3, "name": "DNS Hijacking Explained (1-Page Visual)", "item": "https://cybersecurity-plan-production.up.railway.app/dns-hijacking.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "dateModified": "2026-12-29",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does amazon.com actually exist as a network location, or is it a lookup key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Domain names like amazon.com are human-friendly lookup keys, not real network addresses. Computers only connect to numeric IP addresses (such as 54.239.28.85), which your device retrieves from a DNS translator before connecting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does hacking an ISP make DNS hijacking possible, and how do I mitigate it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default, rented ISP routers use the ISP's DNS servers and retain remote management access. If attackers compromise the ISP, they can redirect lookups to a rogue DNS translator that returns a fake server IP even when you type amazon.com with zero typos. Mitigate this by enabling Encrypted DNS (DNS-over-HTTPS) in your browser using Quad9 or Cloudflare, replacing or bridging the ISP router, turning on HTTPS-Only Mode (and never bypassing certificate warnings), and using a password manager with Passkeys or hardware keys."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .dns-sheet-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .dns-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 16px 22px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dns-banner h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      line-height: 1.2;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .dns-banner h2 code {
+      background: rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .dns-banner-sub {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: #dbeafe;
+    }
+
+    .dns-badge-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .dns-badge-pill .big {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .dns-badge-pill .small {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+    }
+
+    .dns-body {
+      padding: 16px 20px 15px;
+    }
+
+    .dns-truth {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 13px;
+      font-size: 0.94rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+
+    .dns-truth strong { color: #0f172a; }
+
+    .dns-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.9em;
+      background: rgba(15, 23, 42, 0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .dns-panel {
+      border-radius: 11px;
+      padding: 11px 14px 10px;
+      margin-bottom: 12px;
+      border: 1.5px solid;
+    }
+
+    .dns-panel.safe {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .dns-panel.attack {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .dns-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .dns-panel-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .dns-panel.safe .dns-panel-title { color: #166534; }
+    .dns-panel.attack .dns-panel-title { color: #991b1b; }
+
+    .dns-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dns-panel.safe .dns-tag { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .dns-panel.attack .dns-tag { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .dns-panel-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .dns-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .dns-caption {
+      margin: 7px 0 0;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    .dns-panel.attack .dns-caption { color: #7f1d1d; }
+
+    .dns-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .dns-sec-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dns-sec-head span {
+      font-size: 0.83rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .dns-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .dns-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dns-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .dns-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dns-card h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .dns-card p {
+      margin: 0 0 7px;
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    .dns-card-action {
+      margin-top: auto;
+      font-size: 0.82rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 6px;
+      padding: 5px 8px;
+      line-height: 1.38;
+    }
+
+    .dns-card-action strong { color: #1d4ed8; }
+
+    .dns-quick-strip {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+    }
+
+    .dns-quick-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .dns-quick-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .dns-chip {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      color: #064e3b;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    .dns-chip strong {
+      display: block;
+      color: #047857;
+      font-size: 0.83rem;
+    }
+
+    .dns-chip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.77rem;
+      color: #0f172a;
+    }
+
+    .dns-footer-rule {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    @media (max-width: 680px) {
+      .dns-grid,
+      .dns-quick-chips {
+        grid-template-columns: 1fr;
+      }
+      .dns-banner {
+        padding: 14px 16px;
+      }
+      .dns-body {
+        padding: 13px 14px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.28in 0.34in;
+      }
+      .top-bar,
+      .rollback-drawer,
+      .page-pager,
+      .site-footer {
+        display: none !important;
+      }
+      .sheet {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .dns-sheet-card {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 8px !important;
+        margin: 0 !important;
+      }
+      .dns-banner {
+        padding: 10px 16px 9px !important;
+      }
+      .dns-banner h2 {
+        font-size: 14.5pt !important;
+      }
+      .dns-banner-sub {
+        font-size: 8.3pt !important;
+      }
+      .dns-body {
+        padding: 9px 14px 8px !important;
+      }
+      .dns-truth {
+        padding: 6px 10px !important;
+        margin-bottom: 7px !important;
+        font-size: 8.3pt !important;
+      }
+      .dns-panel {
+        padding: 6px 10px !important;
+        margin-bottom: 7px !important;
+      }
+      .dns-panel-head {
+        flex-wrap: nowrap !important;
+        margin-bottom: 4px !important;
+      }
+      .dns-panel-title {
+        font-size: 8.8pt !important;
+        white-space: nowrap !important;
+      }
+      .dns-panel-sub {
+        font-size: 7.2pt !important;
+        white-space: nowrap !important;
+      }
+      .dns-caption {
+        font-size: 7.8pt !important;
+        margin-top: 3px !important;
+      }
+      .dns-sec-head {
+        margin: 2px 0 5px !important;
+        flex-wrap: nowrap !important;
+      }
+      .dns-sec-head h3 {
+        font-size: 9.2pt !important;
+        white-space: nowrap !important;
+      }
+      .dns-sec-head span {
+        font-size: 7.2pt !important;
+        white-space: nowrap !important;
+      }
+      .dns-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px 8px !important;
+        margin-bottom: 6px !important;
+      }
+      .dns-card {
+        padding: 5.5px 8px !important;
+      }
+      .dns-card h4 {
+        font-size: 8.7pt !important;
+      }
+      .dns-card p {
+        font-size: 7.7pt !important;
+        margin-bottom: 4px !important;
+      }
+      .dns-card-action {
+        font-size: 7.3pt !important;
+        padding: 3px 6px !important;
+      }
+      .dns-quick-strip {
+        padding: 5.5px 9px !important;
+        margin-bottom: 5px !important;
+      }
+      .dns-quick-title {
+        font-size: 7.4pt !important;
+        margin-bottom: 3px !important;
+      }
+      .dns-quick-chips {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+      .dns-chip {
+        padding: 4px 6px !important;
+        font-size: 7pt !important;
+      }
+      .dns-chip strong {
+        font-size: 7.3pt !important;
+      }
+      .dns-chip code {
+        font-size: 6.5pt !important;
+      }
+      .dns-footer-rule {
+        font-size: 6.8pt !important;
+        padding-top: 4px !important;
+        flex-wrap: nowrap !important;
+      }
+    }
+  </style>
+</head>
+<body data-page="dns-hijacking">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <div id="levelBar" class="level-bar lang-only"></div>
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">1-Page Visual Guide &bull; DNS Security Explained</div>
+        <h1>Why &ldquo;amazon.com&rdquo; Doesn&rsquo;t Actually Exist</h1>
+        <p class="subtitle">How domain names act as lookup keys for IP addresses, how an ISP hack enables DNS hijacking, and 4 calm ways to protect yourself.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" onclick="window.print()">Print / Save 1-Page PDF</button>
+      </div>
+    </header>
+
+    <article class="dns-sheet-card" id="dnsInfographicCard">
+      <div class="dns-banner">
+        <div>
+          <h2 id="dnsBannerTitle">Why <code>amazon.com</code> Doesn&rsquo;t Actually Exist</h2>
+          <div class="dns-banner-sub" id="dnsBannerSub">Domain names are lookup keys &mdash; how an ISP hack enables DNS hijacking &amp; how to stop it</div>
+        </div>
+        <div class="dns-badge-pill" id="dnsBadgePill">
+          <span class="big">1-Page Visual</span>
+          <span class="small">DNS Security &bull; Plain English</span>
+        </div>
+      </div>
+
+      <div class="dns-body">
+        <div class="dns-truth" id="dnsTruthStrip">
+          <strong>The Hidden Truth of the Internet:</strong> There is no place called <span class="dns-mono">amazon.com</span> on the network. Computers only talk to numeric <strong>IP addresses</strong> (like <span class="dns-mono">54.239.28.85</span>). A website name is simply a <strong>lookup key</strong> &mdash; like a contact name in your phone &mdash; sent to a <strong>DNS Translator</strong>. <strong>Whoever controls the translator controls where your browser actually goes.</strong>
+        </div>
+
+        <!-- PART 1: NORMAL LOOKUP -->
+        <section class="dns-panel safe" id="dnsPanelSafe">
+          <div class="dns-panel-head">
+            <div class="dns-panel-title" id="dnsSafeTitle">
+              <span class="dns-tag">Part 1 &bull; Normal</span>
+              <span>How a Normal Lookup Works (Trusted Translator)</span>
+            </div>
+            <span class="dns-panel-sub" id="dnsSafeSub">Your name is translated to the real IP address</span>
+          </div>
+
+          <div id="dnsSvgSafeWrap">
+            <svg class="dns-svg" viewBox="0 0 700 96" role="img" aria-label="Diagram of a normal DNS lookup: You type amazon.com as a lookup key, a trusted DNS translator converts amazon.com into real IP 54.239.28.85, and your browser connects safely to the real Amazon server.">
+              <defs>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+                </marker>
+              </defs>
+              <rect x="4" y="6" width="146" height="84" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+              <rect x="4" y="6" width="146" height="22" rx="8" fill="#dcfce7"/>
+              <rect x="4" y="20" width="146" height="8" fill="#dcfce7"/>
+              <text x="77" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">1. YOU TYPE A KEY</text>
+              <rect x="18" y="37" width="118" height="21" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="77" y="51" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f172a">amazon.com</text>
+              <text x="77" y="74" text-anchor="middle" font-size="8.6" fill="#475569">Just a label &mdash; not a real</text>
+              <text x="77" y="84" text-anchor="middle" font-size="8.6" fill="#475569">network address yet</text>
+
+              <line x1="152" y1="48" x2="180" y2="48" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+              <rect x="184" y="6" width="174" height="84" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+              <rect x="184" y="6" width="174" height="22" rx="8" fill="#dcfce7"/>
+              <rect x="184" y="20" width="174" height="8" fill="#dcfce7"/>
+              <text x="271" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">2. DNS TRANSLATOR</text>
+              <text x="271" y="42" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Internet Phonebook Lookup</text>
+              <rect x="196" y="49" width="150" height="20" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+              <text x="271" y="62.5" text-anchor="middle" font-size="9.2" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#065f46">amazon.com &#8594; 54.239.28.85</text>
+              <text x="271" y="82" text-anchor="middle" font-size="8.4" fill="#475569">Returns authentic numeric IP</text>
+
+              <line x1="360" y1="48" x2="388" y2="48" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+              <rect x="392" y="6" width="132" height="84" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+              <rect x="392" y="6" width="132" height="22" rx="8" fill="#dcfce7"/>
+              <rect x="392" y="20" width="132" height="8" fill="#dcfce7"/>
+              <text x="458" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">3. REAL IP ADDRESS</text>
+              <rect x="404" y="38" width="108" height="21" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+              <text x="458" y="52" text-anchor="middle" font-size="10.5" font-weight="800" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1d4ed8">54.239.28.85</text>
+              <text x="458" y="74" text-anchor="middle" font-size="8.5" fill="#475569">Browser dials this</text>
+              <text x="458" y="84" text-anchor="middle" font-size="8.5" fill="#475569">number directly</text>
+
+              <line x1="526" y1="48" x2="554" y2="48" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+              <rect x="558" y="6" width="138" height="84" rx="8" fill="#166534" stroke="#14532d" stroke-width="1.6"/>
+              <text x="627" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#bbf7d0">4. REAL AMAZON</text>
+              <text x="627" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">&#128274; Valid HTTPS</text>
+              <text x="627" y="65" text-anchor="middle" font-size="8.6" fill="#dcfce7">Certificate matches</text>
+              <text x="627" y="77" text-anchor="middle" font-size="8.6" font-weight="700" fill="#86efac">Safe Connection &#10003;</text>
+            </svg>
+          </div>
+          <p class="dns-caption" id="dnsSafeCaption"><strong>Key takeaway:</strong> Every time you visit a site, your device quietly asks a DNS translator &ldquo;what IP number belongs to this name?&rdquo; By default, that translator belongs to your <strong>Internet Service Provider (ISP)</strong>.</p>
+        </section>
+
+        <!-- PART 2: ISP HACK -> DNS HIJACKING -->
+        <section class="dns-panel attack" id="dnsPanelAttack">
+          <div class="dns-panel-head">
+            <div class="dns-panel-title" id="dnsAttackTitle">
+              <span class="dns-tag">Part 2 &bull; Attack</span>
+              <span>Hacking the ISP Enables DNS Hijacking</span>
+            </div>
+            <span class="dns-panel-sub" id="dnsAttackSub">Same typing &bull; Swapped translator &bull; Fake IP</span>
+          </div>
+
+          <div id="dnsSvgAttackWrap">
+            <svg class="dns-svg" viewBox="0 0 700 108" role="img" aria-label="Diagram of DNS hijacking via a hacked ISP: You type amazon.com with no typos, the breached ISP or remotely managed ISP router redirects your lookup to the attacker's fake DNS translator, which returns attacker IP 198.51.100.66 and sends your browser to a fake look-alike server.">
+              <defs>
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+                </marker>
+              </defs>
+              <rect x="4" y="8" width="136" height="92" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+              <rect x="4" y="8" width="136" height="22" rx="8" fill="#fee2e2"/>
+              <rect x="4" y="22" width="136" height="8" fill="#fee2e2"/>
+              <text x="72" y="23" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">1. YOU TYPE IT RIGHT</text>
+              <rect x="15" y="40" width="114" height="21" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="72" y="54" text-anchor="middle" font-size="11" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f172a">amazon.com</text>
+              <text x="72" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">Zero typos! No scam</text>
+              <text x="72" y="88" text-anchor="middle" font-size="8.5" fill="#475569">email link clicked</text>
+
+              <line x1="142" y1="54" x2="164" y2="54" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+
+              <rect x="168" y="8" width="152" height="92" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+              <rect x="168" y="8" width="152" height="22" rx="8" fill="#ffedd5"/>
+              <rect x="168" y="22" width="152" height="8" fill="#ffedd5"/>
+              <text x="244" y="23" text-anchor="middle" font-size="9.2" font-weight="800" fill="#9a3412">2. HACKED ISP / ROUTER</text>
+              <text x="244" y="45" text-anchor="middle" font-size="8.7" font-weight="700" fill="#7c2d12">Breached ISP or Remote</text>
+              <text x="244" y="57" text-anchor="middle" font-size="8.7" font-weight="700" fill="#7c2d12">Router Access (TR-069)</text>
+              <rect x="180" y="66" width="128" height="24" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+              <text x="244" y="76" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">Silently swaps your DNS</text>
+              <text x="244" y="86" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">to attacker&rsquo;s translator</text>
+
+              <line x1="322" y1="54" x2="344" y2="54" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+
+              <rect x="348" y="8" width="176" height="92" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+              <rect x="348" y="8" width="176" height="22" rx="8" fill="#dc2626"/>
+              <rect x="348" y="22" width="176" height="8" fill="#dc2626"/>
+              <text x="436" y="23" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">3. ATTACKER&rsquo;S TRANSLATOR</text>
+              <text x="436" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#991b1b">Rogue DNS Lies About IP!</text>
+              <rect x="358" y="51" width="156" height="21" rx="4" fill="#fef2f2" stroke="#f87171" stroke-width="1.2"/>
+              <text x="436" y="65" text-anchor="middle" font-size="8.9" font-weight="800" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#b91c1c">amazon.com &#8594; 198.51.100.66</text>
+              <text x="436" y="86" text-anchor="middle" font-size="8.2" fill="#7f1d1d">Hands back criminal&rsquo;s fake IP</text>
+
+              <line x1="526" y1="54" x2="548" y2="54" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+
+              <rect x="552" y="8" width="144" height="92" rx="8" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.8"/>
+              <text x="624" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fecaca">4. FAKE SERVER</text>
+              <rect x="566" y="34" width="116" height="19" rx="4" fill="rgba(255,255,255,0.14)"/>
+              <text x="624" y="47" text-anchor="middle" font-size="9.6" font-weight="800" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#ffffff">198.51.100.66</text>
+              <text x="624" y="67" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fef2f2">Look-alike login page</text>
+              <text x="624" y="79" text-anchor="middle" font-size="8.4" fill="#fecaca">Captures passwords,</text>
+              <text x="624" y="90" text-anchor="middle" font-size="8.4" font-weight="700" fill="#fde047">cards &amp; 2FA codes &#10007;</text>
+            </svg>
+          </div>
+          <p class="dns-caption" id="dnsAttackCaption"><strong>Why hacking the ISP is so dangerous:</strong> ISP-rented routers use the ISP&rsquo;s DNS by default and keep remote-management access open. Compromising the ISP lets attackers poison DNS lookups across thousands of homes &mdash; redirecting your browser to fake banking, email, or shopping servers even when you type the address perfectly.</p>
+        </section>
+
+        <!-- PART 3: MITIGATION -->
+        <div class="dns-sec-head" id="dnsMitigateHead">
+          <h3>Part 3 &bull; How to Mitigate DNS Hijacking</h3>
+          <span>4 layers of defense &mdash; bypass the ISP&rsquo;s translator &amp; verify the real server</span>
+        </div>
+
+        <div class="dns-grid" id="dnsMitigateGrid">
+          <div class="dns-card">
+            <div class="dns-card-top">
+              <div class="dns-num">1</div>
+              <h4>Encrypt DNS in Your Browser (DoH)</h4>
+            </div>
+            <p>Turn ON <strong>DNS-over-HTTPS (Secure DNS)</strong> in your browser. Lookups travel inside an encrypted tunnel directly to an independent, audited translator &mdash; completely bypassing both your router and your ISP.</p>
+            <div class="dns-card-action"><strong>Pick:</strong> <strong>Quad9</strong> (blocks phishing/malware) or <strong>Cloudflare (1.1.1.1)</strong>. Also protects hotel/cafe Wi-Fi!</div>
+          </div>
+
+          <div class="dns-card">
+            <div class="dns-card-top">
+              <div class="dns-num">2</div>
+              <h4>Replace (or Bridge) Your ISP Router</h4>
+            </div>
+            <p>Return the rented ISP gateway (or strip it to strict <strong>Bridge Mode</strong>) and use your own router (e.g., UniFi or Firewalla). That removes the ISP&rsquo;s remote-access backdoor and sets safe DNS for every device at home.</p>
+            <div class="dns-card-action"><strong>Router DNS:</strong> Set to <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> instead of ISP default.</div>
+          </div>
+
+          <div class="dns-card">
+            <div class="dns-card-top">
+              <div class="dns-num">3</div>
+              <h4>Turn ON HTTPS-Only &amp; Obey Warnings</h4>
+            </div>
+            <p>Even if an attacker hijacks DNS and sends you to <span class="dns-mono">198.51.100.66</span>, they lack Amazon&rsquo;s or your bank&rsquo;s cryptographic certificate. Your browser catches the imposter with <em>&ldquo;Your connection is not private.&rdquo;</em></p>
+            <div class="dns-card-action"><strong>Hard Rule:</strong> On any real website, <strong>STOP and close the tab</strong> &mdash; never click <em>Advanced &rarr; Proceed</em>.</div>
+          </div>
+
+          <div class="dns-card">
+            <div class="dns-card-top">
+              <div class="dns-num">4</div>
+              <h4>Use a Password Manager + Passkeys / YubiKey</h4>
+            </div>
+            <p>Even if an attacker tries a look-alike domain (like <span class="dns-mono">arnazon.com</span>) to dodge certificate checks, your password manager refuses to autofill and <strong>Passkeys / hardware keys</strong> cryptographically verify the real domain.</p>
+            <div class="dns-card-action"><strong>Result:</strong> Stolen DNS or spoofed sites still fail to steal your email or bank login.</div>
+          </div>
+        </div>
+
+        <!-- 60-SECOND BROWSER FIX -->
+        <div class="dns-quick-strip" id="dnsQuickStrip">
+          <div class="dns-quick-title">60-Second Fix You Can Do Right Now (Paste Into Your Browser&rsquo;s Address Bar)</div>
+          <div class="dns-quick-chips">
+            <div class="dns-chip">
+              <strong>Chrome / Brave</strong>
+              <code>chrome://settings/security</code><br />
+              Secure DNS (Quad9/Cloudflare) + HTTPS
+            </div>
+            <div class="dns-chip">
+              <strong>Microsoft Edge</strong>
+              <code>edge://settings/privacy/security</code><br />
+              Use Secure DNS + Automatic HTTPS ON
+            </div>
+            <div class="dns-chip">
+              <strong>Mozilla Firefox</strong>
+              <code>about:preferences#privacy</code><br />
+              DNS over HTTPS (Max) + HTTPS-Only
+            </div>
+          </div>
+        </div>
+
+        <div class="dns-footer-rule" id="dnsFooterRule">
+          <span><strong>Golden Rule:</strong> Don&rsquo;t trust an unencrypted ISP phonebook &mdash; enable Secure DNS + HTTPS-Only, own your router, and never click past certificate warnings.</span>
+          <span>personal-cybersecurity.com &bull; 1-Page Visual Guide</span>
+        </div>
+      </div>
+    </article>
+
+    <details class="rollback-drawer" id="rollbackDrawer">
+      <summary class="rollback-summary">
+        <span class="rollback-summary-left">
+          <span class="rollback-eyebrow">Safety Net &bull; Reversible Settings</span>
+          <span class="rollback-heading">Need to Undo Browser Secure DNS or Router DNS?</span>
+        </span>
+        <span class="chevron" aria-hidden="true">&#9656;</span>
+      </summary>
+      <div class="rollback-body">
+        <ul class="rollback-list">
+          <li><strong>Undo Browser Secure DNS (DoH) or HTTPS-Only:</strong> Open your browser&rsquo;s Security settings (<code>chrome://settings/security</code>, <code>edge://settings/privacy/security</code>, or <code>about:preferences#privacy</code>) and switch Secure DNS back to <strong>Automatic / OS default</strong> (or toggle HTTPS-Only OFF) in 10 seconds if a captive hotel login page or legacy site ever fails to load.</li>
+          <li><strong>Undo Router DNS change:</strong> Open your router&rsquo;s Internet/WAN settings and switch DNS back from Quad9 (<code>9.9.9.9</code>) or Cloudflare (<code>1.1.1.2</code>) to <strong>Automatic (ISP)</strong>, then click Save/Apply.</li>
+          <li><strong>Need step-by-step browser shortcuts?</strong> Open the <a href="configure-isp.html#ispBrowserShieldBox">Essential Browser Shield</a> section on Configuring ISP Router for click-to-copy links and exact menu paths.</li>
+        </ul>
+      </div>
+    </details>
+
+    <nav class="page-pager" aria-label="DNS guide navigation">
+      <a class="btn-link" href="index.html">&larr; Back: ISP Router Risks</a>
+      <a class="btn-link primary" href="configure-isp.html#ispBrowserShieldBox">Turn On Browser Secure DNS &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="site.js"></script>
+</body>
+</html>

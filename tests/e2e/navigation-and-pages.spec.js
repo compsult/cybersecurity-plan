@@ -2245,4 +2245,77 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(firstResult).toBeVisible();
     await expect(firstResult).toContainText("Bank Insurance vs. Fraud Protection");
   });
+
+  test("DNS Hijacking 1-page visual infographic loads from ISP Risks, Configuring ISP, Resources sidebar, and Spotlight Search in EN, ES & DE with zero overflow", async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+    // Banner link on index.html opens dns-hijacking.html
+    await page.goto("/index.html");
+    const bannerLink = page.locator('#dnsInfographicBanner a[href="dns-hijacking.html"]');
+    await expect(bannerLink).toBeVisible();
+    await bannerLink.click();
+    await expect(page).toHaveURL(/dns-hijacking\.html$/);
+    await expect(page.getByRole("heading", { level: 1, name: /Doesn’t Actually Exist|Doesn't Actually Exist/i })).toBeVisible();
+
+    // Both SVG diagrams render cleanly with key lookup / hijacking details
+    const svgs = page.locator("#dnsInfographicCard svg.dns-svg");
+    await expect(svgs).toHaveCount(2);
+    await expect(svgs.nth(0)).toContainText("amazon.com");
+    await expect(svgs.nth(0)).toContainText("54.239.28.85");
+    await expect(svgs.nth(1)).toContainText("198.51.100.66");
+    await expect(page.locator("#dnsMitigateGrid .dns-card")).toHaveCount(4);
+
+    // Rollback drawer opens cleanly
+    const drawer = page.locator("#rollbackDrawer");
+    await drawer.locator("summary").click();
+    await expect(drawer).toHaveAttribute("open", "");
+    await expect(drawer.locator(".rollback-list li")).toHaveCount(3);
+
+    // Zero horizontal overflow in EN
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "dns-hijacking.html should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // Spanish check
+    await selectLang(page, "es");
+    await expect(page.getByRole("heading", { level: 1, name: /No Existe Realmente/i })).toBeVisible();
+    await expect(svgs.nth(0)).toContainText("TRADUCTOR DNS");
+    await expect(svgs.nth(1)).toContainText("TRADUCTOR DEL ATACANTE");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "dns-hijacking.html should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    // German check
+    await selectLang(page, "de");
+    await expect(page.getByRole("heading", { level: 1, name: /eigentlich gar nicht existiert/i })).toBeVisible();
+    await expect(svgs.nth(0)).toContainText("DNS-ÜBERSETZER");
+    await expect(svgs.nth(1)).toContainText("ANGREIFER-ÜBERSETZER");
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "dns-hijacking.html should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+
+    // Restore English, verify Resources sidebar link & Spotlight search + configure-isp.html link
+    await selectLang(page, "en");
+    await openNavGroup(page, "resources");
+    await expect(page.locator('.nav-link[data-nav="dns-hijacking"]')).toContainText("DNS Hijacking");
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
+
+    const viewportWidth = page.viewportSize()?.width || 1280;
+    const searchTrigger = viewportWidth > 860
+      ? page.locator("#sidebarSearchBtn")
+      : page.locator("#mobileSearchBtn");
+    await searchTrigger.click();
+    await page.locator("#siteSearchInput").fill("amazon.com");
+    const searchResult = page.locator('#searchModal a.search-result-item[href="dns-hijacking.html"]').first();
+    await expect(searchResult).toBeVisible();
+
+    await page.goto("/configure-isp.html");
+    await expect(page.locator('#ispBrowserShieldBox a[href="dns-hijacking.html"]')).toBeVisible();
+  });
 });
