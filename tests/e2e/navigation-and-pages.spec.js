@@ -2264,6 +2264,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(svgs.nth(0)).toContainText("amazon.com");
     await expect(svgs.nth(0)).toContainText("54.239.28.85");
     await expect(svgs.nth(1)).toContainText("198.51.100.66");
+    await expect(page.locator("#dnsPersistNote")).toContainText("Not automatically");
     await expect(page.locator("#dnsMitigateGrid .dns-card")).toHaveCount(4);
 
     // Rollback drawer opens cleanly
@@ -2283,6 +2284,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.getByRole("heading", { level: 1, name: /No Existe Realmente/i })).toBeVisible();
     await expect(svgs.nth(0)).toContainText("TRADUCTOR DNS");
     await expect(svgs.nth(1)).toContainText("TRADUCTOR DEL ATACANTE");
+    await expect(page.locator("#dnsPersistNote")).toContainText("reinicio de fábrica");
     const overflowEs = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
@@ -2293,6 +2295,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.getByRole("heading", { level: 1, name: /eigentlich gar nicht existiert/i })).toBeVisible();
     await expect(svgs.nth(0)).toContainText("DNS-ÜBERSETZER");
     await expect(svgs.nth(1)).toContainText("ANGREIFER-ÜBERSETZER");
+    await expect(page.locator("#dnsPersistNote")).toContainText("Werksreset");
     const overflowDe = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );

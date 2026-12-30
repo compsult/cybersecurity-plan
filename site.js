@@ -993,7 +993,7 @@
       descEn: "1-page printable infographic showing how domain names are lookup keys for IP addresses, how hacking an ISP swaps your DNS translator, and 4 ways to stop it.",
       descEs: "Infografía imprimible de 1 página: los dominios son claves de búsqueda para direcciones IP, cómo un hackeo al ISP secuestra el DNS y 4 formas de frenarlo.",
       descDe: "Druckbare 1-Seiten-Infografik: Domainnamen sind nur Nachschlageschlüssel für IP-Adressen, wie ein ISP-Hack DNS-Hijacking ermöglicht und 4 Schutzmaßnahmen.",
-      keywords: "dns hijacking amazon.com ip address lookup key translator isp hacked doh dns over https quad9 cloudflare certificate warning infographic secuestro dns direccion ip traductor proveedor hijacking uebersetzer"
+      keywords: "dns hijacking amazon.com ip address lookup key translator isp hacked doh dns over https quad9 cloudflare certificate warning infographic persistence locked out reboot factory reset firmware backdoor secuestro dns direccion ip traductor proveedor hijacking uebersetzer"
     },
     {
       href: "passwords.html#passwordBreachReassurance",

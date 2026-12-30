@@ -50,6 +50,14 @@
               "@type": "Answer",
               "text": "By default, rented ISP routers use the ISP's DNS servers and retain remote management access. If attackers compromise the ISP, they can redirect lookups to a rogue DNS translator that returns a fake server IP even when you type amazon.com with zero typos. Mitigate this by enabling Encrypted DNS (DNS-over-HTTPS) in your browser using Quad9 or Cloudflare, replacing or bridging the ISP router, turning on HTTPS-Only Mode (and never bypassing certificate warnings), and using a password manager with Passkeys or hardware keys."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "If an attacker is discovered and locked out of an ISP, do they automatically lose backdoor access to customer routers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not automatically. While inside the ISP, attackers can plant persistence directly on rented customer routers — such as altered DNS servers, hidden remote admin accounts, redirected management URLs, or tampered firmware. A reboot only clears RAM-only malware; a factory reset wipes rogue settings, and replacing the ISP router with your own actively updated router is the cleanest break."
+            }
           }
         ]
       }
@@ -223,6 +231,20 @@
     }
 
     .dns-panel.attack .dns-caption { color: #7f1d1d; }
+
+    .dns-persist-note {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #f87171;
+      border-left: 4px solid #b91c1c;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #7f1d1d;
+    }
+
+    .dns-persist-note strong { color: #991b1b; }
 
     .dns-sec-head {
       display: flex;
@@ -440,8 +462,14 @@
         white-space: nowrap !important;
       }
       .dns-caption {
-        font-size: 7.8pt !important;
+        font-size: 7.6pt !important;
         margin-top: 3px !important;
+      }
+      .dns-persist-note {
+        margin-top: 4px !important;
+        padding: 4.5px 7px !important;
+        font-size: 7.3pt !important;
+        line-height: 1.28 !important;
       }
       .dns-sec-head {
         margin: 2px 0 5px !important;
@@ -657,7 +685,10 @@
               <text x="624" y="90" text-anchor="middle" font-size="8.4" font-weight="700" fill="#fde047">cards &amp; 2FA codes &#10007;</text>
             </svg>
           </div>
-          <p class="dns-caption" id="dnsAttackCaption"><strong>Why hacking the ISP is so dangerous:</strong> ISP-rented routers use the ISP&rsquo;s DNS by default and keep remote-management access open. Compromising the ISP lets attackers poison DNS lookups across thousands of homes &mdash; redirecting your browser to fake banking, email, or shopping servers even when you type the address perfectly.</p>
+          <p class="dns-caption" id="dnsAttackCaption"><strong>Why hacking the ISP is so dangerous:</strong> Rented ISP routers use the ISP&rsquo;s DNS by default and keep remote-management access open, letting attackers poison lookups across thousands of homes even when you type the address perfectly.</p>
+          <div class="dns-persist-note" id="dnsPersistNote">
+            <strong>Does locking hackers out of the ISP remove them from your router? Not automatically.</strong> While inside, attackers can leave behind altered DNS settings, hidden admin accounts, redirected management URLs, or tampered firmware on rented boxes. A <strong>reboot</strong> only clears temporary RAM malware; a <strong>factory reset</strong> wipes rogue settings, and <strong>replacing the ISP box with your own router</strong> is the only clean break.
+          </div>
         </section>
 
         <!-- PART 3: MITIGATION -->
