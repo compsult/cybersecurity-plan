@@ -58,6 +58,14 @@
               "@type": "Answer",
               "text": "Not automatically. While inside the ISP, attackers can plant persistence directly on rented customer routers — such as altered DNS servers, hidden remote admin accounts, redirected management URLs, or tampered firmware. A reboot only clears RAM-only malware; a factory reset wipes rogue settings, and replacing the ISP router with your own actively updated router is the cleanest break."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Does turning on Encrypted DNS (DoH) in my browser make owning my own router unnecessary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Browser Secure DNS (DoH) protects lookups inside that web browser only — it does not protect non-browser apps, OS updates, smart TVs, printers, or smart-home devices, and it cannot stop a compromised ISP router from scanning or probing devices on your home Wi-Fi. Using your own router plus Browser DoH together provides full protection at home and on public Wi-Fi."
+            }
           }
         ]
       }
@@ -703,8 +711,8 @@
               <div class="dns-num">1</div>
               <h4>Encrypt DNS in Your Browser (DoH)</h4>
             </div>
-            <p>Turn ON <strong>DNS-over-HTTPS (Secure DNS)</strong> in your browser. Lookups travel inside an encrypted tunnel directly to an independent, audited translator &mdash; completely bypassing both your router and your ISP.</p>
-            <div class="dns-card-action"><strong>Pick:</strong> <strong>Quad9</strong> (blocks phishing/malware) or <strong>Cloudflare (1.1.1.1)</strong>. Also protects hotel/cafe Wi-Fi!</div>
+            <p>Turn ON <strong>DNS-over-HTTPS (Secure DNS)</strong> in Chrome, Edge, Brave, or Firefox. <strong>Browser</strong> lookups tunnel past your router and ISP (great on travel Wi-Fi too) &mdash; <strong>but it only protects that browser</strong>, not other apps, OS updates, smart TVs, or printers.</p>
+            <div class="dns-card-action"><strong>Pick:</strong> <strong>Quad9</strong> or <strong>Cloudflare (1.1.1.1)</strong>. <strong>Limit:</strong> Won&rsquo;t stop a hacked ISP router from probing devices on your Wi-Fi.</div>
           </div>
 
           <div class="dns-card">
@@ -712,8 +720,8 @@
               <div class="dns-num">2</div>
               <h4>Replace (or Bridge) Your ISP Router</h4>
             </div>
-            <p>Return the rented ISP gateway (or strip it to strict <strong>Bridge Mode</strong>) and use your own router (e.g., UniFi or Firewalla). That removes the ISP&rsquo;s remote-access backdoor and sets safe DNS for every device at home.</p>
-            <div class="dns-card-action"><strong>Router DNS:</strong> Set to <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare Security (<code>1.1.1.2</code>)</strong> instead of ISP default.</div>
+            <p>Owning your router (UniFi or Firewalla) closes the gaps Browser DoH cannot reach: it removes the ISP remote-access backdoor, stops LAN-side probing of your Wi-Fi devices, and protects <strong>every</strong> app, smart TV, printer, and OS update at once.</p>
+            <div class="dns-card-action"><strong>Best combo:</strong> Set router DNS to <strong>Quad9 (<code>9.9.9.9</code>)</strong> or <strong>Cloudflare (<code>1.1.1.2</code>)</strong> + keep Browser DoH ON as a second belt.</div>
           </div>
 
           <div class="dns-card">

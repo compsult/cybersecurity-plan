@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can I Put My Own Firewall Behind My ISP Router? — Plain-English 1-Page Guide</title>
+  <meta name="description" content="Plain-English 1-page visual guide comparing putting your own router or firewall behind an ISP box (Pass-Through / Bridge Mode vs. Two Doors / Double NAT) against replacing the ISP router outright — pros, cons, and 3 simple rules." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2f6b" />
+  <link rel="canonical" href="https://cybersecurity-plan-production.up.railway.app/firewall-behind-isp.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Personal Cybersecurity Plan" />
+  <meta property="og:title" content="Can I Put My Own Firewall Behind My ISP Router? (1-Page Visual)" />
+  <meta property="og:description" content="Plain-English pros and cons of placing your own router or firewall behind your internet company's box — and when it matches replacing the ISP router completely." />
+  <meta property="og:url" content="https://cybersecurity-plan-production.up.railway.app/firewall-behind-isp.html" />
+  <meta property="og:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Can I Put My Own Firewall Behind My ISP Router? (1-Page Visual)" />
+  <meta name="twitter:description" content="Plain-English visual guide comparing Pass-Through Mode, Two Doors (Double NAT), and full router replacement." />
+  <meta name="twitter:image" content="https://cybersecurity-plan-production.up.railway.app/images/router-passthrough.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Plan Overview", "item": "https://cybersecurity-plan-production.up.railway.app/overview.html" },
+          { "@type": "ListItem", "position": 2, "name": "ISP Router Risks", "item": "https://cybersecurity-plan-production.up.railway.app/" },
+          { "@type": "ListItem", "position": 3, "name": "Firewall Behind ISP Box (1-Page Visual)", "item": "https://cybersecurity-plan-production.up.railway.app/firewall-behind-isp.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "dateModified": "2027-01-01",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is placing my own router or firewall behind my ISP's router as good as replacing it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nearly identical — if you switch the ISP box into Pass-Through (Bridge) Mode and turn its Wi-Fi completely off. That turns the ISP box into a plain connection wire while your own router or firewall guards every phone, computer, smart TV, and printer in your home."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my ISP will not let me turn on Bridge Mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Placing your own router or firewall behind the ISP box still gives strong protection for your home devices because your firewall blocks the ISP box from reaching anything on your private network. Everyday browsing, email, banking, and streaming work normally, though advanced features like hosting a home VPN or certain online games may need an extra tweak. Just be sure to turn off the ISP box's Wi-Fi so no device accidentally bypasses your firewall."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .fw-sheet-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .fw-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 16px 22px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .fw-banner h2 {
+      margin: 0;
+      font-size: 1.34rem;
+      line-height: 1.2;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .fw-banner-sub {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: #dbeafe;
+    }
+
+    .fw-badge-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .fw-badge-pill .big {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .fw-badge-pill .small {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+    }
+
+    .fw-body {
+      padding: 16px 20px 15px;
+    }
+
+    .fw-truth {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 13px;
+      font-size: 0.94rem;
+      color: #1e3a8a;
+      line-height: 1.46;
+    }
+
+    .fw-truth strong { color: #0f172a; }
+
+    .fw-panel {
+      border-radius: 11px;
+      padding: 11px 14px 10px;
+      margin-bottom: 12px;
+      border: 1.5px solid;
+    }
+
+    .fw-panel.safe {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .fw-panel.caution {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .fw-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .fw-panel-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .fw-panel.safe .fw-panel-title { color: #166534; }
+    .fw-panel.caution .fw-panel-title { color: #92400e; }
+
+    .fw-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .fw-panel.safe .fw-tag { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .fw-panel.caution .fw-tag { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+
+    .fw-panel-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .fw-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .fw-caption {
+      margin: 7px 0 0;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.44;
+    }
+
+    .fw-panel.caution .fw-caption { color: #78350f; }
+
+    .fw-calm-note {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #d97706;
+      font-size: 0.85rem;
+      line-height: 1.42;
+      color: #78350f;
+    }
+
+    .fw-calm-note strong { color: #92400e; }
+
+    .fw-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .fw-sec-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fw-sec-head span {
+      font-size: 0.83rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .fw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .fw-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fw-card.pro {
+      border-color: #86efac;
+      background: #f7fef9;
+    }
+
+    .fw-card.con {
+      border-color: #fca5a5;
+      background: #fef8f8;
+    }
+
+    .fw-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .fw-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fw-card.pro .fw-num { background: #15803d; }
+    .fw-card.con .fw-num { background: #b91c1c; }
+
+    .fw-card h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .fw-card ul {
+      margin: 0 0 8px;
+      padding-left: 16px;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    .fw-card ul li {
+      margin-bottom: 4px;
+    }
+
+    .fw-card ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .fw-card-action {
+      margin-top: auto;
+      font-size: 0.82rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 6px;
+      padding: 5px 8px;
+      line-height: 1.38;
+    }
+
+    .fw-card.pro .fw-card-action {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .fw-card.con .fw-card-action {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .fw-quick-strip {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+    }
+
+    .fw-quick-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .fw-quick-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fw-chip {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      color: #064e3b;
+      line-height: 1.38;
+    }
+
+    .fw-chip-head {
+      display: block;
+      font-weight: 700;
+      color: #047857;
+      font-size: 0.83rem;
+      margin-bottom: 2px;
+    }
+
+    .fw-footer-rule {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    @media (max-width: 680px) {
+      .fw-grid,
+      .fw-quick-chips {
+        grid-template-columns: 1fr;
+      }
+      .fw-banner {
+        padding: 14px 16px;
+      }
+      .fw-body {
+        padding: 13px 14px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.2in 0.3in;
+      }
+      .top-bar,
+      .rollback-drawer,
+      .page-pager,
+      .site-footer {
+        display: none !important;
+      }
+      .sheet {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .fw-sheet-card {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 8px !important;
+        margin: 0 !important;
+      }
+      .fw-banner { padding: 8px 15px 7px !important; }
+      .fw-banner h2 { font-size: 13.5pt !important; }
+      .fw-banner-sub { font-size: 7.9pt !important; }
+      .fw-body { padding: 7px 13px 6px !important; }
+      .fw-truth { padding: 5.5px 9px !important; margin-bottom: 5px !important; font-size: 7.9pt !important; line-height: 1.3 !important; }
+      .fw-panel { padding: 5px 9px !important; margin-bottom: 5px !important; }
+      .fw-panel-head { flex-wrap: nowrap !important; margin-bottom: 3px !important; }
+      .fw-panel-title { font-size: 8.0pt !important; flex-wrap: nowrap !important; white-space: nowrap !important; gap: 5px !important; }
+      .fw-panel-sub { font-size: 6.6pt !important; white-space: nowrap !important; }
+      .fw-caption { font-size: 7.4pt !important; margin-top: 3px !important; line-height: 1.28 !important; }
+      .fw-calm-note { margin-top: 3.5px !important; padding: 3.5px 7px !important; font-size: 7.2pt !important; line-height: 1.26 !important; }
+      .fw-sec-head { margin: 2px 0 4px !important; flex-wrap: nowrap !important; }
+      .fw-sec-head h3 { font-size: 8.8pt !important; white-space: nowrap !important; }
+      .fw-sec-head span { font-size: 7pt !important; white-space: nowrap !important; }
+      .fw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px 8px !important; margin-bottom: 5px !important; }
+      .fw-card { padding: 4.5px 8px !important; }
+      .fw-card h4 { font-size: 8.4pt !important; }
+      .fw-card ul { font-size: 7.3pt !important; line-height: 1.24 !important; margin-bottom: 3.5px !important; }
+      .fw-card ul li { margin-bottom: 1.5px !important; }
+      .fw-card-action { font-size: 7.1pt !important; padding: 2.5px 6px !important; }
+      .fw-quick-strip { padding: 4.5px 9px !important; margin-bottom: 4px !important; }
+      .fw-quick-title { font-size: 7.2pt !important; margin-bottom: 2.5px !important; }
+      .fw-quick-chips { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+      .fw-chip { padding: 3.5px 6px !important; font-size: 6.9pt !important; line-height: 1.24 !important; }
+      .fw-chip-head { font-size: 7.1pt !important; }
+      .fw-footer-rule { font-size: 6.7pt !important; padding-top: 3.5px !important; flex-wrap: nowrap !important; }
+    }
+  </style>
+</head>
+<body data-page="firewall-behind-isp">
+  <div class="site-nav-wrap" id="siteNav"></div>
+
+  <main class="sheet">
+    <div id="levelBar" class="level-bar lang-only"></div>
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">1-Page Visual Guide &bull; Home Network Choices</div>
+        <h1>Can I Put My Own Firewall Behind My ISP Router?</h1>
+        <p class="subtitle">A calm, plain-English look at the pros, cons, and whether putting your own router or firewall behind the ISP box protects you as well as replacing it.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" onclick="window.print()">Print / Save 1-Page PDF</button>
+      </div>
+    </header>
+
+    <article class="fw-sheet-card" id="fwInfographicCard">
+      <div class="fw-banner">
+        <div>
+          <h2 id="fwBannerTitle">Putting Your Own Firewall Behind the ISP Box</h2>
+          <div class="fw-banner-sub" id="fwBannerSub">Is it as safe as replacing the ISP router? Plain-English pros, cons &amp; 3 simple rules</div>
+        </div>
+        <div class="fw-badge-pill" id="fwBadgePill">
+          <span class="big">1-Page Visual</span>
+          <span class="small">Home Wi-Fi &bull; Plain English</span>
+        </div>
+      </div>
+
+      <div class="fw-body">
+        <div class="fw-truth" id="fwTruthStrip">
+          <strong>The Everyday Analogy:</strong> Think of your ISP&rsquo;s router like a rented front door that your internet company still has a spare key to. Replacing it removes their spare key completely. If your provider won&rsquo;t let you unplug their box, placing <strong>your own router or firewall</strong> right behind it builds a <strong>strong private inner door</strong> that your ISP cannot open &mdash; giving you almost the same protection.
+        </div>
+
+        <!-- PART 1: PASS-THROUGH / BRIDGE MODE -->
+        <section class="fw-panel safe" id="fwPanelBridge">
+          <div class="fw-panel-head">
+            <div class="fw-panel-title" id="fwBridgeTitle">
+              <span class="fw-tag">Option 1 &bull; Best</span>
+              <span>Pass-Through Mode (Bridge Mode) &mdash; Nearly Identical to Replacing It</span>
+            </div>
+            <span class="fw-panel-sub" id="fwBridgeSub">ISP box = plain wire &bull; Your box runs everything</span>
+          </div>
+
+          <div id="fwSvgBridgeWrap">
+            <svg class="fw-svg" viewBox="0 0 700 94" role="img" aria-label="Diagram of Pass-Through Mode: The ISP box turns off its Wi-Fi and acts like a plain internet wire into your own router or firewall, which creates your private home Wi-Fi and protects all your phones, laptops, TVs, and printers.">
+              <defs>
+                <marker id="fwArrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d"/>
+                </marker>
+              </defs>
+              <rect x="4" y="5" width="146" height="84" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+              <rect x="4" y="5" width="146" height="22" rx="8" fill="#dcfce7"/>
+              <rect x="4" y="19" width="146" height="8" fill="#dcfce7"/>
+              <text x="77" y="20" text-anchor="middle" font-size="9.2" font-weight="800" fill="#166534">1. ISP BOX (QUIET)</text>
+              <rect x="16" y="34" width="122" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="77" y="47.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0f172a">Pass-Through Wire</text>
+              <text x="77" y="70" text-anchor="middle" font-size="8.4" fill="#475569">Old ISP Wi-Fi is OFF</text>
+              <text x="77" y="81" text-anchor="middle" font-size="8.4" fill="#475569">No longer runs your home</text>
+
+              <line x1="152" y1="47" x2="176" y2="47" stroke="#15803d" stroke-width="2.2" marker-end="url(#fwArrowGreen)"/>
+
+              <rect x="180" y="5" width="174" height="84" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+              <rect x="180" y="5" width="174" height="22" rx="8" fill="#15803d"/>
+              <rect x="180" y="19" width="174" height="8" fill="#15803d"/>
+              <text x="267" y="20" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">2. YOUR ROUTER / FIREWALL</text>
+              <text x="267" y="40" text-anchor="middle" font-size="8.7" font-weight="700" fill="#0f172a">Your Private Front Door</text>
+              <rect x="192" y="47" width="150" height="20" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+              <text x="267" y="60.5" text-anchor="middle" font-size="8.7" font-weight="700" fill="#065f46">Blocks Threats + Auto-Updates</text>
+              <text x="267" y="80" text-anchor="middle" font-size="8.3" fill="#475569">UniFi or Firewalla in charge</text>
+
+              <line x1="356" y1="47" x2="380" y2="47" stroke="#15803d" stroke-width="2.2" marker-end="url(#fwArrowGreen)"/>
+
+              <rect x="384" y="5" width="144" height="84" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+              <rect x="384" y="5" width="144" height="22" rx="8" fill="#dcfce7"/>
+              <rect x="384" y="19" width="144" height="8" fill="#dcfce7"/>
+              <text x="456" y="20" text-anchor="middle" font-size="9.2" font-weight="800" fill="#166534">3. YOUR HOME WI-FI</text>
+              <rect x="396" y="34" width="120" height="20" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+              <text x="456" y="47.5" text-anchor="middle" font-size="9.0" font-weight="800" fill="#1d4ed8">Main + Guest Wi-Fi</text>
+              <text x="456" y="70" text-anchor="middle" font-size="8.4" fill="#475569">Every phone, laptop &amp; TV</text>
+              <text x="456" y="81" text-anchor="middle" font-size="8.4" fill="#475569">connects only here</text>
+
+              <line x1="530" y1="47" x2="554" y2="47" stroke="#15803d" stroke-width="2.2" marker-end="url(#fwArrowGreen)"/>
+
+              <rect x="558" y="5" width="138" height="84" rx="8" fill="#166534" stroke="#14532d" stroke-width="1.6"/>
+              <text x="627" y="25" text-anchor="middle" font-size="9.6" font-weight="800" fill="#bbf7d0">4. YOUR FAMILY</text>
+              <text x="627" y="45" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">&#128274; Private Network</text>
+              <text x="627" y="63" text-anchor="middle" font-size="8.4" fill="#dcfce7">Smooth &amp; trouble-free</text>
+              <text x="627" y="76" text-anchor="middle" font-size="8.4" font-weight="700" fill="#86efac">Almost Like Replacing &#10003;</text>
+            </svg>
+          </div>
+          <p class="fw-caption" id="fwBridgeCaption"><strong>Why this is nearly equivalent:</strong> Switching the ISP box to <strong>Bridge / Pass-Through Mode</strong> (with its Wi-Fi turned OFF) turns it into a simple internet pipe. Your own router handles all security, Wi-Fi, and updates cleanly.</p>
+        </section>
+
+        <!-- PART 2: TWO DOORS / DOUBLE NAT -->
+        <section class="fw-panel caution" id="fwPanelDouble">
+          <div class="fw-panel-head">
+            <div class="fw-panel-title" id="fwDoubleTitle">
+              <span class="fw-tag">Option 2 &bull; Still Strong</span>
+              <span>Without Pass-Through (&ldquo;Two Doors in a Row&rdquo; / Double NAT)</span>
+            </div>
+            <span class="fw-panel-sub" id="fwDoubleSub">Still shields your home &bull; A couple of small quirks</span>
+          </div>
+
+          <div id="fwSvgDoubleWrap">
+            <svg class="fw-svg" viewBox="0 0 700 100" role="img" aria-label="Diagram of Two Doors in a Row (Double NAT): The ISP box stays active as an outer door, your own router or firewall acts as a private inner door that shields your home devices, and any device left on the ISP box's old Wi-Fi bypasses your protection.">
+              <defs>
+                <marker id="fwArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
+                </marker>
+              </defs>
+              <rect x="4" y="6" width="148" height="88" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
+              <rect x="4" y="6" width="148" height="22" rx="8" fill="#ffedd5"/>
+              <rect x="4" y="20" width="148" height="8" fill="#ffedd5"/>
+              <text x="78" y="21" text-anchor="middle" font-size="9.0" font-weight="800" fill="#9a3412">1. ISP BOX (OUTER DOOR)</text>
+              <text x="78" y="42" text-anchor="middle" font-size="8.6" font-weight="700" fill="#7c2d12">Still Active Upstream</text>
+              <rect x="16" y="49" width="124" height="19" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+              <text x="78" y="62" text-anchor="middle" font-size="8.4" font-weight="700" fill="#92400e">ISP Can Still Reach It</text>
+              <text x="78" y="83" text-anchor="middle" font-size="8.2" fill="#7c2d12">Turn its Wi-Fi OFF!</text>
+
+              <line x1="154" y1="50" x2="176" y2="50" stroke="#b45309" stroke-width="2.2" marker-end="url(#fwArrowAmber)"/>
+
+              <rect x="180" y="6" width="166" height="88" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+              <rect x="180" y="6" width="166" height="22" rx="8" fill="#1d4ed8"/>
+              <rect x="180" y="20" width="166" height="8" fill="#1d4ed8"/>
+              <text x="263" y="21" text-anchor="middle" font-size="9.0" font-weight="800" fill="#ffffff">2. YOUR INNER DOOR</text>
+              <text x="263" y="42" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">Your Router / Firewall</text>
+              <rect x="192" y="49" width="142" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+              <text x="263" y="62" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">Blocks ISP From Entering</text>
+              <text x="263" y="83" text-anchor="middle" font-size="8.2" fill="#334155">Treats ISP box like public web</text>
+
+              <line x1="348" y1="50" x2="370" y2="50" stroke="#b45309" stroke-width="2.2" marker-end="url(#fwArrowAmber)"/>
+
+              <rect x="374" y="6" width="154" height="88" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.6"/>
+              <rect x="374" y="6" width="154" height="22" rx="8" fill="#dcfce7"/>
+              <rect x="374" y="20" width="154" height="8" fill="#dcfce7"/>
+              <text x="451" y="21" text-anchor="middle" font-size="9.0" font-weight="800" fill="#166534">3. PROTECTED HOME</text>
+              <text x="451" y="44" text-anchor="middle" font-size="8.7" font-weight="700" fill="#14532d">Safe Behind Your Box</text>
+              <text x="451" y="59" text-anchor="middle" font-size="8.2" fill="#166534">Email, banking, Zoom &amp;</text>
+              <text x="451" y="71" text-anchor="middle" font-size="8.2" fill="#166534">Netflix all work normally</text>
+              <text x="451" y="85" text-anchor="middle" font-size="8.4" font-weight="800" fill="#15803d">Devices Shielded &#10003;</text>
+
+              <line x1="538" y1="12" x2="538" y2="88" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+              <rect x="548" y="6" width="148" height="88" rx="8" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.6"/>
+              <text x="622" y="25" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fecaca">ONE TRAP TO AVOID &#9888;</text>
+              <rect x="560" y="33" width="124" height="19" rx="4" fill="rgba(255,255,255,0.14)"/>
+              <text x="622" y="46" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">Old ISP Wi-Fi / Plugs</text>
+              <text x="622" y="67" text-anchor="middle" font-size="8.3" font-weight="700" fill="#fef2f2">Any device left on the</text>
+              <text x="622" y="78" text-anchor="middle" font-size="8.3" fill="#fecaca">old ISP Wi-Fi skips</text>
+              <text x="622" y="89" text-anchor="middle" font-size="8.3" font-weight="700" fill="#fde047">your firewall completely &#10007;</text>
+            </svg>
+          </div>
+          <p class="fw-caption" id="fwDoubleCaption"><strong>Calm truth:</strong> Even if your ISP refuses to turn on Bridge Mode, plugging your own router or firewall behind their box still protects every device behind it &mdash; a hacked ISP box cannot reach past your inner door.</p>
+          <div class="fw-calm-note" id="fwCalmNote">
+            <strong>What does &ldquo;Two Doors&rdquo; (Double NAT) feel like day to day?</strong> For 95% of families &mdash; browsing, banking, streaming, and video calls &mdash; you won&rsquo;t notice a thing. Small quirks only show up with advanced setups like connecting back into a home VPN while traveling or strict game consoles.
+          </div>
+        </section>
+
+        <!-- PART 3: PROS, CONS & WHICH FITS BEST -->
+        <div class="fw-sec-head" id="fwCompareHead">
+          <h3>Part 3 &bull; Honest Pros, Cons &amp; Which Option Fits Your Home</h3>
+          <span>Placing a firewall behind the ISP box vs. replacing it completely</span>
+        </div>
+
+        <div class="fw-grid" id="fwCompareGrid">
+          <div class="fw-card pro">
+            <div class="fw-card-top">
+              <div class="fw-num">+</div>
+              <h4>Why People Like This Option (Pros)</h4>
+            </div>
+            <ul>
+              <li><strong>Works when you can&rsquo;t remove the ISP box:</strong> Great for fiber gateways or bundled landline/TV boxes your provider requires you to keep.</li>
+              <li><strong>Protects every device at once:</strong> Phones, laptops, smart TVs, and printers sit safely behind your own firewall with automatic updates and safer DNS.</li>
+              <li><strong>No tech-support arguments:</strong> If your internet ever goes down, plug a laptop into the ISP box to prove the problem is on their line.</li>
+            </ul>
+            <div class="fw-card-action"><strong>Sweet spot:</strong> Turn on <strong>Bridge / Pass-Through Mode</strong> + turn ISP Wi-Fi OFF.</div>
+          </div>
+
+          <div class="fw-card con">
+            <div class="fw-card-top">
+              <div class="fw-num">&minus;</div>
+              <h4>Downsides vs. Full Replacement (Cons)</h4>
+            </div>
+            <ul>
+              <li><strong>Two boxes on the shelf:</strong> Takes slightly more space and power, and means two boxes to reboot if the internet hiccups.</li>
+              <li><strong>Possible monthly rental fee:</strong> If your provider charges $10&ndash;$15/month for their box, keeping it doesn&rsquo;t stop that fee.</li>
+              <li><strong>Easy to accidentally bypass:</strong> If you forget to shut off the old ISP Wi-Fi, family phones or TVs might quietly reconnect to it and skip your protection.</li>
+            </ul>
+            <div class="fw-card-action"><strong>Watch out:</strong> Always disable the old ISP Wi-Fi so nobody reconnects to it.</div>
+          </div>
+
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-num">A</div>
+              <h4>Choose Full Replacement When&hellip;</h4>
+            </div>
+            <ul>
+              <li>Your wall has a standard network plug (<span class="jargon-tip" data-term="rj45">RJ45</span>) or a plain cable line where you can buy a simple modem once and return the rented ISP box.</li>
+              <li>You want the cleanest 1-box setup with zero ISP router left in the chain.</li>
+            </ul>
+            <div class="fw-card-action"><strong>Next step:</strong> <a href="buying-router.html" style="font-weight:700; text-decoration:underline;">Buying Your Own Router &rarr;</a></div>
+          </div>
+
+          <div class="fw-card">
+            <div class="fw-card-top">
+              <div class="fw-num">B</div>
+              <h4>Choose Firewall-Behind-ISP When&hellip;</h4>
+            </div>
+            <ul>
+              <li>Your provider requires their fiber or phone/TV box (like many Tigo, +M&oacute;vil, or AT&amp;T gateways), or you want strong protection fast without waiting on ISP swaps.</li>
+              <li>You want ~95% of full-replacement safety with minimal fuss.</li>
+            </ul>
+            <div class="fw-card-action"><strong>Next step:</strong> <a href="configure-isp.html" style="font-weight:700; text-decoration:underline;">See Bridge Mode Steps &rarr;</a></div>
+          </div>
+        </div>
+
+        <!-- 3 SIMPLE WIRING RULES -->
+        <div class="fw-quick-strip" id="fwQuickStrip">
+          <div class="fw-quick-title">3 Simple Rules to Wire It Safely</div>
+          <div class="fw-quick-chips">
+            <div class="fw-chip">
+              <span class="fw-chip-head">1. Quiet the ISP Box</span>
+              Turn <strong>OFF</strong> the ISP box&rsquo;s Wi-Fi (and any public hotspot). Ask for <strong>Bridge / Pass-Through Mode</strong> if available.
+            </div>
+            <div class="fw-chip">
+              <span class="fw-chip-head">2. One Cable Only</span>
+              Plug <strong>only one cable</strong> from the ISP box into your router/firewall. Unplug every other cable from the ISP box.
+            </div>
+            <div class="fw-chip">
+              <span class="fw-chip-head">3. Use Only Your New Wi-Fi</span>
+              Connect all family phones, PCs, and TVs to your new router&rsquo;s Wi-Fi, turn on auto-updates, and use Quad9 or Cloudflare DNS.
+            </div>
+          </div>
+        </div>
+
+        <div class="fw-footer-rule" id="fwFooterRule">
+          <span><strong>Golden Rule:</strong> Replace the ISP box when you can; when you can&rsquo;t, putting your own router/firewall behind it (with ISP Wi-Fi OFF) still gives your family strong protection.</span>
+          <span>personal-cybersecurity.com &bull; 1-Page Visual Guide</span>
+        </div>
+      </div>
+    </article>
+
+    <details class="rollback-drawer" id="rollbackDrawer">
+      <summary class="rollback-summary">
+        <span class="rollback-summary-left">
+          <span class="rollback-eyebrow">Safety Net &bull; Completely Reversible</span>
+          <span class="rollback-heading">Need to Undo This Setup and Go Back to Normal?</span>
+        </span>
+        <span class="chevron" aria-hidden="true">&#9656;</span>
+      </summary>
+      <div class="rollback-body">
+        <ul class="rollback-list">
+          <li><strong>Lost internet during setup? Instant 30-second undo:</strong> Simply unplug your new router/firewall from the ISP box. If you had not enabled Bridge Mode yet, turning the ISP box&rsquo;s Wi-Fi back on immediately restores your original internet &mdash; nothing permanent was changed.</li>
+          <li><strong>Undo Bridge / Pass-Through Mode:</strong> On <strong>Starlink</strong>, open the Starlink app and toggle <strong>Bypass Mode OFF</strong>. On <strong>Tigo, +M&oacute;vil, or other ISP gateways</strong>, press and hold the recessed <strong>Reset</strong> pinhole on the back of the ISP box for <strong>10&ndash;15 seconds</strong> (or message ISP support to switch back to normal <em>Router Mode</em>) to restore the factory Wi-Fi printed on the sticker.</li>
+          <li><strong>Switching to a full replacement later:</strong> Nothing is wasted &mdash; if you later switch internet providers or receive a plain wall Ethernet connection, you can simply move the same UniFi or Firewalla router straight onto the new line.</li>
+        </ul>
+      </div>
+    </details>
+
+    <nav class="page-pager" aria-label="Firewall guide navigation">
+      <a class="btn-link" href="index.html">&larr; Back: ISP Router Risks</a>
+      <a class="btn-link primary" href="configure-isp.html">Next: Configuring ISP Router &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="site.js"></script>
+</body>
+</html>

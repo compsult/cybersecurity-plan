@@ -2266,6 +2266,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(svgs.nth(1)).toContainText("198.51.100.66");
     await expect(page.locator("#dnsPersistNote")).toContainText("Not automatically");
     await expect(page.locator("#dnsMitigateGrid .dns-card")).toHaveCount(4);
+    await expect(page.locator("#dnsMitigateGrid .dns-card").nth(0)).toContainText("only protects that browser");
 
     // Rollback drawer opens cleanly
     const drawer = page.locator("#rollbackDrawer");
@@ -2285,6 +2286,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(svgs.nth(0)).toContainText("TRADUCTOR DNS");
     await expect(svgs.nth(1)).toContainText("TRADUCTOR DEL ATACANTE");
     await expect(page.locator("#dnsPersistNote")).toContainText("reinicio de fábrica");
+    await expect(page.locator("#dnsMitigateGrid .dns-card").nth(0)).toContainText("solo protege ese navegador");
     const overflowEs = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
@@ -2296,6 +2298,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(svgs.nth(0)).toContainText("DNS-ÜBERSETZER");
     await expect(svgs.nth(1)).toContainText("ANGREIFER-ÜBERSETZER");
     await expect(page.locator("#dnsPersistNote")).toContainText("Werksreset");
+    await expect(page.locator("#dnsMitigateGrid .dns-card").nth(0)).toContainText("schützt nur diesen Browser");
     const overflowDe = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
@@ -2320,5 +2323,83 @@ test.describe("First-Visit Welcome Modal", () => {
 
     await page.goto("/configure-isp.html");
     await expect(page.locator('#ispBrowserShieldBox a[href="dns-hijacking.html"]')).toBeVisible();
+  });
+
+  test("Firewall Behind ISP Box 1-page plain-English guide loads from ISP Risks, Configuring ISP, Resources sidebar, and Spotlight Search in EN, ES & DE with zero overflow", async ({ page }) => {
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cyber_welcome_seen_v1", "1"); } catch (e) {}
+    });
+    // Banner link on index.html opens firewall-behind-isp.html
+    await page.goto("/index.html");
+    const bannerLink = page.locator('#firewallInfographicBanner a[href="firewall-behind-isp.html"]');
+    await expect(bannerLink).toBeVisible();
+    await bannerLink.click();
+    await expect(page).toHaveURL(/firewall-behind-isp\.html$/);
+    await expect(page.getByRole("heading", { level: 1, name: /Firewall Behind My ISP Router/i })).toBeVisible();
+
+    // Both SVG diagrams & 4 comparison cards render cleanly
+    const svgs = page.locator("#fwInfographicCard svg.fw-svg");
+    await expect(svgs).toHaveCount(2);
+    await expect(svgs.nth(0)).toContainText("Pass-Through Wire");
+    await expect(svgs.nth(1)).toContainText("Old ISP Wi-Fi");
+    await expect(page.locator("#fwCalmNote")).toContainText("Double NAT");
+    await expect(page.locator("#fwCompareGrid .fw-card")).toHaveCount(4);
+
+    // Rollback drawer opens cleanly
+    const drawer = page.locator("#rollbackDrawer");
+    await drawer.locator("summary").click();
+    await expect(drawer).toHaveAttribute("open", "");
+    await expect(drawer.locator(".rollback-list li")).toHaveCount(3);
+
+    // Zero horizontal overflow in EN
+    const overflowEn = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEn, "firewall-behind-isp.html should not overflow horizontally in EN").toBeLessThanOrEqual(1);
+
+    // Spanish check
+    await selectLang(page, "es");
+    await expect(page.getByRole("heading", { level: 1, name: /Mi Propio Firewall Detrás del Router del Proveedor/i })).toBeVisible();
+    await expect(svgs.nth(0)).toContainText("Solo Paso de Señal");
+    await expect(svgs.nth(1)).toContainText("TU PUERTA INTERIOR");
+    await expect(page.locator("#fwCalmNote")).toContainText("Doble NAT");
+    const overflowEs = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowEs, "firewall-behind-isp.html should not overflow horizontally in ES").toBeLessThanOrEqual(1);
+
+    // German check
+    await selectLang(page, "de");
+    await expect(page.getByRole("heading", { level: 1, name: /eigene Firewall hinter den Anbieter-Router/i })).toBeVisible();
+    await expect(svgs.nth(0)).toContainText("Reine Durchleitung");
+    await expect(page.locator("#fwCalmNote")).toContainText("Doppel-NAT");
+    const overflowDe = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowDe, "firewall-behind-isp.html should not overflow horizontally in DE").toBeLessThanOrEqual(1);
+
+    // Restore English, verify Resources sidebar link & Spotlight search + configure-isp.html link
+    await selectLang(page, "en");
+    await openNavGroup(page, "resources");
+    await expect(page.locator('.nav-link[data-nav="firewall-behind-isp"]')).toContainText("Firewall Behind ISP");
+    if (await page.locator("#sidebarCloseBtn").isVisible()) {
+      await page.locator("#sidebarCloseBtn").click();
+    }
+
+    const viewportWidth = page.viewportSize()?.width || 1280;
+    const searchTrigger = viewportWidth > 860
+      ? page.locator("#sidebarSearchBtn")
+      : page.locator("#mobileSearchBtn");
+    await searchTrigger.click();
+    await page.locator("#siteSearchInput").fill("double nat");
+    const searchResult = page.locator('#searchModal a.search-result-item[href="firewall-behind-isp.html"]').first();
+    await expect(searchResult).toBeVisible();
+
+    await page.goto("/configure-isp.html");
+    const bridgeBtn = page.locator('#bridgeUpgradePrompt button[data-select-level="intermediate"]');
+    if (await bridgeBtn.isVisible()) {
+      await bridgeBtn.click();
+    }
+    await expect(page.locator('.passthrough-card a[href="firewall-behind-isp.html"]')).toBeVisible();
   });
 });

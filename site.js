@@ -996,6 +996,19 @@
       keywords: "dns hijacking amazon.com ip address lookup key translator isp hacked doh dns over https quad9 cloudflare certificate warning infographic persistence locked out reboot factory reset firmware backdoor secuestro dns direccion ip traductor proveedor hijacking uebersetzer"
     },
     {
+      href: "firewall-behind-isp.html",
+      badgeEn: "1-Page Visual • Home Network",
+      badgeEs: "Visual 1 Página • Red en Casa",
+      badgeDe: "1-Seiten-Grafik • Heimnetz",
+      titleEn: "Can I Put My Own Firewall Behind My ISP Router? (Pros & Cons)",
+      titleEs: "¿Puedo Poner Mi Propio Firewall Detrás del Router del Proveedor?",
+      titleDe: "Eigene Firewall hinter dem Anbieter-Router — Vor- & Nachteile",
+      descEn: "Plain-English 1-page visual guide comparing Pass-Through (Bridge Mode), Two Doors (Double NAT), and full router replacement — pros, cons, and 3 simple wiring rules.",
+      descEs: "Guía visual de 1 página en lenguaje claro: Modo Puente, Doble NAT y reemplazo total — pros, contras y 3 reglas sencillas para conectarlo bien.",
+      descDe: "Verständliche 1-Seiten-Grafik: Bridge-Modus, Doppel-NAT und kompletter Router-Tausch im Vergleich — Vor-, Nachteile und 3 einfache Anschlussregeln.",
+      keywords: "firewall behind isp router bridge mode ip passthrough double nat two doors replace router pros cons unifi firewalla opnsense wifi off bypass trap firewall detras router proveedor modo puente doble nat ventajas desventajas firewall hinter anbieter router bridge modus doppel nat vor nachteile"
+    },
+    {
       href: "passwords.html#passwordBreachReassurance",
       badgeEn: "Guide 2 • Password Safety",
       badgeEs: "Guía 2 • Seguridad de Claves",
@@ -1859,6 +1872,14 @@
       id: "dns-hijacking",
       label: "DNS Hijacking (1-Page Visual)",
       href: "dns-hijacking.html",
+      storageKey: null,
+      total: 0,
+      group: "resources"
+    },
+    {
+      id: "firewall-behind-isp",
+      label: "Firewall Behind ISP Box (1-Page)",
+      href: "firewall-behind-isp.html",
       storageKey: null,
       total: 0,
       group: "resources"
