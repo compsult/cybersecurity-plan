@@ -77,13 +77,13 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     // Navigate -> Security Scans
     await clickNav(page, "scans");
     await expect(page).toHaveURL(/scans\.html$/);
-    await expect(page.getByRole("heading", { name: /Guide 3: Security Scans/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Guide 4: Security Scans/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="scans"]')).toHaveClass(/\bactive\b/);
 
     // Navigate -> Outage Preparedness
     await clickNav(page, "preparedness");
     await expect(page).toHaveURL(/preparedness\.html$/);
-    await expect(page.getByRole("heading", { name: /Guide 4: Cyber Outage Preparedness/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Guide 5: Cyber Outage Preparedness/i })).toBeVisible();
     await expect(page.locator('.nav-link[data-nav="preparedness"]')).toHaveClass(/\bactive\b/);
 
     // Verify no horizontal overflow on all pages
@@ -162,12 +162,12 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     for (let i = 0; i < 4; i++) {
       await expect(circles.nth(i)).toHaveClass(/\bcompleted\b/);
     }
-    await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("4 of 4 steps complete");
     await openNavGroup(page, "guides");
     await expect(page.locator('.nav-link[data-nav="passwords"] .nav-done-badge')).toBeVisible();
 
     await clickNav(page, "overview");
-    await expect(page.locator('[data-status-for="passwords"]')).toContainText("Complete (7/7)");
+    await expect(page.locator('[data-status-for="passwords"]')).toContainText("Complete (4/4)");
   });
 
   test("Security Scans worksheet includes validated free tools, tooltip, and persistence", async ({ page }) => {
@@ -195,10 +195,10 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     // Check progress & reload persistence
     await page.locator('input[data-save="step1"]').check();
     await page.locator("#sc_devices").fill("9 devices");
-    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 4 steps complete");
 
     await page.reload();
-    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 4 steps complete");
     await expect(page.locator("#sc_devices")).toHaveValue("9 devices");
     await expect(page.locator(".stepper-circle").nth(0)).toHaveClass(/\bcompleted\b/);
 
@@ -345,18 +345,18 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
       await page.locator(`input[data-save="${key}"]`).check();
     }
     await page.locator("#pr_bank").fill("Local Credit Union");
-    await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("4 of 4 steps complete");
     await expect(page.locator(".stepper-circle.completed")).toHaveCount(4);
     await expect(page.locator("#completionBanner")).toBeVisible();
     await expect(page.locator("#completionBanner")).toContainText("Guide complete");
 
     await page.reload();
-    await expect(page.locator("#progressText")).toHaveText("7 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("4 of 4 steps complete");
     await expect(page.locator("#pr_bank")).toHaveValue("Local Credit Union");
     await expect(page.locator("#completionBanner")).toBeVisible();
 
     await clickNav(page, "overview");
-    await expect(page.locator('[data-status-for="preparedness"]')).toContainText("Complete (7/7)");
+    await expect(page.locator('[data-status-for="preparedness"]')).toContainText("Complete (4/4)");
     await expect(page.locator(".sidebar-progress")).toHaveCount(0);
   });
 
@@ -615,7 +615,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { name: /Configuring ISP Router/i })).toBeVisible();
     await expect(page.locator('input[data-save="b_step1"]')).toBeChecked();
-    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 4 steps complete");
 
     // Verify Spanish works cleanly on Disclaimer & You Can Do This pages with zero overflow
     await selectLang(page, "es");
@@ -671,7 +671,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('input[data-save="step3"]')).toBeHidden();
 
     // Configuring Your Router expands its 3 nested step sub-links when visited
-    await page.goto("/configure-router.html#step-4");
+    await page.goto("/configure-router.html#step-3");
     await expect(page.locator('input[data-save="step4"]')).toBeVisible();
     await expect(page.locator('input[data-save="step2"]')).toBeHidden();
     await openDrawerIfMobile();
@@ -1064,21 +1064,21 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
 
     await page.locator('input[data-save="e_step1"]').check();
     await page.locator("#hk_case").fill("Case #98421");
-    await expect(page.locator("#progressText")).toHaveText("1 of 5 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 5 steps complete");
 
     await page.reload();
-    await expect(page.locator("#progressText")).toHaveText("1 of 5 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 5 steps complete");
     await expect(page.locator("#hk_case")).toHaveValue("Case #98421");
 
     // Switch to Spanish on Emergency guide
     await selectLang(page, "es");
     await expect(page.getByRole("heading", { name: /¡Creo que Me Hackearon!/i })).toBeVisible();
 
-    // Navigate to Guide 5: Credit Freeze & SIM-Swap Defense (persists Spanish -> switch back to English)
+    // Navigate to Guide 3: Credit Freeze & SIM-Swap Defense (persists Spanish -> switch back to English)
     await page.goto("/identity-defense.html");
     await expect(page.getByRole("heading", { name: /Bloqueo de Crédito y Defensa SIM-Swap/i })).toBeVisible();
     await selectLang(page, "en");
-    await expect(page.getByRole("heading", { name: /Guide 5: Credit Freeze & SIM-Swap Defense/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Guide 3: Credit Freeze & SIM-Swap Defense/i })).toBeVisible();
 
     // Expand all steps -> verify official U.S. bureau links & Panama APC Experian
     await page.locator("#stepperModeBtn").click();
@@ -1121,7 +1121,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
   test("vetted step-matched YouTube walkthrough pills render cleanly in EN & ES with zero iframes and zero overflow", async ({ page }) => {
     const pagesWithVideos = [
       { url: "/overview.html", expectedIds: ["SjgbEhu3Ppg"], esSnippet: "3 Gestores de Contraseñas Hackeados" },
-      { url: "/configure-router.html#step-3", expectedIds: ["TiW2EPzWEm8", "nU9KgZn3YPY", "lBZ0PoHWHzs"], esSnippet: "Configuración Inicial de UniFi" },
+      { url: "/configure-router.html#step-2", expectedIds: ["TiW2EPzWEm8", "nU9KgZn3YPY", "lBZ0PoHWHzs"], esSnippet: "Configuración Inicial de UniFi" },
       { url: "/passwords.html#step-1", expectedIds: ["SjgbEhu3Ppg", "OkYKb0Sx-XA", "seMl5imFNCQ"], esSnippet: "Configurar Bitwarden Desde Cero" },
       { url: "/passwords.html#step-3", expectedIds: ["_ArHUwI9uC4"], esSnippet: "Cómo Configurar Google Authenticator" },
       { url: "/identity-defense.html#step-1", expectedIds: ["FA6pXv_fgEU"], esSnippet: "Congela tu Crédito Gratis" },
@@ -1323,26 +1323,26 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(page.locator('input[data-save="step4"]')).toBeVisible();
     await expect(page.locator('input[data-save="step3"]')).toBeHidden();
 
-    // 3. Reset button on Guide 5 (identity-defense.html) & Emergency (hacked.html) clears checks and notes
+    // 3. Reset button on Guide 3 (identity-defense.html) & Emergency (hacked.html) clears checks and notes
     await page.goto("/identity-defense.html");
     await page.locator('input[data-save="step1"]').check();
     await page.locator("#id_credit").fill("Equifax + APC");
-    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 4 steps complete");
     await page.locator("#resetBtn").click();
-    await expect(page.locator("#progressText")).toHaveText("0 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 4 steps complete");
     await expect(page.locator("#id_credit")).toHaveValue("");
     await page.reload();
-    await expect(page.locator("#progressText")).toHaveText("0 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 4 steps complete");
 
     await page.goto("/hacked.html");
     await page.locator('input[data-save="e_step1"]').check();
     await page.locator("#hk_case").fill("Case #777");
-    await expect(page.locator("#progressText")).toHaveText("1 of 5 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 5 steps complete");
     await page.locator("#resetBtn").click();
-    await expect(page.locator("#progressText")).toHaveText("0 of 5 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 5 steps complete");
     await expect(page.locator("#hk_case")).toHaveValue("");
     await page.reload();
-    await expect(page.locator("#progressText")).toHaveText("0 of 5 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 5 steps complete");
   });
 
   test("Rollback / Undo / Delete drawers work across all 8 procedure pages in EN & ES with zero overflow", async ({ page }) => {
@@ -1727,7 +1727,7 @@ test.describe("First-Visit Welcome Modal", () => {
     await expect(page.getByRole("heading", { name: /Anbieter-Router absichern/i })).toBeVisible();
     await expect(page.locator("#ispVisualGuide")).toContainText("Bildanleitungen für Router: Tigo, +Móvil & Starlink");
     await page.locator('input[data-save="b_step1"]').check();
-    await expect(page.locator("#progressText")).toHaveText("1 von 7 erledigt");
+    await expect(page.locator("#progressText")).toHaveText("1 von 4 Schritten erledigt");
 
     // Lossless switching DE -> ES -> EN preserves checked checkbox & restores clean DOM
     await selectLang(page, "es");

@@ -212,7 +212,7 @@
       closeBtn: "¡Entendido — vamos allá!",
       overviewBtn: "Ir al Resumen del Plan &rarr;"
     },
-    progressComplete: (done, total) => `${done} de ${total} completados`,
+    progressComplete: (done, total) => `${done} de ${total} pasos listos`,
     bonusCount: (done, total) => `${done} de ${total} opcionales`,
     stepperShowAll: "Mostrar todos los pasos",
     stepperOneAtATime: "Un paso a la vez",
@@ -238,7 +238,7 @@
     "isp-risks": {
       docTitle: "Riesgos del Router del Proveedor — Protege tu Router",
       html: [
-        [".top-bar .eyebrow", "Protege tu Router &bull; Paso 1 de 3"],
+        [".top-bar .eyebrow", "Protege tu Router &bull; Parte 1 de 3"],
         [".top-bar h1", "Riesgos del Router del Proveedor"],
         [".top-bar .subtitle", "Por qué el router que te entrega la compañía de internet es el punto más débil de tu red en casa — y cómo elegir tu siguiente paso."],
         [".section-title", 0, "Por Qué Esto Importa"],
@@ -266,7 +266,7 @@
     "buying-router": {
       docTitle: "Comprar tu Propio Router — Protege tu Router",
       html: [
-        [".top-bar .eyebrow", "Protege tu Router &bull; Paso 2 de 3"],
+        [".top-bar .eyebrow", "Protege tu Router &bull; Parte 2 de 3"],
         [".top-bar h1", "Comprar tu Propio Router"],
         [".top-bar .subtitle", "Elige un router confiable, con actualizaciones activas, control local y cero cuotas mensuales obligatorias."],
         [".section-title", 0, "Routers Validados por Seguridad"],
@@ -303,17 +303,17 @@
     "configure-router": {
       docTitle: "Configurar tu Router — Protege tu Router",
       html: [
-        [".top-bar .eyebrow", "Protege tu Router &bull; Paso 3 de 3"],
+        [".top-bar .eyebrow", "Protege tu Router &bull; Parte 3 de 3"],
         [".top-bar h1", "Configurar tu Router"],
         [".top-bar .subtitle", "Cambia la caja del proveedor, crea una contraseña Wi-Fi fuerte y activa las actualizaciones automáticas."],
         [".diagram-card figcaption", "<strong>Cómo se conecta:</strong> Cable de internet de la pared (RJ45) &rarr; directo a <strong>tu propio router</strong> &rarr; Wi-Fi para tus dispositivos. El router viejo del proveedor va de vuelta en su caja."],
         [".section-title", 0, "Pasos de Configuración"],
-        [".steps > li:nth-child(1) .step-title", "Paso 2: Retira por completo el router del proveedor"],
+        [".steps > li:nth-child(1) .step-title", "Paso 1: Retira (o pon en Modo Puente) el router del proveedor"],
         [".steps > li:nth-child(1) .step-desc", `Si a tu casa entra un cable de red Ethernet (<span class="jargon-tip" data-term="rj45">RJ45</span>), desconecta el router del proveedor, devuélvelo y conecta ese cable RJ45 directo al puerto WAN de tu router nuevo &mdash; eliminando por completo la puerta trasera del proveedor. <em>(Si tu conexión es cable coaxial de rosca o fibra directa en vez de RJ45, necesitarás dejar un módem/ONT sencillo en <span class="jargon-tip" data-term="bridge">Modo Puente</span> &mdash; ver <a href="configure-isp.html">Configurar Router del Proveedor</a>.)</em>`],
-        [".steps > li:nth-child(2) .step-title", "Paso 3: Configura tu router nuevo"],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Configura tu router nuevo"],
         [".steps > li:nth-child(2) .step-desc", `Enciende tu router nuevo y sigue su app para crear un <strong>nombre nuevo de Wi-Fi</strong> y una <span class="router-tip" tabindex="0" role="button" aria-expanded="false">contraseña fuerte<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Reglas de Contraseña (UniFi y Firewalla)</strong><ul><li><strong>Ubiquiti UniFi (Express 7 / Dream Router 7):</strong> Acepta <strong>12&ndash;128 caracteres</strong> (mayúsculas + minúsculas + números/símbolos). Usa 20 caracteres generados + <strong>2FA</strong> en tu cuenta admin.</li><li><strong>Firewalla (Purple / Gold):</strong> Usa <strong>autenticación por app móvil vinculada</strong> (código QR + bloqueo biométrico del celular) en vez de una clave web fija.</li><li><strong>Clave Wi-Fi:</strong> Elige 4 palabras al azar + un número (ej., <code>sol-mango-puente-42</code>) para escribirla fácil en televisores.</li></ul></span></span> (usando <span class="jargon-tip" data-term="wpa3">WPA3</span> o WPA2/WPA3).`],
         ["#videoRouterSetup", `<div class="video-walkthrough-label">¿Prefieres verlo en video? Guías verificadas en YouTube (en inglés &bull; subtítulos disponibles)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=TiW2EPzWEm8" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Configuración Inicial de UniFi</span><span class="video-pill-meta">Crosstalk Solutions &bull; 28 min &nearr;</span></span></a><a class="video-pill" href="https://www.youtube.com/watch?v=nU9KgZn3YPY" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Guía Rápida de UniFi Express</span><span class="video-pill-meta">Poseidwn Tech &bull; 11 min &nearr;</span></span></a><a class="video-pill" href="https://www.youtube.com/watch?v=lBZ0PoHWHzs" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Recorrido por la App de Firewalla</span><span class="video-pill-meta">Firewalla Oficial &bull; 7 min &nearr;</span></span></a></div>`],
-        [".steps > li:nth-child(3) .step-title", "Paso 4: Activa Actualizaciones Automáticas y bloquea el acceso remoto"],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Activa Actualizaciones Automáticas y bloquea el acceso remoto"],
         [".steps > li:nth-child(3) .step-desc", "En la app o configuración de tu router nuevo, asegúrate de que las <strong>Actualizaciones Automáticas</strong> estén ENCENDIDAS y la <strong>Administración Remota</strong> esté APAGADA. Si compras o tienes otro router que no ofrece actualizaciones automáticas, pon un recordatorio el primero de cada mes para descargar las actualizaciones más recientes."],
         ["#lockdownUpgradePrompt", `<span><strong>¿Quieres ajustes extra para blindar tu Wi-Fi?</strong> Red de Invitados/IoT, DNS seguro y alertas.</span><button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-open-drawer="#lockdownDrawer" data-scroll-to="#lockdownDrawer">Activar Blindaje Extra (Intermedio) &rarr;</button>`],
         ["#macUpgradePrompt", `<span><strong>¿Buscas Lista Blanca de Direcciones MAC?</strong> Permite solo equipos previamente aprobados en tu Wi-Fi.</span><button type="button" class="level-upgrade-btn adv" data-select-level="advanced">Ver Ajuste Avanzado &rarr;</button>`],
@@ -336,7 +336,7 @@
         [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mi celular y mi computadora funcionan en mi <strong>nuevo</strong> Wi-Fi."],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "El nombre viejo del Wi-Fi del proveedor ya no aparece."],
-        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "El router del proveedor está desconectado y listo para devolver."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "La caja vieja del proveedor está desconectada para devolver, o en Modo Puente con su Wi-Fi APAGADO."],
         [".bottom-grid .box:nth-child(2) h3", "Notas de mi Configuración"],
         ['label[for="isp"]', "Proveedor de Internet"],
         ['label[for="router"]', "Marca / Modelo del Router"],
@@ -362,6 +362,7 @@
         ["#ispGotchasDrawer .isp-gotchas-summary > span:first-child", `<span aria-hidden="true">&#128161;</span> <strong>Detalles Comunes en Routers</strong> (Guardar &rarr; Aplicar, WAN Setup, Largo de Clave y Más)`],
         ["#ispGotchasDrawer .gotchas-list", `<li><strong>Segundo botón &ldquo;Aplicar&rdquo; (Guardar &rarr; Aplicar):</strong> Tocar <strong>Guardar</strong> dentro del cuadro de contraseña a veces te devuelve a una pantalla donde también debes tocar <strong>Aplicar</strong> &mdash; si no, el router regresa silenciosamente a la clave vieja.</li><li><strong>No toques claves en WAN Setup / PPPoE:</strong> Si ves Usuario y Contraseña dentro de <strong>WAN Setup</strong> (como <code>PPPoE+Vlan20</code>), no lo cambies &mdash; es tu conexión con el proveedor, <em>no</em> tu clave de Admin.</li><li><strong>Largo y medidores de &ldquo;Débil&rdquo;:</strong> Usa <strong>14&ndash;16 caracteres</strong> con mayúsculas, minúsculas, números y <strong>1&ndash;2 símbolos simples</strong> (<code>! @ - _</code>) para pasar medidores estrictos sin recortes silenciosos.</li><li><strong>Tu gestor dice &ldquo;No se encontró inicio de sesión&rdquo; en 192.168.x.x:</strong> Verifica que la URL guardada empiece con <code>http://</code> (no <code>https://</code>), apaga y vuelve a encender la extensión del navegador una vez, o simplemente copia y pega.</li><li><strong>El Wi-Fi se desconecta al guardar:</strong> Totalmente normal al cambiar la clave Wi-Fi &mdash; ¡significa que tu candado nuevo funcionó! Reconecta tu celular y computadora con la nueva clave.</li>`],
         [".section-title", 0, "Blindaje en 4 Pasos (Si Usas el Router del Proveedor Directamente)"],
+        ["#bridgeQuickSkip", `<span><strong>¿Vas a poner tu propio router detrás de esta caja en Modo Puente?</strong> Salta los Pasos 1&ndash;4 (no hace falta crear un Wi-Fi nuevo del proveedor) y baja directo al Modo Puente.</span><button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-scroll-to=".passthrough-card">Ir a Modo Puente &darr;</button>`],
         [".steps > li:nth-child(1) .step-title", "Paso 1: Cambia la Contraseña de Administrador de fábrica"],
         [".steps > li:nth-child(1) .step-desc", `Abre la app o página de administración de tu router (mira la calcomanía debajo o detrás del equipo para ver la dirección y el usuario). Cambia la <strong>Contraseña de Administrador</strong> de fábrica por una <span class="router-tip" tabindex="0" role="button" aria-expanded="false">clave fuerte y única<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>¿Cómo Debe Ser la Contraseña de Administrador?</strong><ul><li><strong>Largo ideal en routers (14&ndash;16 caracteres):</strong> Usa mayúsculas + minúsculas + números + <strong>1&ndash;2 símbolos simples</strong> (<code>! @ - _</code>) para que no marque &ldquo;Débil&rdquo; y no se recorte a 15/16 caracteres.</li><li><strong>Evita símbolos conflictivos:</strong> Sin espacios ni <code>&lt; &gt; &quot; ' &amp; \\ $</code>. (Mira el aviso exacto de tu modelo abajo.)</li><li><strong>Ojo con Guardar &rarr; Aplicar:</strong> Guárdala primero en tu bóveda y revisa si hay un segundo botón <strong>Aplicar</strong> tras Guardar.</li></ul></span></span> &mdash; nunca repitas aquí la contraseña de tu Wi-Fi.`],
         [".steps > li:nth-child(2) .step-title", "Paso 2: Pon un nombre nuevo de Wi-Fi y contraseña fuerte"],
@@ -424,7 +425,7 @@
         [".steps > li:nth-child(1) .step-title", "Paso 1: Elige un gestor de contraseñas confiable y auditado"],
         [".steps > li:nth-child(1) .step-desc", `Elige una bóveda validada por seguridad como <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Bitwarden<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Bitwarden &mdash; Mejor Relación Valor y Código Abierto</strong><ul><li>100% código abierto y auditado de forma independiente</li><li>Plan gratuito muy completo en dispositivos ilimitados (plan pago económico opcional)</li><li>Cifrado de conocimiento cero: ni siquiera Bitwarden puede leer tu bóveda</li></ul></span></span>, <span class="router-tip" tabindex="0" role="button" aria-expanded="false">1Password<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>1Password &mdash; Más Fácil de Usar y Compartir en Familia</strong><ul><li>Autocompletado muy fluido en celulares y computadoras; ideal para familia no técnica</li><li>Usa Contraseña Maestra + Secret Key única para mayor protección ante filtraciones</li><li>Solo pago (~$4/mes plan individual o familiar), historial de seguridad impecable</li></ul></span></span>, o <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Proton Pass<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Proton Pass &mdash; Mejor Privacidad y Alias de Correo</strong><ul><li>Apps de código abierto respaldadas por leyes suizas de privacidad</li><li>Incluye alias para ocultar tu correo real y reducir spam y rastreo</li><li>Buen plan gratuito; combina perfecto si usas Proton Mail</li></ul></span></span>.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">¿Prefieres 100% local? Ver KeePassXC (Avanzado)</button></span><span data-min-level="advanced"> ¿Prefieres un archivo 100% local sin nube? Usa <span class="router-tip" tabindex="0" role="button" aria-expanded="false">KeePassXC<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>KeePassXC &mdash; Mejor Bóveda 100% Local / Sin Internet</strong><ul><li>Gratis, de código abierto y auditado independientemente</li><li>Tu archivo cifrado <code>.kdbx</code> vive solo en tus propios equipos &mdash; cero servidores en la nube</li><li>Compatible con llaves físicas (YubiKey) y con KeePassium/Strongbox (iPhone) o KeePassDX (Android)</li></ul></span></span> <span class="router-tip adv-tip" tabindex="0" role="button" aria-expanded="false">Avanzado<span class="info-dot" aria-hidden="true">?</span><span class="tooltip-card" role="tooltip"><strong>Por qué KeePassXC es &ldquo;Avanzado&rdquo; si no eres técnico</strong><ul><li><strong>Tú manejas los respaldos:</strong> Si tu computadora se daña y no respaldaste tu archivo <code>.kdbx</code>, pierdes tus contraseñas para siempre.</li><li><strong>Sincronización manual al celular:</strong> Sincronizar entre celular y laptop requiere configuración extra (no tiene nube automática).</li><li><strong>Regla práctica:</strong> Excelente si ya manejas respaldos regulares; si no, empieza con Bitwarden, 1Password o Proton Pass.</li></ul></span></span>.</span> Instala la app elegida en tu celular y en el navegador de tu computadora.`],
         ["#videoPasswordManagers", `<div class="video-walkthrough-label">¿Prefieres verlo en video? Guías de instalación verificadas (en inglés &bull; subtítulos disponibles)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=OkYKb0Sx-XA" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Configurar Bitwarden Desde Cero</span><span class="video-pill-meta">Jason Rebholz &bull; 13 min &nearr;</span></span></a><a class="video-pill" href="https://www.youtube.com/watch?v=seMl5imFNCQ" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Primeros Pasos con 1Password</span><span class="video-pill-meta">1Password Oficial &bull; 8 min &nearr;</span></span></a></div>`],
-        [".steps > li:nth-child(2) .step-title", "Paso 2: Crea una Frase Maestra fuerte e imprime Etiquetas de Emergencia redundantes"],
+        [".steps > li:nth-child(2) .step-title", "Paso 2: Crea una Frase Maestra fuerte y guarda 2+ copias offline"],
         [".steps > li:nth-child(2) .step-desc", `Crea tu Contraseña Maestra con 4 a 6 palabras al azar fáciles de recordar (ej., <em>mango-rio-farol-74-nube</em>). <span data-max-level="basic">Guarda una <strong>copia de respaldo sin etiqueta</strong> fuera de internet en 2 o más lugares seguros (como una caja fuerte en casa más la casa de un familiar de confianza), dejando una parte solo en tu memoria. <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Consejos con etiquetadora Brother (Intermedio)</button> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">OPSEC de cinta (Avanzado)</button></span><span data-min-level="intermediate">Usa una <strong>etiquetadora sin internet</strong> (ej., <em>Brother P-Touch PTD220</em> &mdash; sin Wi-Fi ni conexión a computadora) para imprimirla nítida (junto con tu Secret Key de 1Password, si la usas), evitando confusiones a mano como <code>0</code>/<code>O</code> o <code>1</code>/<code>l</code>.</span><span class="mac-note" data-min-level="intermediate"><strong>Reglas seguras de respaldo e impresora:</strong><ul style="margin:5px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:4px;"><li><strong>Nunca pongas qué es:</strong> No imprimas tu correo, el nombre de la bóveda ni &ldquo;Contraseña Maestra&rdquo; en la etiqueta.</li><li><strong>Deja una pieza solo en tu cabeza:</strong> Omite a propósito una parte de tu frase (en el lugar que tú elijas) para que la etiqueta sola no pueda abrir tu bóveda si alguien la encuentra.</li><li><strong>Guárdala en 2+ lugares seguros (redundancia):</strong> Mantén copias en sitios separados (ej., caja fuerte a prueba de fuego en casa más un familiar de confianza, o una copia <strong>sin rotular e incompleta</strong> que lleves contigo para emergencias &mdash; nunca cargues la clave completa y rotulada en tu cartera).</li><li data-min-level="advanced"><strong>Limpia la memoria y destruye la cinta (OPSEC Avanzado):</strong> Nunca guardes la clave en la memoria de Archivos (File) de la impresora &mdash; borra el texto en pantalla y <strong>apaga y vuelve a encender</strong> la etiquetadora (esto borra la memoria temporal). Como la cinta térmica conserva el negativo legible de lo impreso, <strong>destruye el cartucho de cinta antes de botarlo</strong>.</li></ul></span>`],
         [".steps > li:nth-child(3) .step-title", 'Paso 3: Asegura primero tus "3 Grandes" cuentas'],
         [".steps > li:nth-child(3) .step-desc", `No intentes cambiar 100 contraseñas en un solo día. Empieza por las 3 cuentas que controlan todo lo demás: tu <strong>Correo Principal</strong>, tus <strong>Cuentas Bancarias / Financieras</strong> y tu cuenta de <strong>Apple / Google</strong>. Dale a cada una una contraseña nueva generada y enciende la <span class="jargon-tip" data-term="2fa">Verificación en 2 Pasos (2FA)</span> (prefiere una app autenticadora o passkey en vez de mensajes SMS cuando esté disponible).`],
@@ -439,12 +440,14 @@
         [".bottom-grid .box:nth-child(1) h3", "Cómo Sabes que Funcionó"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mi gestor de contraseñas rellena mis accesos en mi celular y computadora."],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Mi Correo, Banco y cuenta Apple/Google tienen contraseñas únicas + 2FA."],
-        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Mis etiquetas de emergencia sin rotular están guardadas en 2+ lugares seguros fuera de línea."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Mis copias de respaldo sin rotular (a mano o impresas) están guardadas en 2+ lugares seguros."],
         [".bottom-grid .box:nth-child(2) h3", "Notas de mi Bóveda"],
         ['label[for="pm_app"]', "Gestor de Contraseñas Elegido"],
         ['label[for="pm_sheet"]', "Lugares de Respaldo de Emergencia (2+)"],
         ['label[for="pm_date"]', "Fecha Completada"],
-        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Nunca escribas tu Contraseña Maestra real en este formulario — solo anota dónde guardaste tu respaldo impreso."]
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Nunca escribas tu Contraseña Maestra real en este formulario — solo anota dónde guardaste tu respaldo offline."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Protege tu Router"],
+        [".page-pager a:nth-child(2)", "Siguiente: Bloqueo de Crédito y SIM &rarr;"]
       ],
       placeholders: [
         ["#pm_app", "ej., Bitwarden, 1Password, Proton Pass, KeePassXC"],
@@ -454,10 +457,10 @@
     },
 
     scans: {
-      docTitle: "Guía #3 — Escaneos de Seguridad y Revisión Mensual",
+      docTitle: "Guía #4 — Escaneos de Seguridad y Revisión Mensual",
       html: [
         [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Chequeo de Salud Digital"],
-        [".top-bar h1", "Guía 3: Escaneos de Seguridad y Revisión"],
+        [".top-bar h1", "Guía 4: Escaneos de Seguridad y Revisión"],
         [".top-bar .subtitle", "Cuatro revisiones rápidas y gratuitas para detectar claves filtradas, intrusos en tu Wi-Fi o programas maliciosos ocultos."],
         [".section-title", 0, "1. ¿Por Qué Hacer Chequeos Sencillos?"],
         [".risk-card.high .badge", "Riesgo Alto"],
@@ -490,7 +493,9 @@
         ['label[for="sc_breaches"]', "Filtraciones Encontradas / Claves Cambiadas"],
         ['label[for="sc_devices"]', "Cantidad de Equipos Conocidos en mi Wi-Fi"],
         ['label[for="sc_date"]', "Fecha del Último Chequeo"],
-        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Combina este chequeo rápido con tu recordatorio del 1.º de cada mes para el router."]
+        [".bottom-grid .box:nth-child(2) .tip", "Consejo: Combina este chequeo rápido con tu recordatorio del 1.º de cada mes para el router."],
+        [".page-pager a:nth-child(1)", "&larr; Atrás: Bloqueo de Crédito y SIM"],
+        [".page-pager a:nth-child(2)", "Siguiente: Preparación ante Apagones &rarr;"]
       ],
       placeholders: [
         ["#sc_breaches", "ej., 2 sitios viejos actualizados"],
@@ -500,10 +505,10 @@
     },
 
     preparedness: {
-      docTitle: "Guía #4 — Preparación ante Apagones Cibernéticos",
+      docTitle: "Guía #5 — Preparación ante Apagones Cibernéticos",
       html: [
         [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Resiliencia y Preparación"],
-        [".top-bar h1", "Guía 4: Preparación ante Apagones Cibernéticos"],
+        [".top-bar h1", "Guía 5: Preparación ante Apagones Cibernéticos"],
         [".top-bar .subtitle", "Preparación sencilla y tranquila fuera de línea para que una caída de días en un banco, servicio público o cadena de suministro sea solo una molestia — no una crisis."],
         [".section-title", 0, "1. ¿Por Qué Prepararse Si Hackean a Otra Empresa?"],
         [".risk-card.high .badge", "Alta Interrupción"],
@@ -578,15 +583,15 @@
         ['[data-card-id="passwords"] .pillar-tag', "Externo &bull; Cuentas"],
         ['[data-card-id="passwords"] h2', "2. Gestores de Contraseñas y 2FA"],
         ['[data-card-id="passwords"] p', "Deja de repetir contraseñas. Configura una bóveda confiable, activa 2FA en tus cuentas clave e imprime respaldos seguros."],
+        ['[data-card-id="identity-defense"] .pillar-tag', "Externo &bull; Identidad y Celular"],
+        ['[data-card-id="identity-defense"] h2', "3. Bloqueo de Crédito y Defensa SIM-Swap"],
+        ['[data-card-id="identity-defense"] p', "Congela tu crédito gratis (EE.UU.), activa alertas en APC Experian (Panamá), protege tu número celular contra robo de SIM y revisa reenvíos de correo."],
         ['[data-card-id="scans"] .pillar-tag', "Revisión &bull; Seguridad Continua"],
-        ['[data-card-id="scans"] h2', "3. Escaneos de Seguridad y Revisión Mensual"],
+        ['[data-card-id="scans"] h2', "4. Escaneos de Seguridad y Revisión Mensual"],
         ['[data-card-id="scans"] p', "Revisa si tu correo salió en filtraciones, detecta intrusos en tu Wi-Fi y corre chequeos gratuitos de malware."],
         ['[data-card-id="preparedness"] .pillar-tag', "Resiliencia &bull; Preparación Offline"],
-        ['[data-card-id="preparedness"] h2', "4. Preparación ante Apagones Cibernéticos"],
+        ['[data-card-id="preparedness"] h2', "5. Preparación ante Apagones Cibernéticos"],
         ['[data-card-id="preparedness"] p', "Mantén la calma si un banco, plataforma o servicio público se cae por días — segundo banco, copias offline, básicos en casa y defensa contra estafas."],
-        ['[data-card-id="identity-defense"] .pillar-tag', "Externo &bull; Identidad y Celular"],
-        ['[data-card-id="identity-defense"] h2', "5. Bloqueo de Crédito y Defensa SIM-Swap"],
-        ['[data-card-id="identity-defense"] p', "Congela tu crédito gratis (EE.UU.), activa alertas en APC Experian (Panamá), protege tu número celular contra robo de SIM y revisa reenvíos de correo."],
         ["#videosHeading", "¿Prefieres Ver Videos? Canales Confiables y Sencillos"],
         ["#videoFeaturedPassword", `<div class="video-walkthrough-label">Video Destacado &bull; Seguridad de Contraseñas y Filtraciones (en inglés &bull; subtítulos disponibles)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=SjgbEhu3Ppg" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">3 Gestores de Contraseñas Hackeados en un Mes. ¿Borras el Tuyo?</span><span class="video-pill-meta">Cyber Alex &bull; 7 min &nearr;</span></span></a></div>`],
         [".video-card:nth-child(1) .video-badge", "Oficial &bull; Animados 1&ndash;2 Min"],
@@ -668,10 +673,10 @@
     },
 
     "identity-defense": {
-      docTitle: "Guía #5 — Bloqueo de Crédito y Defensa SIM-Swap",
+      docTitle: "Guía #3 — Bloqueo de Crédito y Defensa SIM-Swap",
       html: [
         [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Externo (Identidad y Celular)"],
-        [".top-bar h1", "Guía 5: Bloqueo de Crédito y Defensa SIM-Swap"],
+        [".top-bar h1", "Guía 3: Bloqueo de Crédito y Defensa SIM-Swap"],
         [".top-bar .subtitle", "Impide que estafadores abran préstamos a tu nombre o secuestren tu número celular para robar códigos del banco."],
         [".section-title", 0, "1. La Amenaza (Por Qué Esto Importa)"],
         [".risk-card.high .badge", "Riesgo Alto"],
@@ -688,8 +693,8 @@
         [".steps > li:nth-child(2) .step-title", "Paso 2: Protege tu número celular con PIN de Portabilidad / SIM"],
         [".steps > li:nth-child(2) .step-desc", `Evita que transfieran tu número a otro teléfono: <strong>En Panamá (Tigo / +Móvil):</strong> Contacta a soporte o ve a una sucursal para agregar un PIN de seguridad / restricción de cambio de SIM en tu cuenta, y activa un <strong>PIN de SIM</strong> en los ajustes de tu celular para que nadie pueda usar tu chip físico si te roban el teléfono. <strong>Operadoras de EE.UU.:</strong> Activa <em>Number Lock</em> (Verizon), <em>Transfer Passcode</em> (AT&amp;T) o <em>Block SIM Changes</em> (T-Mobile) &mdash; o abre nuestra <a href="boost_mobile_number_lock_guide.html">Guía de Bloqueo y PIN SIM para Boost Mobile &rarr;</a>.`],
         ["#videoSimSwap", `<div class="video-walkthrough-label">Mira cómo ocurre el robo de SIM y cómo frenarlo (en inglés &bull; subtítulos disponibles)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=3YEvMPe-h98" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Cómo Protegerte Contra el SIM Swapping</span><span class="video-pill-meta">NBCLA Noticias &bull; 4 min &nearr;</span></span></a></div>`],
-        [".steps > li:nth-child(3) .step-title", "Paso 3: Saca tus 3 cuentas principales de los códigos SMS"],
-        [".steps > li:nth-child(3) .step-desc", `Como un número celular todavía puede ser blanco de engaños, cambia tu <strong>Correo Principal</strong>, <strong>Banco</strong> y cuenta <strong>Apple / Google</strong> de mensajes SMS a una <strong>app autenticadora</strong> (como Apple Passwords, Google Authenticator, Ente Auth o Aegis) o <strong>passkey</strong> cuando esté disponible.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">¿Quieres llaves físicas? (Avanzado)</button></span><span data-min-level="advanced"> <strong>Opción avanzada:</strong> Usa dos llaves físicas de seguridad (como <em>YubiKey</em> &mdash; una diaria y otra de respaldo en caja fuerte) &mdash; sigue nuestra <a href="yubikey-walkthrough.html">Guía Paso a Paso de YubiKey (Google, Yahoo y Microsoft) &rarr;</a></span>`],
+        [".steps > li:nth-child(3) .step-title", "Paso 3: Confirma que tus 3 cuentas clave ya no dependan de SMS"],
+        [".steps > li:nth-child(3) .step-desc", `Si ya activaste una app autenticadora o passkey en la <a href="passwords.html#step-3">Guía 2</a>, verifica que el respaldo por SMS esté apagado donde tu cuenta lo permita; si no, cambia tu <strong>Correo Principal</strong>, <strong>Banco</strong> y cuenta <strong>Apple / Google</strong> de mensajes SMS a una <strong>app autenticadora</strong> (como Apple Passwords, Google Authenticator, Ente Auth o Aegis) o <strong>passkey</strong>.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">¿Quieres llaves físicas? (Avanzado)</button></span><span data-min-level="advanced"> <strong>Opción avanzada:</strong> Usa dos llaves físicas de seguridad (como <em>YubiKey</em> &mdash; una diaria y otra de respaldo en caja fuerte) &mdash; sigue nuestra <a href="yubikey-walkthrough.html">Guía Paso a Paso de YubiKey (Google, Yahoo y Microsoft) &rarr;</a></span>`],
         [".steps > li:nth-child(4) .step-title", "Paso 4: Revisa reenvíos y recuperación de tu correo principal"],
         [".steps > li:nth-child(4) .step-desc", `Abre los ajustes de seguridad de tu correo principal una vez al año y verifica 3 cosas: (1) que no haya <strong>reglas de reenvío automático</strong> desconocidas copiando tus mensajes, (2) que tu <strong>correo y teléfono de recuperación</strong> sigan siendo tuyos, y (3) cierra sesiones en <strong>equipos viejos o desconocidos</strong>.<span data-max-level="basic"> <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Revisar apps conectadas también (Intermedio)</button></span><span data-min-level="intermediate"> También revoca permisos viejos de apps con &ldquo;Iniciar sesión con Google / Apple&rdquo; que ya no reconozcas.</span>`],
         ["#emailForwardingGuide summary", `Cómo revisar reenvíos automáticos y reglas ocultas (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span>`],
@@ -736,9 +741,9 @@
         ["#emailForwardingGuide summary", `Dónde encontrar reenvíos automáticos y reglas ocultas (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span>`],
         ["#emailForwardingGuide .provider-grid", `<div class="provider-card"><h4>Gmail (Navegador Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> &rarr; <strong>Ver todos los ajustes</strong>.</li><li>Abre <strong>Reenvío y correo POP/IMAP</strong> &rarr; elige <strong>Inhabilitar el reenvío</strong> (borra cualquier correo desconocido) &rarr; <strong>Guardar cambios</strong>.</li><li>Revisa también <strong>Filtros y direcciones bloqueadas</strong> y borra cualquier filtro que diga <em>&ldquo;Reenviar a...&rdquo;</em></li></ol></div><div class="provider-card"><h4>Outlook / Hotmail (Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> arriba a la derecha.</li><li>Ve a <strong>Correo</strong> &rarr; <strong>Reenvío</strong> &rarr; apaga el reenvío, borra direcciones desconocidas y toca <strong>Guardar</strong>.</li><li>Ve a <strong>Correo</strong> &rarr; <strong>Reglas</strong> y borra cualquier regla que reenvíe u oculte tus correos.</li></ol></div><div class="provider-card"><h4>Yahoo Mail (Web)</h4><ol><li>Toca el <strong>ícono de engranaje (Configuración)</strong> &rarr; <strong>Más opciones</strong>.</li><li>Entra a <strong>Buzones de correo</strong> &rarr; elige tu cuenta &rarr; borra y apaga <strong>Reenvío</strong>.</li><li>Entra a <strong>Filtros</strong> y borra cualquier regla sospechosa de reenvío o movimiento.</li></ol></div><div class="provider-card"><h4>Apple iCloud Mail (icloud.com/mail)</h4><ol><li>Inicia sesión en <strong>icloud.com/mail</strong> y toca el <strong>ícono de engranaje</strong> &rarr; <strong>Configuración</strong>.</li><li>Elige <strong>Reenvío de correo</strong> &rarr; desmarca <strong>&ldquo;Reenviar mi correo a&rdquo;</strong> &rarr; toca <strong>Listo</strong>.</li><li>Elige <strong>Reglas</strong> y borra cualquier regla que no reconozcas.</li></ol></div>`],
         [".steps > li:nth-child(5) .step-title", "Paso 5: Escanea tu equipo, protege tu crédito y avisa a tu familia"],
-        [".steps > li:nth-child(5) .step-desc", `Antes de reconectar una computadora sospechosa, corre un escaneo completo con <strong>Seguridad de Windows (Defender)</strong> más <strong>Malwarebytes Free</strong> (o pide a un técnico de confianza reinstalarla si alguien tuvo control remoto). Congela tu crédito / revisa <strong>APC Experian</strong> (<a href="identity-defense.html">Guía 5</a>), y avisa rápido a tu familia cercana si entraron a tu correo, Facebook o WhatsApp para que ignoren pedidos falsos de dinero haciéndose pasar por ti.`],
+        [".steps > li:nth-child(5) .step-desc", `Antes de reconectar una computadora sospechosa, corre un escaneo completo con <strong>Seguridad de Windows (Defender)</strong> más <strong>Malwarebytes Free</strong> (o pide a un técnico de confianza reinstalarla si alguien tuvo control remoto). Congela tu crédito / revisa <strong>APC Experian</strong> (<a href="identity-defense.html">Guía 3</a>), y avisa rápido a tu familia cercana si entraron a tu correo, Facebook o WhatsApp para que ignoren pedidos falsos de dinero haciéndose pasar por ti.`],
         ["#rollbackDrawer .rollback-summary-left", `<span class="rollback-eyebrow">Red de Seguridad &bull; Falsa Alarma o Deshacer</span><span class="rollback-heading">¿Fue Falsa Alarma o Cometiste un Error? Qué Se Puede Deshacer</span>`],
-        ["#rollbackDrawer .rollback-body", `<ul class="rollback-list"><li><strong>Reconectar tu computadora tras una falsa alarma (Paso 1):</strong> Si apagaste el Wi-Fi o desconectaste el cable y luego confirmaste que solo fue un aviso falso del navegador (y tus escaneos salieron limpios), simplemente vuelve a encender el Wi-Fi o conectar el cable &mdash; nada se dañó.</li><li><strong>Desbloquear una tarjeta vs. cancelación definitiva (Paso 2):</strong> Un <strong>Bloqueo temporal de tarjeta</strong> en tu app bancaria se puede apagar enseguida. En cambio, pedir al banco <strong>cancelar y reemitir</strong> una tarjeta comprometida no se puede deshacer (simplemente te envían un número de tarjeta nuevo).</li><li><strong>Deshacer &ldquo;Cerrar sesión en todos los dispositivos&rdquo; (Paso 3):</strong> Totalmente seguro y reversible &mdash; solo vuelve a iniciar sesión en tu celular, tableta o computadora de confianza con tu contraseña nueva.</li><li><strong>Pausa antes de borrar mensajes (Paso 4):</strong> Borrar textos, correos o alertas bancarias sospechosas suele ser <strong>irreversible</strong> &mdash; toma capturas de pantalla primero para tu banco o la policía, y verifica que una regla de reenvío no sea tuya antes de borrarla.</li><li><strong>Deshacer escaneos o congelamientos preventivos (Paso 5):</strong> Si un escáner puso en cuarentena un archivo seguro por error, abre <strong>Historial de protección / Cuarentena</strong> y toca <strong>Restaurar</strong>; si congelaste tu crédito por precaución, levantarlo después es <strong>100% gratis</strong> (ver <a href="scans.html">Guía 3</a> y <a href="identity-defense.html">Guía 5</a>).</li></ul>`],
+        ["#rollbackDrawer .rollback-body", `<ul class="rollback-list"><li><strong>Reconectar tu computadora tras una falsa alarma (Paso 1):</strong> Si apagaste el Wi-Fi o desconectaste el cable y luego confirmaste que solo fue un aviso falso del navegador (y tus escaneos salieron limpios), simplemente vuelve a encender el Wi-Fi o conectar el cable &mdash; nada se dañó.</li><li><strong>Desbloquear una tarjeta vs. cancelación definitiva (Paso 2):</strong> Un <strong>Bloqueo temporal de tarjeta</strong> en tu app bancaria se puede apagar enseguida. En cambio, pedir al banco <strong>cancelar y reemitir</strong> una tarjeta comprometida no se puede deshacer (simplemente te envían un número de tarjeta nuevo).</li><li><strong>Deshacer &ldquo;Cerrar sesión en todos los dispositivos&rdquo; (Paso 3):</strong> Totalmente seguro y reversible &mdash; solo vuelve a iniciar sesión en tu celular, tableta o computadora de confianza con tu contraseña nueva.</li><li><strong>Pausa antes de borrar mensajes (Paso 4):</strong> Borrar textos, correos o alertas bancarias sospechosas suele ser <strong>irreversible</strong> &mdash; toma capturas de pantalla primero para tu banco o la policía, y verifica que una regla de reenvío no sea tuya antes de borrarla.</li><li><strong>Deshacer escaneos o congelamientos preventivos (Paso 5):</strong> Si un escáner puso en cuarentena un archivo seguro por error, abre <strong>Historial de protección / Cuarentena</strong> y toca <strong>Restaurar</strong>; si congelaste tu crédito por precaución, levantarlo después es <strong>100% gratis</strong> (ver <a href="scans.html">Guía 4</a> y <a href="identity-defense.html">Guía 3</a>).</li></ul>`],
         [".section-title", 1, "Registro del Incidente (Útil Si Llamas al Banco)"],
         [".bottom-grid .box:nth-child(1) h3", "Qué Pasó y Cuándo"],
         ['label[for="hk_what"]', "Cuenta / Tarjeta / Equipo Afectado"],
@@ -759,7 +764,7 @@
     "boost-mobile": {
       docTitle: "Boost Mobile: Bloquea tu Número Celular y PIN de SIM — Plan Personal de Ciberseguridad",
       html: [
-        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Guía 5 &bull; Sub-Guía de Operadora"],
+        [".top-bar .eyebrow", "Plan Personal de Ciberseguridad &bull; Guía 3 &bull; Sub-Guía de Operadora"],
         [".top-bar h1", "Boost Mobile: Bloquea tu Número Celular y PIN de SIM"],
         [".top-bar .subtitle", "Cómo funcionan la protección de portabilidad, el PIN de seguridad de cuenta y el PIN de SIM en Boost Mobile para frenar ataques SIM-swap &mdash; en lenguaje claro."],
         [".boost-pill", "Seguridad de Boost Mobile Explicada Simple"],

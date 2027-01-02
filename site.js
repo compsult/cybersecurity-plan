@@ -552,12 +552,15 @@
           text: "Secure Your Home Wi-Fi (Router Guide)",
           href: "index.html",
           progress: () => {
-            const replaceDone = countCheckedKeys("cyber_worksheet_router_v1", ["step1", "step2", "step3", "step4"]);
+            const d = readStorageJson("cyber_worksheet_router_v1");
+            const replaceConfigured = Boolean(d.step2 && d.step3 && d.step4);
+            const replaceDone = replaceConfigured ? 4 : countCheckedKeys("cyber_worksheet_router_v1", ["step1", "step2", "step3", "step4"]);
             const ispDone = countCheckedKeys("cyber_worksheet_router_v1", ["b_step1", "b_step2", "b_step3", "b_step4"]);
             return { done: Math.max(replaceDone, ispDone), total: 4 };
           },
           done: () => {
-            const replaceDone = countCheckedKeys("cyber_worksheet_router_v1", ["step1", "step2", "step3", "step4"]);
+            const d = readStorageJson("cyber_worksheet_router_v1");
+            const replaceDone = (d.step2 && d.step3 && d.step4) ? 4 : countCheckedKeys("cyber_worksheet_router_v1", ["step1", "step2", "step3", "step4"]);
             const ispDone = countCheckedKeys("cyber_worksheet_router_v1", ["b_step1", "b_step2", "b_step3", "b_step4"]);
             return Math.max(replaceDone, ispDone) >= 4;
           }
@@ -830,7 +833,7 @@
 
   const QUICK_TOPICS = [
     { en: "Tigo / +Móvil / Starlink", es: "Tigo / +Móvil / Starlink", de: "Tigo / +Móvil / Starlink", href: "configure-isp.html" },
-    { en: "Wi-Fi password", es: "Contraseña Wi-Fi", de: "WLAN-Passwort", href: "configure-router.html#step-3" },
+    { en: "Wi-Fi password", es: "Contraseña Wi-Fi", de: "WLAN-Passwort", href: "configure-router.html#step-2" },
     { en: "Password manager", es: "Gestor de contraseñas", de: "Passwort-Manager", href: "passwords.html#step-1" },
     { en: "Credit freeze / APC", es: "Congelar crédito / APC", de: "Kreditsperre / APC", href: "identity-defense.html#step-1" },
     { en: "Fake virus pop-up", es: "Aviso falso de virus", de: "Falsche Virus-Warnung", href: "hacked.html" },
@@ -853,9 +856,9 @@
     },
     {
       href: "identity-defense.html#step-4",
-      badgeEn: "Guide 5 • Step 4",
-      badgeEs: "Guía 5 • Paso 4",
-      badgeDe: "Leitfaden 5 • Schritt 4",
+      badgeEn: "Guide 3 • Step 4",
+      badgeEs: "Guía 3 • Paso 4",
+      badgeDe: "Leitfaden 3 • Schritt 4",
       titleEn: "Check Email Auto-Forwarding & Hidden Rules",
       titleEs: "Revisar Reenvío Automático y Reglas de Correo",
       titleDe: "E-Mail-Weiterleitung & versteckte Regeln prüfen",
@@ -866,9 +869,9 @@
     },
     {
       href: "identity-defense.html#step-1",
-      badgeEn: "Guide 5 • Step 1",
-      badgeEs: "Guía 5 • Paso 1",
-      badgeDe: "Leitfaden 5 • Schritt 1",
+      badgeEn: "Guide 3 • Step 1",
+      badgeEs: "Guía 3 • Paso 1",
+      badgeDe: "Leitfaden 3 • Schritt 1",
       titleEn: "Freeze Your Credit (U.S.) & Panama APC Experian Alerts",
       titleEs: "Congelar Crédito (EE.UU.) y Alertas APC Experian (Panamá)",
       titleDe: "Kreditsperre (USA) & Panama APC Experian Warnungen",
@@ -879,9 +882,9 @@
     },
     {
       href: "identity-defense.html#step-2",
-      badgeEn: "Guide 5 • Step 2",
-      badgeEs: "Guía 5 • Paso 2",
-      badgeDe: "Leitfaden 5 • Schritt 2",
+      badgeEn: "Guide 3 • Step 2",
+      badgeEs: "Guía 3 • Paso 2",
+      badgeDe: "Leitfaden 3 • Schritt 2",
       titleEn: "Lock Your Mobile Number Against SIM-Swapping",
       titleEs: "Proteger tu Celular Contra Robo de SIM (SIM-Swap)",
       titleDe: "Handynummer gegen SIM-Swapping schützen",
@@ -892,9 +895,9 @@
     },
     {
       href: "boost_mobile_number_lock_guide.html",
-      badgeEn: "Guide 5 • Boost Mobile",
-      badgeEs: "Guía 5 • Boost Mobile",
-      badgeDe: "Leitfaden 5 • Boost Mobile",
+      badgeEn: "Guide 3 • Boost Mobile",
+      badgeEs: "Guía 3 • Boost Mobile",
+      badgeDe: "Leitfaden 3 • Boost Mobile",
       titleEn: "Boost Mobile: Lock Your Mobile Number & SIM PIN",
       titleEs: "Boost Mobile: Bloquea tu Número Celular y PIN de SIM",
       titleDe: "Boost Mobile: Handynummer & SIM-PIN sperren",
@@ -905,9 +908,9 @@
     },
     {
       href: "identity-defense.html#step-3",
-      badgeEn: "Guide 5 • Step 3",
-      badgeEs: "Guía 5 • Paso 3",
-      badgeDe: "Leitfaden 5 • Schritt 3",
+      badgeEn: "Guide 3 • Step 3",
+      badgeEs: "Guía 3 • Paso 3",
+      badgeDe: "Leitfaden 3 • Schritt 3",
       titleEn: "Move Off SMS Text Codes (Authenticator App & YubiKey)",
       titleEs: "Dejar Atrás Códigos SMS (App Autenticadora y YubiKey)",
       titleDe: "Weg von SMS-Codes (Authenticator-App & YubiKey)",
@@ -918,9 +921,9 @@
     },
     {
       href: "yubikey-walkthrough.html",
-      badgeEn: "Guide 5 • YubiKey Walkthrough",
-      badgeEs: "Guía 5 • Guía YubiKey",
-      badgeDe: "Leitfaden 5 • YubiKey-Guide",
+      badgeEn: "Guide 3 • YubiKey Walkthrough",
+      badgeEs: "Guía 3 • Guía YubiKey",
+      badgeDe: "Leitfaden 3 • YubiKey-Guide",
       titleEn: "YubiKey Setup Walkthrough (Google, Yahoo & Microsoft)",
       titleEs: "Guía Paso a Paso de YubiKey (Google, Yahoo y Microsoft)",
       titleDe: "YubiKey-Einrichtung (Google, Yahoo & Microsoft)",
@@ -983,7 +986,7 @@
       keywords: "buy router ubiquiti unifi express 7 dream router firewalla purple gold ap7 firewall comprar equipo kaufen eigener"
     },
     {
-      href: "configure-router.html#step-3",
+      href: "configure-router.html#step-2",
       badgeEn: "Router • Setup & Videos",
       badgeEs: "Router • Configuración",
       badgeDe: "Router • Einrichtung & Videos",
@@ -1102,9 +1105,9 @@
     },
     {
       href: "scans.html#step-1",
-      badgeEn: "Guide 3 • Step 1",
-      badgeEs: "Guía 3 • Paso 1",
-      badgeDe: "Leitfaden 3 • Schritt 1",
+      badgeEn: "Guide 4 • Step 1",
+      badgeEs: "Guía 4 • Paso 1",
+      badgeDe: "Leitfaden 4 • Schritt 1",
       titleEn: "Check If Your Email Was in a Data Breach (Have I Been Pwned)",
       titleEs: "Revisar Filtraciones de Correo (Have I Been Pwned)",
       titleDe: "E-Mail auf Datenlecks prüfen (Have I Been Pwned)",
@@ -1115,9 +1118,9 @@
     },
     {
       href: "scans.html#step-2",
-      badgeEn: "Guide 3 • Step 2",
-      badgeEs: "Guía 3 • Paso 2",
-      badgeDe: "Leitfaden 3 • Schritt 2",
+      badgeEn: "Guide 4 • Step 2",
+      badgeEs: "Guía 4 • Paso 2",
+      badgeDe: "Leitfaden 4 • Schritt 2",
       titleEn: "Audit Home Wi-Fi Devices (Fing) & Open Router Ports (ShieldsUP!)",
       titleEs: "Revisar Equipos en tu Wi-Fi (Fing) y Puertos (ShieldsUP!)",
       titleDe: "WLAN-Geräte prüfen (Fing) & offene Router-Ports (ShieldsUP!)",
@@ -1128,9 +1131,9 @@
     },
     {
       href: "scans.html#step-3",
-      badgeEn: "Guide 3 • Step 3",
-      badgeEs: "Guía 3 • Paso 3",
-      badgeDe: "Leitfaden 3 • Schritt 3",
+      badgeEn: "Guide 4 • Step 3",
+      badgeEs: "Guía 4 • Paso 3",
+      badgeDe: "Leitfaden 4 • Schritt 3",
       titleEn: "Run a Clean Malware Scan & Check System Updates",
       titleEs: "Hacer un Escaneo Limpio de Malware y Actualizaciones",
       titleDe: "Sauberen Malware-Scan & System-Updates ausführen",
@@ -1141,9 +1144,9 @@
     },
     {
       href: "scans.html#step-4",
-      badgeEn: "Guide 3 • Step 4",
-      badgeEs: "Guía 3 • Paso 4",
-      badgeDe: "Leitfaden 3 • Schritt 4",
+      badgeEn: "Guide 4 • Step 4",
+      badgeEs: "Guía 4 • Paso 4",
+      badgeDe: "Leitfaden 4 • Schritt 4",
       titleEn: "Check Suspicious Links & Downloads Safely (VirusTotal)",
       titleEs: "Revisar Enlaces y Archivos Sospechosos (VirusTotal)",
       titleDe: "Verdächtige Links & Downloads sicher prüfen (VirusTotal)",
@@ -1154,9 +1157,9 @@
     },
     {
       href: "preparedness.html#step-1",
-      badgeEn: "Guide 4 • Outage Resilience",
-      badgeEs: "Guía 4 • Preparación Offline",
-      badgeDe: "Leitfaden 4 • Ausfall-Vorsorge",
+      badgeEn: "Guide 5 • Outage Resilience",
+      badgeEs: "Guía 5 • Preparación Offline",
+      badgeDe: "Leitfaden 5 • Ausfall-Vorsorge",
       titleEn: "Cyber Outage Preparedness (2nd Bank, Offline Records & 3–7 Day Buffer)",
       titleEs: "Preparación ante Apagones (2.º Banco, Copias Offline y Reserva 3–7 Días)",
       titleDe: "Vorsorge für Cyber-Ausfälle (2. Bank, Offline-Unterlagen & 3–7 Tage Vorrat)",
@@ -1789,7 +1792,7 @@
       label: "Secure Your Router",
       href: "index.html",
       storageKey: "cyber_worksheet_router_v1",
-      total: 7,
+      total: 4,
       group: "guides",
       children: [
         { id: "isp-risks", label: "ISP Router Risks", href: "index.html" },
@@ -1799,9 +1802,9 @@
           label: "Configuring Your Router",
           href: "configure-router.html",
           steps: [
-            { hash: "step-2", saveKey: "step2", label: "Remove ISP Router" },
-            { hash: "step-3", saveKey: "step3", label: "Set Up New Router" },
-            { hash: "step-4", saveKey: "step4", label: "Auto-Updates & Remote Off" }
+            { hash: "step-1", saveKey: "step2", label: "Remove ISP Router" },
+            { hash: "step-2", saveKey: "step3", label: "Set Up New Router" },
+            { hash: "step-3", saveKey: "step4", label: "Auto-Updates & Remote Off" }
           ]
         },
         {
@@ -1822,7 +1825,7 @@
       label: "Password Managers",
       href: "passwords.html",
       storageKey: "cyber_worksheet_passwords_v1",
-      total: 7,
+      total: 4,
       group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Pick a Password Manager" },
@@ -1836,7 +1839,7 @@
       label: "Credit Freeze & SIM Defense",
       href: "identity-defense.html",
       storageKey: "cyber_worksheet_identity_v1",
-      total: 7,
+      total: 4,
       group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Freeze Credit / APC Alerts" },
@@ -1864,7 +1867,7 @@
       label: "Security Scans",
       href: "scans.html",
       storageKey: "cyber_worksheet_scans_v1",
-      total: 7,
+      total: 4,
       group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Scan Email for Breaches" },
@@ -1878,7 +1881,7 @@
       label: "Outage Preparedness",
       href: "preparedness.html",
       storageKey: "cyber_worksheet_preparedness_v1",
-      total: 7,
+      total: 4,
       group: "guides",
       steps: [
         { hash: "step-1", saveKey: "step1", label: "Financial Redundancy" },
@@ -1967,13 +1970,14 @@
     try {
       const data = JSON.parse(localStorage.getItem(page.storageKey) || "{}");
       if (page.id === "router") {
-        const ownKeys = ["step1", "step2", "step3", "step4", "check1", "check2", "check3"];
-        const ispKeys = ["b_step1", "b_step2", "b_step3", "b_step4", "b_check1", "b_check2", "b_check3"];
-        const ownDone = ownKeys.filter(k => Boolean(data[k])).length;
+        const ownConfigured = Boolean(data.step2 && data.step3 && data.step4);
+        const ownKeys = ["step1", "step2", "step3", "step4"];
+        const ispKeys = ["b_step1", "b_step2", "b_step3", "b_step4"];
+        const ownDone = ownConfigured ? 4 : ownKeys.filter(k => Boolean(data[k])).length;
         const ispDone = ispKeys.filter(k => Boolean(data[k])).length;
-        return { done: Math.max(ownDone, ispDone), total: 7 };
+        return { done: Math.max(ownDone, ispDone), total: 4 };
       }
-      const keys = ["step1", "step2", "step3", "step4", "check1", "check2", "check3"];
+      const keys = ["step1", "step2", "step3", "step4"];
       const done = keys.filter(k => Boolean(data[k])).length;
       return { done, total: keys.length };
     } catch (e) {
@@ -2867,7 +2871,7 @@
           if (itemLi && itemLi.getAttribute("data-level-hidden") === "true") return;
           bonusTotal++;
           if (cb.checked) bonusDone++;
-        } else {
+        } else if (!cb.closest(".mini-check")) {
           total++;
           if (cb.checked) done++;
         }
@@ -2876,7 +2880,7 @@
       const pct = total ? Math.round((done / total) * 100) : 0;
       if (progressFill) progressFill.style.width = pct + "%";
       if (progressText) {
-        progressText.textContent = u && u.progressComplete ? u.progressComplete(done, total) : `${done} of ${total} complete`;
+        progressText.textContent = u && u.progressComplete ? u.progressComplete(done, total) : `${done} of ${total} steps complete`;
       }
 
       if (bonusCount) {

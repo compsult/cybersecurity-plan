@@ -212,7 +212,7 @@
       closeBtn: "Verstanden — los geht’s!",
       overviewBtn: "Zur Plan-Übersicht &rarr;"
     },
-    progressComplete: (done, total) => `${done} von ${total} erledigt`,
+    progressComplete: (done, total) => `${done} von ${total} Schritten erledigt`,
     bonusCount: (done, total) => `${done} von ${total} optional`,
     stepperShowAll: "Alle Schritte zeigen",
     stepperOneAtATime: "Einen Schritt nach dem anderen",
@@ -238,7 +238,7 @@
     "isp-risks": {
       docTitle: "Risiken von Anbieter-Routern — Router absichern",
       html: [
-        [".top-bar .eyebrow", "Router absichern &bull; Schritt 1 von 3"],
+        [".top-bar .eyebrow", "Router absichern &bull; Teil 1 von 3"],
         [".top-bar h1", "Risiken von Anbieter-Routern"],
         [".top-bar .subtitle", "Warum der gemietete Router Ihres Internetanbieters die schwächste Stelle im Heimnetzwerk ist — und wie Sie den besten nächsten Schritt wählen."],
         [".section-title", 0, "Warum das wichtig ist"],
@@ -266,7 +266,7 @@
     "buying-router": {
       docTitle: "Eigenen Router kaufen — Router absichern",
       html: [
-        [".top-bar .eyebrow", "Router absichern &bull; Schritt 2 von 3"],
+        [".top-bar .eyebrow", "Router absichern &bull; Teil 2 von 3"],
         [".top-bar h1", "Eigenen Router kaufen"],
         [".top-bar .subtitle", "Wählen Sie einen zuverlässigen, aktiv gepflegten Router mit lokaler Kontrolle und ohne monatliche Zwangsgebühren."],
         [".section-title", 0, "Sicherheitsgeprüfte Router-Empfehlungen"],
@@ -303,17 +303,17 @@
     "configure-router": {
       docTitle: "Router einrichten — Router absichern",
       html: [
-        [".top-bar .eyebrow", "Router absichern &bull; Schritt 3 von 3"],
+        [".top-bar .eyebrow", "Router absichern &bull; Teil 3 von 3"],
         [".top-bar h1", "Router einrichten"],
         [".top-bar .subtitle", "Tauschen Sie die Anbieter-Box aus, vergeben Sie ein starkes WLAN-Passwort und schalten Sie automatische Updates ein."],
         [".diagram-card figcaption", "<strong>So wird alles verbunden:</strong> Internetkabel aus der Wand (RJ45) &rarr; direkt in <strong>Ihren eigenen Router</strong> &rarr; WLAN für Ihre Geräte. Die alte Anbieter-Box kommt zurück in den Karton."],
         [".section-title", 0, "Einrichtungsschritte"],
-        [".steps > li:nth-child(1) .step-title", "Schritt 2: Anbieter-Router vollständig entfernen"],
+        [".steps > li:nth-child(1) .step-title", "Schritt 1: Anbieter-Router entfernen (oder in Bridge-Modus schalten)"],
         [".steps > li:nth-child(1) .step-desc", `Wenn ein normales Netzwerkkabel (<span class="jargon-tip" data-term="rj45">RJ45</span>) in Ihr Haus kommt, stecken Sie den Anbieter-Router ab, geben ihn zurück und stecken das RJ45-Kabel direkt in den WAN-Anschluss Ihres neuen Routers &mdash; damit verschwindet die Anbieter-Hintertür komplett. <em>(Bei Koaxialkabel mit Schraubstecker oder direkter Glasfaser benötigen Sie ein schlichtes Modem/ONT im <span class="jargon-tip" data-term="bridge">Bridge-Modus</span> &mdash; siehe <a href="configure-isp.html">Anbieter-Router absichern</a>.)</em>`],
-        [".steps > li:nth-child(2) .step-title", "Schritt 3: Neuen Router einrichten"],
+        [".steps > li:nth-child(2) .step-title", "Schritt 2: Neuen Router einrichten"],
         [".steps > li:nth-child(2) .step-desc", `Schalten Sie Ihren neuen Router ein und folgen Sie der App, um einen <strong>neuen WLAN-Namen</strong> und ein <span class="router-tip" tabindex="0" role="button" aria-expanded="false">starkes Passwort<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Admin- &amp; WLAN-Passwortregeln (UniFi &amp; Firewalla)</strong><ul><li><strong>Ubiquiti UniFi (Express 7 / Dream Router 7):</strong> Erlaubt <strong>12&ndash;128 Zeichen</strong> (Groß-/Kleinbuchstaben + Zahlen/Symbole). Nutzen Sie 20 Zufallszeichen + <strong>2FA</strong> für Ihr Admin-Konto.</li><li><strong>Firewalla (Purple / Gold):</strong> Nutzt <strong>gekoppelte App-Authentifizierung</strong> (QR-Kopplung + Handy-Sperre) statt eines statischen Web-Admin-Passworts.</li><li><strong>WLAN-Passwort:</strong> 4 zufällige Wörter + eine Zahl (z. B. <code>sonne-mango-bruecke-42</code>) — stark und am Fernseher leicht tippbar.</li></ul></span></span> festzulegen (mit <span class="jargon-tip" data-term="wpa3">WPA3</span> oder WPA2/WPA3).`],
         ["#videoRouterSetup", `<div class="video-walkthrough-label">Lieber als Video ansehen? Geprüfte YouTube-Anleitungen (Englisch &bull; Untertitel verfügbar)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=TiW2EPzWEm8" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">UniFi Ersteinrichtung Schritt für Schritt</span><span class="video-pill-meta">Crosstalk Solutions &bull; 28 Min. &nearr;</span></span></a><a class="video-pill" href="https://www.youtube.com/watch?v=nU9KgZn3YPY" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">UniFi Express Schnellstart</span><span class="video-pill-meta">Poseidwn Tech &bull; 11 Min. &nearr;</span></span></a><a class="video-pill" href="https://www.youtube.com/watch?v=lBZ0PoHWHzs" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Firewalla-App Rundgang</span><span class="video-pill-meta">Firewalla Offiziell &bull; 7 Min. &nearr;</span></span></a></div>`],
-        [".steps > li:nth-child(3) .step-title", "Schritt 4: Automatische Updates EIN & Fernzugriff AUS"],
+        [".steps > li:nth-child(3) .step-title", "Schritt 3: Automatische Updates EIN & Fernzugriff AUS"],
         [".steps > li:nth-child(3) .step-desc", "Prüfen Sie in der App oder im Menü Ihres neuen Routers, dass <strong>Automatische Updates</strong> auf EIN und <strong>Fernverwaltung (Remote Management)</strong> auf AUS stehen. Falls Ihr Router keine automatischen Updates bietet, setzen Sie sich eine Erinnerung am 1. jeden Monats zum Prüfen auf Updates."],
         ["#lockdownUpgradePrompt", `<span><strong>Möchten Sie Ihr WLAN zusätzlich härten?</strong> Gäste-/IoT-WLAN, Schutz-DNS und Geräte-Warnungen.</span><button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-open-drawer="#lockdownDrawer" data-scroll-to="#lockdownDrawer">Extra-Schutz anzeigen (Fortgeschritten) &rarr;</button>`],
         ["#macUpgradePrompt", `<span><strong>Suchen Sie nach MAC-Adress-Freigabelisten?</strong> Nur vorab erlaubte Geräte ins WLAN lassen.</span><button type="button" class="level-upgrade-btn adv" data-select-level="advanced">Experten-Option zeigen &rarr;</button>`],
@@ -336,7 +336,7 @@
         [".bottom-grid .box:nth-child(1) h3", "Woran Sie merken, dass es geklappt hat"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mein Handy und mein Computer funktionieren im <strong>neuen</strong> WLAN."],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Der alte WLAN-Name des Anbieters erscheint nicht mehr."],
-        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Der Anbieter-Router ist abgesteckt und bereit zur Rückgabe."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Die alte Anbieter-Box ist entweder abgesteckt zur Rückgabe oder im Bridge-Modus mit WLAN AUS."],
         [".bottom-grid .box:nth-child(2) h3", "Meine Einrichtungs-Notizen"],
         ['label[for="isp"]', "Internetanbieter"],
         ['label[for="router"]', "Router-Marke / Modell"],
@@ -362,6 +362,7 @@
         ["#ispGotchasDrawer .isp-gotchas-summary > span:first-child", `<span aria-hidden="true">&#128161;</span> <strong>Typische Router-Stolperfallen</strong> (Speichern &rarr; Übernehmen, WAN Setup, Passwortlänge &amp; mehr)`],
         ["#ispGotchasDrawer .gotchas-list", `<li><strong>Zweiter „Übernehmen“-Knopf (Speichern &rarr; Übernehmen):</strong> Nach einem Klick auf <strong>Speichern</strong> im Passwortfeld landen manche Router auf einer Übersichtsseite, auf der Sie zusätzlich <strong>Übernehmen / Apply</strong> klicken müssen &mdash; sonst springt das alte Passwort zurück.</li><li><strong>Keine Passwörter in WAN Setup / PPPoE ändern:</strong> Benutzername &amp; Passwort unter <strong>WAN Setup</strong> (z. B. <code>PPPoE+Vlan20</code>) unbedingt unverändert lassen &mdash; das ist Ihr Internetanschluss, <em>nicht</em> das Admin-Login.</li><li><strong>Länge &amp; „Schwach“-Warnungen:</strong> Nutzen Sie <strong>14&ndash;16 Zeichen</strong> mit Groß-/Kleinbuchstaben, Zahl und <strong>1&ndash;2 einfachen Symbolen</strong> (<code>! @ - _</code>), um „Schwach“-Warnungen und stille 15/16-Zeichen-Limits zu umgehen.</li><li><strong>Passwort-Manager meldet „Kein Login gefunden“ bei 192.168.x.x:</strong> Prüfen Sie, dass die URL mit <code>http://</code> beginnt (nicht <code>https://</code>), schalten Sie die Browser-Erweiterung einmal kurz aus und wieder ein, oder kopieren Sie das Passwort einfach.</li><li><strong>WLAN trennt sich sofort nach dem Speichern:</strong> Völlig normal nach dem Ändern des WLAN-Passworts &mdash; Ihr neues Schloss greift! Verbinden Sie Handy und Computer einfach mit dem neuen Passwort neu.</li>`],
         [".section-title", 0, "Absicherung in 4 Schritten (Wenn Sie die Anbieter-Box direkt nutzen)"],
+        ["#bridgeQuickSkip", `<span><strong>Stellen Sie Ihren eigenen Router im Bridge-Modus hinter diese Box?</strong> Überspringen Sie die Schritte 1&ndash;4 (kein neues Anbieter-WLAN nötig) und springen Sie direkt zum Bridge-Modus.</span><button type="button" class="level-upgrade-btn" data-select-level="intermediate" data-scroll-to=".passthrough-card">Zum Bridge-Modus &darr;</button>`],
         [".steps > li:nth-child(1) .step-title", "Schritt 1: Werksseitiges Admin-Passwort ändern"],
         [".steps > li:nth-child(1) .step-desc", `Öffnen Sie die App oder die Admin-Seite Ihres Routers (Adresse und Benutzer stehen auf dem Aufkleber unter oder hinter dem Gerät). Ersetzen Sie das werkseitige <strong>Admin-Passwort</strong> durch ein <span class="router-tip" tabindex="0" role="button" aria-expanded="false">starkes, einzigartiges Passwort<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Was macht ein starkes Admin-Passwort aus?</strong><ul><li><strong>Optimal für Anbieter-Router (14&ndash;16 Zeichen):</strong> Groß-/Kleinbuchstaben + Zahlen + <strong>1&ndash;2 einfache Symbole</strong> (<code>! @ - _</code>) — verhindert „Schwach“-Warnungen und stille 15/16-Zeichen-Kürzung.</li><li><strong>Kritische Zeichen meiden:</strong> Keine Leerzeichen und kein <code>&lt; &gt; &quot; ' &amp; \\ $</code>. (Siehe Modell-Hinweis unten!)</li><li><strong>2-Schritt Speichern &rarr; Übernehmen:</strong> Zuerst im Tresor sichern und prüfen, ob nach „Speichern“ noch ein <strong>Übernehmen</strong>-Knopf nötig ist.</li></ul></span></span> &mdash; nutzen Sie hier niemals dasselbe Passwort wie für Ihr WLAN.`],
         [".steps > li:nth-child(2) .step-title", "Schritt 2: Neuen WLAN-Namen & starkes Passwort vergeben"],
@@ -424,7 +425,7 @@
         [".steps > li:nth-child(1) .step-title", "Schritt 1: Einen geprüften Passwort-Manager wählen"],
         [".steps > li:nth-child(1) .step-desc", `Wählen Sie einen unabhängig geprüften Tresor wie <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Bitwarden<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Bitwarden &mdash; Bestes Preis-Leistungs-Verhältnis &amp; Open Source</strong><ul><li>100% Open Source und unabhängig sicherheitsgeprüft</li><li>Sehr starker kostenloser Tarif für unbegrenzte Geräte (günstiges Upgrade optional)</li><li>Zero-Knowledge-Verschlüsselung: Selbst Bitwarden kann Ihren Tresor nicht lesen</li></ul></span></span>, <span class="router-tip" tabindex="0" role="button" aria-expanded="false">1Password<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>1Password &mdash; Am einfachsten für Alltag &amp; Familie</strong><ul><li>Sehr komfortables automatisches Ausfüllen auf Handy &amp; Computer</li><li>Nutzt Master-Passwort + einzigartigen Secret Key für extra Schutz</li><li>Kostenpflichtig (~4 $/Monat Einzel-/Familientarif), makellose Sicherheitsbilanz</li></ul></span></span> oder <span class="router-tip" tabindex="0" role="button" aria-expanded="false">Proton Pass<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Proton Pass &mdash; Starker Datenschutz &amp; E-Mail-Aliase</strong><ul><li>Open-Source-Apps unter strengem Schweizer Datenschutz</li><li>Eingebaute E-Mail-Aliase verstecken Ihre echte Adresse vor Spam &amp; Tracking</li><li>Guter kostenloser Tarif; ideal zusammen mit Proton Mail</li></ul></span></span>.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">Lieber 100% lokal ohne Cloud? KeePassXC ansehen (Experte)</button></span><span data-min-level="advanced"> Lieber eine 100% lokale Datei ganz ohne Cloud? Nutzen Sie <span class="router-tip" tabindex="0" role="button" aria-expanded="false">KeePassXC<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>KeePassXC &mdash; Bester 100% lokaler / Offline-Tresor</strong><ul><li>Kostenlos, Open Source und unabhängig geprüft</li><li>Ihre verschlüsselte <code>.kdbx</code>-Datei liegt nur auf Ihren eigenen Geräten &mdash; keine Cloud-Server</li><li>Unterstützt YubiKey sowie KeePassium/Strongbox (iPhone) oder KeePassDX (Android)</li></ul></span></span> <span class="router-tip adv-tip" tabindex="0" role="button" aria-expanded="false">Experte<span class="info-dot" aria-hidden="true">?</span><span class="tooltip-card" role="tooltip"><strong>Warum KeePassXC für Einsteiger als „Experte“ gilt</strong><ul><li><strong>Backups liegen in Ihrer Hand:</strong> Geht Ihr Computer ohne Backup der <code>.kdbx</code>-Datei kaputt, sind die Passwörter unwiederbringlich weg.</li><li><strong>Handy-Sync selbst einrichten:</strong> Das Abgleichen zwischen Handy und Laptop erfordert eigene Einrichtung.</li><li><strong>Faustregel:</strong> Großartig, wenn Sie bereits regelmäßig sichern; sonst starten Sie mit Bitwarden, 1Password oder Proton Pass.</li></ul></span></span>.</span> Installieren Sie die gewählte App auf Ihrem Handy und im Computer-Browser.`],
         ["#videoPasswordManagers", `<div class="video-walkthrough-label">Lieber als Video ansehen? Geprüfte Einsteiger-Videos (Englisch &bull; Untertitel verfügbar)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=OkYKb0Sx-XA" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Bitwarden komplett einrichten</span><span class="video-pill-meta">Jason Rebholz &bull; 13 Min. &nearr;</span></span></a><a class="video-pill" href="https://www.youtube.com/watch?v=seMl5imFNCQ" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">Erste Schritte mit 1Password</span><span class="video-pill-meta">1Password Offiziell &bull; 8 Min. &nearr;</span></span></a></div>`],
-        [".steps > li:nth-child(2) .step-title", "Schritt 2: Starke Master-Passphrase erstellen & Notfall-Etiketten sichern"],
+        [".steps > li:nth-child(2) .step-title", "Schritt 2: Starke Master-Passphrase erstellen & 2+ Offline-Kopien sichern"],
         [".steps > li:nth-child(2) .step-desc", `Bilden Sie Ihr Master-Passwort aus 4 bis 6 zufälligen, leicht merkbaren Wörtern (z. B. <em>mango-fluss-laterne-74-wolke</em>). <span data-max-level="basic">Bewahren Sie eine <strong>unbeschriftete Offline-Kopie</strong> an 2 oder mehr sicheren Orten auf (z. B. Haustresor plus bei einer Vertrauensperson) und lassen Sie einen kleinen Teil nur in Ihrem Kopf. <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Tipps zum Brother-Etikettendrucker (Fortgeschritten)</button> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">Farbband-OPSEC (Experte)</button></span><span data-min-level="intermediate">Nutzen Sie einen <strong>Offline-Etikettendrucker</strong> (z. B. <em>Brother P-Touch PTD220</em> &mdash; ohne WLAN oder PC-Anschluss), um die Passphrase (und ggf. Ihren 1Password Secret Key) gestochen scharf auszudrucken und Verwechslungen wie <code>0</code>/<code>O</code> oder <code>1</code>/<code>l</code> zu vermeiden.</span><span class="mac-note" data-min-level="intermediate"><strong>Sichere Backup- &amp; Drucker-Regeln:</strong><ul style="margin:5px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:4px;"><li><strong>Niemals beschriften, wofür es ist:</strong> Drucken Sie weder Ihre E-Mail-Adresse noch den Tresor-Namen noch „Master-Passwort“ auf das Etikett.</li><li><strong>Ein Stück im Kopf behalten:</strong> Lassen Sie bewusst einen Teil weg (an einer Stelle Ihrer Wahl), damit das Etikett allein niemandem den Tresor öffnet.</li><li><strong>An 2+ getrennten Orten sichern (Redundanz):</strong> Lagern Sie Kopien getrennt (z. B. feuerfester Tresor zuhause plus Vertrauensperson, oder eine <strong>unbeschriftete, unvollständige</strong> Notfallkopie bei sich &mdash; tragen Sie niemals das komplette, beschriftete Passwort im Portemonnaie).</li><li data-min-level="advanced"><strong>Speicher löschen &amp; Farbband vernichten (Experten-OPSEC):</strong> Speichern Sie das Passwort niemals im Dateispeicher des Druckers &mdash; löschen Sie die Anzeige und <strong>schalten Sie das Gerät aus und wieder ein</strong>. Da das Thermoband eine lesbare Negativspur behält, <strong>vernichten Sie die Kassette vor dem Wegwerfen</strong>.</li></ul></span>`],
         [".steps > li:nth-child(3) .step-title", "Schritt 3: Zuerst Ihre „3 wichtigsten“ Konten absichern"],
         [".steps > li:nth-child(3) .step-desc", `Versuchen Sie nicht, 100 Passwörter an einem Tag zu ändern. Beginnen Sie mit den 3 Konten, die alles andere steuern: Ihre <strong>Haupt-E-Mail</strong>, Ihre <strong>Bank- / Finanzkonten</strong> und Ihr <strong>Apple- / Google-Konto</strong>. Vergeben Sie für jedes ein neues generiertes Passwort und aktivieren Sie die <span class="jargon-tip" data-term="2fa">2-Faktor-Bestätigung (2FA)</span> (bevorzugt per Authenticator-App oder Passkey statt SMS).`],
@@ -439,12 +440,14 @@
         [".bottom-grid .box:nth-child(1) h3", "Woran Sie merken, dass es geklappt hat"],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(1) span", "Mein Passwort-Manager füllt Logins auf Handy und Computer automatisch aus."],
         [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(2) span", "Meine E-Mail, Bank und Apple/Google-Konten haben eigene Passwörter + 2FA."],
-        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Meine unbeschrifteten Notfall-Etiketten liegen sicher an 2+ Offline-Orten."],
+        [".bottom-grid .box:nth-child(1) .mini-check:nth-of-type(3) span", "Meine unbeschrifteten Offline-Kopien (handgeschrieben oder gedruckt) liegen sicher an 2+ Orten."],
         [".bottom-grid .box:nth-child(2) h3", "Meine Tresor-Notizen"],
         ['label[for="pm_app"]', "Gewählter Passwort-Manager"],
         ['label[for="pm_sheet"]', "Notfall-Backup-Orte (2+)"],
         ['label[for="pm_date"]', "Erledigt am"],
-        [".bottom-grid .box:nth-child(2) .tip", "Tipp: Schreiben Sie niemals Ihr echtes Master-Passwort in dieses Feld — notieren Sie nur den Aufbewahrungsort Ihrer Offline-Kopie."]
+        [".bottom-grid .box:nth-child(2) .tip", "Tipp: Schreiben Sie niemals Ihr echtes Master-Passwort in dieses Feld — notieren Sie nur den Aufbewahrungsort Ihrer Offline-Kopie."],
+        [".page-pager a:nth-child(1)", "&larr; Zurück: Router absichern"],
+        [".page-pager a:nth-child(2)", "Weiter: Kreditsperre & SIM-Schutz &rarr;"]
       ],
       placeholders: [
         ["#pm_app", "z. B. Bitwarden, 1Password, Proton Pass, KeePassXC"],
@@ -454,10 +457,10 @@
     },
 
     scans: {
-      docTitle: "Leitfaden 3 — Sicherheits-Scans & monatlicher Checkup",
+      docTitle: "Leitfaden 4 — Sicherheits-Scans & monatlicher Checkup",
       html: [
         [".top-bar .eyebrow", "Persönlicher Cybersicherheitsplan &bull; Digitaler Gesundheitscheck"],
-        [".top-bar h1", "Leitfaden 3: Sicherheits-Scans & Checkup"],
+        [".top-bar h1", "Leitfaden 4: Sicherheits-Scans & Checkup"],
         [".top-bar .subtitle", "Vier schnelle, kostenlose Checks, um geleakte Passwörter, fremde WLAN-Geräte oder versteckte Schadsoftware rechtzeitig zu entdecken."],
         [".section-title", 0, "1. Warum kurze Routine-Checks sinnvoll sind"],
         [".risk-card.high .badge", "Hohes Risiko"],
@@ -490,7 +493,9 @@
         ['label[for="sc_breaches"]', "Gefundene Datenlecks / Geänderte Passwörter"],
         ['label[for="sc_devices"]', "Anzahl bekannter Geräte im WLAN"],
         ['label[for="sc_date"]', "Datum des letzten Checks"],
-        [".bottom-grid .box:nth-child(2) .tip", "Tipp: Verbinden Sie diesen kurzen Check einfach mit Ihrer Router-Erinnerung am 1. jeden Monats."]
+        [".bottom-grid .box:nth-child(2) .tip", "Tipp: Verbinden Sie diesen kurzen Check einfach mit Ihrer Router-Erinnerung am 1. jeden Monats."],
+        [".page-pager a:nth-child(1)", "&larr; Zurück: Kreditsperre & SIM-Schutz"],
+        [".page-pager a:nth-child(2)", "Weiter: Ausfall-Vorsorge &rarr;"]
       ],
       placeholders: [
         ["#sc_breaches", "z. B. 2 alte Websites aktualisiert"],
@@ -500,10 +505,10 @@
     },
 
     preparedness: {
-      docTitle: "Leitfaden 4 — Vorsorge für Cyber-Ausfälle",
+      docTitle: "Leitfaden 5 — Vorsorge für Cyber-Ausfälle",
       html: [
         [".top-bar .eyebrow", "Persönlicher Cybersicherheitsplan &bull; Resilienz & Vorsorge"],
-        [".top-bar h1", "Leitfaden 4: Vorsorge für Cyber-Ausfälle"],
+        [".top-bar h1", "Leitfaden 5: Vorsorge für Cyber-Ausfälle"],
         [".top-bar .subtitle", "Einfache, ruhige Offline-Vorsorge, damit ein mehrtägiger Ausfall bei einer Bank, Behörde oder einem Versorger nur eine kleine Störung bleibt — keine Krise."],
         [".section-title", 0, "1. Warum vorsorgen, wenn andere Firmen gehackt werden?"],
         [".risk-card.high .badge", "Starke Störung"],
@@ -578,15 +583,15 @@
         ['[data-card-id="passwords"] .pillar-tag', "Extern &bull; Konten"],
         ['[data-card-id="passwords"] h2', "2. Passwort-Manager & 2FA"],
         ['[data-card-id="passwords"] p', "Schluss mit doppelten Passwörtern. Richten Sie einen geprüften Tresor ein, schützen Sie Ihre Top-Konten mit 2FA und sichern Sie Notfall-Kopien."],
+        ['[data-card-id="identity-defense"] .pillar-tag', "Extern &bull; Identität & Mobilfunk"],
+        ['[data-card-id="identity-defense"] h2', "3. Kreditsperre & SIM-Swap-Schutz"],
+        ['[data-card-id="identity-defense"] p', "Sperren Sie US-Kreditakten kostenlos, aktivieren Sie APC Experian Warnungen in Panama, schützen Sie Ihre Handynummer und prüfen Sie E-Mail-Weiterleitungen."],
         ['[data-card-id="scans"] .pillar-tag', "Checkup &bull; Laufende Sicherheit"],
-        ['[data-card-id="scans"] h2', "3. Sicherheits-Scans & monatlicher Check"],
+        ['[data-card-id="scans"] h2', "4. Sicherheits-Scans & monatlicher Check"],
         ['[data-card-id="scans"] p', "Prüfen Sie Ihre E-Mail auf Datenlecks, kontrollieren Sie Ihr WLAN auf fremde Geräte und starten Sie kostenlose Malware-Scans."],
         ['[data-card-id="preparedness"] .pillar-tag', "Resilienz &bull; Offline-Vorsorge"],
-        ['[data-card-id="preparedness"] h2', "4. Vorsorge für Cyber-Ausfälle"],
+        ['[data-card-id="preparedness"] h2', "5. Vorsorge für Cyber-Ausfälle"],
         ['[data-card-id="preparedness"] p', "Bleiben Sie ruhig, wenn Banken, Portale oder Versorger tagelang ausfallen — Zweitbank, Offline-Unterlagen, Hausvorrat und Betrugsschutz."],
-        ['[data-card-id="identity-defense"] .pillar-tag', "Extern &bull; Identität & Mobilfunk"],
-        ['[data-card-id="identity-defense"] h2', "5. Kreditsperre & SIM-Swap-Schutz"],
-        ['[data-card-id="identity-defense"] p', "Sperren Sie US-Kreditakten kostenlos, aktivieren Sie APC Experian Warnungen in Panama, schützen Sie Ihre Handynummer und prüfen Sie E-Mail-Weiterleitungen."],
         ["#videosHeading", "Lieber Videos ansehen? Vertrauenswürdige Kanäle"],
         ["#videoFeaturedPassword", `<div class="video-walkthrough-label">Empfohlenes Video &bull; Passwort-Sicherheit &amp; Datenlecks (Englisch &bull; Untertitel verfügbar)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=SjgbEhu3Ppg" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">3 Passwort-Manager in einem Monat gehackt. Ihren löschen?</span><span class="video-pill-meta">Cyber Alex &bull; 7 Min. &nearr;</span></span></a></div>`],
         [".video-card:nth-child(1) .video-badge", "Offiziell &bull; 1&ndash;2 Min. animiert"],
@@ -668,10 +673,10 @@
     },
 
     "identity-defense": {
-      docTitle: "Leitfaden 5 — Kreditsperre & SIM-Swap-Schutz",
+      docTitle: "Leitfaden 3 — Kreditsperre & SIM-Swap-Schutz",
       html: [
         [".top-bar .eyebrow", "Persönlicher Cybersicherheitsplan &bull; Extern (Identität & Mobilfunk)"],
-        [".top-bar h1", "Leitfaden 5: Kreditsperre & SIM-Swap-Schutz"],
+        [".top-bar h1", "Leitfaden 3: Kreditsperre & SIM-Swap-Schutz"],
         [".top-bar .subtitle", "Verhindern Sie, dass Betrüger Kredite auf Ihren Namen abschließen oder Ihre Handynummer übernehmen, um Bank-SMS abzufangen."],
         [".section-title", 0, "1. Die Gefahr (Warum das wichtig ist)"],
         [".risk-card.high .badge", "Hohes Risiko"],
@@ -688,8 +693,8 @@
         [".steps > li:nth-child(2) .step-title", "Schritt 2: Handynummer mit Portierungs- & SIM-PIN schützen"],
         [".steps > li:nth-child(2) .step-desc", `Verhindern Sie, dass Ihre Nummer auf ein fremdes Handy übertragen wird: <strong>In Panama (Tigo / +Móvil):</strong> Kontaktieren Sie den Support oder eine Filiale, um eine Sicherheits-PIN / SIM-Wechselsperre auf Ihrem Konto zu hinterlegen, und aktivieren Sie eine <strong>SIM-PIN</strong> in den Handy-Einstellungen, damit ein gestohlener Chip in keinem anderen Handy funktioniert. <strong>US-Anbieter:</strong> Aktivieren Sie <em>Number Lock</em> (Verizon), <em>Transfer Passcode</em> (AT&amp;T) oder <em>Block SIM Changes</em> (T-Mobile) &mdash; oder öffnen Sie unsere <a href="boost_mobile_number_lock_guide.html">Boost Mobile Anleitung für Rufnummernsperre &amp; SIM-PIN &rarr;</a>.`],
         ["#videoSimSwap", `<div class="video-walkthrough-label">Wie SIM-Swapping funktioniert und wie Sie es stoppen (Englisch &bull; Untertitel verfügbar)</div><div class="video-walkthrough-list"><a class="video-pill" href="https://www.youtube.com/watch?v=3YEvMPe-h98" target="_blank" rel="noopener noreferrer"><span class="video-pill-icon" aria-hidden="true">&#9654;</span><span class="video-pill-text"><span class="video-pill-title">So schützen Sie sich vor SIM-Swapping</span><span class="video-pill-meta">NBCLA News &bull; 4 Min. &nearr;</span></span></a></div>`],
-        [".steps > li:nth-child(3) .step-title", "Schritt 3: Ihre 3 wichtigsten Konten von SMS-Codes wegbewegen"],
-        [".steps > li:nth-child(3) .step-desc", `Da Handynummern grundsätzlich angreifbar bleiben, stellen Sie Ihre <strong>Haupt-E-Mail</strong>, Ihre <strong>Bank</strong> und Ihr <strong>Apple-/Google-Konto</strong> nach Möglichkeit von SMS auf eine <strong>Authenticator-App</strong> (wie Apple Passwörter, Google Authenticator, Ente Auth oder Aegis) oder einen <strong>Passkey</strong> um.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">Hardware-Schlüssel ansehen? (Experte)</button></span><span data-min-level="advanced"> <strong>Experten-Option:</strong> Nutzen Sie zwei physische Sicherheitsschlüssel (z. B. <em>YubiKey</em> &mdash; einen für den Alltag, einen als Reserve im Tresor) &mdash; siehe unsere <a href="yubikey-walkthrough.html">YubiKey-Schritt-für-Schritt-Anleitung (Google, Yahoo &amp; Microsoft) &rarr;</a></span>`],
+        [".steps > li:nth-child(3) .step-title", "Schritt 3: Prüfen, dass Ihre 3 wichtigsten Konten nicht mehr von SMS abhängen"],
+        [".steps > li:nth-child(3) .step-desc", `Falls Sie in <a href="passwords.html#step-3">Leitfaden 2</a> bereits eine Authenticator-App oder einen Passkey eingerichtet haben, prüfen Sie, ob SMS-Fallback abgeschaltet werden kann; andernfalls stellen Sie <strong>Haupt-E-Mail</strong>, <strong>Bank</strong> und <strong>Apple-/Google-Konto</strong> von SMS auf eine <strong>Authenticator-App</strong> (wie Apple Passwörter, Google Authenticator, Ente Auth oder Aegis) oder einen <strong>Passkey</strong> um.<span data-max-level="intermediate"> <button type="button" class="level-upgrade-inline adv" data-select-level="advanced">Hardware-Schlüssel ansehen? (Experte)</button></span><span data-min-level="advanced"> <strong>Experten-Option:</strong> Nutzen Sie zwei physische Sicherheitsschlüssel (z. B. <em>YubiKey</em> &mdash; einen für den Alltag, einen als Reserve im Tresor) &mdash; siehe unsere <a href="yubikey-walkthrough.html">YubiKey-Schritt-für-Schritt-Anleitung (Google, Yahoo &amp; Microsoft) &rarr;</a></span>`],
         [".steps > li:nth-child(4) .step-title", "Schritt 4: E-Mail-Weiterleitungen & Wiederherstellung prüfen"],
         [".steps > li:nth-child(4) .step-desc", `Öffnen Sie einmal im Jahr die Sicherheitseinstellungen Ihrer Haupt-E-Mail und prüfen Sie 3 Punkte: (1) keine fremden <strong>automatischen Weiterleitungen</strong>, (2) Ihre <strong>Wiederherstellungs-E-Mail und -Telefonnummer</strong> gehören noch Ihnen, und (3) melden Sie <strong>alte oder unbekannte Geräte</strong> ab.<span data-max-level="basic"> <button type="button" class="level-upgrade-inline" data-select-level="intermediate">Auch verbundene Apps prüfen (Fortgeschritten)</button></span><span data-min-level="intermediate"> Entziehen Sie zudem alten Apps unter „Mit Google / Apple anmelden“ den Zugriff, wenn Sie sie nicht mehr nutzen.</span>`],
         ["#emailForwardingGuide summary", `So prüfen Sie automatische Weiterleitungen & versteckte Regeln (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span>`],
@@ -736,9 +741,9 @@
         ["#emailForwardingGuide summary", `Wo Sie automatische Weiterleitungen & versteckte Regeln finden (Gmail, Outlook, Yahoo, iCloud) <span class="chevron" aria-hidden="true">&#9656;</span>`],
         ["#emailForwardingGuide .provider-grid", `<div class="provider-card"><h4>Gmail (Webbrowser)</h4><ol><li>Klicken Sie auf das <strong>Zahnrad (Einstellungen)</strong> &rarr; <strong>Alle Einstellungen aufrufen</strong>.</li><li>Öffnen Sie <strong>Weiterleitung und POP/IMAP</strong> &rarr; <strong>Weiterleitung deaktivieren</strong> (fremde Adressen löschen) &rarr; <strong>Änderungen speichern</strong>.</li><li>Prüfen Sie <strong>Filter und blockierte Adressen</strong> und löschen Sie jeden Filter mit <em>„Weiterleiten an...“</em></li></ol></div><div class="provider-card"><h4>Outlook / Hotmail (Web)</h4><ol><li>Klicken Sie oben rechts auf das <strong>Zahnrad (Einstellungen)</strong>.</li><li>Gehen Sie zu <strong>E-Mail</strong> &rarr; <strong>Weiterleitung</strong> &rarr; ausschalten, fremde Adressen entfernen und <strong>Speichern</strong>.</li><li>Gehen Sie zu <strong>E-Mail</strong> &rarr; <strong>Regeln</strong> und löschen Sie verdächtige Weiterleitungs- oder Verschiebe-Regeln.</li></ol></div><div class="provider-card"><h4>Yahoo Mail (Web)</h4><ol><li>Klicken Sie auf das <strong>Zahnrad (Einstellungen)</strong> &rarr; <strong>Weitere Einstellungen</strong>.</li><li>Öffnen Sie <strong>Postfächer</strong> &rarr; Konto wählen &rarr; <strong>Weiterleitung</strong> löschen &amp; ausschalten.</li><li>Öffnen Sie <strong>Filter</strong> und löschen Sie verdächtige Regeln.</li></ol></div><div class="provider-card"><h4>Apple iCloud Mail (icloud.com/mail)</h4><ol><li>Melden Sie sich unter <strong>icloud.com/mail</strong> an &rarr; <strong>Zahnrad</strong> &rarr; <strong>Einstellungen</strong>.</li><li>Öffnen Sie <strong>E-Mail-Weiterleitung</strong> &rarr; Häkchen bei <strong>„E-Mails weiterleiten an“</strong> entfernen &rarr; <strong>Fertig</strong>.</li><li>Öffnen Sie <strong>Regeln</strong> und löschen Sie unbekannte Regeln.</li></ol></div>`],
         [".steps > li:nth-child(5) .step-title", "Schritt 5: Gerät scannen, Kredit schützen & Familie kurz warnen"],
-        [".steps > li:nth-child(5) .step-desc", `Bevor ein verdächtiger Computer wieder online geht, führen Sie einen vollständigen Scan mit <strong>Windows-Sicherheit (Defender)</strong> plus <strong>Malwarebytes Free</strong> aus (oder lassen Sie das System von einer Vertrauensperson neu aufsetzen, falls Fremde Fernzugriff hatten). Sperren Sie US-Kredite / prüfen Sie <strong>APC Experian</strong> (<a href="identity-defense.html">Leitfaden 5</a>) und warnen Sie enge Familie kurz, falls E-Mail, Facebook oder WhatsApp betroffen waren, damit niemand auf gefälschte Geldbitten hereinfällt.`],
+        [".steps > li:nth-child(5) .step-desc", `Bevor ein verdächtiger Computer wieder online geht, führen Sie einen vollständigen Scan mit <strong>Windows-Sicherheit (Defender)</strong> plus <strong>Malwarebytes Free</strong> aus (oder lassen Sie das System von einer Vertrauensperson neu aufsetzen, falls Fremde Fernzugriff hatten). Sperren Sie US-Kredite / prüfen Sie <strong>APC Experian</strong> (<a href="identity-defense.html">Leitfaden 3</a>) und warnen Sie enge Familie kurz, falls E-Mail, Facebook oder WhatsApp betroffen waren, damit niemand auf gefälschte Geldbitten hereinfällt.`],
         ["#rollbackDrawer .rollback-summary-left", `<span class="rollback-eyebrow">Sicherheitsnetz &bull; Fehlalarm oder Rückgängig</span><span class="rollback-heading">Fehlalarm oder Fehler gemacht? Was sich rückgängig machen lässt</span>`],
-        ["#rollbackDrawer .rollback-body", `<ul class="rollback-list"><li><strong>Computer nach einem Fehlalarm wieder verbinden (Schritt 1):</strong> Wenn Sie das WLAN ausgeschaltet haben und sich herausstellt, dass es nur eine falsche Browser-Meldung war (und Ihre Scans sauber sind), schalten Sie das WLAN einfach wieder ein &mdash; es entstand kein Schaden.</li><li><strong>Karte entsperren vs. dauerhafte Sperrung (Schritt 2):</strong> Eine <strong>vorübergehende Kartensperre</strong> in der Banking-App lässt sich sofort wieder aufheben. Das dauerhafte <strong>Sperren &amp; Neuausstellen</strong> einer Karte ist hingegen endgültig (die Bank sendet einfach eine neue Karte).</li><li><strong>„Auf allen Geräten abmelden“ rückgängig machen (Schritt 3):</strong> Völlig harmlos &mdash; melden Sie sich auf Ihren eigenen Geräten einfach wieder mit dem neuen Passwort an.</li><li><strong>Vor dem Löschen von Nachrichten kurz innehalten (Schritt 4):</strong> Das Löschen verdächtiger SMS, E-Mails oder Bankwarnungen ist meist <strong>unumkehrbar</strong> &mdash; machen Sie zuerst Screenshots für Bank oder Polizei und prüfen Sie Weiterleitungsregeln vor dem Löschen.</li><li><strong>Vorsorgliche Scans oder Sperren zurücknehmen (Schritt 5):</strong> Wurde eine harmlose Datei in Quarantäne verschoben, öffnen Sie <strong>Schutzverlauf / Quarantäne</strong> und klicken auf <strong>Wiederherstellen</strong>; eine vorsorgliche Kreditsperre lässt sich jederzeit <strong>100% kostenlos</strong> wieder öffnen (siehe <a href="scans.html">Leitfaden 3</a> und <a href="identity-defense.html">Leitfaden 5</a>).</li></ul>`],
+        ["#rollbackDrawer .rollback-body", `<ul class="rollback-list"><li><strong>Computer nach einem Fehlalarm wieder verbinden (Schritt 1):</strong> Wenn Sie das WLAN ausgeschaltet haben und sich herausstellt, dass es nur eine falsche Browser-Meldung war (und Ihre Scans sauber sind), schalten Sie das WLAN einfach wieder ein &mdash; es entstand kein Schaden.</li><li><strong>Karte entsperren vs. dauerhafte Sperrung (Schritt 2):</strong> Eine <strong>vorübergehende Kartensperre</strong> in der Banking-App lässt sich sofort wieder aufheben. Das dauerhafte <strong>Sperren &amp; Neuausstellen</strong> einer Karte ist hingegen endgültig (die Bank sendet einfach eine neue Karte).</li><li><strong>„Auf allen Geräten abmelden“ rückgängig machen (Schritt 3):</strong> Völlig harmlos &mdash; melden Sie sich auf Ihren eigenen Geräten einfach wieder mit dem neuen Passwort an.</li><li><strong>Vor dem Löschen von Nachrichten kurz innehalten (Schritt 4):</strong> Das Löschen verdächtiger SMS, E-Mails oder Bankwarnungen ist meist <strong>unumkehrbar</strong> &mdash; machen Sie zuerst Screenshots für Bank oder Polizei und prüfen Sie Weiterleitungsregeln vor dem Löschen.</li><li><strong>Vorsorgliche Scans oder Sperren zurücknehmen (Schritt 5):</strong> Wurde eine harmlose Datei in Quarantäne verschoben, öffnen Sie <strong>Schutzverlauf / Quarantäne</strong> und klicken auf <strong>Wiederherstellen</strong>; eine vorsorgliche Kreditsperre lässt sich jederzeit <strong>100% kostenlos</strong> wieder öffnen (siehe <a href="scans.html">Leitfaden 4</a> und <a href="identity-defense.html">Leitfaden 3</a>).</li></ul>`],
         [".section-title", 1, "Vorfalls-Protokoll (Hilfreich für das Gespräch mit der Bank)"],
         [".bottom-grid .box:nth-child(1) h3", "Was passiert ist und wann"],
         ['label[for="hk_what"]', "Betroffenes Konto / Karte / Gerät"],
@@ -759,7 +764,7 @@
     "boost-mobile": {
       docTitle: "Boost Mobile: Handynummer & SIM-PIN sperren — Persönlicher Cybersicherheitsplan",
       html: [
-        [".top-bar .eyebrow", "Persönlicher Cybersicherheitsplan &bull; Leitfaden 5 &bull; Anbieter-Anleitung"],
+        [".top-bar .eyebrow", "Persönlicher Cybersicherheitsplan &bull; Leitfaden 3 &bull; Anbieter-Anleitung"],
         [".top-bar h1", "Boost Mobile: Handynummer & SIM-PIN sperren"],
         [".top-bar .subtitle", "Wie Portierungsschutz, Konto-Sicherheits-PIN und Handy-SIM-PIN bei Boost Mobile zusammenwirken, um SIM-Swapping zu stoppen &mdash; einfach erklärt."],
         [".boost-pill", "Boost Mobile Sicherheit einfach erklärt"],

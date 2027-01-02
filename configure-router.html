@@ -55,7 +55,7 @@
     <div id="levelBar" class="level-bar"></div>
     <header class="top-bar">
       <div>
-        <div class="eyebrow">Secure Your Router &bull; Step 3 of 3</div>
+        <div class="eyebrow">Secure Your Router &bull; Part 3 of 3</div>
         <h1>Configuring Your Router</h1>
         <p class="subtitle">Swap out your ISP box, set a strong Wi-Fi password, and lock down automatic updates.</p>
       </div>
@@ -67,7 +67,7 @@
 
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <span id="progressText">0 of 6 complete</span>
+      <span id="progressText">0 of 3 steps complete</span>
     </div>
 
     <figure class="diagram-card">
@@ -81,7 +81,7 @@
         <label class="step">
           <input type="checkbox" data-save="step2" />
           <div class="step-body">
-            <div class="step-title">Step 2: Remove the ISP router completely</div>
+            <div class="step-title">Step 1: Remove (or bridge) the ISP router</div>
             <div class="step-desc">If an incoming Ethernet (<span class="jargon-tip" data-term="rj45">RJ45</span>) cable connects directly to your home, unplug the ISP's router, return it to your provider, and plug that RJ45 cable straight into your new router's WAN port &mdash; eliminating the ISP backdoor completely. <em>(If your wall line is a screw-on coaxial TV cable or bare fiber strand instead of RJ45, you'll need a plain modem/ONT in <span class="jargon-tip" data-term="bridge">Bridge Mode</span> &mdash; see <a href="configure-isp.html">Configuring ISP Router</a>.)</em></div>
           </div>
         </label>
@@ -91,7 +91,7 @@
         <label class="step">
           <input type="checkbox" data-save="step3" />
           <div class="step-body">
-            <div class="step-title">Step 3: Set up your new router</div>
+            <div class="step-title">Step 2: Set up your new router</div>
             <div class="step-desc">Power on your new router and follow its app to create a <strong>new Wi-Fi name</strong> and a <span class="router-tip" tabindex="0" role="button" aria-expanded="false">strong password<span class="info-dot" aria-hidden="true">i</span><span class="tooltip-card" role="tooltip"><strong>Admin &amp; Wi-Fi Password Rules (UniFi &amp; Firewalla)</strong><ul><li><strong>Ubiquiti UniFi (Express 7 / Dream Router 7):</strong> Supports <strong>12&ndash;128 characters</strong> (upper + lower + numbers/symbols). Use a 20-char generated password + <strong>2FA</strong> on your admin account.</li><li><strong>Firewalla (Purple / Gold):</strong> Uses <strong>paired mobile app authentication</strong> (QR pairing + phone biometric lock) rather than a static web admin password.</li><li><strong>Wi-Fi password:</strong> Pick 4 random words + a number (e.g., <code>sunny-mango-bridge-42</code>) so it is strong yet easy to type on TVs.</li></ul></span></span> (using <span class="jargon-tip" data-term="wpa3">WPA3</span> or WPA2/WPA3).</div>
           </div>
         </label>
@@ -127,7 +127,7 @@
         <label class="step">
           <input type="checkbox" data-save="step4" />
           <div class="step-body">
-            <div class="step-title">Step 4: Turn on Automatic Updates &amp; lock out remote access</div>
+            <div class="step-title">Step 3: Turn on Automatic Updates &amp; lock out remote access</div>
             <div class="step-desc">In your new router's app or settings, make sure <strong>Automatic Updates</strong> are turned ON and <strong>Remote Management</strong> is turned OFF. If you buy or own a different router and automatic updates are not available, add a reminder for the first of every month to download the latest updates.</div>
           </div>
         </label>
@@ -246,7 +246,7 @@
         </label>
         <label class="mini-check">
           <input type="checkbox" data-save="check3" />
-          <span>The ISP router is completely unplugged and ready to return.</span>
+          <span>The old ISP box is either unplugged to return, or locked in Bridge Mode with its Wi-Fi OFF.</span>
         </label>
       </div>
 

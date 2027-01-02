@@ -90,12 +90,12 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await page.locator('input[data-save="step1"]').check();
 
     await page.goto("/configure-router.html");
-    await expect(page.locator("#progressText")).toHaveText("0 of 6 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 3 steps complete");
 
-    // Stepper circles show 2, 3, 4 on Configuring Your Router and display one step at a time
+    // Stepper circles show 1, 2, 3 on Configuring Your Router and display one step at a time
     const circles = page.locator(".stepper-circle");
     await expect(circles).toHaveCount(3);
-    expect(await circles.allInnerTexts()).toEqual(["2", "3", "4"]);
+    expect(await circles.allInnerTexts()).toEqual(["1", "2", "3"]);
     await expect(page.locator('input[data-save="step2"]')).toBeVisible();
     await expect(page.locator('input[data-save="step4"]')).toBeHidden();
 
@@ -131,7 +131,7 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await page.locator('input[data-save="l2_guest"]').check();
     await page.locator('input[data-save="l2_mac"]').check();
     await expect(bonusCount).toHaveText("2 of 5 bonus");
-    await expect(page.locator("#progressText")).toHaveText("0 of 6 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 3 steps complete");
 
     // Step through Steps 2, 3, 4 and verify each completed circle shades green (.completed)
     await circles.nth(0).click();
@@ -149,13 +149,13 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     for (const key of ["check1", "check2", "check3"]) {
       await page.locator(`input[data-save="${key}"]`).check();
     }
-    await expect(page.locator("#progressText")).toHaveText("6 of 6 complete");
+    await expect(page.locator("#progressText")).toHaveText("3 of 3 steps complete");
 
     // Reload -> drawer, bonus count, and progress persist
     await page.reload();
     await expect(drawer).toHaveAttribute("open", "");
     await expect(bonusCount).toHaveText("2 of 5 bonus");
-    await expect(page.locator("#progressText")).toHaveText("6 of 6 complete");
+    await expect(page.locator("#progressText")).toHaveText("3 of 3 steps complete");
 
     // Sidebar parent shows green completion badge (7/7 across Option A)
     const mobileBtn = page.locator("#mobileMenuBtn");
@@ -171,7 +171,7 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
       await page.locator("#sidebarCloseBtn").click();
     }
     await page.locator("#resetBtn").click();
-    await expect(page.locator("#progressText")).toHaveText("0 of 6 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 3 steps complete");
     await expect(bonusCount).toHaveText("0 of 5 bonus");
   });
 
@@ -185,14 +185,14 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await expect(page.locator(".passthrough-card")).toBeVisible();
     await expect(page.locator(".passthrough-card")).toContainText("Strict Pass-Through (Bridge Mode)");
     await expect(page.locator(".passthrough-list li")).toHaveCount(6);
-    await expect(page.locator("#progressText")).toHaveText("0 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("0 of 4 steps complete");
 
     await page.locator('input[data-save="b_step1"]').check();
     await page.locator("#isp").fill("Tigo");
-    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 4 steps complete");
 
     await page.reload();
-    await expect(page.locator("#progressText")).toHaveText("1 of 7 complete");
+    await expect(page.locator("#progressText")).toHaveText("1 of 4 steps complete");
     await expect(page.locator("#isp")).toHaveValue("Tigo");
 
     // Print hides navigation chrome, progress bar, and stepper bar while making ALL steps visible
