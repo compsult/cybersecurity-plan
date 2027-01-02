@@ -537,54 +537,54 @@
     }
   }
 
+  function countCheckedKeys(storageKey, keys) {
+    const d = readStorageJson(storageKey);
+    return keys.reduce((n, k) => n + (d[k] ? 1 : 0), 0);
+  }
+
   const LEVEL_CHECKLISTS_EN = {
     basic: {
       eyebrow: "Basic Level &bull; Start Here",
-      title: "6 simple wins — take one at a time",
-      note: "These cover the essentials. You don't need to finish them all today.",
+      title: "5 core guides — work through one at a time",
+      note: "Each row opens 1 guide with its own 4 short steps and saves your progress automatically.",
       items: [
         {
-          text: "Lock down your home Wi-Fi (swap or secure your router)",
+          text: "Secure Your Home Wi-Fi (Router Guide)",
           href: "index.html",
+          progress: () => {
+            const replaceDone = countCheckedKeys("cyber_worksheet_router_v1", ["step1", "step2", "step3", "step4"]);
+            const ispDone = countCheckedKeys("cyber_worksheet_router_v1", ["b_step1", "b_step2", "b_step3", "b_step4"]);
+            return { done: Math.max(replaceDone, ispDone), total: 4 };
+          },
           done: () => {
-            const d = readStorageJson("cyber_worksheet_router_v1");
-            return Boolean((d.step3 && d.step4) || (d.b_step1 && d.b_step2));
+            const replaceDone = countCheckedKeys("cyber_worksheet_router_v1", ["step1", "step2", "step3", "step4"]);
+            const ispDone = countCheckedKeys("cyber_worksheet_router_v1", ["b_step1", "b_step2", "b_step3", "b_step4"]);
+            return Math.max(replaceDone, ispDone) >= 4;
           }
         },
         {
-          text: "Start a password manager (Bitwarden or 1Password)",
-          href: "passwords.html#step-1",
-          done: () => Boolean(readStorageJson("cyber_worksheet_passwords_v1").step1)
+          text: "Password Managers & 2-Step Login (2FA)",
+          href: "passwords.html",
+          progress: () => ({ done: countCheckedKeys("cyber_worksheet_passwords_v1", ["step1", "step2", "step3", "step4"]), total: 4 }),
+          done: () => countCheckedKeys("cyber_worksheet_passwords_v1", ["step1", "step2", "step3", "step4"]) >= 4
         },
         {
-          text: "Turn on 2-step login on your Big 3 accounts",
-          href: "passwords.html#step-3",
-          done: () => Boolean(readStorageJson("cyber_worksheet_passwords_v1").step3)
+          text: "Credit Freeze & Phone SIM Defense",
+          href: "identity-defense.html",
+          progress: () => ({ done: countCheckedKeys("cyber_worksheet_identity_v1", ["step1", "step2", "step3", "step4"]), total: 4 }),
+          done: () => countCheckedKeys("cyber_worksheet_identity_v1", ["step1", "step2", "step3", "step4"]) >= 4
         },
         {
-          text: "Freeze your credit & lock your phone SIM",
-          href: "identity-defense.html#step-1",
-          done: () => {
-            const d = readStorageJson("cyber_worksheet_identity_v1");
-            return Boolean(d.step1 && d.step2);
-          }
+          text: "Security Scans & Monthly Checkup",
+          href: "scans.html",
+          progress: () => ({ done: countCheckedKeys("cyber_worksheet_scans_v1", ["step1", "step2", "step3", "step4"]), total: 4 }),
+          done: () => countCheckedKeys("cyber_worksheet_scans_v1", ["step1", "step2", "step3", "step4"]) >= 4
         },
         {
-          text: "Check your email for leaks & hidden forwarding",
-          href: "scans.html#step-1",
-          done: () => {
-            const s = readStorageJson("cyber_worksheet_scans_v1");
-            const id = readStorageJson("cyber_worksheet_identity_v1");
-            return Boolean(s.step1 && id.step4);
-          }
-        },
-        {
-          text: "Keep a simple 3-day offline backup plan",
-          href: "preparedness.html#step-1",
-          done: () => {
-            const d = readStorageJson("cyber_worksheet_preparedness_v1");
-            return Boolean(d.step1 && d.step3);
-          }
+          text: "Outage Preparedness (3-Day Offline Plan)",
+          href: "preparedness.html",
+          progress: () => ({ done: countCheckedKeys("cyber_worksheet_preparedness_v1", ["step1", "step2", "step3", "step4"]), total: 4 }),
+          done: () => countCheckedKeys("cyber_worksheet_preparedness_v1", ["step1", "step2", "step3", "step4"]) >= 4
         }
       ]
     },
@@ -691,14 +691,24 @@
 
     let doneCount = 0;
     const rowsHtml = enSpec.items.map((item, idx) => {
+      const prog = typeof item.progress === "function" ? item.progress() : null;
       const isDone = item.done();
       if (isDone) doneCount++;
       const labelText = (locSpec && locSpec.items && locSpec.items[idx]) ? locSpec.items[idx] : item.text;
+      let stepBadgeHtml = "";
+      if (prog && prog.total > 0) {
+        const badgeCls = isDone
+          ? "lc-step-badge is-complete"
+          : (prog.done > 0 ? "lc-step-badge is-started" : "lc-step-badge");
+        const stepWord = t3("steps", "pasos", "Schritte");
+        stepBadgeHtml = `<span class="${badgeCls}">${prog.done}/${prog.total} ${stepWord}</span>`;
+      }
       return `
         <li>
           <a class="lc-item${isDone ? " is-done" : ""}" href="${item.href}" data-lc-level="${cleanLvl}">
             <span class="lc-dot" aria-hidden="true">${isDone ? "&#10003;" : (idx + 1)}</span>
             <span class="lc-text">${labelText}</span>
+            ${stepBadgeHtml}
             <span class="lc-go" aria-hidden="true">&rarr;</span>
           </a>
         </li>
@@ -708,11 +718,27 @@
     const totalCount = enSpec.items.length;
     const curLevel = getSecurityLevel();
     const lvlName = u && u.levels ? u.levels[cleanLvl] : (cleanLvl.charAt(0).toUpperCase() + cleanLvl.slice(1));
-    const progressText = t3(
-      `${doneCount} of ${totalCount} done`,
-      `${doneCount} de ${totalCount} listos`,
-      `${doneCount} von ${totalCount} erledigt`
-    );
+    const progressText = cleanLvl === "basic"
+      ? t3(
+          `${doneCount} of ${totalCount} guides done`,
+          `${doneCount} de ${totalCount} guías listas`,
+          `${doneCount} von ${totalCount} Leitfäden erledigt`
+        )
+      : t3(
+          `${doneCount} of ${totalCount} done`,
+          `${doneCount} de ${totalCount} listos`,
+          `${doneCount} von ${totalCount} erledigt`
+        );
+    const guidedBannerHtml = cleanLvl === "basic"
+      ? `
+      <div class="lc-guided-box" id="lcGuidedBox">
+        <div class="lc-guided-copy">
+          <strong>${t3("Want one gentle step at a time (no sub-steps)?", "¿Prefieres un paso tranquilo a la vez (sin subpasos)?", "Lieber einen ruhigen Schritt nach dem anderen (ohne Unterschritte)?")}</strong>
+          <span>${t3("Try our single linear walkthrough — no jumping between guides.", "Usa nuestra guía lineal pantalla por pantalla, sin saltar entre páginas.", "Nutzen Sie unseren geführten Rundgang — ein Bildschirm pro Schritt.")}</span>
+        </div>
+        <a class="lc-guided-btn" href="guided-walkthrough.html">${t3("Start Guided Mode &rarr;", "Iniciar Modo Guiado &rarr;", "Geführten Modus starten &rarr;")}</a>
+      </div>`
+      : "";
     const switchBtnHtml = curLevel !== cleanLvl
       ? `<button type="button" class="primary lc-switch-btn" id="lcSwitchLevelBtn">${t3(`Switch to ${lvlName}`, `Cambiar a ${lvlName}`, `Zu ${lvlName} wechseln`)}</button>`
       : "";
@@ -733,6 +759,7 @@
         <p class="lc-note">${note}</p>
         <span class="lc-progress-pill${doneCount === totalCount ? " complete" : ""}">${progressText}</span>
       </div>
+      ${guidedBannerHtml}
       <ol class="lc-list">${rowsHtml}</ol>
       <div class="help-modal-foot">
         <button type="button" id="lcCloseBtn" class="${curLevel === cleanLvl ? "primary" : ""}">${closeLabel}</button>

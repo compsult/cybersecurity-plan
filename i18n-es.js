@@ -96,15 +96,14 @@
     levelChecklists: {
       basic: {
         eyebrow: "Nivel Básico &bull; Empieza Aquí",
-        title: "6 pasos sencillos — haz uno a la vez",
-        note: "Esto cubre lo esencial. No necesitas terminarlos todos hoy.",
+        title: "5 guías principales — haz una a la vez",
+        note: "Cada fila abre 1 guía con sus propios 4 pasos cortos y guarda tu avance automáticamente.",
         items: [
-          "Asegura el Wi-Fi de tu casa (cambia o protege tu router)",
-          "Empieza un gestor de contraseñas (Bitwarden o 1Password)",
-          "Activa inicio en 2 pasos (2FA) en tus 3 cuentas clave",
-          "Congela tu crédito / alertas APC y protege tu SIM",
-          "Revisa tu correo por filtraciones y reenvíos ocultos",
-          "Ten un plan sencillo fuera de línea para 3 días"
+          "Asegura el Wi-Fi de tu Casa (Guía de Router)",
+          "Gestores de Contraseñas y 2 Pasos (2FA)",
+          "Congelar Crédito y Defensa de tu SIM",
+          "Escaneos de Seguridad y Revisión Mensual",
+          "Preparación ante Caídas (Plan 3 Días)"
         ]
       },
       intermediate: {

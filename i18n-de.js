@@ -96,15 +96,14 @@
     levelChecklists: {
       basic: {
         eyebrow: "Basis-Stufe &bull; Hier starten",
-        title: "6 einfache Erfolge — einen nach dem anderen",
-        note: "Das deckt das Wichtigste ab. Sie müssen nicht alles heute schaffen.",
+        title: "5 Kern-Leitfäden — einen nach dem anderen",
+        note: "Jede Zeile öffnet 1 Leitfaden mit eigenen 4 kurzen Schritten und speichert Ihren Fortschritt automatisch.",
         items: [
-          "Heim-WLAN absichern (Router tauschen oder schützen)",
-          "Passwort-Manager starten (Bitwarden oder 1Password)",
-          "2-Faktor-Schutz (2FA) für Ihre 3 wichtigsten Konten einschalten",
-          "Kredit sperren / APC-Warnungen & Handy-SIM schützen",
-          "E-Mail auf Datenlecks & versteckte Weiterleitungen prüfen",
-          "Einfachen 3-Tage-Offline-Plan bereithalten"
+          "Heim-WLAN absichern (Router-Leitfaden)",
+          "Passwort-Manager & 2-Faktor-Schutz (2FA)",
+          "Kreditsperre & SIM-Schutz",
+          "Sicherheits-Scans & Monats-Check",
+          "Ausfall-Vorsorge (3-Tage-Offline-Plan)"
         ]
       },
       intermediate: {

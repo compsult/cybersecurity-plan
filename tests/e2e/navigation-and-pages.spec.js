@@ -1176,20 +1176,36 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
 
-    // Open Basic ? checklist -> shows 6 plain-English items and 0 of 6 done
+    // Open Basic ? checklist -> shows Guided Mode CTA + 5 core guides (1-to-1) with live X/4 step badges
     await page.locator('.level-info-btn[data-level-info="basic"]').click();
     const modal = page.locator("#levelChecklistModal");
     await expect(modal).toBeVisible();
-    await expect(modal.locator(".lc-item")).toHaveCount(6);
-    await expect(modal.locator(".lc-progress-pill")).toHaveText("0 of 6 done");
+    await expect(modal.locator('#lcGuidedBox a[href="guided-walkthrough.html"]')).toBeVisible();
+    await expect(modal.locator(".lc-item")).toHaveCount(5);
+    await expect(modal.locator(".lc-progress-pill")).toHaveText("0 of 5 guides done");
+    await expect(modal.locator('.lc-item[href="passwords.html"] .lc-step-badge')).toHaveText("0/4 steps");
     await page.keyboard.press("Escape");
     await expect(modal).toBeHidden();
 
-    // Check Step 1 on Passwords -> re-open Basic ? -> live progress updates to 1 of 6 done!
+    // Check Step 1 on Passwords -> re-open Basic ? -> Guide 2 badge updates live to 1/4 steps!
     await page.locator('input[data-save="step1"]').check();
     await page.locator('.level-info-btn[data-level-info="basic"]').click();
-    await expect(modal.locator(".lc-progress-pill")).toHaveText("1 of 6 done");
+    await expect(modal.locator(".lc-progress-pill")).toHaveText("0 of 5 guides done");
+    await expect(modal.locator('.lc-item[href="passwords.html"] .lc-step-badge')).toHaveText("1/4 steps");
+    await expect(modal.locator('.lc-item[href="passwords.html"] .lc-step-badge')).toHaveClass(/\bis-started\b/);
+    await modal.locator("#lcCloseBtn").click();
+    await expect(modal).toBeHidden();
+
+    // Complete remaining steps 2-4 on Passwords -> Guide 2 marks done (4/4 steps, 1 of 5 guides done)
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem("cyber_worksheet_passwords_v1") || "{}");
+      d.step1 = d.step2 = d.step3 = d.step4 = true;
+      localStorage.setItem("cyber_worksheet_passwords_v1", JSON.stringify(d));
+    });
+    await page.locator('.level-info-btn[data-level-info="basic"]').click();
+    await expect(modal.locator(".lc-progress-pill")).toHaveText("1 of 5 guides done");
     await expect(modal.locator(".lc-item.is-done")).toHaveCount(1);
+    await expect(modal.locator('.lc-item[href="passwords.html"] .lc-step-badge')).toHaveText("4/4 steps");
     await modal.locator("#lcCloseBtn").click();
     await expect(modal).toBeHidden();
 
@@ -1282,13 +1298,13 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
   });
 
   test("edge cases: Search keyboard/empty state, same-page step jumps from Search & ? checklist, and Reset on Guide 5 & Emergency", async ({ page }) => {
-    // 1. Same-page jump from Basic ? checklist on passwords.html (Step 1 -> Step 3 in-place)
+    // 1. Same-page jump from Intermediate ? checklist on passwords.html (Step 1 -> Step 2 in-place)
     await page.goto("/passwords.html");
     await expect(page.locator('input[data-save="step1"]')).toBeVisible();
-    await page.locator('.level-info-btn[data-level-info="basic"]').click();
-    await page.locator('#levelChecklistModal .lc-item[href="passwords.html#step-3"]').click();
+    await page.locator('.level-info-btn[data-level-info="intermediate"]').click();
+    await page.locator('#levelChecklistModal .lc-item[href="passwords.html#step-2"]').click();
     await expect(page.locator("#levelChecklistModal")).toBeHidden();
-    await expect(page.locator('input[data-save="step3"]')).toBeVisible();
+    await expect(page.locator('input[data-save="step2"]')).toBeVisible();
     await expect(page.locator('input[data-save="step1"]')).toBeHidden();
 
     // 2. Spotlight Search empty state ("No exact matches found") + ArrowDown/Enter same-page jump (Step 3 -> Step 4)
