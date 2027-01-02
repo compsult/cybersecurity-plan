@@ -706,7 +706,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await expect(modal.locator("#helpModalTitle")).toHaveText("How Can This Help Me?");
     await expect(modal.locator(".help-modal-col li")).toHaveCount(6);
     await expect(modal).toContainText("Even if you only try a few tips");
-    await expect(modal).toContainText("If you complete all 4 quick guides");
+    await expect(modal).toContainText("If you complete all 5 quick guides");
 
     // Escape key closes modal cleanly
     await page.keyboard.press("Escape");
@@ -718,7 +718,7 @@ test.describe("Multi-page Navigation, Passwords & Security Scans", () => {
     await helpBtn.click();
     await expect(modal.locator("#helpModalTitle")).toHaveText("¿Cómo Me Ayuda Esto?");
     await expect(modal).toContainText("Incluso si solo haces algunos consejos");
-    await expect(modal).toContainText("Si completas las 4 guías rápidas");
+    await expect(modal).toContainText("Si completas las 5 guías rápidas");
 
     // Primary button closes modal cleanly
     await modal.locator("#helpModalDoneBtn").click();

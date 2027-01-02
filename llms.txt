@@ -19,7 +19,7 @@ Base URL: https://cybersecurity-plan-production.up.railway.app
 
 ## Guides & Pages
 
-- [Plan Overview & 15-Second Personal Plan Builder](https://cybersecurity-plan-production.up.railway.app/overview.html): Interactive 3-question client-side roadmap builder, overview of all 4 quick guides, and trusted external YouTube help channels (CISA Secure Our World, Cyber-Seniors, All Things Secured).
+- [Plan Overview & 15-Second Personal Plan Builder](https://cybersecurity-plan-production.up.railway.app/overview.html): Interactive 3-question client-side roadmap builder, overview of all 5 quick guides, and trusted external YouTube help channels (CISA Secure Our World, Cyber-Seniors, All Things Secured).
 - [You Can Do This! — Calm Start & Calming Techniques](https://cybersecurity-plan-production.up.railway.app/you-can-do-this.html): Empathy-first encouragement for anxious non-techies, interactive 1-minute Box Breathing guide (4-4-4-4), and 5 grounding techniques.
 - [Guide 1A: ISP Router Risks](https://cybersecurity-plan-production.up.railway.app/): Explains why ISP-supplied routers (e.g., Tigo and +Móvil) carry remote-management backdoor risks (TR-069) and helps readers choose between replacing the router or locking it down.
 - [Guide 1B: Buying Your Own Router](https://cybersecurity-plan-production.up.railway.app/buying-router.html): Security-validated home router picks (Ubiquiti UniFi Express 7 / Dream Router 7 and Firewalla) with zero monthly fees.

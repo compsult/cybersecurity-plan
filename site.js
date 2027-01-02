@@ -429,7 +429,7 @@
       ["Stop domino-effect account takeovers", "Unique passwords + 2-step login on your email and bank mean a breach at a small store can never unlock your money."],
       ["Catch leaks and fake links early", "Free 2-minute checkups spot leaked emails, unknown Wi-Fi devices, and suspicious links before damage happens."]
     ],
-    allHeading: "If you complete all 4 quick guides",
+    allHeading: "If you complete all 5 quick guides",
     allItems: [
       ["Stay calm during bank or utility outages", "A backup bank, offline records, and a 3–7 day home buffer turn a multi-day cyber outage into a minor inconvenience."],
       ["Less tech stress, zero bloated subscriptions", "Go at your own pace (Basic, Intermediate, or Advanced) using security-validated tools with no mandatory monthly fees."],
@@ -2880,7 +2880,9 @@
       const pct = total ? Math.round((done / total) * 100) : 0;
       if (progressFill) progressFill.style.width = pct + "%";
       if (progressText) {
-        progressText.textContent = u && u.progressComplete ? u.progressComplete(done, total) : `${done} of ${total} steps complete`;
+        progressText.textContent = u && u.progressComplete
+          ? u.progressComplete(done, total)
+          : `${done} of ${total} ${total === 1 ? "step" : "steps"} complete`;
       }
 
       if (bonusCount) {

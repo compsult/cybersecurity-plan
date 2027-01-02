@@ -203,7 +203,7 @@
         ["Frena el efecto dominó en tus cuentas", "Claves únicas + verificación en 2 pasos en tu correo y banco evitan que una filtración pequeña abra acceso a tu dinero."],
         ["Detecta fugas y enlaces falsos a tiempo", "Chequeos gratuitos de 2 minutos te avisan si tu correo se filtró o si un archivo sospechoso trae virus."]
       ],
-      allHeading: "Si completas las 4 guías rápidas",
+      allHeading: "Si completas las 5 guías rápidas",
       allItems: [
         ["Tranquilidad ante apagones bancarios o de servicios", "Un segundo banco, documentos guardados fuera de línea y una reserva de 3–7 días convierten una caída de días en una molestia menor."],
         ["Cero estrés técnico ni programas pesados", "Avanzas a tu ritmo (Básico, Intermedio o Avanzado) usando herramientas confiables, en su mayoría gratuitas y sin cuotas ocultas."],
@@ -212,7 +212,7 @@
       closeBtn: "¡Entendido — vamos allá!",
       overviewBtn: "Ir al Resumen del Plan &rarr;"
     },
-    progressComplete: (done, total) => `${done} de ${total} pasos listos`,
+    progressComplete: (done, total) => `${done} de ${total} ${total === 1 ? "paso listo" : "pasos listos"}`,
     bonusCount: (done, total) => `${done} de ${total} opcionales`,
     stepperShowAll: "Mostrar todos los pasos",
     stepperOneAtATime: "Un paso a la vez",

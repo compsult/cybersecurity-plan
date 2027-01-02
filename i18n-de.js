@@ -203,7 +203,7 @@
         ["Domino-Effekt bei Konten stoppen", "Einzigartige Passwörter + 2-Faktor-Schutz bei E-Mail und Bank verhindern, dass ein kleines Datenleck Ihr Geld gefährdet."],
         ["Datenlecks und Betrugslinks früh erkennen", "Kostenlose 2-Minuten-Checks zeigen geleakte E-Mails, fremde WLAN-Geräte und verdächtige Links, bevor Schaden entsteht."]
       ],
-      allHeading: "Wenn Sie alle 4 Kurz-Ratgeber erledigen",
+      allHeading: "Wenn Sie alle 5 Kurz-Ratgeber erledigen",
       allItems: [
         ["Ruhig bleiben bei Bank- oder Versorgungsausfällen", "Eine Zweitbank, Offline-Unterlagen und ein 3–7-Tage-Vorrat machen aus einem mehrtägigen Cyber-Ausfall eine kleine Unannehmlichkeit."],
         ["Weniger Technik-Stress, keine teuren Abos", "Gehen Sie in Ihrem Tempo vor (Basis, Fortgeschritten oder Experte) — mit geprüften, meist kostenlosen Werkzeugen."],
@@ -212,7 +212,7 @@
       closeBtn: "Verstanden — los geht’s!",
       overviewBtn: "Zur Plan-Übersicht &rarr;"
     },
-    progressComplete: (done, total) => `${done} von ${total} Schritten erledigt`,
+    progressComplete: (done, total) => `${done} von ${total} ${total === 1 ? "Schritt" : "Schritten"} erledigt`,
     bonusCount: (done, total) => `${done} von ${total} optional`,
     stepperShowAll: "Alle Schritte zeigen",
     stepperOneAtATime: "Einen Schritt nach dem anderen",

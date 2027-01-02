@@ -76,7 +76,9 @@ test.describe("Secure Your Router — 4 Focused Mini-Pages", () => {
     await page.keyboard.press("Escape");
 
     // Check Step 1 and save chosen router -> persists into Configuring Your Router
+    await expect(page.locator("#progressText")).toHaveText("0 of 1 step complete");
     await page.locator('input[data-save="step1"]').check();
+    await expect(page.locator("#progressText")).toHaveText("1 of 1 step complete");
     await page.locator("#router").fill("UniFi Express 7");
 
     await page.getByRole("link", { name: /Next: Configuring Your Router/i }).click();
